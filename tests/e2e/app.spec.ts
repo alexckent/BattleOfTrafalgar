@@ -11,6 +11,7 @@ import {
   seekTo,
   setOrientation,
   shownTime,
+  tapChart,
 } from './helpers';
 
 test.describe('layout and orientation', () => {
@@ -127,7 +128,8 @@ test.describe('playback', () => {
     await page.getByRole('button', { name: 'Play', exact: true }).click();
     await page.getByRole('combobox', { name: 'Playback speed' }).selectOption('120');
     await expect(page.getByRole('combobox', { name: 'Playback speed' })).toHaveValue('120');
-    await expect(page.locator('.controls__direction')).toContainText('120× forward');
+    // Forwards needs no announcement; only the reverse indicator appears.
+    await expect(page.locator('.controls__direction')).toHaveCount(0);
   });
 
   test('scrubs forwards and backwards deterministically', async ({ page }) => {
@@ -257,11 +259,17 @@ test.describe('showing and hiding the timeline', () => {
     await page.waitForTimeout(1500);
     await expect(page.locator('.controls--hidden')).toHaveCount(1);
 
+    // Moving the pointer over the chart must not raise it either.
+    await page.mouse.move(200, 200);
+    await page.mouse.move(260, 240);
+    await page.waitForTimeout(500);
+    await expect(page.locator('.controls--hidden')).toHaveCount(1);
+
     await page.locator('.hud').click();
     await expect(page.locator('.controls--hidden')).toHaveCount(0);
 
     // A tap on the chart — sea or ship — puts it away again.
-    await page.locator('canvas').click({ position: { x: 40, y: 40 } });
+    await tapChart(page);
     await expect(page.locator('.controls--hidden')).toHaveCount(1);
     await expect(page.locator('.hud')).toContainText(/tap to show controls/i);
   });
@@ -277,7 +285,7 @@ test.describe('showing and hiding the timeline', () => {
   test('stays put while the controls are pinned, chart taps included', async ({ page }) => {
     await enterWithoutGps(page);
     await menuAction(page, /Pin controls open/i);
-    await page.locator('canvas').click({ position: { x: 40, y: 40 } });
+    await tapChart(page);
     await page.waitForTimeout(7000);
     await expect(page.locator('.controls--hidden')).toHaveCount(0);
   });

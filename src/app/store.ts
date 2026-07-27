@@ -14,6 +14,8 @@ export type ThemeMode = 'chart' | 'high-contrast';
 export interface Settings {
   autoHideDelayMs: number;
   controlsPinned: boolean;
+  /** Run the battle round again when it reaches nightfall. */
+  loopAtEnd: boolean;
   showGrid: boolean;
   showUncertainty: boolean;
   showAllLabels: boolean;
@@ -40,6 +42,7 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = {
   autoHideDelayMs: 4000,
   controlsPinned: false,
+  loopAtEnd: true,
   showGrid: true,
   showUncertainty: false,
   showAllLabels: false,
@@ -63,7 +66,13 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 export interface Preferences {
-  /** Remembered so the welcome screen does not nag on every launch. */
+  /**
+   * Remembered so the welcome screen does not nag on every launch.
+   *
+   * `explore-without-gps` is no longer produced — there is one way in now, and
+   * the browser's own answer decides whether there is a position — but it is
+   * still accepted so a device that stored it keeps its remembered choice.
+   */
   locationChoice: 'not-asked' | 'granted' | 'denied' | 'explore-without-gps';
   compassChoice: 'not-asked' | 'granted' | 'denied';
   seenWelcome: boolean;

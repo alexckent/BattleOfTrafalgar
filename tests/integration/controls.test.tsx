@@ -32,7 +32,6 @@ function renderControls(overrides: Partial<Parameters<typeof Controls>[0]> = {})
     onZoom: vi.fn(),
     viewMode: 'fit' as const,
     onViewMode: vi.fn(),
-    onOpenMenu: vi.fn(),
     onInteraction: vi.fn(),
     ...overrides,
   };
@@ -71,7 +70,9 @@ describe('playback controls', () => {
 
   it('shows a clear reverse indicator when playing backwards', () => {
     renderControls({ speed: -30, playing: true });
-    expect(screen.getByText(/REVERSE 30×/)).toBeInTheDocument();
+    expect(screen.getByText(/REVERSE/)).toBeInTheDocument();
+    // The magnitude belongs to the dropdown, and is not repeated beside it.
+    expect(screen.getByRole('combobox', { name: 'Playback speed' })).toHaveValue('30');
   });
 
   it('shows a paused indicator', () => {
@@ -123,11 +124,15 @@ describe('playback controls', () => {
     expect(props.onViewMode).toHaveBeenCalledWith('action');
   });
 
-  it('opens the menu for everything that is not a frequent chart control', async () => {
-    const user = userEvent.setup();
-    const props = renderControls();
-    await user.click(screen.getByRole('button', { name: 'Menu' }));
-    expect(props.onOpenMenu).toHaveBeenCalled();
+  it('carries no menu button of its own: the bar is for the transport only', () => {
+    renderControls();
+    expect(screen.queryByRole('button', { name: 'Menu' })).toBeNull();
+  });
+
+  it('does not repeat the speed beside the dropdown that sets it', () => {
+    renderControls({ speed: 60 });
+    expect(screen.queryByText(/60× forward/)).toBeNull();
+    expect(screen.getByRole('combobox', { name: 'Playback speed' })).toHaveValue('60');
   });
 
   it('is inert and non-interactive once hidden', () => {
@@ -226,10 +231,6 @@ describe('welcome and permission flow', () => {
   function renderWelcome(overrides: Partial<Parameters<typeof Welcome>[0]> = {}) {
     const props = {
       onGo: vi.fn(),
-      onExploreWithoutGps: vi.fn(),
-      onRequestCompass: vi.fn(),
-      compassNeedsPermission: true,
-      compassChoice: 'not-asked' as const,
       locationChoice: 'not-asked' as const,
       onOpenHelp: vi.fn(),
       onOpenOffline: vi.fn(),
@@ -241,10 +242,14 @@ describe('welcome and permission flow', () => {
     return props;
   }
 
-  it('presents a prominent GO button and an explore-without-GPS option', () => {
+  it('offers one way in, and says what the permission prompt means', () => {
     renderWelcome();
     expect(screen.getByRole('button', { name: 'GO' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Explore without GPS/i })).toBeInTheDocument();
+    // No second button for going without a position: the browser's answer
+    // decides that, and either answer works.
+    expect(screen.queryByRole('button', { name: /Explore without GPS/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Enable compass/i })).toBeNull();
+    expect(screen.getByText(/Either answer is fine/i)).toBeInTheDocument();
   });
 
   it('explains the live position and rotation in one paragraph', () => {
@@ -258,13 +263,6 @@ describe('welcome and permission flow', () => {
     expect(props.onGo).not.toHaveBeenCalled();
     await user.click(screen.getByRole('button', { name: 'GO' }));
     expect(props.onGo).toHaveBeenCalledTimes(1);
-  });
-
-  it('requests the compass only from its own button', async () => {
-    const user = userEvent.setup();
-    const props = renderWelcome();
-    await user.click(screen.getByRole('button', { name: /Enable compass/i }));
-    expect(props.onRequestCompass).toHaveBeenCalled();
   });
 
   it('explains how to re-enable a previously refused location permission', () => {
@@ -281,8 +279,9 @@ describe('welcome and permission flow', () => {
     expect(screen.getByText(/no analytics, no telemetry/i)).toBeInTheDocument();
   });
 
-  it('shows the application and data versions', () => {
+  it('shows the application and data versions, and who wrote it', () => {
     renderWelcome();
     expect(screen.getByText(/App 1\.0\.0 · Historical data 1\.0\.0/)).toBeInTheDocument();
+    expect(screen.getByText(/Written by Alex Kent/)).toBeInTheDocument();
   });
 });

@@ -187,9 +187,15 @@ export class CanvasChartRenderer implements ChartRenderer {
       ctx.arc(v.x, -v.y, v.lengthM * 1.05, 0, Math.PI * 2);
       ctx.fillStyle = withAlpha(palette.fire, fire.glow * 0.25);
       ctx.fill();
+      // Flame offsets are hull-local, so they turn with her.
+      const heading = (v.headingDeg * Math.PI) / 180;
+      const cos = Math.cos(heading);
+      const sin = Math.sin(heading);
       for (const flame of fire.flames) {
+        const east = flame.offsetX * cos + flame.offsetY * sin;
+        const north = flame.offsetY * cos - flame.offsetX * sin;
         ctx.beginPath();
-        ctx.arc(v.x + flame.offsetX, -(v.y + flame.offsetY), flame.radiusM, 0, Math.PI * 2);
+        ctx.arc(v.x + east, -(v.y + north), flame.radiusM, 0, Math.PI * 2);
         ctx.fillStyle = withAlpha(flame.heat > 0.72 ? palette.flash : palette.fire, flame.alpha);
         ctx.fill();
         particles += 1;

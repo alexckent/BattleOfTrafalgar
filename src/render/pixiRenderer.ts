@@ -582,12 +582,18 @@ export class PixiChartRenderer implements ChartRenderer {
         g.alpha = fire.glow * 0.28;
         g.tint = palette.fire as ColorSource;
       }
+      // Flame offsets are hull-local, so they turn with her.
+      const heading = (v.headingDeg * Math.PI) / 180;
+      const cos = Math.cos(heading);
+      const sin = Math.sin(heading);
       for (const flame of fire.flames) {
         if (flashUsed >= this.flashPool.length) break;
         const s = this.flashPool[flashUsed] as Sprite;
         flashUsed += 1;
         s.visible = true;
-        s.position.set(v.x + flame.offsetX, -(v.y + flame.offsetY));
+        const east = flame.offsetX * cos + flame.offsetY * sin;
+        const north = flame.offsetY * cos - flame.offsetX * sin;
+        s.position.set(v.x + east, -(v.y + north));
         s.width = flame.radiusM * 2;
         s.height = flame.radiusM * 2;
         s.alpha = flame.alpha;

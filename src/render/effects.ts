@@ -197,7 +197,14 @@ export const MAX_SMOKE_PUFFS = 900;
 /* ------------------------------------------------------------------ */
 
 export interface FlameParticle {
-  /** Offset from the vessel's position, in world metres. */
+  /**
+   * Offset from the vessel's position in **hull-local** metres: `offsetY` runs
+   * along the keel from stern to bow, `offsetX` across her beam. A renderer
+   * must rotate these by the vessel's heading before placing them, or the fire
+   * will lie across a ship that is not heading north. (The smoke offsets are
+   * world-relative: they are wind drift, which does not care which way she
+   * points.)
+   */
   offsetX: number;
   offsetY: number;
   radiusM: number;

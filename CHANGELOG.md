@@ -53,15 +53,41 @@ Historical data version 1.1.0 — the position reconstruction changed materially
 - **Trackpad pinch** zooms about the pointer, alongside the existing touch pinch, drag,
   double-tap and wheel.
 
+### Changed — the way in
+
+- **One button on the welcome screen.** *Explore without GPS* and *Enable compass* are gone.
+  Pressing GO asks the browser for a position: if it is granted the chart carries your
+  vessel, and if it is refused the battle plays exactly the same. There was never a second
+  path, only a second button that claimed there was. Compass permission is now requested at
+  the moment Compass Up is chosen, which is the only moment it is any use.
+- The application is credited to **Alex Kent** on the welcome screen and in Credits.
+
 ### Changed — controls
 
 - **The timeline bar now appears only when it is asked for.** It starts out of the way;
   tapping the *tap to show controls* strip brings it up, and touching the chart — pan,
-  pinch, or a tap on a ship or open water — puts it away again. *Pin controls open* still
-  overrides this.
+  pinch, or a tap on a ship or open water — puts it away again. Moving the pointer over the
+  chart no longer counts as activity, so the bar no longer pops up under the cursor. *Pin
+  controls open* still overrides all of it.
+- The bar carries the transport, the scrubber, the zoom and the view mode, and nothing else:
+  the ☰ button on it was a duplicate of the one in the corner, and the speed was written out
+  beside the dropdown that already showed it. Only the reverse indicator remains, and only
+  while playing backwards.
+- **Loop at the end of the battle**, on by default: playback runs round from nightfall to
+  first light rather than stopping, wrapping by the overshoot so the loop is as
+  frame-rate-independent as the rest of the clock. Reverse playback wraps the other way.
 
 ### Fixed
 
+- **The flame bed follows the hull.** `fireFor` produces offsets along and across the ship,
+  but both renderers were adding them straight into world coordinates, so Achille — heading
+  about 080° throughout her fire — burned across her own beam.
+- **The zoom buttons count as a camera gesture.** Only pan, pinch, wheel and double-tap
+  recorded one, so in Fit to battle mode the automatic camera could undo a button zoom on
+  its next tick instead of standing off for six seconds.
+- **Show action no longer skips a dispatch it could not act on.** The dispatch was marked as
+  focused before the guard that suppresses automatic movement, so one reached during the
+  gesture stand-off was treated as already shown and the mode sat idle until the next one.
 - **The chart drew nothing under the development server.** Every renderer instance now gets
   its own canvas element. Pixi loses the WebGL context of the canvas it is given when it is
   destroyed, and a lost context cannot be re-acquired on the same element, so React

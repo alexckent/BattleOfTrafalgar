@@ -182,3 +182,37 @@ describe('hulls point where they are going', () => {
     for (const k of late) expect(Number.isFinite(k.headingDeg)).toBe(true);
   });
 });
+
+describe('looping at the end of the battle', () => {
+  const bounds = { startMs: t('05:30'), endMs: t('18:00') };
+  const playing = { timeMs: bounds.endMs - 100, playing: true, speed: 60 };
+
+  it('stops at nightfall when looping is off', () => {
+    const next = advanceClock(playing, 1000, bounds);
+    expect(next.timeMs).toBe(bounds.endMs);
+    expect(next.playing).toBe(false);
+  });
+
+  it('runs round to first light when looping is on', () => {
+    const next = advanceClock(playing, 1000, bounds, true);
+    expect(next.playing).toBe(true);
+    expect(next.timeMs).toBeGreaterThanOrEqual(bounds.startMs);
+    expect(next.timeMs).toBeLessThan(bounds.startMs + 120_000);
+  });
+
+  it('wraps by the overshoot, so the loop does not depend on the frame rate', () => {
+    // One 200 ms frame must land where two 100 ms frames land.
+    const oneStep = advanceClock(playing, 200, bounds, true);
+    const first = advanceClock(playing, 100, bounds, true);
+    const twoSteps = advanceClock(first, 100, bounds, true);
+    expect(twoSteps.timeMs).toBeCloseTo(oneStep.timeMs, 6);
+  });
+
+  it('runs round the other way in reverse', () => {
+    const rewinding = { timeMs: bounds.startMs + 100, playing: true, speed: -60 };
+    const next = advanceClock(rewinding, 1000, bounds, true);
+    expect(next.playing).toBe(true);
+    expect(next.timeMs).toBeGreaterThan(bounds.endMs - 120_000);
+    expect(next.timeMs).toBeLessThanOrEqual(bounds.endMs);
+  });
+});

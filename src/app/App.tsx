@@ -172,6 +172,12 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
   /* --- app state --- */
   const screen = useAppState((s) => s.screen);
   const settings = useAppState((s) => s.settings);
+  /*
+   * The clock reads this on every frame. Keeping it on the instance rather than
+   * in the frame loop's dependencies means changing the preference never
+   * restarts playback mid-battle.
+   */
+  clock.loop = settings.loopAtEnd;
   const preferences = useAppState((s) => s.preferences);
   const selectedShipId = useAppState((s) => s.selectedShipId);
   const panelOpen = useAppState((s) => s.panelOpen);
@@ -403,10 +409,14 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
    */
   const AUTOMATIC_CAMERA_STANDOFF_MS = 6000;
   const lastGestureRef = useRef(0);
-  const onUserPan = useCallback(() => {
+  /** Record a deliberate camera change, whatever control made it. */
+  const noteCameraGesture = useCallback(() => {
     lastGestureRef.current = Date.now();
+  }, []);
+  const onUserPan = useCallback(() => {
+    noteCameraGesture();
     leaveFollow();
-  }, [leaveFollow]);
+  }, [leaveFollow, noteCameraGesture]);
   const cameraIsMine = useCallback(
     () => Date.now() - lastGestureRef.current < AUTOMATIC_CAMERA_STANDOFF_MS,
     [],
@@ -466,7 +476,13 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         if (d.timeMs <= now && (!current || d.timeMs >= current.timeMs)) current = d;
       }
       if (!current || current.id === focusedDispatchRef.current) return;
-      focusedDispatchRef.current = current.id;
+      /*
+       * The dispatch is only marked as focused once the camera has actually
+       * moved to it. Marking it earlier meant a dispatch reached during the
+       * gesture stand-off, or while following a ship, was treated as already
+       * shown, and Show action then sat idle until the *next* dispatch came
+       * along instead of resuming when the stand-off ended.
+       */
       if (cameraIsMine() || getAppState().follow.kind !== 'none') return;
       const points = current.shipIds
         .map((id) => dataset.tracksById.get(id))
@@ -475,7 +491,9 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           return pos ? [projection.forward(pos.lon, pos.lat)] : [];
         });
       // Nothing to look at — a fleet-wide signal, say — is left as it is.
-      if (points.length > 0) mapRef.current?.fitTo(points);
+      if (points.length === 0) return;
+      mapRef.current?.fitTo(points);
+      focusedDispatchRef.current = current.id;
     };
     apply();
     const id = setInterval(apply, 500);
@@ -579,21 +597,14 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         appVersion={APP_VERSION}
         dataVersion={dataset.timeline.metadata.dataVersion}
         locationChoice={preferences.locationChoice}
-        compassChoice={preferences.compassChoice}
-        compassNeedsPermission={compass.supported}
         onOpenHelp={() => setAppState({ screen: 'help', previousScreen: 'welcome' })}
         onOpenOffline={() => setAppState({ screen: 'offline', previousScreen: 'welcome' })}
-        onRequestCompass={() => {
-          void compass.request().then(() => {
-            updatePreferences({ compassChoice: compass.permission === 'granted' ? 'granted' : 'denied' });
-          });
-        }}
-        onExploreWithoutGps={() => {
-          updatePreferences({ locationChoice: 'explore-without-gps', seenWelcome: true });
-          setAppState({ screen: 'map' });
-          clock.play();
-        }}
         onGo={() => {
+          /*
+           * One path in. The browser is asked for a position; whether it says
+           * yes, no, or nothing at all, the battle starts either way and the
+           * app simply carries a live vessel or it does not.
+           */
           updatePreferences({ locationChoice: 'granted', seenWelcome: true });
           setAppState({ screen: 'map' });
           gps.request();
@@ -780,10 +791,14 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
             clock.scrubbing = false;
             holdControls('scrub', false);
           }}
-          onZoom={(f) => mapRef.current?.zoomBy(f)}
+          onZoom={(f) => {
+            // A press of + or − is as much a camera gesture as a pinch: the
+            // automatic camera must stand off from it for the same six seconds.
+            noteCameraGesture();
+            mapRef.current?.zoomBy(f);
+          }}
           viewMode={viewMode}
           onViewMode={(mode) => setAppState({ viewMode: mode })}
-          onOpenMenu={() => setMenuOpen(true)}
           onInteraction={onInteraction}
         />
       </main>
