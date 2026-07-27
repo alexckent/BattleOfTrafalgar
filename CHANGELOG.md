@@ -137,6 +137,16 @@ Historical data version 1.1.0 — the position reconstruction changed materially
 
 ### Fixed
 
+- **A changed default now reaches people who have used the app before.** Settings were
+  persisted whole, so the defaults in force the first time anything was touched were frozen
+  into that device's storage and no later change of default could ever reach it. Fleet
+  strength was the case that showed it up: shipped off, changed to on, and still off for
+  everyone who had already been here. Only settings the user has actually changed are stored
+  now, so an untouched one follows the default for ever — and a system preference such as
+  reduced motion keeps tracking the system instead of being frozen at whatever it was. The
+  storage key moves to `v2`; version 1's *preferences* are carried over, because they record
+  real decisions, and its settings are discarded, because they cannot be told apart from old
+  defaults.
 - **The flame bed follows the hull.** `fireFor` produces offsets along and across the ship,
   but both renderers were adding them straight into world coordinates, so Achille — heading
   about 080° throughout her fire — burned across her own beam.

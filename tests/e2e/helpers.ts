@@ -23,7 +23,7 @@ export async function enterWithoutGps(page: Page, options: { furniture?: boolean
   if (options.furniture) {
     await page.addInitScript(() => {
       localStorage.setItem(
-        'trafalgar1805:v1',
+        'trafalgar1805:v2',
         JSON.stringify({ settings: { showCompass: true, showScaleBar: true } }),
       );
     });

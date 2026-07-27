@@ -49,7 +49,7 @@ test.describe('permission handling', () => {
 
   test('remembers that the welcome screen has been seen', async ({ page }) => {
     await enterWithoutGps(page);
-    const stored = await page.evaluate(() => localStorage.getItem('trafalgar1805:v1'));
+    const stored = await page.evaluate(() => localStorage.getItem('trafalgar1805:v2'));
     expect(stored).toContain('"seenWelcome":true');
   });
 
