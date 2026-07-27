@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   broadsidesInWindow,
+  fireFor,
+  fireIntensity,
+  FIRE_TAKE_HOLD_MS,
   flashFor,
   smokeFor,
   splashesFor,
@@ -128,5 +131,64 @@ describe('smoke, splashes and flashes', () => {
     expect(flashFor(broadside, t('13:00') + 5000)).toBe(0);
     expect(splashesFor(broadside, t('13:00') + 1000, 1).length).toBeGreaterThan(0);
     expect(splashesFor(broadside, t('13:00') + 60_000, 1)).toEqual([]);
+  });
+});
+
+describe('a ship on fire', () => {
+  const opts = {
+    lengthM: 56,
+    beamM: 15,
+    density: 1,
+    windDirFromDeg: 292,
+    windSpeedMs: 2.6,
+  };
+
+  it('is a pure function of the timestamp, so scrubbing back reproduces it', () => {
+    const at = t('16:20');
+    const a = fireFor('fr-achille', at, opts);
+    const b = fireFor('fr-achille', at, opts);
+    expect(b).toEqual(a);
+    // And a different moment genuinely looks different: it is animated.
+    const later = fireFor('fr-achille', at + 400, opts);
+    expect(later.flames.map((f) => f.alpha)).not.toEqual(a.flames.map((f) => f.alpha));
+  });
+
+  it('gives two different ships two different fires', () => {
+    const at = t('16:20');
+    expect(fireFor('fr-achille', at, opts).flames).not.toEqual(fireFor('gb-victory', at, opts).flames);
+  });
+
+  it('takes hold rather than igniting at full blaze', () => {
+    const at = t('16:00');
+    const state = { status: 'on-fire', lastChangeMs: at };
+    expect(fireIntensity(state, at)).toBe(0);
+    expect(fireIntensity(state, at + FIRE_TAKE_HOLD_MS / 2)).toBeCloseTo(0.5, 5);
+    expect(fireIntensity(state, at + FIRE_TAKE_HOLD_MS * 3)).toBe(1);
+    expect(fireIntensity({ status: 'engaged', lastChangeMs: at }, at + 10_000)).toBe(0);
+  });
+
+  it('lays its smoke downwind, never upwind', () => {
+    const fire = fireFor('fr-achille', t('16:30'), opts);
+    // Wind from 292° (WNW) blows towards 112° (ESE): east positive, south negative.
+    const drifted = fire.smoke.filter((p) => p.age > 0.5);
+    expect(drifted.length).toBeGreaterThan(0);
+    for (const puff of drifted) {
+      expect(puff.offsetX).toBeGreaterThan(0);
+      expect(puff.offsetY).toBeLessThan(0);
+    }
+  });
+
+  it('holds still, but keeps burning, under reduced motion', () => {
+    const a = fireFor('fr-achille', t('16:20'), { ...opts, reducedMotion: true });
+    const b = fireFor('fr-achille', t('16:47'), { ...opts, reducedMotion: true });
+    expect(a.flames.length).toBeGreaterThan(0);
+    expect(b).toEqual(a);
+  });
+
+  it('shows nothing at all when the fire has not started', () => {
+    const out = fireFor('fr-achille', t('16:20'), { ...opts, intensity: 0 });
+    expect(out.flames).toEqual([]);
+    expect(out.smoke).toEqual([]);
+    expect(out.glow).toBe(0);
   });
 });

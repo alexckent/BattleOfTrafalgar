@@ -3,6 +3,7 @@ import {
   canFire,
   createFleetStateReconstructor,
   firepowerFactor,
+  fleetStrength,
   isAfloat,
   isDeadInTheWater,
   reconstructFleetState,
@@ -159,5 +160,50 @@ describe('dispatch visibility', () => {
     }
     const final = visibleDispatches(dataset.dispatches, t('16:00'));
     expect(new Set(final.map((d) => d.id)).size).toBe(final.length);
+  });
+});
+
+describe('fleet strength', () => {
+  const strength = (hhmm: string) => {
+    const fleet = reconstruct(t(hhmm));
+    return {
+      british: fleetStrength(dataset.ships, fleet, 'British'),
+      allied: fleetStrength(dataset.ships, fleet, 'Allied'),
+    };
+  };
+
+  it('starts with the order of battle and nothing lost', () => {
+    const { british, allied } = strength('06:00');
+    expect(british.started).toBe(27);
+    expect(allied.started).toBe(33);
+    expect(british.effective + british.crippled).toBe(27);
+    expect(allied.lost + allied.destroyed).toBe(0);
+    expect(british.prizes).toBe(0);
+  });
+
+  it('never loses or duplicates a ship, at any moment of the battle', () => {
+    for (const hhmm of ['06:00', '12:00', '13:30', '15:00', '16:30', '18:00']) {
+      const { british, allied } = strength(hhmm);
+      const total = (s: ReturnType<typeof fleetStrength>): number =>
+        s.effective + s.crippled + s.lost + s.destroyed;
+      expect(total(british), hhmm).toBe(27);
+      expect(total(allied), hhmm).toBe(33);
+    }
+  });
+
+  it('counts a capture as a loss to one side and a prize to the other', () => {
+    const { british, allied } = strength('17:00');
+    expect(allied.lost).toBeGreaterThan(0);
+    // Every allied ship struck or taken and still afloat is held by the British.
+    expect(british.prizes).toBeGreaterThan(0);
+    expect(british.prizes).toBeLessThanOrEqual(allied.lost);
+    // Prizes are not added to the captor's own strength.
+    expect(british.effective + british.crippled + british.lost + british.destroyed).toBe(27);
+  });
+
+  it('ends with the Combined Fleet broken and the British fleet intact', () => {
+    const { british, allied } = strength('18:00');
+    expect(british.lost + british.destroyed).toBe(0);
+    expect(allied.lost + allied.destroyed).toBeGreaterThanOrEqual(15);
   });
 });

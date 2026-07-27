@@ -8,10 +8,9 @@ import {
   type ColorSource,
 } from 'pixi.js';
 import type { Projection } from '@/geo/projection';
-import { hashString, rand01 } from '@/sim/rng';
 import type { Dataset } from '@/data/load';
 import { detailLevel, worldToScreen, type CameraState } from './camera';
-import { flashFor, smokeFor, splashesFor } from './effects';
+import { fireFor, fireIntensity, flashFor, smokeFor, splashesFor } from './effects';
 import { controlColour, damageAlpha, daylightTint, statusSymbol, type Palette } from './palette';
 import { buildScene, labelledVessels, type SceneModel, type VesselVisual } from './sceneModel';
 import { ensignFor, hullShape } from './shipArt';
@@ -546,26 +545,53 @@ export class PixiChartRenderer implements ChartRenderer {
       }
     }
 
-    // Fires burn on vessels with a documented fire event.
+    /*
+     * Fires burn on vessels with a documented fire event. The flames come from
+     * the shared `fireFor` model, so the Canvas 2D backend shows the same fire.
+     */
     for (const v of scene.vessels) {
       if (v.state.status !== 'on-fire') continue;
-      const seed = hashString(v.ship.id);
-      const puffCount = options.reducedMotion ? 2 : 8;
-      for (let i = 0; i < puffCount; i += 1) {
+      const fire = fireFor(v.ship.id, timeMs, {
+        lengthM: v.lengthM,
+        beamM: v.beamM,
+        density,
+        windDirFromDeg: wind.directionFromDeg,
+        windSpeedMs: wind.speedKn * 0.514444,
+        intensity: fireIntensity(v.state, timeMs),
+        reducedMotion: options.reducedMotion,
+      });
+      for (const puff of fire.smoke) {
         if (smokeUsed >= this.smokePool.length) break;
         const s = this.smokePool[smokeUsed] as Sprite;
         smokeUsed += 1;
-        const phase = (timeMs / 900 + i) % 1;
         s.visible = true;
-        s.position.set(
-          v.x + (rand01(seed, i, 1) - 0.5) * v.beamM * 2,
-          -(v.y + phase * 260 + (rand01(seed, i, 2) - 0.5) * v.lengthM),
-        );
-        const d = (20 + phase * 190) * (i < 3 ? 0.5 : 1);
-        s.width = d;
-        s.height = d;
-        s.alpha = (1 - phase) * (i < 3 ? 0.8 : 0.45);
-        s.tint = (i < 3 ? palette.fire : palette.smokeDark) as ColorSource;
+        s.position.set(v.x + puff.offsetX, -(v.y + puff.offsetY));
+        s.width = puff.radiusM * 2;
+        s.height = puff.radiusM * 2;
+        s.alpha = puff.alpha;
+        s.tint = palette.smokeDark as ColorSource;
+      }
+      // The glow goes down first so the flames sit on top of it.
+      if (fire.glow > 0 && flashUsed < this.flashPool.length) {
+        const g = this.flashPool[flashUsed] as Sprite;
+        flashUsed += 1;
+        g.visible = true;
+        g.position.set(v.x, -v.y);
+        g.width = v.lengthM * 2.1;
+        g.height = v.lengthM * 2.1;
+        g.alpha = fire.glow * 0.28;
+        g.tint = palette.fire as ColorSource;
+      }
+      for (const flame of fire.flames) {
+        if (flashUsed >= this.flashPool.length) break;
+        const s = this.flashPool[flashUsed] as Sprite;
+        flashUsed += 1;
+        s.visible = true;
+        s.position.set(v.x + flame.offsetX, -(v.y + flame.offsetY));
+        s.width = flame.radiusM * 2;
+        s.height = flame.radiusM * 2;
+        s.alpha = flame.alpha;
+        s.tint = (flame.heat > 0.72 ? palette.flash : palette.fire) as ColorSource;
       }
     }
 

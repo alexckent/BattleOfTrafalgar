@@ -54,8 +54,8 @@ export function HelpScreen({ onClose }: { onClose: () => void }): JSX.Element {
             <strong>Play / Pause</strong> — the large ► button. The space bar does the same on a keyboard.
           </li>
           <li>
-            <strong>Speed</strong> — 1×, 5×, 10×, 30×, 60×, 120× and a 300× overview speed. You can change speed while
-            it is running.
+            <strong>Speed</strong> — the dropdown offers 1×, 5×, 10×, 30×, 60×, 120× and a 300× overview speed. You
+            can change speed while it is running, in either direction of travel.
           </li>
           <li>
             <strong>Reverse</strong> — the ⇄ button flips the direction. A red “REVERSE” indicator appears while
@@ -66,15 +66,54 @@ export function HelpScreen({ onClose }: { onClose: () => void }): JSX.Element {
             Left and right arrow keys do the same, with Shift for the larger jump.
           </li>
           <li>
-            <strong>Events</strong> — the Events button lists every major moment; tapping one jumps straight to it.
-            The small notches on the timeline do the same thing.
+            <strong>Events</strong> — in the ☰ menu; it lists every major moment, and tapping one jumps straight to
+            it. The small notches on the timeline do the same thing.
+          </li>
+          <li>
+            <strong>Showing and hiding the timeline</strong> — the bar stays out of the way until you ask for it. Tap
+            the strip marked <em>tap to show controls</em> to bring it up; touching the chart — a pan, a pinch, or a
+            tap on a ship or open water — puts it away again, so the battle has the whole screen. <strong>Pin controls
+            open</strong> in the ☰ menu keeps it up permanently.
           </li>
         </ul>
       </section>
       <section>
+        <h2>How the chart follows the battle</h2>
+        <ul>
+          <li>
+            <strong>Fit to battle</strong> (the default) re-frames the whole action every few seconds. The fleets
+            spread over some fifteen kilometres during the afternoon, so a view framed at noon would leave half the
+            action off-screen by four o’clock.
+          </li>
+          <li>
+            <strong>Fixed</strong> leaves the chart exactly where you put it and never moves it.
+          </li>
+          <li>
+            <strong>Show action</strong> closes in on the ships named by each new dispatch, so the chart follows the
+            story as it is told.
+          </li>
+          <li>
+            Whichever is chosen, panning, pinching or zooming takes precedence: the chart stops moving itself for a
+            few seconds and then carries on.
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Fleet strength</h2>
+        <p>
+          The <strong>Fleet strength</strong> panel, top right, counts both sides at the moment on the timeline: still
+          fighting, crippled, struck or taken, and sunk or blown up. Ships of the line only — the measure every
+          contemporary account uses — and each vessel is counted under the flag she began the day under, so a prize is
+          a loss to one side and a gain to the other rather than being counted twice.
+        </p>
+      </section>
+      <section>
         <h2>The chart</h2>
         <ul>
-          <li>Pinch with two fingers to zoom; drag to pan; double-tap to zoom in on a point.</li>
+          <li>
+            Pinch with two fingers to zoom; drag to pan; double-tap to zoom in on a point. On a laptop, a trackpad
+            pinch or the scroll wheel zooms about the pointer.
+          </li>
           <li>Tap a vessel to select her. Tap open water to clear the selection.</li>
           <li>
             Panning by hand leaves any follow mode. The “Resume follow” button puts you back where you were.
@@ -602,6 +641,18 @@ export function SettingsScreen({
         {toggle('showAllLabels', 'Label every vessel', 'Off by default: only selected and important ships are named.')}
         {toggle('showProjectedTrack', 'Show the selected ship’s projected future track')}
         {toggle('showUserTrack', 'Show my recent movement track')}
+      </section>
+      <section>
+        <h2>On-screen furniture</h2>
+        <p className="setting__note">
+          Everything the chart draws over itself can be turned off. On a phone, screen given to furniture is screen
+          taken from the battle.
+        </p>
+        {toggle('showCompass', 'Compass rose')}
+        {toggle('showScaleBar', 'Scale bar')}
+        {toggle('showPlaceLabels', 'Place names on the coast')}
+        {toggle('showLegend', 'Legend panel')}
+        {toggle('showFleetStrength', 'Fleet strength panel')}
       </section>
       <section>
         <h2>Effects and performance</h2>

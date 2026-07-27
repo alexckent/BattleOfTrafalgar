@@ -201,3 +201,63 @@ export function isDeadInTheWater(state: ShipRuntimeState): boolean {
     state.status === 'sinking'
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Fleet strength                                                      */
+/* ------------------------------------------------------------------ */
+
+export interface FleetStrength {
+  /** The fleet's own ships of the line still in its own hands and fighting. */
+  effective: number;
+  /** Still afloat and in its own hands, but crippled: disabled, dismasted, burning, sinking. */
+  crippled: number;
+  /** Colours down or taken by the other side. */
+  lost: number;
+  /** Sunk, blown up, or otherwise gone from the water. */
+  destroyed: number;
+  /** Ships of the line this fleet has taken from the other side. */
+  prizes: number;
+  /** Every ship of the line it started with. */
+  started: number;
+}
+
+/**
+ * Fleet strength at an instant, counted from the reconstructed state.
+ *
+ * Counted by the nation a vessel *started* under, so a captured ship is a loss
+ * to her own fleet and a prize to the captor's — it is never counted twice, and
+ * the totals per side always add up to what that side began with. Only ships of
+ * the line are counted: that is the measure contemporaries used, and mixing in
+ * frigates and cutters would make the figures incomparable with every published
+ * account.
+ */
+export function fleetStrength(
+  ships: readonly Ship[],
+  fleet: FleetState,
+  side: 'British' | 'Allied',
+): FleetStrength {
+  const belongs = (n: Nation): boolean => (side === 'British' ? n === 'British' : n !== 'British');
+  const out: FleetStrength = { effective: 0, crippled: 0, lost: 0, destroyed: 0, prizes: 0, started: 0 };
+  for (const ship of ships) {
+    if (!ship.isShipOfTheLine) continue;
+    const state = fleet.get(ship.id);
+    if (!state) continue;
+    const ours = belongs(state.originalNation);
+    if (!ours) {
+      // A vessel of the other side that this side now controls is a prize.
+      if (belongs(state.controlledBy) && isAfloat(state)) out.prizes += 1;
+      continue;
+    }
+    out.started += 1;
+    if (!isAfloat(state)) {
+      out.destroyed += 1;
+    } else if (!belongs(state.controlledBy) || state.status === 'colours-struck' || state.status === 'captured') {
+      out.lost += 1;
+    } else if (isDeadInTheWater(state) || state.status === 'on-fire' || state.damage === 'critical') {
+      out.crippled += 1;
+    } else {
+      out.effective += 1;
+    }
+  }
+  return out;
+}

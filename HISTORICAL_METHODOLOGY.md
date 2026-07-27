@@ -355,6 +355,51 @@ a ship holding a documented engagement is placed alongside her opponent at 95 m.
 **Support vessels** stand off to windward of their own fleet and do not engage, which is
 what the frigates and smaller craft actually did.
 
+### Heading: where the bow points
+
+The formation model produces a *desired position* and a *modelled heading* independently,
+and the speed governor below then places the ship somewhere short of where the model wanted
+her. Nothing tied the two together, and the result was visible: **a third of all moving legs
+had the hull more than 45° off its own track**, some of them sailing stern-first.
+
+Heading is now derived from the track the vessel actually makes — the leg ahead of each
+keyframe, or the leg behind it at the end of the track. A vessel that moves less than 150 m
+between keyframes (about a third of a knot over a quarter-hour) has no course worth the name
+and keeps the heading she already had; in this reconstruction that means dismasted,
+immobilised or becalmed, and such a hull genuinely does lie where the sea leaves it. A small
+deterministic per-ship offset of up to 7° stands in for leeway and steering variation. It is
+presentational: no tack or leeway angle is claimed for any individual ship.
+
+Every moving leg in the shipped dataset is now within **7°** of its course made good.
+
+### Engagement geometry: the pairings are positional evidence
+
+Two ships of the line recorded as engaged at Trafalgar were firing into each other across a
+few hundred yards, and often very much less. The engagement list is therefore evidence about
+*relative position*, and the first version of this model threw that evidence away: a
+documented pair could be left four or five kilometres apart, which drew both of them firing
+broadsides into empty water.
+
+The desired positions are now relaxed toward each documented pairing before the speed
+governor runs — a damped three-pass relaxation toward a separation of 260 m, beginning
+40 minutes before the action does, because ships closed to engage rather than appearing
+alongside. Only the *displacement* the relaxation produces is smoothed over one keyframe
+either side, so the formation model stays as sharp as it was and a ship closing turns rather
+than jerks. Everything the relaxation asks for is still subject to the speed cap below.
+
+This brings documented opponents within 1.2 km of one another for **78%** of the
+engagement-minutes in the dataset, against 62% before. It cannot do better than that without
+inventing geometry: where one ship of a pair was in fact drawing away — *Neptuno* and her
+British pursuers late in the afternoon, for instance — the fleet-level narrative and the
+engagement record genuinely disagree about the distance, and the model does not paper over
+it.
+
+**What the renderer does with the remainder.** Where the reconstruction places a documented
+pair beyond the range of aimed fire, the gunfire is simply not drawn. Full weight inside
+500 m, tapering to nothing at 1 200 m. Drawing broadsides between ships a kilometre and a
+half apart would be a visual claim the reconstruction cannot support; the engagement is
+still listed in the ship record and in the dispatches, which is where the evidence lives.
+
 ### The plausibility governor
 
 The model describes where a ship *wants* to be. Each track is then integrated forward in

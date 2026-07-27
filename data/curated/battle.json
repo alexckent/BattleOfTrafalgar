@@ -2,7 +2,7 @@
   "id": "trafalgar-1805",
   "title": "Battle of Trafalgar",
   "date": "1805-10-21",
-  "dataVersion": "1.0.0",
+  "dataVersion": "1.1.0",
   "belligerents": [
     { "nation": "British", "label": "Great Britain", "shipsOfTheLine": 27, "sources": ["royal-navy-trafalgar", "wikipedia-oob"] },
     { "nation": "French", "label": "France", "shipsOfTheLine": 18, "sources": ["royal-navy-trafalgar", "wikipedia-oob"] },

@@ -29,6 +29,12 @@ export interface Settings {
   diagnostics: boolean;
   simulatedGps: boolean;
   showAftermath: boolean;
+  /* On-screen furniture. Every one of these can be turned off. */
+  showCompass: boolean;
+  showScaleBar: boolean;
+  showPlaceLabels: boolean;
+  showLegend: boolean;
+  showFleetStrength: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -49,6 +55,11 @@ export const DEFAULT_SETTINGS: Settings = {
   diagnostics: false,
   simulatedGps: false,
   showAftermath: false,
+  showCompass: true,
+  showScaleBar: true,
+  showPlaceLabels: true,
+  showLegend: false,
+  showFleetStrength: false,
 };
 
 export interface Preferences {
@@ -69,6 +80,30 @@ export const DEFAULT_PREFERENCES: Preferences = {
 export type PanelTab = 'dispatches' | 'ship';
 export type Screen = 'welcome' | 'map' | 'help' | 'credits' | 'offline' | 'settings' | 'diagnostics';
 
+/**
+ * How the chart moves itself.
+ *
+ * - `fit`    keeps the whole action on screen, re-fitting every few seconds.
+ * - `fixed`  never moves the chart; the view is entirely yours.
+ * - `action` follows the dispatches, closing in on the ships each one names.
+ *
+ * A pan, pinch or zoom always wins: automatic movement stands off for a few
+ * seconds afterwards rather than snatching the chart back.
+ */
+export type ViewMode = 'fit' | 'fixed' | 'action';
+
+export const VIEW_MODE_LABELS: Record<ViewMode, string> = {
+  fit: 'Fit to battle',
+  fixed: 'Fixed',
+  action: 'Show action',
+};
+
+export const VIEW_MODE_HELP: Record<ViewMode, string> = {
+  fit: 'Re-frames the whole action every few seconds.',
+  fixed: 'The chart stays exactly where you leave it.',
+  action: 'Closes in on the ships named by each new dispatch.',
+};
+
 export interface FollowMode {
   kind: 'none' | 'user' | 'ship';
   shipId: string | null;
@@ -83,6 +118,7 @@ export interface AppState {
   panelWidth: number;
   follow: FollowMode;
   previousFollow: FollowMode;
+  viewMode: ViewMode;
   orientationMode: OrientationMode;
   manualRotationDeg: number;
   settings: Settings;
@@ -129,6 +165,7 @@ export const initialAppState: AppState = {
   panelWidth: 340,
   follow: { kind: 'none', shipId: null },
   previousFollow: { kind: 'none', shipId: null },
+  viewMode: 'fit',
   orientationMode: 'north-up',
   manualRotationDeg: 0,
   settings: { ...DEFAULT_SETTINGS, ...systemPreferences(), ...persisted.settings },

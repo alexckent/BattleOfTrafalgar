@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { compassPoint, metresToNauticalMiles } from '@/geo/geodesy';
 import type { CameraState } from '@/render/camera';
+import type { FleetStrength } from '@/sim/state';
 import { hex, statusLabel, type Palette } from '@/render/palette';
 import { formatBattleTime } from '@/sim/timeline';
 import type { GeoFeature } from '@/types/data';
@@ -148,23 +149,27 @@ export function LiveScaleBar({ getCamera }: { getCamera: () => CameraState | nul
 
 export interface LegendProps {
   palette: Palette;
-  open: boolean;
-  onToggle: () => void;
+  onClose: () => void;
   decorativeNote: string;
 }
 
-/** Map legend. Collapsible, but always reachable from a labelled control. */
-export function Legend({ palette, open, onToggle, decorativeNote }: LegendProps): JSX.Element {
+/**
+ * Map legend.
+ *
+ * Shown or hidden from the ☰ menu and from Settings rather than by a button on
+ * the chart: every square centimetre of a phone screen given to furniture is
+ * one taken from the battle.
+ */
+export function Legend({ palette, onClose, decorativeNote }: LegendProps): JSX.Element {
   const swatch = (colour: number): JSX.Element => (
     <span className="legend__swatch" style={{ background: hex(colour) }} aria-hidden="true" />
   );
   return (
-    <section className={`legend${open ? ' legend--open' : ''}`} aria-label="Map legend">
-      <button type="button" className="legend__toggle btn" onClick={onToggle} aria-expanded={open}>
-        {open ? 'Hide legend' : 'Legend'}
-      </button>
-      {open ? (
-        <div className="legend__body">
+    <section className="legend legend--open" aria-label="Map legend">
+      <div className="legend__body">
+        <button type="button" className="btn btn--icon legend__close" onClick={onClose} aria-label="Hide the legend">
+          ✕
+        </button>
           <h3>National affiliation</h3>
           <ul>
             <li>{swatch(palette.nations.British)} British — hull outline: solid stripe</li>
@@ -200,9 +205,8 @@ export function Legend({ palette, open, onToggle, decorativeNote }: LegendProps)
             marker. A hollow chevron means a simulated position.
           </p>
           <h3>Chart decoration</h3>
-          <p className="legend__note">{decorativeNote}</p>
-        </div>
-      ) : null}
+        <p className="legend__note">{decorativeNote}</p>
+      </div>
     </section>
   );
 }
@@ -337,6 +341,72 @@ export function PositionPanel({
           </div>
         </dl>
       ) : null}
+    </section>
+  );
+}
+
+/**
+ * Fleet strength.
+ *
+ * A running tally of both sides at the displayed moment, counted from the same
+ * reconstructed state the chart is drawing. Ships of the line only — the
+ * measure every contemporary account uses — and each vessel is counted under
+ * the flag she began the day with, so a prize is a loss to one side and a gain
+ * to the other rather than being counted twice.
+ */
+export function FleetStrengthPanel({
+  british,
+  allied,
+  onClose,
+}: {
+  british: FleetStrength;
+  allied: FleetStrength;
+  onClose: () => void;
+}): JSX.Element {
+  const row = (label: string, a: number, b: number, tone?: string): JSX.Element => (
+    <tr className={tone ? `strength__row strength__row--${tone}` : 'strength__row'}>
+      <th scope="row">{label}</th>
+      <td>{a}</td>
+      <td>{b}</td>
+    </tr>
+  );
+  return (
+    <section className="strength" aria-label="Fleet strength">
+      <div className="strength__head">
+        <h2>Fleet strength</h2>
+        <button
+          type="button"
+          className="btn btn--icon"
+          onClick={onClose}
+          aria-label="Hide the fleet strength panel"
+        >
+          ✕
+        </button>
+      </div>
+      <table className="strength__table">
+        <caption className="visually-hidden">Ships of the line by state, at the moment shown on the timeline</caption>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span className="visually-hidden">State</span>
+            </th>
+            <th scope="col">Britain</th>
+            <th scope="col">Combined</th>
+          </tr>
+        </thead>
+        <tbody>
+          {row('Fighting', british.effective, allied.effective, 'good')}
+          {row('Crippled', british.crippled, allied.crippled, 'warn')}
+          {row('Struck or taken', british.lost, allied.lost, 'bad')}
+          {row('Sunk or blown up', british.destroyed, allied.destroyed, 'bad')}
+          {row('Prizes held', british.prizes, allied.prizes)}
+          {row('Started with', british.started, allied.started)}
+        </tbody>
+      </table>
+      <p className="strength__note">
+        Ships of the line only, counted under the flag each began the day under. A vessel taken by the other side is a
+        loss here and a prize there.
+      </p>
     </section>
   );
 }

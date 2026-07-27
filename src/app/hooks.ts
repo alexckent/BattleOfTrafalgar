@@ -11,9 +11,17 @@ import { logInfo, logWarn } from './diagnostics';
 export function useAutoHide(delayMs: number, pinned: boolean): {
   visible: boolean;
   reveal: () => void;
+  hide: () => void;
   hold: (key: string, held: boolean) => void;
 } {
-  const [visible, setVisible] = useState(true);
+  /*
+   * The bar starts out of the way. It appears when it is asked for — the "tap
+   * to show controls" strip — and goes again the moment the chart itself is
+   * touched, so a pan, a pinch or a tap on a ship leaves the whole screen to
+   * the battle. The delay-based hide remains as a backstop for a bar left open
+   * and forgotten.
+   */
+  const [visible, setVisible] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holds = useRef(new Set<string>());
 
@@ -27,6 +35,12 @@ export function useAutoHide(delayMs: number, pinned: boolean): {
     setVisible(true);
     schedule();
   }, [schedule]);
+
+  const hide = useCallback(() => {
+    if (pinned || holds.current.size > 0) return;
+    if (timer.current) clearTimeout(timer.current);
+    setVisible(false);
+  }, [pinned]);
 
   const hold = useCallback(
     (key: string, held: boolean) => {
@@ -64,7 +78,7 @@ export function useAutoHide(delayMs: number, pinned: boolean): {
     };
   }, [reveal]);
 
-  return { visible, reveal, hold };
+  return { visible, reveal, hide, hold };
 }
 
 /** Online / offline indicator. */

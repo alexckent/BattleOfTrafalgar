@@ -418,7 +418,14 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
       const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
       const px = e.clientX - rect.left;
       const py = e.clientY - rect.top;
-      const factor = Math.exp(-e.deltaY * 0.0015);
+      /*
+       * A trackpad pinch arrives as a wheel event with ctrlKey set and a much
+       * smaller delta than a scroll, so it needs its own gain to feel like the
+       * two-finger pinch it is. Touch pinches go through the pointer handlers
+       * above; this is the desktop equivalent of the same gesture.
+       */
+      const gain = e.ctrlKey ? 0.012 : 0.0015;
+      const factor = Math.exp(-e.deltaY * gain);
       const nextScale = clampScale(cam.scale * factor, cam.widthPx, cam.heightPx);
       const before = screenToWorld(cam, px, py);
       const nextCam = { ...cam, scale: nextScale };
