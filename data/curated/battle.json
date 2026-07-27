@@ -1,0 +1,142 @@
+{
+  "id": "trafalgar-1805",
+  "title": "Battle of Trafalgar",
+  "date": "1805-10-21",
+  "dataVersion": "1.0.0",
+  "belligerents": [
+    { "nation": "British", "label": "Great Britain", "shipsOfTheLine": 27, "sources": ["royal-navy-trafalgar", "wikipedia-oob"] },
+    { "nation": "French", "label": "France", "shipsOfTheLine": 18, "sources": ["royal-navy-trafalgar", "wikipedia-oob"] },
+    { "nation": "Spanish", "label": "Spain", "shipsOfTheLine": 15, "sources": ["royal-navy-trafalgar", "wikipedia-oob"] }
+  ],
+  "summary": "On 21 October 1805 a British fleet of 27 ships of the line under Vice-Admiral Lord Nelson engaged a Combined Fleet of 33 French and Spanish ships of the line under Vice-Admiral Villeneuve off Cape Trafalgar, some 25 kilometres west-north-west of the cape. Attacking in two columns rather than in a conventional parallel line, the British cut the Combined Fleet's line in two places and destroyed its centre and rear piecemeal.",
+
+  "timeReference": {
+    "zone": "Ship's time, local apparent time aboard the British fleet",
+    "note": "Contemporary logs disagree by up to half an hour. Times in this dataset are given in ship's time as used by the Royal Museums Greenwich chronology, and every time carries an explicit precision marker.",
+    "sources": ["rmg-timeline", "victory-log"]
+  },
+  "startTime": "1805-10-21T05:30:00",
+  "endTime": "1805-10-21T18:00:00",
+  "aftermath": {
+    "startTime": "1805-10-21T18:00:00",
+    "endTime": "1805-10-29T12:00:00",
+    "note": "The gale of 22–29 October and the loss of most of the prizes are presented as a separate optional aftermath sequence. Vessels wrecked or foundered in the storm are NOT shown as sunk during the battle.",
+    "sources": ["clayton-craig-2004", "wikipedia-oob"]
+  },
+
+  "wind": {
+    "directionFromDeg": 292,
+    "directionLabel": "West-north-west",
+    "speedKn": 4,
+    "beaufort": 2,
+    "description": "Very light air, at times close to calm, from the west-north-west, with a heavy westerly swell running ahead of the gale that struck the following night.",
+    "confidence": "high-confidence-reconstruction",
+    "sources": ["rmg-timeline", "victory-log", "nelson-dispatch"],
+    "dispute": {
+      "summary": "Contemporary and later accounts place the wind between WNW and NNW.",
+      "alternatives": [
+        { "directionFromDeg": 315, "label": "North-west", "sources": ["wikipedia-oob"] },
+        { "directionFromDeg": 337, "label": "North-north-west", "sources": ["wikipedia-oob"] }
+      ],
+      "chosen": "WNW is used because it is the value consistent with the Royal Museums Greenwich chronology and with the British fleet running down on the Combined Fleet from the west rather than beating to windward."
+    },
+    "swell": {
+      "directionFromDeg": 270,
+      "description": "Heavy westerly swell, rolling the ships and spoiling them as gun platforms.",
+      "sources": ["rmg-timeline", "wikipedia-oob"]
+    }
+  },
+
+  "geography": {
+    "crs": "WGS84 (EPSG:4326)",
+    "projection": {
+      "name": "Local equirectangular (plate carrée) projection about a fixed reference latitude",
+      "reference": "Documented in src/geo/projection.ts. x = R·(λ − λ0)·cos φ0, y = R·(φ − φ0), metres, with R = 6371008.8 m and φ0 = 36.28° N.",
+      "rationale": "Over a theatre roughly 40 km across, a local equirectangular projection about the theatre's own latitude keeps scale error below 0.03 %, is exactly invertible and is cheap enough to run per-frame on a phone."
+    },
+    "capeTrafalgar": { "lat": 36.18163, "lon": -6.03413, "source": "osm", "osmId": "node/Cabo Trafalgar" },
+    "cadiz": { "lat": 36.52974, "lon": -6.2929, "source": "osm", "osmId": "node/Cádiz" },
+    "theatre": {
+      "centre": { "lat": 36.285, "lon": -6.305 },
+      "radiusKm": 24,
+      "approachRadiusKm": 40,
+      "note": "The battle theatre is defined as a circle in geographic coordinates, not in screen coordinates. Its centre lies about 27 km on a bearing of 297° (west-north-west) from Cabo Trafalgar, consistent with contemporary accounts placing the action some 20–25 nautical miles west to west-north-west of the cape. The radius is chosen to enclose every reconstructed vessel position for the whole of 21 October.",
+      "confidence": "high-confidence-reconstruction",
+      "sources": ["rmg-timeline", "nelson-dispatch", "adkin-2005"]
+    },
+    "bounds": { "west": -6.62, "east": -5.92, "south": 36.05, "north": 36.62 }
+  },
+
+  "alliedDivisions": {
+    "$comment": "The Combined Fleet's line order is taken from the Wikipedia order-of-battle table, which lists the ships from the van (northern, leading end after the fleet wore) to the rear. The three-way division split below follows Adkin's squadron assignments; contemporary sources differ over the exact boundaries, so division membership is recorded as a reconstruction rather than as documented fact.",
+    "confidence": "high-confidence-reconstruction",
+    "sources": ["adkin-2005", "wikipedia-oob"],
+    "van": [
+      "Neptuno", "Scipion", "Rayo", "Formidable", "Duguay-Trouin",
+      "Mont Blanc", "San Francisco de Asis", "San Agustin", "Héros"
+    ],
+    "centre": [
+      "Nuestra Señora de la Santísima Trinidad", "Bucentaure", "Neptune", "Redoutable",
+      "San Leandro", "San Justo", "Santa Ana", "Indomptable", "Fougueux"
+    ],
+    "rear": [
+      "Intrépide", "Monarca", "Pluton", "Bahama", "Aigle", "Montañés", "Algésiras",
+      "Argonauta", "Swiftsure", "Argonaute", "San Ildefonso", "Achille",
+      "Principe de Asturias", "Berwick", "San Juan Nepomuceno"
+    ]
+  },
+
+  "commanders": [
+    {
+      "nation": "British",
+      "name": "Vice-Admiral Horatio Nelson, 1st Viscount Nelson",
+      "shortName": "Vice-Admiral Lord Nelson",
+      "rank": "Vice-Admiral of the White",
+      "role": "Commander-in-Chief, Mediterranean Fleet; commanded the weather column in Victory",
+      "flagship": "gb-victory",
+      "sources": ["rmg-timeline", "victory-log", "wikipedia-oob"]
+    },
+    {
+      "nation": "British",
+      "name": "Vice-Admiral Cuthbert Collingwood",
+      "shortName": "Vice-Admiral Collingwood",
+      "rank": "Vice-Admiral of the Blue",
+      "role": "Second in command; commanded the lee column in Royal Sovereign, and took command of the fleet on Nelson's death",
+      "flagship": "gb-royal-sovereign",
+      "rankNote": "Collingwood was promoted Vice-Admiral of the Blue on 23 April 1804 and held that rank at Trafalgar. He is frequently and incorrectly described as a Rear-Admiral at the battle.",
+      "sources": ["nelson-dispatch", "rmg-timeline"]
+    },
+    {
+      "nation": "French",
+      "name": "Vice-Admiral Pierre-Charles Villeneuve",
+      "shortName": "Vice-Admiral Villeneuve",
+      "rank": "Vice-amiral",
+      "role": "Commander-in-Chief of the Combined Fleet, in Bucentaure",
+      "flagship": "fr-bucentaure",
+      "sources": ["rmg-timeline", "wikipedia-oob"]
+    },
+    {
+      "nation": "Spanish",
+      "name": "Admiral Federico Gravina",
+      "shortName": "Admiral Gravina",
+      "rank": "Teniente general de la Armada",
+      "role": "Commander of the Spanish squadron and of the observation squadron, in Príncipe de Asturias",
+      "flagship": "es-principe-de-asturias",
+      "sources": ["wikipedia-oob", "adkin-2005"]
+    },
+    {
+      "nation": "French",
+      "name": "Rear-Admiral Pierre Dumanoir le Pelley",
+      "shortName": "Rear-Admiral Dumanoir",
+      "rank": "Contre-amiral",
+      "role": "Commanded the Combined Fleet's van, in Formidable; withdrew with four ships late in the action",
+      "flagship": "fr-formidable",
+      "sources": ["wikipedia-oob", "adkin-2005"]
+    }
+  ],
+
+  "decorativeChartMarkings": {
+    "enabled": true,
+    "note": "The parchment texture, rhumb lines, corner cartouche and the compass rose flourish are ORIGINAL DECORATIVE ARTWORK in the style of a period chart. They carry no survey meaning. No bathymetric soundings, depth contours or seabed data of any kind are drawn, because no period survey of this area is included in the dataset."
+  }
+}

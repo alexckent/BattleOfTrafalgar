@@ -1,0 +1,2743 @@
+{
+  "metadata": {
+    "dataVersion": "1.0.0",
+    "date": "1805-10-21",
+    "startMs": -5181561000000,
+    "endMs": -5181516000000,
+    "confidenceLevels": {
+      "documented": "Directly attested by a Tier 1 contemporary record or specialist maritime institution.",
+      "high-confidence-reconstruction": "Not directly timed by a single record, but agreed within a narrow range by multiple recognised sources.",
+      "approximate": "Order and rough timing are supported; the exact minute is a reconstruction.",
+      "disputed": "Recognised sources give materially different accounts; the disagreement is recorded."
+    }
+  },
+  "battle": {
+    "id": "trafalgar-1805",
+    "title": "Battle of Trafalgar",
+    "date": "1805-10-21",
+    "dataVersion": "1.0.0",
+    "belligerents": [
+      {
+        "nation": "British",
+        "label": "Great Britain",
+        "shipsOfTheLine": 27,
+        "sources": [
+          "royal-navy-trafalgar",
+          "wikipedia-oob"
+        ]
+      },
+      {
+        "nation": "French",
+        "label": "France",
+        "shipsOfTheLine": 18,
+        "sources": [
+          "royal-navy-trafalgar",
+          "wikipedia-oob"
+        ]
+      },
+      {
+        "nation": "Spanish",
+        "label": "Spain",
+        "shipsOfTheLine": 15,
+        "sources": [
+          "royal-navy-trafalgar",
+          "wikipedia-oob"
+        ]
+      }
+    ],
+    "summary": "On 21 October 1805 a British fleet of 27 ships of the line under Vice-Admiral Lord Nelson engaged a Combined Fleet of 33 French and Spanish ships of the line under Vice-Admiral Villeneuve off Cape Trafalgar, some 25 kilometres west-north-west of the cape. Attacking in two columns rather than in a conventional parallel line, the British cut the Combined Fleet's line in two places and destroyed its centre and rear piecemeal.",
+    "timeReference": {
+      "zone": "Ship's time, local apparent time aboard the British fleet",
+      "note": "Contemporary logs disagree by up to half an hour. Times in this dataset are given in ship's time as used by the Royal Museums Greenwich chronology, and every time carries an explicit precision marker.",
+      "sources": [
+        "rmg-timeline",
+        "victory-log"
+      ]
+    },
+    "startTime": "1805-10-21T05:30:00",
+    "endTime": "1805-10-21T18:00:00",
+    "aftermath": {
+      "startTime": "1805-10-21T18:00:00",
+      "endTime": "1805-10-29T12:00:00",
+      "note": "The gale of 22–29 October and the loss of most of the prizes are presented as a separate optional aftermath sequence. Vessels wrecked or foundered in the storm are NOT shown as sunk during the battle.",
+      "sources": [
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ]
+    },
+    "wind": {
+      "directionFromDeg": 292,
+      "directionLabel": "West-north-west",
+      "speedKn": 4,
+      "beaufort": 2,
+      "description": "Very light air, at times close to calm, from the west-north-west, with a heavy westerly swell running ahead of the gale that struck the following night.",
+      "confidence": "high-confidence-reconstruction",
+      "sources": [
+        "rmg-timeline",
+        "victory-log",
+        "nelson-dispatch"
+      ],
+      "dispute": {
+        "summary": "Contemporary and later accounts place the wind between WNW and NNW.",
+        "alternatives": [
+          {
+            "directionFromDeg": 315,
+            "label": "North-west",
+            "sources": [
+              "wikipedia-oob"
+            ]
+          },
+          {
+            "directionFromDeg": 337,
+            "label": "North-north-west",
+            "sources": [
+              "wikipedia-oob"
+            ]
+          }
+        ],
+        "chosen": "WNW is used because it is the value consistent with the Royal Museums Greenwich chronology and with the British fleet running down on the Combined Fleet from the west rather than beating to windward."
+      },
+      "swell": {
+        "directionFromDeg": 270,
+        "description": "Heavy westerly swell, rolling the ships and spoiling them as gun platforms.",
+        "sources": [
+          "rmg-timeline",
+          "wikipedia-oob"
+        ]
+      }
+    },
+    "geography": {
+      "crs": "WGS84 (EPSG:4326)",
+      "projection": {
+        "name": "Local equirectangular (plate carrée) projection about a fixed reference latitude",
+        "reference": "Documented in src/geo/projection.ts. x = R·(λ − λ0)·cos φ0, y = R·(φ − φ0), metres, with R = 6371008.8 m and φ0 = 36.28° N.",
+        "rationale": "Over a theatre roughly 40 km across, a local equirectangular projection about the theatre's own latitude keeps scale error below 0.03 %, is exactly invertible and is cheap enough to run per-frame on a phone."
+      },
+      "capeTrafalgar": {
+        "lat": 36.18163,
+        "lon": -6.03413,
+        "source": "osm",
+        "osmId": "node/Cabo Trafalgar"
+      },
+      "cadiz": {
+        "lat": 36.52974,
+        "lon": -6.2929,
+        "source": "osm",
+        "osmId": "node/Cádiz"
+      },
+      "theatre": {
+        "centre": {
+          "lat": 36.285,
+          "lon": -6.305
+        },
+        "radiusKm": 24,
+        "approachRadiusKm": 40,
+        "note": "The battle theatre is defined as a circle in geographic coordinates, not in screen coordinates. Its centre lies about 27 km on a bearing of 297° (west-north-west) from Cabo Trafalgar, consistent with contemporary accounts placing the action some 20–25 nautical miles west to west-north-west of the cape. The radius is chosen to enclose every reconstructed vessel position for the whole of 21 October.",
+        "confidence": "high-confidence-reconstruction",
+        "sources": [
+          "rmg-timeline",
+          "nelson-dispatch",
+          "adkin-2005"
+        ]
+      },
+      "bounds": {
+        "west": -6.62,
+        "east": -5.92,
+        "south": 36.05,
+        "north": 36.62
+      }
+    },
+    "alliedDivisions": {
+      "$comment": "The Combined Fleet's line order is taken from the Wikipedia order-of-battle table, which lists the ships from the van (northern, leading end after the fleet wore) to the rear. The three-way division split below follows Adkin's squadron assignments; contemporary sources differ over the exact boundaries, so division membership is recorded as a reconstruction rather than as documented fact.",
+      "confidence": "high-confidence-reconstruction",
+      "sources": [
+        "adkin-2005",
+        "wikipedia-oob"
+      ],
+      "van": [
+        "Neptuno",
+        "Scipion",
+        "Rayo",
+        "Formidable",
+        "Duguay-Trouin",
+        "Mont Blanc",
+        "San Francisco de Asis",
+        "San Agustin",
+        "Héros"
+      ],
+      "centre": [
+        "Nuestra Señora de la Santísima Trinidad",
+        "Bucentaure",
+        "Neptune",
+        "Redoutable",
+        "San Leandro",
+        "San Justo",
+        "Santa Ana",
+        "Indomptable",
+        "Fougueux"
+      ],
+      "rear": [
+        "Intrépide",
+        "Monarca",
+        "Pluton",
+        "Bahama",
+        "Aigle",
+        "Montañés",
+        "Algésiras",
+        "Argonauta",
+        "Swiftsure",
+        "Argonaute",
+        "San Ildefonso",
+        "Achille",
+        "Principe de Asturias",
+        "Berwick",
+        "San Juan Nepomuceno"
+      ]
+    },
+    "commanders": [
+      {
+        "nation": "British",
+        "name": "Vice-Admiral Horatio Nelson, 1st Viscount Nelson",
+        "shortName": "Vice-Admiral Lord Nelson",
+        "rank": "Vice-Admiral of the White",
+        "role": "Commander-in-Chief, Mediterranean Fleet; commanded the weather column in Victory",
+        "flagship": "gb-victory",
+        "sources": [
+          "rmg-timeline",
+          "victory-log",
+          "wikipedia-oob"
+        ]
+      },
+      {
+        "nation": "British",
+        "name": "Vice-Admiral Cuthbert Collingwood",
+        "shortName": "Vice-Admiral Collingwood",
+        "rank": "Vice-Admiral of the Blue",
+        "role": "Second in command; commanded the lee column in Royal Sovereign, and took command of the fleet on Nelson's death",
+        "flagship": "gb-royal-sovereign",
+        "rankNote": "Collingwood was promoted Vice-Admiral of the Blue on 23 April 1804 and held that rank at Trafalgar. He is frequently and incorrectly described as a Rear-Admiral at the battle.",
+        "sources": [
+          "nelson-dispatch",
+          "rmg-timeline"
+        ]
+      },
+      {
+        "nation": "French",
+        "name": "Vice-Admiral Pierre-Charles Villeneuve",
+        "shortName": "Vice-Admiral Villeneuve",
+        "rank": "Vice-amiral",
+        "role": "Commander-in-Chief of the Combined Fleet, in Bucentaure",
+        "flagship": "fr-bucentaure",
+        "sources": [
+          "rmg-timeline",
+          "wikipedia-oob"
+        ]
+      },
+      {
+        "nation": "Spanish",
+        "name": "Admiral Federico Gravina",
+        "shortName": "Admiral Gravina",
+        "rank": "Teniente general de la Armada",
+        "role": "Commander of the Spanish squadron and of the observation squadron, in Príncipe de Asturias",
+        "flagship": "es-principe-de-asturias",
+        "sources": [
+          "wikipedia-oob",
+          "adkin-2005"
+        ]
+      },
+      {
+        "nation": "French",
+        "name": "Rear-Admiral Pierre Dumanoir le Pelley",
+        "shortName": "Rear-Admiral Dumanoir",
+        "rank": "Contre-amiral",
+        "role": "Commanded the Combined Fleet's van, in Formidable; withdrew with four ships late in the action",
+        "flagship": "fr-formidable",
+        "sources": [
+          "wikipedia-oob",
+          "adkin-2005"
+        ]
+      }
+    ],
+    "decorativeChartMarkings": {
+      "enabled": true,
+      "note": "The parchment texture, rhumb lines, corner cartouche and the compass rose flourish are ORIGINAL DECORATIVE ARTWORK in the style of a period chart. They carry no survey meaning. No bathymetric soundings, depth contours or seabed data of any kind are drawn, because no period survey of this area is included in the dataset."
+    }
+  },
+  "events": [
+    {
+      "id": "ev-first-light",
+      "time": "05:45",
+      "precision": "approximate",
+      "range": [
+        "05:30",
+        "06:00"
+      ],
+      "category": "sighting",
+      "type": "sighting",
+      "marker": true,
+      "markerLabel": "Fleets sighted",
+      "title": "The fleets sight one another at first light",
+      "dispatch": "First light off Cape Trafalgar. The Combined Fleet is in sight to the east, standing south in a long straggling line. Twenty-seven British ships of the line stand towards them from the west in very light airs.",
+      "detail": "The two fleets came in sight of one another at first light, roughly 20 nautical miles west-north-west of Cape Trafalgar. The wind was very light from the west-north-west, with a heavy swell running from the west.",
+      "ships": [],
+      "sources": [
+        "rmg-timeline",
+        "victory-log"
+      ],
+      "confidence": "documented",
+      "effects": [],
+      "timeMs": -5181560100000,
+      "timeIso": "1805-10-21T05:45:00Z",
+      "rangeMs": [
+        -5181561000000,
+        -5181559200000
+      ]
+    },
+    {
+      "id": "ev-two-columns",
+      "time": "06:10",
+      "precision": "approximate",
+      "range": [
+        "06:00",
+        "06:30"
+      ],
+      "category": "order",
+      "type": "signal",
+      "marker": true,
+      "markerLabel": "Two-column signal",
+      "title": "Nelson signals the fleet to form the order of sailing in two columns",
+      "dispatch": "Signal from Victory: form the order of sailing in two columns, and prepare for battle. Nelson will lead the weather column in Victory; Vice-Admiral Collingwood the lee column in Royal Sovereign.",
+      "detail": "Nelson made the signal to form the order of sailing in two columns, immediately followed by the signal to prepare for battle and to bear up. The two columns would attack the Combined Fleet's line at right angles rather than form a conventional parallel line of battle.",
+      "ships": [
+        "gb-victory",
+        "gb-royal-sovereign"
+      ],
+      "primaryShip": "gb-victory",
+      "sources": [
+        "rmg-timeline",
+        "victory-log"
+      ],
+      "confidence": "documented",
+      "effects": [],
+      "timeMs": -5181558600000,
+      "timeIso": "1805-10-21T06:10:00Z",
+      "rangeMs": [
+        -5181559200000,
+        -5181557400000
+      ]
+    },
+    {
+      "id": "ev-villeneuve-wears",
+      "time": "08:00",
+      "precision": "approximate",
+      "range": [
+        "07:45",
+        "08:30"
+      ],
+      "category": "manoeuvre",
+      "type": "manoeuvre",
+      "marker": true,
+      "markerLabel": "Combined Fleet wears",
+      "title": "Villeneuve orders the Combined Fleet to wear together and head for Cádiz",
+      "dispatch": "Villeneuve orders the whole Combined Fleet to wear together. The line reverses: the former rear becomes the van and the fleet stands north for Cádiz, putting the port under its lee.",
+      "detail": "With the British bearing down and no prospect of reaching the Strait before action, Villeneuve ordered the fleet to wear together and head north towards Cádiz. In very light airs the manoeuvre took nearly two hours and left the line ragged, doubled in places and bowed to leeward.",
+      "ships": [],
+      "sources": [
+        "rmg-timeline",
+        "wikipedia-oob"
+      ],
+      "confidence": "documented",
+      "effects": [],
+      "timeMs": -5181552000000,
+      "timeIso": "1805-10-21T08:00:00Z",
+      "rangeMs": [
+        -5181552900000,
+        -5181550200000
+      ]
+    },
+    {
+      "id": "ev-line-straggling",
+      "time": "10:00",
+      "precision": "approximate",
+      "range": [
+        "09:30",
+        "10:30"
+      ],
+      "category": "manoeuvre",
+      "type": "manoeuvre",
+      "title": "The Combined Fleet's line is formed but irregular",
+      "dispatch": "The Combined Fleet has completed the wear. The line is nowhere near regular — a shallow crescent, doubled in places, with gaps of half a mile and several ships to leeward of their stations.",
+      "detail": "Contemporary British accounts describe the Combined Fleet after wearing as a straggling crescent rather than a formed line of battle, with ships overlapping and considerable gaps.",
+      "ships": [],
+      "sources": [
+        "nelson-dispatch",
+        "rmg-timeline"
+      ],
+      "confidence": "documented",
+      "effects": [],
+      "timeMs": -5181544800000,
+      "timeIso": "1805-10-21T10:00:00Z",
+      "rangeMs": [
+        -5181546600000,
+        -5181543000000
+      ]
+    },
+    {
+      "id": "ev-england-expects",
+      "time": "11:45",
+      "precision": "approximate",
+      "range": [
+        "11:30",
+        "11:50"
+      ],
+      "category": "order",
+      "type": "signal",
+      "title": "\"England expects that every man will do his duty\"",
+      "dispatch": "Signal hoisted in Victory: \"England expects that every man will do his duty.\" It is repeated through the fleet as the columns close the last mile.",
+      "quotation": {
+        "text": "England expects that every man will do his duty",
+        "attributedTo": "Signal made by HMS Victory, 21 October 1805",
+        "sources": [
+          "victory-log",
+          "rmg-timeline"
+        ]
+      },
+      "detail": "Nelson's celebrated signal was made shortly before the first shots, followed by the signal to engage the enemy more closely, which remained flying for the rest of the action.",
+      "ships": [
+        "gb-victory"
+      ],
+      "primaryShip": "gb-victory",
+      "sources": [
+        "victory-log",
+        "rmg-timeline"
+      ],
+      "confidence": "documented",
+      "effects": [],
+      "timeMs": -5181538500000,
+      "timeIso": "1805-10-21T11:45:00Z",
+      "rangeMs": [
+        -5181539400000,
+        -5181538200000
+      ]
+    },
+    {
+      "id": "ev-first-fire",
+      "time": "11:50",
+      "precision": "approximate",
+      "range": [
+        "11:45",
+        "12:00"
+      ],
+      "category": "combat",
+      "type": "first-fire",
+      "marker": true,
+      "markerLabel": "First shots",
+      "title": "Fougueux opens fire on Royal Sovereign",
+      "dispatch": "First shots. Fougueux opens on Royal Sovereign as the lee column's leader comes within range. Royal Sovereign holds her fire and stands on alone, a full cable ahead of her nearest support.",
+      "detail": "Accounts place the first firing between about 11:45 and noon. Royal Sovereign, newly coppered and much the fastest sailer that morning, had drawn well ahead of the rest of the lee column and took the opening fire of several ships alone.",
+      "ships": [
+        "fr-fougueux",
+        "gb-royal-sovereign"
+      ],
+      "primaryShip": "fr-fougueux",
+      "sources": [
+        "rmg-timeline",
+        "nelson-dispatch",
+        "victory-log"
+      ],
+      "confidence": "documented",
+      "effects": [
+        {
+          "shipId": "gb-royal-sovereign",
+          "status": "engaged",
+          "seq": 0
+        },
+        {
+          "shipId": "fr-fougueux",
+          "status": "engaged",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181538200000,
+      "timeIso": "1805-10-21T11:50:00Z",
+      "rangeMs": [
+        -5181538500000,
+        -5181537600000
+      ]
+    },
+    {
+      "id": "ev-rs-breaks-line",
+      "time": "12:10",
+      "precision": "approximate",
+      "range": [
+        "12:00",
+        "12:20"
+      ],
+      "category": "line-break",
+      "type": "line-break",
+      "marker": true,
+      "markerLabel": "Royal Sovereign breaks the line",
+      "title": "Royal Sovereign breaks the Combined Fleet's line astern of Santa Ana",
+      "dispatch": "Royal Sovereign cuts the Combined Fleet's line, passing under the stern of the Spanish three-decker Santa Ana and raking her the length of her deck. She is the first British ship through — Victory is still a good half-hour astern.",
+      "detail": "Collingwood in Royal Sovereign was the first British ship to break the enemy line, passing under Santa Ana's stern and firing a raking broadside into her. Victory did not break the line until roughly half an hour later.",
+      "ships": [
+        "gb-royal-sovereign",
+        "es-santa-ana"
+      ],
+      "primaryShip": "gb-royal-sovereign",
+      "sources": [
+        "nelson-dispatch",
+        "rmg-timeline"
+      ],
+      "confidence": "documented",
+      "effects": [
+        {
+          "shipId": "es-santa-ana",
+          "status": "engaged",
+          "seq": 0
+        },
+        {
+          "shipId": "es-santa-ana",
+          "damage": "heavy",
+          "note": "Raked from astern by Royal Sovereign",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181537000000,
+      "timeIso": "1805-10-21T12:10:00Z",
+      "rangeMs": [
+        -5181537600000,
+        -5181536400000
+      ]
+    },
+    {
+      "id": "ev-victory-breaks-line",
+      "time": "12:45",
+      "precision": "approximate",
+      "range": [
+        "12:30",
+        "13:00"
+      ],
+      "category": "line-break",
+      "type": "line-break",
+      "marker": true,
+      "markerLabel": "Victory breaks the line",
+      "title": "Victory breaks the line astern of Bucentaure",
+      "dispatch": "Victory passes under Bucentaure's stern and fires a treble-shotted raking broadside into her cabin windows. The French flagship is wrecked below decks in a single pass. Victory then falls aboard Redoutable.",
+      "detail": "Victory could find no gap and cut through close under the stern of Villeneuve's flagship Bucentaure, raking her with a broadside that is said to have dismounted much of her port battery. Immediately afterwards Victory ran aboard Redoutable and the two ships fought locked together.",
+      "ships": [
+        "gb-victory",
+        "fr-bucentaure",
+        "fr-redoutable"
+      ],
+      "primaryShip": "gb-victory",
+      "sources": [
+        "victory-log",
+        "rmg-timeline",
+        "nelson-dispatch"
+      ],
+      "confidence": "documented",
+      "effects": [
+        {
+          "shipId": "fr-bucentaure",
+          "status": "engaged",
+          "seq": 0
+        },
+        {
+          "shipId": "fr-bucentaure",
+          "damage": "heavy",
+          "note": "Raked from astern by Victory",
+          "seq": 1
+        },
+        {
+          "shipId": "gb-victory",
+          "status": "engaged",
+          "seq": 2
+        }
+      ],
+      "timeMs": -5181534900000,
+      "timeIso": "1805-10-21T12:45:00Z",
+      "rangeMs": [
+        -5181535800000,
+        -5181534000000
+      ]
+    },
+    {
+      "id": "ev-victory-redoutable",
+      "time": "12:55",
+      "precision": "approximate",
+      "range": [
+        "12:45",
+        "13:10"
+      ],
+      "category": "combat",
+      "type": "engagement",
+      "title": "Victory and Redoutable lock together",
+      "dispatch": "Victory and Redoutable are locked side by side, yards entangled. Lucas has closed his lower ports and packed his tops with musketry; the French are trying to board.",
+      "detail": "Captain Lucas of Redoutable had trained his crew for boarding and small-arms fire. Redoutable's tops swept Victory's upper deck with musketry.",
+      "ships": [
+        "gb-victory",
+        "fr-redoutable"
+      ],
+      "primaryShip": "fr-redoutable",
+      "sources": [
+        "beatty-1807",
+        "rmg-timeline"
+      ],
+      "confidence": "documented",
+      "effects": [
+        {
+          "shipId": "fr-redoutable",
+          "status": "engaged",
+          "seq": 0
+        }
+      ],
+      "timeMs": -5181534300000,
+      "timeIso": "1805-10-21T12:55:00Z",
+      "rangeMs": [
+        -5181534900000,
+        -5181533400000
+      ]
+    },
+    {
+      "id": "ev-temeraire-joins",
+      "time": "13:05",
+      "precision": "approximate",
+      "range": [
+        "12:55",
+        "13:20"
+      ],
+      "category": "combat",
+      "type": "engagement",
+      "title": "Téméraire comes up on Redoutable's disengaged side",
+      "dispatch": "Téméraire ranges up on Redoutable's far side and fires into her at point-blank range, breaking the boarding attempt on Victory. Fougueux then runs aboard Téméraire and is taken in her turn.",
+      "detail": "Téméraire's intervention ended Redoutable's attempt to board Victory. Fougueux, drifting down, fell aboard Téméraire and was boarded and captured.",
+      "ships": [
+        "gb-temeraire",
+        "fr-redoutable",
+        "fr-fougueux"
+      ],
+      "primaryShip": "gb-temeraire",
+      "sources": [
+        "rmg-timeline",
+        "clayton-craig-2004"
+      ],
+      "confidence": "high-confidence-reconstruction",
+      "effects": [
+        {
+          "shipId": "gb-temeraire",
+          "status": "engaged",
+          "seq": 0
+        },
+        {
+          "shipId": "fr-redoutable",
+          "damage": "heavy",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181533700000,
+      "timeIso": "1805-10-21T13:05:00Z",
+      "rangeMs": [
+        -5181534300000,
+        -5181532800000
+      ]
+    },
+    {
+      "id": "ev-nelson-shot",
+      "time": "13:15",
+      "precision": "approximate",
+      "range": [
+        "13:10",
+        "13:25"
+      ],
+      "category": "casualty",
+      "type": "casualty",
+      "marker": true,
+      "markerLabel": "Nelson shot",
+      "title": "Nelson is shot on Victory's quarterdeck",
+      "dispatch": "Nelson is struck down on Victory's quarterdeck by a musket ball fired from Redoutable's mizzen top. The ball enters his left shoulder and lodges in his spine. He is carried below to the cockpit.",
+      "detail": "Victory's surgeon William Beatty records the wound as occurring at about a quarter past one, the ball entering the left shoulder and passing through the spine.",
+      "ships": [
+        "gb-victory",
+        "fr-redoutable"
+      ],
+      "primaryShip": "gb-victory",
+      "sources": [
+        "beatty-1807",
+        "victory-log",
+        "rmg-timeline"
+      ],
+      "confidence": "documented",
+      "effects": [],
+      "timeMs": -5181533100000,
+      "timeIso": "1805-10-21T13:15:00Z",
+      "rangeMs": [
+        -5181533400000,
+        -5181532500000
+      ]
+    },
+    {
+      "id": "ev-churruca-killed",
+      "time": "13:30",
+      "precision": "approximate",
+      "range": [
+        "13:15",
+        "14:00"
+      ],
+      "category": "casualty",
+      "type": "casualty",
+      "title": "Commodore Churruca is mortally wounded in San Juan Nepomuceno",
+      "dispatch": "Commodore Cosme Damián Churruca is struck down by a round shot aboard San Juan Nepomuceno. His crew fight the ship on, engaged on both sides at once.",
+      "detail": "Churruca, one of the ablest officers of the Spanish navy, was mortally wounded while directing his ship's fire. San Juan Nepomuceno was eventually engaged by several British ships at once.",
+      "ships": [
+        "es-san-juan-nepomuceno"
+      ],
+      "primaryShip": "es-san-juan-nepomuceno",
+      "sources": [
+        "adkin-2005",
+        "wikipedia-oob"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "es-san-juan-nepomuceno",
+          "damage": "heavy",
+          "seq": 0
+        }
+      ],
+      "timeMs": -5181532200000,
+      "timeIso": "1805-10-21T13:30:00Z",
+      "rangeMs": [
+        -5181533100000,
+        -5181530400000
+      ]
+    },
+    {
+      "id": "ev-belleisle-dismasted",
+      "time": "13:40",
+      "precision": "approximate",
+      "range": [
+        "13:20",
+        "14:15"
+      ],
+      "category": "damage",
+      "type": "dismasted",
+      "title": "Belleisle is completely dismasted",
+      "dispatch": "Belleisle has lost every mast and is a rolling hulk, unable to steer or manoeuvre — but her colours are still flying, nailed to the stump of her mizzen.",
+      "detail": "Belleisle was the only British ship entirely dismasted at Trafalgar. She was engaged on both sides for a long period and never struck.",
+      "ships": [
+        "gb-belleisle"
+      ],
+      "primaryShip": "gb-belleisle",
+      "sources": [
+        "adkin-2005",
+        "clayton-craig-2004"
+      ],
+      "confidence": "high-confidence-reconstruction",
+      "effects": [
+        {
+          "shipId": "gb-belleisle",
+          "status": "dismasted",
+          "seq": 0
+        },
+        {
+          "shipId": "gb-belleisle",
+          "damage": "critical",
+          "seq": 1
+        },
+        {
+          "shipId": "gb-belleisle",
+          "mastsLost": 3,
+          "seq": 2
+        }
+      ],
+      "timeMs": -5181531600000,
+      "timeIso": "1805-10-21T13:40:00Z",
+      "rangeMs": [
+        -5181532800000,
+        -5181529500000
+      ]
+    },
+    {
+      "id": "ev-fougueux-taken",
+      "time": "14:00",
+      "precision": "approximate",
+      "range": [
+        "13:45",
+        "14:30"
+      ],
+      "category": "capture",
+      "type": "capture",
+      "title": "Fougueux is boarded and taken by Téméraire",
+      "dispatch": "Fougueux, dismasted and beaten, is boarded from Téméraire and taken. Her captain, Baudoin, is dead.",
+      "ships": [
+        "fr-fougueux",
+        "gb-temeraire"
+      ],
+      "primaryShip": "fr-fougueux",
+      "captor": "gb-temeraire",
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "fr-fougueux",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "fr-fougueux",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-temeraire",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181530400000,
+      "timeIso": "1805-10-21T14:00:00Z",
+      "rangeMs": [
+        -5181531300000,
+        -5181528600000
+      ]
+    },
+    {
+      "id": "ev-bucentaure-strikes",
+      "time": "14:15",
+      "precision": "approximate",
+      "range": [
+        "14:05",
+        "14:30"
+      ],
+      "category": "surrender",
+      "type": "strike",
+      "marker": true,
+      "markerLabel": "Bucentaure strikes",
+      "title": "Bucentaure strikes her colours; Villeneuve surrenders",
+      "dispatch": "Bucentaure strikes. Villeneuve, the Combined Fleet's commander-in-chief, gives himself up to a marine officer sent across from Conqueror. This is the surrender of ONE ship and of one admiral — the battle has three hours still to run.",
+      "detail": "Villeneuve surrendered his ship to Conqueror, whose captain sent Captain James Atcherley of the Royal Marines to take possession. Conqueror had already stood on to engage other ships, so no British ship formally took charge of the prize for some time. Bucentaure's surrender is often misread as a fleet-wide capitulation; it was not.",
+      "ships": [
+        "fr-bucentaure",
+        "gb-conqueror"
+      ],
+      "primaryShip": "fr-bucentaure",
+      "captor": "gb-conqueror",
+      "sources": [
+        "rmg-timeline",
+        "nelson-dispatch",
+        "wikipedia-oob"
+      ],
+      "confidence": "documented",
+      "effects": [
+        {
+          "shipId": "fr-bucentaure",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "fr-bucentaure",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-conqueror",
+          "damage": "critical",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181529500000,
+      "timeIso": "1805-10-21T14:15:00Z",
+      "rangeMs": [
+        -5181530100000,
+        -5181528600000
+      ]
+    },
+    {
+      "id": "ev-redoutable-strikes",
+      "time": "14:20",
+      "precision": "approximate",
+      "range": [
+        "14:00",
+        "14:45"
+      ],
+      "category": "surrender",
+      "type": "strike",
+      "title": "Redoutable strikes",
+      "dispatch": "Redoutable strikes. Of some 643 aboard, more than 500 are dead or wounded — the heaviest proportional loss of any ship in either fleet. Captain Lucas is among the wounded.",
+      "ships": [
+        "fr-redoutable",
+        "gb-temeraire"
+      ],
+      "primaryShip": "fr-redoutable",
+      "captor": "gb-temeraire",
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "fr-redoutable",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "fr-redoutable",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-temeraire",
+          "damage": "critical",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181529200000,
+      "timeIso": "1805-10-21T14:20:00Z",
+      "rangeMs": [
+        -5181530400000,
+        -5181527700000
+      ]
+    },
+    {
+      "id": "ev-magon-killed",
+      "time": "14:25",
+      "precision": "approximate",
+      "range": [
+        "14:00",
+        "14:45"
+      ],
+      "category": "casualty",
+      "type": "casualty",
+      "title": "Rear-Admiral Magon is killed aboard Algésiras",
+      "dispatch": "Rear-Admiral Charles-René Magon is killed on Algésiras's quarterdeck while leading a boarding attempt against Tonnant.",
+      "ships": [
+        "fr-algesiras"
+      ],
+      "primaryShip": "fr-algesiras",
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "fr-algesiras",
+          "damage": "heavy",
+          "seq": 0
+        }
+      ],
+      "timeMs": -5181528900000,
+      "timeIso": "1805-10-21T14:25:00Z",
+      "rangeMs": [
+        -5181530400000,
+        -5181527700000
+      ]
+    },
+    {
+      "id": "ev-algesiras-taken",
+      "time": "14:30",
+      "precision": "approximate",
+      "range": [
+        "14:15",
+        "15:00"
+      ],
+      "category": "capture",
+      "type": "capture",
+      "title": "Algésiras is boarded and taken by Tonnant",
+      "dispatch": "Algésiras is boarded from Tonnant and taken, her admiral dead and her masts gone.",
+      "ships": [
+        "fr-algesiras",
+        "gb-tonnant"
+      ],
+      "primaryShip": "fr-algesiras",
+      "captor": "gb-tonnant",
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "fr-algesiras",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "fr-algesiras",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-tonnant",
+          "damage": "critical",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181528600000,
+      "timeIso": "1805-10-21T14:30:00Z",
+      "rangeMs": [
+        -5181529500000,
+        -5181526800000
+      ]
+    },
+    {
+      "id": "ev-bahama-strikes",
+      "time": "14:35",
+      "precision": "approximate",
+      "range": [
+        "14:15",
+        "15:00"
+      ],
+      "category": "surrender",
+      "type": "strike",
+      "title": "Bahama strikes; Commodore Alcalá Galiano is dead",
+      "dispatch": "Bahama strikes to Colossus. Commodore Dionisio Alcalá Galiano, who refused to allow his colours to be lowered while he lived, has been killed.",
+      "ships": [
+        "es-bahama",
+        "gb-colossus"
+      ],
+      "primaryShip": "es-bahama",
+      "captor": "gb-colossus",
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "es-bahama",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "es-bahama",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-colossus",
+          "damage": "critical",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181528300000,
+      "timeIso": "1805-10-21T14:35:00Z",
+      "rangeMs": [
+        -5181529500000,
+        -5181526800000
+      ]
+    },
+    {
+      "id": "ev-monarca-strikes",
+      "time": "14:45",
+      "precision": "approximate",
+      "range": [
+        "14:00",
+        "15:30"
+      ],
+      "category": "surrender",
+      "type": "strike",
+      "title": "Monarca strikes",
+      "dispatch": "Monarca strikes after a long fight with Bellerophon. Her colours will go up and come down more than once before the day is out.",
+      "detail": "Accounts of Monarca's surrender differ; she is variously described as striking early, rehoisting her colours and striking again later in the afternoon.",
+      "ships": [
+        "es-monarca",
+        "gb-bellerophon"
+      ],
+      "primaryShip": "es-monarca",
+      "captor": "gb-bellerophon",
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "confidence": "disputed",
+      "effects": [
+        {
+          "shipId": "es-monarca",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "es-monarca",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-bellerophon",
+          "damage": "critical",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181527700000,
+      "timeIso": "1805-10-21T14:45:00Z",
+      "rangeMs": [
+        -5181530400000,
+        -5181525000000
+      ]
+    },
+    {
+      "id": "ev-san-agustin-taken",
+      "time": "15:00",
+      "precision": "approximate",
+      "range": [
+        "14:30",
+        "15:30"
+      ],
+      "category": "capture",
+      "type": "capture",
+      "title": "San Agustín is boarded and taken by Leviathan",
+      "dispatch": "San Agustín is boarded from Leviathan and taken. She has lost more than 380 of her people — among the heaviest losses in the Spanish squadron.",
+      "ships": [
+        "es-san-agustin",
+        "gb-leviathan"
+      ],
+      "primaryShip": "es-san-agustin",
+      "captor": "gb-leviathan",
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "es-san-agustin",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "es-san-agustin",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-leviathan",
+          "damage": "critical",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181526800000,
+      "timeIso": "1805-10-21T15:00:00Z",
+      "rangeMs": [
+        -5181528600000,
+        -5181525000000
+      ]
+    },
+    {
+      "id": "ev-santa-ana-strikes",
+      "time": "15:00",
+      "precision": "approximate",
+      "range": [
+        "14:20",
+        "15:20"
+      ],
+      "category": "surrender",
+      "type": "strike",
+      "marker": false,
+      "title": "Santa Ana strikes to Royal Sovereign",
+      "dispatch": "Santa Ana strikes after more than two hours alongside Royal Sovereign. Both three-deckers are dismasted wrecks; Vice-Admiral Álava is severely wounded.",
+      "ships": [
+        "es-santa-ana",
+        "gb-royal-sovereign"
+      ],
+      "primaryShip": "es-santa-ana",
+      "captor": "gb-royal-sovereign",
+      "sources": [
+        "nelson-dispatch",
+        "wikipedia-oob"
+      ],
+      "confidence": "high-confidence-reconstruction",
+      "effects": [
+        {
+          "shipId": "es-santa-ana",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "es-santa-ana",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-royal-sovereign",
+          "damage": "critical",
+          "seq": 1
+        },
+        {
+          "shipId": "gb-royal-sovereign",
+          "status": "dismasted",
+          "damage": "critical",
+          "mastsLost": 3,
+          "seq": 2
+        }
+      ],
+      "timeMs": -5181526800000,
+      "timeIso": "1805-10-21T15:00:00Z",
+      "rangeMs": [
+        -5181529200000,
+        -5181525600000
+      ]
+    },
+    {
+      "id": "ev-trinidad-strikes",
+      "time": "15:10",
+      "precision": "approximate",
+      "range": [
+        "14:30",
+        "16:00"
+      ],
+      "category": "surrender",
+      "type": "strike",
+      "title": "Santísima Trinidad strikes",
+      "dispatch": "Santísima Trinidad — four decks, 136 guns, the largest warship afloat — strikes at last. She is dismasted, unmanageable and has lost over 300 of her people.",
+      "detail": "The great Spanish four-decker was engaged in turn by Neptune, Conqueror, Leviathan, Africa, Britannia and Prince. Sources place her surrender anywhere between about half past two and four o'clock.",
+      "ships": [
+        "es-santisima-trinidad",
+        "gb-neptune",
+        "gb-prince"
+      ],
+      "primaryShip": "es-santisima-trinidad",
+      "captor": "gb-neptune",
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005",
+        "clayton-craig-2004"
+      ],
+      "confidence": "disputed",
+      "effects": [
+        {
+          "shipId": "es-santisima-trinidad",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "es-santisima-trinidad",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-neptune",
+          "damage": "critical",
+          "mastsLost": 4,
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181526200000,
+      "timeIso": "1805-10-21T15:10:00Z",
+      "rangeMs": [
+        -5181528600000,
+        -5181523200000
+      ]
+    },
+    {
+      "id": "ev-argonauta-strikes",
+      "time": "15:25",
+      "precision": "approximate",
+      "range": [
+        "14:45",
+        "16:00"
+      ],
+      "category": "surrender",
+      "type": "strike",
+      "title": "Argonauta strikes",
+      "dispatch": "Argonauta strikes after a long fight with Belleisle and Achille. More than 300 of her people are killed or wounded.",
+      "ships": [
+        "es-argonauta",
+        "gb-achille"
+      ],
+      "primaryShip": "es-argonauta",
+      "captor": "gb-achille",
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "es-argonauta",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "es-argonauta",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-achille",
+          "damage": "critical",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181525300000,
+      "timeIso": "1805-10-21T15:25:00Z",
+      "rangeMs": [
+        -5181527700000,
+        -5181523200000
+      ]
+    },
+    {
+      "id": "ev-aigle-taken",
+      "time": "15:30",
+      "precision": "approximate",
+      "range": [
+        "15:00",
+        "16:00"
+      ],
+      "category": "capture",
+      "type": "capture",
+      "title": "Aigle is boarded and taken by Defiance",
+      "dispatch": "Defiance boards Aigle and hauls down her colours after a bitter fight on her decks.",
+      "ships": [
+        "fr-aigle",
+        "gb-defiance"
+      ],
+      "primaryShip": "fr-aigle",
+      "captor": "gb-defiance",
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "fr-aigle",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "fr-aigle",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-defiance",
+          "damage": "critical",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181525000000,
+      "timeIso": "1805-10-21T15:30:00Z",
+      "rangeMs": [
+        -5181526800000,
+        -5181523200000
+      ]
+    },
+    {
+      "id": "ev-san-ildefonso-strikes",
+      "time": "15:35",
+      "precision": "approximate",
+      "range": [
+        "15:00",
+        "16:15"
+      ],
+      "category": "surrender",
+      "type": "strike",
+      "title": "San Ildefonso strikes to Defence",
+      "dispatch": "San Ildefonso strikes to Defence. She is one of the few prizes that will survive the coming gale and reach Gibraltar.",
+      "ships": [
+        "es-san-ildefonso",
+        "gb-defence"
+      ],
+      "primaryShip": "es-san-ildefonso",
+      "captor": "gb-defence",
+      "sources": [
+        "wikipedia-oob"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "es-san-ildefonso",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "es-san-ildefonso",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-defence",
+          "damage": "heavy",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181524700000,
+      "timeIso": "1805-10-21T15:35:00Z",
+      "rangeMs": [
+        -5181526800000,
+        -5181522300000
+      ]
+    },
+    {
+      "id": "ev-dumanoir-withdraws",
+      "time": "15:45",
+      "precision": "approximate",
+      "range": [
+        "15:15",
+        "16:30"
+      ],
+      "category": "manoeuvre",
+      "type": "withdrawal",
+      "marker": true,
+      "markerLabel": "Dumanoir's van withdraws",
+      "title": "Dumanoir's van passes to leeward and stands away to the south-west",
+      "dispatch": "Dumanoir's van, which has spent the battle trying to work back down to the fighting, passes along the disengaged side firing as it goes — then hauls off to the south-west. Formidable, Duguay-Trouin, Mont Blanc and Scipion are standing out of the battle.",
+      "detail": "The Combined Fleet's van under Dumanoir was slow to come about in the light airs and reached the action too late to affect it. Four ships stood away to the south-west and escaped the field; they were taken a fortnight later at the Battle of Cape Ortegal on 4 November 1805. Others of the van made for Cádiz.",
+      "ships": [
+        "fr-formidable",
+        "fr-duguay-trouin",
+        "fr-mont-blanc",
+        "fr-scipion"
+      ],
+      "primaryShip": "fr-formidable",
+      "sources": [
+        "rmg-timeline",
+        "nelson-dispatch",
+        "wikipedia-oob"
+      ],
+      "confidence": "documented",
+      "effects": [
+        {
+          "shipId": "fr-formidable",
+          "status": "withdrawing",
+          "seq": 0
+        },
+        {
+          "shipId": "fr-duguay-trouin",
+          "status": "withdrawing",
+          "seq": 1
+        },
+        {
+          "shipId": "fr-mont-blanc",
+          "status": "withdrawing",
+          "seq": 2
+        },
+        {
+          "shipId": "fr-scipion",
+          "status": "withdrawing",
+          "seq": 3
+        }
+      ],
+      "timeMs": -5181524100000,
+      "timeIso": "1805-10-21T15:45:00Z",
+      "rangeMs": [
+        -5181525900000,
+        -5181521400000
+      ]
+    },
+    {
+      "id": "ev-swiftsure-fr-strikes",
+      "time": "15:50",
+      "precision": "approximate",
+      "range": [
+        "15:15",
+        "16:30"
+      ],
+      "category": "surrender",
+      "type": "strike",
+      "title": "The French Swiftsure strikes to Colossus",
+      "dispatch": "The French Swiftsure — herself a British 74 taken in 1801 — strikes to Colossus and returns to the Royal Navy after four years under the tricolour.",
+      "ships": [
+        "fr-swiftsure",
+        "gb-colossus"
+      ],
+      "primaryShip": "fr-swiftsure",
+      "captor": "gb-colossus",
+      "sources": [
+        "wikipedia-oob"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "fr-swiftsure",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "fr-swiftsure",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-colossus",
+          "damage": "critical",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181523800000,
+      "timeIso": "1805-10-21T15:50:00Z",
+      "rangeMs": [
+        -5181525900000,
+        -5181521400000
+      ]
+    },
+    {
+      "id": "ev-achille-fire",
+      "time": "16:00",
+      "precision": "approximate",
+      "range": [
+        "15:30",
+        "16:30"
+      ],
+      "category": "fire",
+      "type": "fire",
+      "marker": true,
+      "markerLabel": "Achille on fire",
+      "title": "The French Achille catches fire",
+      "dispatch": "Fire has taken hold in the French Achille's foretop and is running down her rigging. Boats from the British ships and the frigates are pulling towards her.",
+      "detail": "Achille caught fire during her action with Prince and other British ships. The fire spread from the tops down into the ship and could not be mastered.",
+      "ships": [
+        "fr-achille",
+        "gb-prince"
+      ],
+      "primaryShip": "fr-achille",
+      "sources": [
+        "rmg-timeline",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "confidence": "documented",
+      "effects": [
+        {
+          "shipId": "fr-achille",
+          "status": "on-fire",
+          "seq": 0
+        },
+        {
+          "shipId": "fr-achille",
+          "damage": "critical",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181523200000,
+      "timeIso": "1805-10-21T16:00:00Z",
+      "rangeMs": [
+        -5181525000000,
+        -5181521400000
+      ]
+    },
+    {
+      "id": "ev-san-juan-strikes",
+      "time": "16:15",
+      "precision": "approximate",
+      "range": [
+        "15:30",
+        "17:00"
+      ],
+      "category": "surrender",
+      "type": "strike",
+      "title": "San Juan Nepomuceno strikes",
+      "dispatch": "San Juan Nepomuceno strikes, her commodore dead and the ship engaged from three sides at once. She will be one of the few prizes to survive the gale.",
+      "ships": [
+        "es-san-juan-nepomuceno",
+        "gb-dreadnought"
+      ],
+      "primaryShip": "es-san-juan-nepomuceno",
+      "captor": "gb-dreadnought",
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "es-san-juan-nepomuceno",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "es-san-juan-nepomuceno",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-dreadnought",
+          "damage": "critical",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181522300000,
+      "timeIso": "1805-10-21T16:15:00Z",
+      "rangeMs": [
+        -5181525000000,
+        -5181519600000
+      ]
+    },
+    {
+      "id": "ev-nelson-dies",
+      "time": "16:30",
+      "precision": "approximate",
+      "range": [
+        "16:15",
+        "16:45"
+      ],
+      "category": "casualty",
+      "type": "death",
+      "marker": true,
+      "markerLabel": "Nelson dies",
+      "title": "Nelson dies in Victory's cockpit",
+      "dispatch": "Nelson dies in the cockpit of Victory, about three hours after being struck down, having been told that the day is won. Vice-Admiral Collingwood now commands the fleet.",
+      "detail": "Beatty records the death at about half past four in the afternoon. Collingwood, already in command in effect, shifted his flag to the frigate Euryalus, Royal Sovereign being dismasted.",
+      "ships": [
+        "gb-victory",
+        "gb-royal-sovereign",
+        "gb-euryalus"
+      ],
+      "primaryShip": "gb-victory",
+      "sources": [
+        "beatty-1807",
+        "victory-log",
+        "rmg-timeline"
+      ],
+      "confidence": "documented",
+      "effects": [],
+      "timeMs": -5181521400000,
+      "timeIso": "1805-10-21T16:30:00Z",
+      "rangeMs": [
+        -5181522300000,
+        -5181520500000
+      ]
+    },
+    {
+      "id": "ev-intrepide-strikes",
+      "time": "16:45",
+      "precision": "approximate",
+      "range": [
+        "16:15",
+        "17:15"
+      ],
+      "category": "surrender",
+      "type": "strike",
+      "title": "Intrépide strikes to Orion",
+      "dispatch": "Intrépide strikes at last. Captain Infernet, who turned back into the battle alone rather than follow the van away, has fought her until barely a mast is standing.",
+      "ships": [
+        "fr-intrepide",
+        "gb-orion"
+      ],
+      "primaryShip": "fr-intrepide",
+      "captor": "gb-orion",
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "fr-intrepide",
+          "status": "dismasted",
+          "mastsLost": 3,
+          "seq": 0
+        },
+        {
+          "shipId": "fr-intrepide",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 1
+        },
+        {
+          "shipId": "fr-intrepide",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-orion",
+          "damage": "critical",
+          "seq": 2
+        }
+      ],
+      "timeMs": -5181520500000,
+      "timeIso": "1805-10-21T16:45:00Z",
+      "rangeMs": [
+        -5181522300000,
+        -5181518700000
+      ]
+    },
+    {
+      "id": "ev-neptuno-strikes",
+      "time": "17:00",
+      "precision": "approximate",
+      "range": [
+        "16:30",
+        "17:30"
+      ],
+      "category": "surrender",
+      "type": "strike",
+      "title": "Neptuno strikes to Minotaur and Spartiate",
+      "dispatch": "Neptuno, the leading ship of the Combined Fleet's van, strikes to Minotaur and Spartiate at the very end of the action.",
+      "ships": [
+        "es-neptuno",
+        "gb-minotaur",
+        "gb-spartiate"
+      ],
+      "primaryShip": "es-neptuno",
+      "captor": "gb-minotaur",
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "es-neptuno",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "es-neptuno",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-minotaur",
+          "damage": "critical",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181519600000,
+      "timeIso": "1805-10-21T17:00:00Z",
+      "rangeMs": [
+        -5181521400000,
+        -5181517800000
+      ]
+    },
+    {
+      "id": "ev-berwick-strikes",
+      "time": "17:10",
+      "precision": "approximate",
+      "range": [
+        "16:30",
+        "17:40"
+      ],
+      "category": "surrender",
+      "type": "strike",
+      "title": "Berwick strikes to Achille",
+      "dispatch": "The French Berwick — another former British 74 — strikes to the British Achille, her captain killed.",
+      "ships": [
+        "fr-berwick",
+        "gb-achille"
+      ],
+      "primaryShip": "fr-berwick",
+      "captor": "gb-achille",
+      "sources": [
+        "wikipedia-oob"
+      ],
+      "confidence": "approximate",
+      "effects": [
+        {
+          "shipId": "fr-berwick",
+          "status": "colours-struck",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "fr-berwick",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-achille",
+          "damage": "critical",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181519000000,
+      "timeIso": "1805-10-21T17:10:00Z",
+      "rangeMs": [
+        -5181521400000,
+        -5181517200000
+      ]
+    },
+    {
+      "id": "ev-achille-explodes",
+      "time": "17:30",
+      "precision": "approximate",
+      "range": [
+        "17:15",
+        "17:45"
+      ],
+      "category": "fire",
+      "type": "explosion",
+      "marker": true,
+      "markerLabel": "Achille explodes",
+      "title": "The French Achille blows up",
+      "dispatch": "The French Achille blows up. The fire reached her magazine after more than an hour; British and frigate boats saved perhaps a quarter of her people from the water. She is the only ship destroyed outright today.",
+      "detail": "Achille burned for over an hour before her magazine exploded. British boats rescued a substantial number of survivors. No other vessel of either fleet was destroyed on 21 October; the remaining losses came in the gale that followed.",
+      "ships": [
+        "fr-achille"
+      ],
+      "primaryShip": "fr-achille",
+      "sources": [
+        "rmg-timeline",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "confidence": "documented",
+      "effects": [
+        {
+          "shipId": "fr-achille",
+          "status": "exploded",
+          "flagState": "struck",
+          "seq": 0
+        },
+        {
+          "shipId": "fr-achille",
+          "status": "sunk",
+          "seq": 1
+        }
+      ],
+      "timeMs": -5181517800000,
+      "timeIso": "1805-10-21T17:30:00Z",
+      "rangeMs": [
+        -5181518700000,
+        -5181516900000
+      ]
+    },
+    {
+      "id": "ev-action-ends",
+      "time": "17:30",
+      "precision": "interval",
+      "range": [
+        "17:00",
+        "17:45"
+      ],
+      "category": "order",
+      "type": "end",
+      "marker": true,
+      "markerLabel": "Action ends",
+      "title": "Organised fighting ends; the survivors make for Cádiz",
+      "dispatch": "Firing has substantially ceased. Gravina, mortally wounded, signals the surviving ships to make for Cádiz. Eleven of the Combined Fleet get in; seventeen are prizes and one has blown up. Not one British ship is lost.",
+      "detail": "Fighting and organised movement had substantially ended between about five and half past five. The wind was rising from the west and Collingwood's immediate concern became the safety of his own damaged ships and of the prizes.",
+      "ships": [
+        "es-principe-de-asturias"
+      ],
+      "primaryShip": "es-principe-de-asturias",
+      "sources": [
+        "rmg-timeline",
+        "nelson-dispatch"
+      ],
+      "confidence": "documented",
+      "effects": [
+        {
+          "shipId": "es-principe-de-asturias",
+          "status": "withdrawing",
+          "seq": 0
+        },
+        {
+          "shipId": "fr-pluton",
+          "status": "withdrawing",
+          "seq": 1
+        },
+        {
+          "shipId": "fr-neptune",
+          "status": "withdrawing",
+          "seq": 2
+        },
+        {
+          "shipId": "fr-heros",
+          "status": "withdrawing",
+          "seq": 3
+        },
+        {
+          "shipId": "fr-argonaute",
+          "status": "withdrawing",
+          "seq": 4
+        },
+        {
+          "shipId": "fr-indomptable",
+          "status": "withdrawing",
+          "seq": 5
+        },
+        {
+          "shipId": "es-san-justo",
+          "status": "withdrawing",
+          "seq": 6
+        },
+        {
+          "shipId": "es-san-leandro",
+          "status": "withdrawing",
+          "seq": 7
+        },
+        {
+          "shipId": "es-montanes",
+          "status": "withdrawing",
+          "seq": 8
+        },
+        {
+          "shipId": "es-rayo",
+          "status": "withdrawing",
+          "seq": 9
+        },
+        {
+          "shipId": "es-san-francisco-de-asis",
+          "status": "withdrawing",
+          "seq": 10
+        }
+      ],
+      "timeMs": -5181517800000,
+      "timeIso": "1805-10-21T17:30:00Z",
+      "rangeMs": [
+        -5181519600000,
+        -5181516900000
+      ]
+    },
+    {
+      "id": "ev-firing-ceases",
+      "time": "18:00",
+      "precision": "approximate",
+      "range": [
+        "17:45",
+        "18:30"
+      ],
+      "category": "order",
+      "type": "end",
+      "title": "The last guns fall silent",
+      "dispatch": "The last guns are silent. The wind is freshening from the west and the swell is getting up. Collingwood orders the prizes taken in tow.",
+      "ships": [],
+      "sources": [
+        "nelson-dispatch",
+        "rmg-timeline"
+      ],
+      "confidence": "documented",
+      "effects": [],
+      "timeMs": -5181516000000,
+      "timeIso": "1805-10-21T18:00:00Z",
+      "rangeMs": [
+        -5181516900000,
+        -5181514200000
+      ]
+    }
+  ],
+  "aftermathEvents": [
+    {
+      "id": "af-gale-begins",
+      "date": "1805-10-22",
+      "time": "12:00",
+      "precision": "interval",
+      "category": "aftermath",
+      "type": "weather",
+      "title": "The gale sets in",
+      "dispatch": "The westerly gale that the swell had promised sets in hard, driving the dismasted prizes and their prize crews towards the shoals off Cape Trafalgar.",
+      "ships": [],
+      "sources": [
+        "clayton-craig-2004",
+        "nelson-dispatch"
+      ],
+      "confidence": "documented"
+    },
+    {
+      "id": "af-cosmao-sortie",
+      "date": "1805-10-23",
+      "time": "10:00",
+      "precision": "approximate",
+      "category": "aftermath",
+      "type": "recapture",
+      "title": "Cosmao's sortie from Cádiz retakes Santa Ana and Neptuno",
+      "dispatch": "Commodore Cosmao takes five ships out of Cádiz into the gale and retakes Santa Ana and Neptuno. Neptuno founders the same day; Rayo and San Francisco de Asís are lost in the attempt.",
+      "ships": [
+        "es-santa-ana",
+        "es-neptuno",
+        "es-rayo",
+        "es-san-francisco-de-asis",
+        "fr-pluton"
+      ],
+      "sources": [
+        "wikipedia-oob",
+        "clayton-craig-2004"
+      ],
+      "confidence": "documented"
+    },
+    {
+      "id": "af-prizes-lost",
+      "date": "1805-10-24",
+      "precision": "interval",
+      "category": "aftermath",
+      "type": "loss",
+      "title": "Most of the prizes are wrecked, scuttled or foundered",
+      "dispatch": "Of seventeen prizes taken on the 21st, only four reach Gibraltar. The rest are wrecked on the Spanish shore, foundered under tow, or deliberately destroyed by their prize crews.",
+      "ships": [],
+      "sources": [
+        "wikipedia-oob",
+        "clayton-craig-2004"
+      ],
+      "confidence": "documented"
+    },
+    {
+      "id": "af-cape-ortegal",
+      "date": "1805-11-04",
+      "precision": "exact",
+      "category": "aftermath",
+      "type": "later-action",
+      "title": "Dumanoir's four ships are taken at Cape Ortegal",
+      "dispatch": "Formidable, Duguay-Trouin, Mont Blanc and Scipion, which escaped the battle, are brought to action by Sir Richard Strachan off Cape Ortegal and all four are taken.",
+      "ships": [
+        "fr-formidable",
+        "fr-duguay-trouin",
+        "fr-mont-blanc",
+        "fr-scipion"
+      ],
+      "sources": [
+        "wikipedia-oob"
+      ],
+      "confidence": "documented"
+    },
+    {
+      "id": "af-gravina-dies",
+      "date": "1806-03-09",
+      "precision": "exact",
+      "category": "aftermath",
+      "type": "death",
+      "title": "Admiral Gravina dies of his wounds",
+      "dispatch": "Admiral Federico Gravina, who brought the surviving Combined Fleet ships into Cádiz, dies at Cádiz on 9 March 1806 of the wound he received on 21 October.",
+      "ships": [
+        "es-principe-de-asturias"
+      ],
+      "sources": [
+        "wikipedia-oob"
+      ],
+      "confidence": "documented"
+    }
+  ],
+  "engagements": [
+    {
+      "a": "gb-royal-sovereign",
+      "b": "fr-fougueux",
+      "start": "11:50",
+      "end": "12:20",
+      "intensity": 0.8,
+      "startMs": -5181538200000,
+      "endMs": -5181536400000
+    },
+    {
+      "a": "gb-royal-sovereign",
+      "b": "es-santa-ana",
+      "start": "12:10",
+      "end": "15:00",
+      "intensity": 1,
+      "primary": true,
+      "startMs": -5181537000000,
+      "endMs": -5181526800000
+    },
+    {
+      "a": "gb-royal-sovereign",
+      "b": "fr-indomptable",
+      "start": "12:25",
+      "end": "13:10",
+      "intensity": 0.5,
+      "startMs": -5181536100000,
+      "endMs": -5181533400000
+    },
+    {
+      "a": "gb-royal-sovereign",
+      "b": "es-san-leandro",
+      "start": "12:20",
+      "end": "12:55",
+      "intensity": 0.4,
+      "startMs": -5181536400000,
+      "endMs": -5181534300000
+    },
+    {
+      "a": "gb-royal-sovereign",
+      "b": "es-san-justo",
+      "start": "12:20",
+      "end": "12:50",
+      "intensity": 0.4,
+      "startMs": -5181536400000,
+      "endMs": -5181534600000
+    },
+    {
+      "a": "gb-belleisle",
+      "b": "fr-fougueux",
+      "start": "12:20",
+      "end": "13:10",
+      "intensity": 0.9,
+      "primary": true,
+      "startMs": -5181536400000,
+      "endMs": -5181533400000
+    },
+    {
+      "a": "gb-belleisle",
+      "b": "fr-achille",
+      "start": "13:00",
+      "end": "14:10",
+      "intensity": 0.8,
+      "startMs": -5181534000000,
+      "endMs": -5181529800000
+    },
+    {
+      "a": "gb-belleisle",
+      "b": "es-argonauta",
+      "start": "13:30",
+      "end": "15:25",
+      "intensity": 0.7,
+      "startMs": -5181532200000,
+      "endMs": -5181525300000
+    },
+    {
+      "a": "gb-belleisle",
+      "b": "fr-aigle",
+      "start": "13:20",
+      "end": "13:55",
+      "intensity": 0.6,
+      "startMs": -5181532800000,
+      "endMs": -5181530700000
+    },
+    {
+      "a": "gb-belleisle",
+      "b": "es-san-justo",
+      "start": "13:00",
+      "end": "13:30",
+      "intensity": 0.4,
+      "startMs": -5181534000000,
+      "endMs": -5181532200000
+    },
+    {
+      "a": "gb-mars",
+      "b": "fr-pluton",
+      "start": "12:25",
+      "end": "14:00",
+      "intensity": 0.9,
+      "primary": true,
+      "startMs": -5181536100000,
+      "endMs": -5181530400000
+    },
+    {
+      "a": "gb-mars",
+      "b": "es-monarca",
+      "start": "12:20",
+      "end": "13:00",
+      "intensity": 0.6,
+      "startMs": -5181536400000,
+      "endMs": -5181534000000
+    },
+    {
+      "a": "gb-mars",
+      "b": "fr-fougueux",
+      "start": "12:35",
+      "end": "13:05",
+      "intensity": 0.5,
+      "startMs": -5181535500000,
+      "endMs": -5181533700000
+    },
+    {
+      "a": "gb-mars",
+      "b": "fr-algesiras",
+      "start": "13:05",
+      "end": "13:45",
+      "intensity": 0.5,
+      "startMs": -5181533700000,
+      "endMs": -5181531300000
+    },
+    {
+      "a": "gb-tonnant",
+      "b": "fr-algesiras",
+      "start": "12:40",
+      "end": "14:30",
+      "intensity": 1,
+      "primary": true,
+      "startMs": -5181535200000,
+      "endMs": -5181528600000
+    },
+    {
+      "a": "gb-tonnant",
+      "b": "es-monarca",
+      "start": "12:45",
+      "end": "13:20",
+      "intensity": 0.5,
+      "startMs": -5181534900000,
+      "endMs": -5181532800000
+    },
+    {
+      "a": "gb-tonnant",
+      "b": "es-san-juan-nepomuceno",
+      "start": "13:30",
+      "end": "14:20",
+      "intensity": 0.5,
+      "startMs": -5181532200000,
+      "endMs": -5181529200000
+    },
+    {
+      "a": "gb-bellerophon",
+      "b": "fr-aigle",
+      "start": "12:35",
+      "end": "13:40",
+      "intensity": 1,
+      "primary": true,
+      "startMs": -5181535500000,
+      "endMs": -5181531600000
+    },
+    {
+      "a": "gb-bellerophon",
+      "b": "es-monarca",
+      "start": "12:30",
+      "end": "14:45",
+      "intensity": 0.8,
+      "startMs": -5181535800000,
+      "endMs": -5181527700000
+    },
+    {
+      "a": "gb-bellerophon",
+      "b": "es-bahama",
+      "start": "12:50",
+      "end": "13:30",
+      "intensity": 0.5,
+      "startMs": -5181534600000,
+      "endMs": -5181532200000
+    },
+    {
+      "a": "gb-bellerophon",
+      "b": "fr-swiftsure",
+      "start": "13:00",
+      "end": "13:35",
+      "intensity": 0.5,
+      "startMs": -5181534000000,
+      "endMs": -5181531900000
+    },
+    {
+      "a": "gb-colossus",
+      "b": "fr-swiftsure",
+      "start": "12:50",
+      "end": "15:50",
+      "intensity": 0.9,
+      "primary": true,
+      "startMs": -5181534600000,
+      "endMs": -5181523800000
+    },
+    {
+      "a": "gb-colossus",
+      "b": "fr-argonaute",
+      "start": "12:55",
+      "end": "13:40",
+      "intensity": 0.8,
+      "startMs": -5181534300000,
+      "endMs": -5181531600000
+    },
+    {
+      "a": "gb-colossus",
+      "b": "es-bahama",
+      "start": "13:20",
+      "end": "14:35",
+      "intensity": 0.9,
+      "startMs": -5181532800000,
+      "endMs": -5181528300000
+    },
+    {
+      "a": "gb-achille",
+      "b": "es-montanes",
+      "start": "13:00",
+      "end": "13:40",
+      "intensity": 0.7,
+      "startMs": -5181534000000,
+      "endMs": -5181531600000
+    },
+    {
+      "a": "gb-achille",
+      "b": "es-argonauta",
+      "start": "13:45",
+      "end": "15:25",
+      "intensity": 0.9,
+      "primary": true,
+      "startMs": -5181531300000,
+      "endMs": -5181525300000
+    },
+    {
+      "a": "gb-achille",
+      "b": "fr-berwick",
+      "start": "15:40",
+      "end": "17:10",
+      "intensity": 0.8,
+      "startMs": -5181524400000,
+      "endMs": -5181519000000
+    },
+    {
+      "a": "gb-revenge",
+      "b": "fr-aigle",
+      "start": "12:55",
+      "end": "13:35",
+      "intensity": 0.6,
+      "startMs": -5181534300000,
+      "endMs": -5181531900000
+    },
+    {
+      "a": "gb-revenge",
+      "b": "es-san-ildefonso",
+      "start": "13:10",
+      "end": "14:00",
+      "intensity": 0.6,
+      "startMs": -5181533400000,
+      "endMs": -5181530400000
+    },
+    {
+      "a": "gb-revenge",
+      "b": "fr-achille",
+      "start": "13:20",
+      "end": "14:20",
+      "intensity": 0.7,
+      "startMs": -5181532800000,
+      "endMs": -5181529200000
+    },
+    {
+      "a": "gb-revenge",
+      "b": "es-principe-de-asturias",
+      "start": "13:30",
+      "end": "14:40",
+      "intensity": 0.8,
+      "primary": true,
+      "startMs": -5181532200000,
+      "endMs": -5181528000000
+    },
+    {
+      "a": "gb-defiance",
+      "b": "fr-aigle",
+      "start": "14:10",
+      "end": "15:30",
+      "intensity": 1,
+      "primary": true,
+      "startMs": -5181529800000,
+      "endMs": -5181525000000
+    },
+    {
+      "a": "gb-defiance",
+      "b": "es-san-juan-nepomuceno",
+      "start": "15:40",
+      "end": "16:15",
+      "intensity": 0.6,
+      "startMs": -5181524400000,
+      "endMs": -5181522300000
+    },
+    {
+      "a": "gb-defiance",
+      "b": "fr-berwick",
+      "start": "15:00",
+      "end": "15:35",
+      "intensity": 0.5,
+      "startMs": -5181526800000,
+      "endMs": -5181524700000
+    },
+    {
+      "a": "gb-dreadnought",
+      "b": "es-san-juan-nepomuceno",
+      "start": "15:10",
+      "end": "16:15",
+      "intensity": 0.9,
+      "primary": true,
+      "startMs": -5181526200000,
+      "endMs": -5181522300000
+    },
+    {
+      "a": "gb-dreadnought",
+      "b": "es-principe-de-asturias",
+      "start": "16:20",
+      "end": "17:10",
+      "intensity": 0.7,
+      "startMs": -5181522000000,
+      "endMs": -5181519000000
+    },
+    {
+      "a": "gb-swiftsure",
+      "b": "fr-achille",
+      "start": "14:30",
+      "end": "16:00",
+      "intensity": 0.8,
+      "primary": true,
+      "startMs": -5181528600000,
+      "endMs": -5181523200000
+    },
+    {
+      "a": "gb-swiftsure",
+      "b": "fr-berwick",
+      "start": "16:10",
+      "end": "17:10",
+      "intensity": 0.7,
+      "startMs": -5181522600000,
+      "endMs": -5181519000000
+    },
+    {
+      "a": "gb-polyphemus",
+      "b": "fr-achille",
+      "start": "14:40",
+      "end": "15:40",
+      "intensity": 0.7,
+      "primary": true,
+      "startMs": -5181528000000,
+      "endMs": -5181524400000
+    },
+    {
+      "a": "gb-polyphemus",
+      "b": "es-neptuno",
+      "start": "16:20",
+      "end": "17:00",
+      "intensity": 0.5,
+      "startMs": -5181522000000,
+      "endMs": -5181519600000
+    },
+    {
+      "a": "gb-thunderer",
+      "b": "es-principe-de-asturias",
+      "start": "14:20",
+      "end": "15:20",
+      "intensity": 0.7,
+      "primary": true,
+      "startMs": -5181529200000,
+      "endMs": -5181525600000
+    },
+    {
+      "a": "gb-thunderer",
+      "b": "es-san-ildefonso",
+      "start": "15:20",
+      "end": "15:35",
+      "intensity": 0.5,
+      "startMs": -5181525600000,
+      "endMs": -5181524700000
+    },
+    {
+      "a": "gb-thunderer",
+      "b": "es-neptuno",
+      "start": "16:15",
+      "end": "17:00",
+      "intensity": 0.6,
+      "startMs": -5181522300000,
+      "endMs": -5181519600000
+    },
+    {
+      "a": "gb-defence",
+      "b": "fr-berwick",
+      "start": "14:00",
+      "end": "15:00",
+      "intensity": 0.7,
+      "startMs": -5181530400000,
+      "endMs": -5181526800000
+    },
+    {
+      "a": "gb-defence",
+      "b": "es-san-ildefonso",
+      "start": "14:40",
+      "end": "15:35",
+      "intensity": 0.9,
+      "primary": true,
+      "startMs": -5181528000000,
+      "endMs": -5181524700000
+    },
+    {
+      "a": "gb-prince",
+      "b": "fr-achille",
+      "start": "15:20",
+      "end": "17:30",
+      "intensity": 0.9,
+      "primary": true,
+      "startMs": -5181525600000,
+      "endMs": -5181517800000
+    },
+    {
+      "a": "gb-prince",
+      "b": "es-santisima-trinidad",
+      "start": "14:20",
+      "end": "15:10",
+      "intensity": 0.7,
+      "startMs": -5181529200000,
+      "endMs": -5181526200000
+    },
+    {
+      "a": "gb-victory",
+      "b": "fr-bucentaure",
+      "start": "12:45",
+      "end": "13:05",
+      "intensity": 1,
+      "startMs": -5181534900000,
+      "endMs": -5181533700000
+    },
+    {
+      "a": "gb-victory",
+      "b": "fr-redoutable",
+      "start": "12:55",
+      "end": "14:20",
+      "intensity": 1,
+      "primary": true,
+      "startMs": -5181534300000,
+      "endMs": -5181529200000
+    },
+    {
+      "a": "gb-victory",
+      "b": "fr-neptune",
+      "start": "12:40",
+      "end": "13:15",
+      "intensity": 0.6,
+      "startMs": -5181535200000,
+      "endMs": -5181533100000
+    },
+    {
+      "a": "gb-temeraire",
+      "b": "fr-redoutable",
+      "start": "13:05",
+      "end": "14:20",
+      "intensity": 1,
+      "primary": true,
+      "startMs": -5181533700000,
+      "endMs": -5181529200000
+    },
+    {
+      "a": "gb-temeraire",
+      "b": "fr-fougueux",
+      "start": "13:20",
+      "end": "14:00",
+      "intensity": 0.9,
+      "startMs": -5181532800000,
+      "endMs": -5181530400000
+    },
+    {
+      "a": "gb-neptune",
+      "b": "fr-bucentaure",
+      "start": "13:00",
+      "end": "14:15",
+      "intensity": 0.9,
+      "startMs": -5181534000000,
+      "endMs": -5181529500000
+    },
+    {
+      "a": "gb-neptune",
+      "b": "es-santisima-trinidad",
+      "start": "13:10",
+      "end": "15:10",
+      "intensity": 1,
+      "primary": true,
+      "startMs": -5181533400000,
+      "endMs": -5181526200000
+    },
+    {
+      "a": "gb-neptune",
+      "b": "fr-redoutable",
+      "start": "13:00",
+      "end": "13:25",
+      "intensity": 0.4,
+      "startMs": -5181534000000,
+      "endMs": -5181532500000
+    },
+    {
+      "a": "gb-conqueror",
+      "b": "fr-bucentaure",
+      "start": "13:25",
+      "end": "14:15",
+      "intensity": 1,
+      "primary": true,
+      "startMs": -5181532500000,
+      "endMs": -5181529500000
+    },
+    {
+      "a": "gb-conqueror",
+      "b": "es-santisima-trinidad",
+      "start": "13:40",
+      "end": "14:50",
+      "intensity": 0.7,
+      "startMs": -5181531600000,
+      "endMs": -5181527400000
+    },
+    {
+      "a": "gb-conqueror",
+      "b": "es-san-agustin",
+      "start": "14:30",
+      "end": "15:00",
+      "intensity": 0.5,
+      "startMs": -5181528600000,
+      "endMs": -5181526800000
+    },
+    {
+      "a": "gb-leviathan",
+      "b": "es-san-agustin",
+      "start": "13:40",
+      "end": "15:00",
+      "intensity": 1,
+      "primary": true,
+      "startMs": -5181531600000,
+      "endMs": -5181526800000
+    },
+    {
+      "a": "gb-leviathan",
+      "b": "es-santisima-trinidad",
+      "start": "13:20",
+      "end": "13:40",
+      "intensity": 0.6,
+      "startMs": -5181532800000,
+      "endMs": -5181531600000
+    },
+    {
+      "a": "gb-leviathan",
+      "b": "es-neptuno",
+      "start": "15:20",
+      "end": "16:00",
+      "intensity": 0.5,
+      "startMs": -5181525600000,
+      "endMs": -5181523200000
+    },
+    {
+      "a": "gb-britannia",
+      "b": "es-santisima-trinidad",
+      "start": "13:45",
+      "end": "15:10",
+      "intensity": 0.8,
+      "primary": true,
+      "startMs": -5181531300000,
+      "endMs": -5181526200000
+    },
+    {
+      "a": "gb-britannia",
+      "b": "fr-bucentaure",
+      "start": "13:40",
+      "end": "14:15",
+      "intensity": 0.5,
+      "startMs": -5181531600000,
+      "endMs": -5181529500000
+    },
+    {
+      "a": "gb-britannia",
+      "b": "es-rayo",
+      "start": "15:30",
+      "end": "16:20",
+      "intensity": 0.4,
+      "startMs": -5181525000000,
+      "endMs": -5181522000000
+    },
+    {
+      "a": "gb-agamemnon",
+      "b": "es-santisima-trinidad",
+      "start": "14:00",
+      "end": "15:10",
+      "intensity": 0.7,
+      "primary": true,
+      "startMs": -5181530400000,
+      "endMs": -5181526200000
+    },
+    {
+      "a": "gb-agamemnon",
+      "b": "fr-intrepide",
+      "start": "15:20",
+      "end": "16:20",
+      "intensity": 0.7,
+      "startMs": -5181525600000,
+      "endMs": -5181522000000
+    },
+    {
+      "a": "gb-ajax",
+      "b": "fr-intrepide",
+      "start": "15:00",
+      "end": "16:45",
+      "intensity": 0.7,
+      "primary": true,
+      "startMs": -5181526800000,
+      "endMs": -5181520500000
+    },
+    {
+      "a": "gb-ajax",
+      "b": "es-argonauta",
+      "start": "14:10",
+      "end": "14:50",
+      "intensity": 0.4,
+      "startMs": -5181529800000,
+      "endMs": -5181527400000
+    },
+    {
+      "a": "gb-orion",
+      "b": "fr-swiftsure",
+      "start": "14:00",
+      "end": "14:40",
+      "intensity": 0.6,
+      "startMs": -5181530400000,
+      "endMs": -5181528000000
+    },
+    {
+      "a": "gb-orion",
+      "b": "fr-intrepide",
+      "start": "15:30",
+      "end": "16:45",
+      "intensity": 1,
+      "primary": true,
+      "startMs": -5181525000000,
+      "endMs": -5181520500000
+    },
+    {
+      "a": "gb-orion",
+      "b": "es-bahama",
+      "start": "13:50",
+      "end": "14:35",
+      "intensity": 0.5,
+      "startMs": -5181531000000,
+      "endMs": -5181528300000
+    },
+    {
+      "a": "gb-minotaur",
+      "b": "es-neptuno",
+      "start": "15:40",
+      "end": "17:00",
+      "intensity": 1,
+      "primary": true,
+      "startMs": -5181524400000,
+      "endMs": -5181519600000
+    },
+    {
+      "a": "gb-minotaur",
+      "b": "fr-formidable",
+      "start": "15:45",
+      "end": "16:15",
+      "intensity": 0.6,
+      "startMs": -5181524100000,
+      "endMs": -5181522300000
+    },
+    {
+      "a": "gb-spartiate",
+      "b": "es-neptuno",
+      "start": "15:45",
+      "end": "17:00",
+      "intensity": 0.9,
+      "primary": true,
+      "startMs": -5181524100000,
+      "endMs": -5181519600000
+    },
+    {
+      "a": "gb-spartiate",
+      "b": "fr-formidable",
+      "start": "15:45",
+      "end": "16:15",
+      "intensity": 0.6,
+      "startMs": -5181524100000,
+      "endMs": -5181522300000
+    },
+    {
+      "a": "gb-africa",
+      "b": "es-santisima-trinidad",
+      "start": "12:30",
+      "end": "13:20",
+      "intensity": 0.6,
+      "startMs": -5181535800000,
+      "endMs": -5181532800000
+    },
+    {
+      "a": "gb-africa",
+      "b": "fr-intrepide",
+      "start": "14:40",
+      "end": "16:00",
+      "intensity": 0.8,
+      "primary": true,
+      "startMs": -5181528000000,
+      "endMs": -5181523200000
+    },
+    {
+      "a": "gb-africa",
+      "b": "es-neptuno",
+      "start": "12:10",
+      "end": "12:40",
+      "intensity": 0.4,
+      "startMs": -5181537000000,
+      "endMs": -5181535200000
+    },
+    {
+      "a": "gb-victory",
+      "b": "es-santisima-trinidad",
+      "start": "12:35",
+      "end": "12:50",
+      "intensity": 0.4,
+      "startMs": -5181535500000,
+      "endMs": -5181534600000
+    },
+    {
+      "a": "gb-mars",
+      "b": "es-san-juan-nepomuceno",
+      "start": "12:15",
+      "end": "12:40",
+      "intensity": 0.4,
+      "startMs": -5181536700000,
+      "endMs": -5181535200000
+    },
+    {
+      "a": "gb-revenge",
+      "b": "fr-argonaute",
+      "start": "12:50",
+      "end": "13:20",
+      "intensity": 0.4,
+      "startMs": -5181534600000,
+      "endMs": -5181532800000
+    }
+  ]
+}

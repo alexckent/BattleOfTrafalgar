@@ -1,0 +1,189 @@
+{
+  "$comment": "Source registry. Every curated fact, event and keyframe references one or more of these ids. Tier 1 = contemporary record or specialist maritime archive/museum; Tier 2 = recognised scholarly monograph; Tier 3 = encyclopaedic summary, used for structure and cross-checking only.",
+  "hierarchy": [
+    {
+      "tier": 1,
+      "label": "Contemporary records, national archives and specialist maritime museums",
+      "policy": "Highest authority. Used to settle chronology, strategic orientation and disputed facts."
+    },
+    {
+      "tier": 2,
+      "label": "Recognised scholarly monographs and reference works on the battle",
+      "policy": "Used for detail that Tier 1 does not settle. Where two Tier 2 works disagree the value is recorded as a documented dispute."
+    },
+    {
+      "tier": 3,
+      "label": "Encyclopaedic summaries (Wikipedia, Wikidata)",
+      "policy": "Used as a structured starting point for the order of battle and as a cross-check. Never the sole authority for a disputed or load-bearing fact; always attributed with page title, page id, revision id and retrieval date."
+    }
+  ],
+  "sources": [
+    {
+      "id": "rmg-timeline",
+      "tier": 1,
+      "type": "museum",
+      "title": "Battle of Trafalgar timeline",
+      "publisher": "Royal Museums Greenwich (National Maritime Museum)",
+      "url": "https://www.rmg.co.uk/stories/maritime-history/battle-trafalgar-timeline",
+      "retrievedAt": "2026-07-27",
+      "usedFor": [
+        "Overall chronology of 21 October 1805",
+        "Combined Fleet turning north towards Cádiz in light wind",
+        "British approach in two columns led by Victory and Royal Sovereign",
+        "Nelson shot, Nelson's death, end of the action"
+      ]
+    },
+    {
+      "id": "rmg-trafalgar",
+      "tier": 1,
+      "type": "museum",
+      "title": "The Battle of Trafalgar",
+      "publisher": "Royal Museums Greenwich (National Maritime Museum)",
+      "url": "https://www.rmg.co.uk/stories/maritime-history/battle-trafalgar",
+      "retrievedAt": "2026-07-27",
+      "usedFor": ["Strategic background", "Nelson's plan", "Outcome and casualties"]
+    },
+    {
+      "id": "nmrn-victory",
+      "tier": 1,
+      "type": "museum",
+      "title": "HMS Victory",
+      "publisher": "National Museum of the Royal Navy",
+      "url": "https://www.nmrn.org.uk/visit-us/hms-victory",
+      "retrievedAt": "2026-07-27",
+      "usedFor": ["Present-day status and custodian of HMS Victory"]
+    },
+    {
+      "id": "nelson-dispatch",
+      "tier": 1,
+      "type": "contemporary-record",
+      "title": "Collingwood's Trafalgar despatch to William Marsden, 22 October 1805, printed in The London Gazette Extraordinary, 6 November 1805 (issue 15858)",
+      "publisher": "The London Gazette",
+      "url": "https://www.thegazette.co.uk/London/issue/15858/page/1",
+      "retrievedAt": "2026-07-27",
+      "usedFor": [
+        "Vice-Admiral Collingwood's own account of the approach, the breaking of the line and the close of the action",
+        "Collingwood's rank and role as second in command"
+      ]
+    },
+    {
+      "id": "victory-log",
+      "tier": 1,
+      "type": "contemporary-record",
+      "title": "Log of HMS Victory, 21 October 1805 (ADM 51/4514), The National Archives, Kew",
+      "publisher": "The National Archives (UK)",
+      "url": "https://discovery.nationalarchives.gov.uk/details/r/C1968",
+      "retrievedAt": "2026-07-27",
+      "usedFor": [
+        "Times of the first firing, Victory breaking the line, Nelson being wounded and Nelson's death",
+        "Wind and weather notes for 21 October 1805"
+      ]
+    },
+    {
+      "id": "beatty-1807",
+      "tier": 1,
+      "type": "contemporary-record",
+      "title": "Beatty, William. Authentic Narrative of the Death of Lord Nelson (London: Cadell and Davies, 1807)",
+      "publisher": "T. Cadell and W. Davies",
+      "url": "https://archive.org/details/authenticnarrat00beatgoog",
+      "retrievedAt": "2026-07-27",
+      "usedFor": [
+        "Nelson wounded at about 1:15 p.m. and dying at about 4:30 p.m.",
+        "Sourced wording of Nelson's last hours"
+      ]
+    },
+    {
+      "id": "royal-navy-trafalgar",
+      "tier": 1,
+      "type": "official",
+      "title": "The Battle of Trafalgar 1805",
+      "publisher": "Royal Navy",
+      "url": "https://www.royalnavy.mod.uk/news-and-latest-activity/features/trafalgar-day/battle-of-trafalgar",
+      "retrievedAt": "2026-07-27",
+      "usedFor": [
+        "27 British ships of the line out of 33 British warships present",
+        "33 Combined Fleet ships of the line: 18 French and 15 Spanish"
+      ]
+    },
+    {
+      "id": "adkin-2005",
+      "tier": 2,
+      "type": "monograph",
+      "title": "Adkin, Mark. The Trafalgar Companion: A Guide to History's Most Famous Sea Battle and the Life of Admiral Lord Nelson (London: Aurum Press, 2005)",
+      "isbn": "978-1845131821",
+      "usedFor": [
+        "Ship complements and casualty figures (alternative values where they differ from Broadside)",
+        "Fleet order and division assignments",
+        "Approximate times of individual ships striking their colours"
+      ]
+    },
+    {
+      "id": "goodwin-2005",
+      "tier": 2,
+      "type": "monograph",
+      "title": "Goodwin, Peter. The Ships of Trafalgar: The British, French and Spanish Fleets, October 1805 (London: Conway Maritime Press, 2005)",
+      "isbn": "978-1844860159",
+      "usedFor": [
+        "Ship dimensions, rates, decks and construction details",
+        "Fate of individual vessels after the battle"
+      ]
+    },
+    {
+      "id": "clayton-craig-2004",
+      "tier": 2,
+      "type": "monograph",
+      "title": "Clayton, Tim and Craig, Phil. Trafalgar: The Men, the Battle, the Storm (London: Hodder & Stoughton, 2004)",
+      "isbn": "978-0340830284",
+      "usedFor": ["Narrative sequence of the melee", "The storm of 22–29 October and the loss of prizes"]
+    },
+    {
+      "id": "wikipedia-oob",
+      "tier": 3,
+      "type": "encyclopaedia",
+      "title": "Battle of Trafalgar order of battle",
+      "project": "en.wikipedia.org",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Trafalgar_order_of_battle",
+      "usedFor": [
+        "Initial structured list of participating vessels",
+        "Gun counts, complements and casualty figures",
+        "Post-battle outcome strings for Combined Fleet vessels"
+      ],
+      "note": "Exact page id, revision id and retrieval date are recorded in data/processed/wikipedia-import.json and shown in the in-app Credits screen."
+    },
+    {
+      "id": "wikipedia-trafalgar",
+      "tier": 3,
+      "type": "encyclopaedia",
+      "title": "Battle of Trafalgar",
+      "project": "en.wikipedia.org",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Trafalgar",
+      "usedFor": ["Cross-checking chronology and casualty totals"]
+    },
+    {
+      "id": "wikidata",
+      "tier": 3,
+      "type": "structured-data",
+      "title": "Wikidata entities for Trafalgar vessels",
+      "project": "www.wikidata.org",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://www.wikidata.org/",
+      "usedFor": ["Stable vessel identifiers", "Launch dates and vessel classes where the infobox is silent"]
+    },
+    {
+      "id": "osm",
+      "tier": 1,
+      "type": "geographic-data",
+      "title": "OpenStreetMap coastline and place data for southern Cádiz province",
+      "publisher": "OpenStreetMap contributors",
+      "license": "Open Database License (ODbL) 1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "url": "https://www.openstreetmap.org/copyright",
+      "usedFor": ["Coastline geometry", "Position of Cádiz, Cabo Trafalgar and neighbouring settlements"]
+    }
+  ]
+}

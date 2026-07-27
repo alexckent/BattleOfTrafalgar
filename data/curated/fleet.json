@@ -1,0 +1,187 @@
+{
+  "$comment": "Curated overlay applied on top of data/processed/wikipedia-import.json by scripts/build-data.mjs. Keys are \"<Nation>:<name as it appears in the Wikipedia order-of-battle table>\". Only facts that the machine import cannot supply, or that need correcting or qualifying, appear here. Everything else is imported and attributed automatically.",
+
+  "defaults": {
+    "presentDayStatus": "No longer extant. The vessel was lost, broken up or otherwise disposed of long before the modern era; no recognised surviving structure is known.",
+    "presentDayCustodian": null,
+    "presentDayConfidence": "documented"
+  },
+
+  "rateRule": {
+    "$comment": "Rate is not given in the source table. It is derived from the nominal gun count using the British rating system as it stood in 1805, and is labelled in the app as a derived value. Non-British vessels are given the British-equivalent rate purely for size comparison.",
+    "bands": [
+      { "minGuns": 100, "rate": "First rate" },
+      { "minGuns": 90, "rate": "Second rate" },
+      { "minGuns": 64, "rate": "Third rate" },
+      { "minGuns": 50, "rate": "Fourth rate" },
+      { "minGuns": 32, "rate": "Fifth rate" },
+      { "minGuns": 0, "rate": "Sixth rate or unrated" }
+    ],
+    "sources": ["goodwin-2005"]
+  },
+
+  "ships": {
+    "British:Victory": {
+      "id": "gb-victory",
+      "altNames": ["HMS Victory"],
+      "flagOfficers": [
+        { "name": "Vice-Admiral Horatio Nelson, 1st Viscount Nelson", "rank": "Vice-Admiral of the White", "role": "Commander-in-Chief", "outcome": "Mortally wounded 21 October 1805; died aboard at about 16:30" }
+      ],
+      "presentDay": {
+        "status": "Extant and preserved. HMS Victory is in dry dock at Portsmouth Historic Dockyard and remains a commissioned ship of the Royal Navy — the oldest naval vessel in the world still in commission.",
+        "custodian": "National Museum of the Royal Navy, Portsmouth",
+        "confidence": "documented",
+        "sources": ["nmrn-victory"]
+      },
+      "notes": "Nelson's flagship and the leading ship of the weather column.",
+      "importance": 1
+    },
+    "British:Royal Sovereign": {
+      "id": "gb-royal-sovereign",
+      "altNames": ["HMS Royal Sovereign"],
+      "flagOfficers": [
+        { "name": "Vice-Admiral Cuthbert Collingwood", "rank": "Vice-Admiral of the Blue", "role": "Second in command; commanded the lee column", "outcome": "Unhurt; assumed command of the fleet on Nelson's death and shifted his flag to the frigate Euryalus" }
+      ],
+      "notes": "Newly coppered and the fastest sailer in the fleet on the day, Royal Sovereign drew well ahead of her column and was the first British ship to break the Combined Fleet's line.",
+      "importance": 1
+    },
+    "British:Britannia": {
+      "id": "gb-britannia",
+      "flagOfficers": [
+        { "name": "Rear-Admiral William Carnegie, 7th Earl of Northesk", "rank": "Rear-Admiral of the White", "role": "Third in command", "outcome": "Unhurt" }
+      ],
+      "importance": 3
+    },
+    "British:Téméraire": { "id": "gb-temeraire", "altNames": ["HMS Temeraire", "Fighting Téméraire"], "importance": 2 },
+    "British:Neptune": { "id": "gb-neptune", "altNames": ["HMS Neptune"], "disambiguation": "British Neptune, not to be confused with the French Neptune or the Spanish Neptuno", "importance": 3 },
+    "British:Achille": { "id": "gb-achille", "altNames": ["HMS Achille"], "disambiguation": "British Achille, not to be confused with the French Achille which blew up during the battle", "importance": 3 },
+    "British:Swiftsure": { "id": "gb-swiftsure", "altNames": ["HMS Swiftsure"], "disambiguation": "British Swiftsure of 1804, not to be confused with the French Swiftsure, a former British ship captured in 1801", "importance": 3 },
+    "British:Africa": { "id": "gb-africa", "notes": "Separated from the fleet during the night after a missed signal, Africa came down alone from the north and engaged the Combined Fleet's van.", "importance": 2 },
+    "British:Conqueror": { "id": "gb-conqueror", "notes": "Received the surrender of Bucentaure; Captain Pellew sent a marine officer, Captain James Atcherley, to take possession, and Villeneuve gave himself up.", "importance": 2 },
+    "British:Belleisle": { "id": "gb-belleisle", "notes": "Completely dismasted in the melee and left a defenceless hulk, but never struck her colours.", "importance": 2 },
+    "British:Leviathan": { "id": "gb-leviathan" },
+    "British:Agamemnon": { "id": "gb-agamemnon" },
+    "British:Ajax": { "id": "gb-ajax" },
+    "British:Orion": { "id": "gb-orion" },
+    "British:Minotaur": { "id": "gb-minotaur" },
+    "British:Spartiate": { "id": "gb-spartiate" },
+    "British:Mars": { "id": "gb-mars" },
+    "British:Tonnant": { "id": "gb-tonnant" },
+    "British:Bellerophon": { "id": "gb-bellerophon" },
+    "British:Colossus": { "id": "gb-colossus", "notes": "Suffered the heaviest casualties of any British ship at Trafalgar." },
+    "British:Revenge": { "id": "gb-revenge" },
+    "British:Polyphemus": { "id": "gb-polyphemus" },
+    "British:Dreadnought": { "id": "gb-dreadnought" },
+    "British:Defiance": { "id": "gb-defiance" },
+    "British:Thunderer": { "id": "gb-thunderer" },
+    "British:Defence": { "id": "gb-defence" },
+    "British:Prince": { "id": "gb-prince" },
+    "British:Euryalus": { "id": "gb-euryalus", "notes": "Repeating frigate; Collingwood shifted his flag to her after the action and wrote the Trafalgar despatch aboard.", "importance": 3 },
+    "British:Naiad": { "id": "gb-naiad" },
+    "British:Phoebe": { "id": "gb-phoebe" },
+    "British:Sirius": { "id": "gb-sirius" },
+    "British:Pickle": { "id": "gb-pickle", "notes": "Carried the news of the victory and of Nelson's death to England." },
+    "British:Entreprenante": { "id": "gb-entreprenante" },
+
+    "French:Bucentaure": {
+      "id": "fr-bucentaure",
+      "flagOfficers": [
+        { "name": "Vice-Admiral Pierre-Charles Villeneuve", "rank": "Vice-amiral", "role": "Commander-in-Chief of the Combined Fleet", "outcome": "Taken prisoner when Bucentaure struck at about 14:15" }
+      ],
+      "notes": "Villeneuve's flagship. Her surrender was the surrender of one ship and of the Combined Fleet's commander-in-chief; it was NOT a fleet-wide surrender, and fighting continued for roughly three more hours.",
+      "importance": 1
+    },
+    "French:Redoutable": {
+      "id": "fr-redoutable",
+      "notes": "Captain Lucas had trained his crew intensively in musketry and boarding. A musket shot from Redoutable's mizzen top mortally wounded Nelson. Redoutable suffered proportionally the heaviest casualties of any ship in the battle.",
+      "importance": 1
+    },
+    "French:Achille": {
+      "id": "fr-achille",
+      "disambiguation": "French Achille, not to be confused with the British HMS Achille",
+      "notes": "Caught fire late in the action, burned for over an hour and blew up. She is the only ship of either fleet destroyed outright on 21 October.",
+      "importance": 1
+    },
+    "French:Formidable": {
+      "id": "fr-formidable",
+      "flagOfficers": [
+        { "name": "Rear-Admiral Pierre Dumanoir le Pelley", "rank": "Contre-amiral", "role": "Commander of the Combined Fleet's van", "outcome": "Escaped with four ships; captured at the Battle of Cape Ortegal on 4 November 1805" }
+      ],
+      "notes": "Led the four van ships that broke away to the south-west late in the action and were taken a fortnight later off Cape Ortegal.",
+      "importance": 2
+    },
+    "French:Algésiras": {
+      "id": "fr-algesiras",
+      "flagOfficers": [
+        { "name": "Rear-Admiral Charles-René Magon de Médine", "rank": "Contre-amiral", "role": "Divisional flag officer", "outcome": "Killed in action" }
+      ],
+      "notes": "Boarded and taken by Tonnant, then retaken by her own surviving crew during the gale of 23 October and brought into Cádiz.",
+      "importance": 2
+    },
+    "French:Neptune": { "id": "fr-neptune", "disambiguation": "French Neptune, not to be confused with the British HMS Neptune or the Spanish Neptuno" },
+    "French:Swiftsure": { "id": "fr-swiftsure", "disambiguation": "French Swiftsure — a British 74 captured in 1801 and serving in the French fleet at Trafalgar; not the British Swiftsure of 1804 also present at the battle" },
+    "French:Scipion": { "id": "fr-scipion" },
+    "French:Duguay-Trouin": { "id": "fr-duguay-trouin", "notes": "Escaped with Dumanoir and was taken at Cape Ortegal; served the Royal Navy for over a century as HMS Implacable before being scuttled in 1949. Her stern gallery and figurehead survive in the National Maritime Museum, Greenwich.", "presentDay": { "status": "Not extant as a vessel. Duguay-Trouin was scuttled as HMS Implacable in 1949, but her carved stern and figurehead survive as museum objects.", "custodian": "National Maritime Museum, Royal Museums Greenwich (surviving stern and figurehead only)", "confidence": "documented", "sources": ["rmg-trafalgar"] } },
+    "French:Mont Blanc": { "id": "fr-mont-blanc" },
+    "French:Héros": { "id": "fr-heros" },
+    "French:Indomptable": { "id": "fr-indomptable" },
+    "French:Fougueux": { "id": "fr-fougueux", "notes": "Fired the first shots of the battle, at Royal Sovereign." },
+    "French:Intrépide": { "id": "fr-intrepide", "notes": "Captain Infernet turned back into the battle alone rather than follow Dumanoir away, and fought until almost every mast was gone.", "importance": 2 },
+    "French:Pluton": { "id": "fr-pluton" },
+    "French:Aigle": { "id": "fr-aigle" },
+    "French:Argonaute": { "id": "fr-argonaute" },
+    "French:Berwick": { "id": "fr-berwick", "disambiguation": "French Berwick — a British 74 captured in 1795 and serving in the French fleet at Trafalgar" },
+    "French:Cornélie": { "id": "fr-cornelie" },
+    "French:Hermione": { "id": "fr-hermione" },
+    "French:Hortense": { "id": "fr-hortense" },
+    "French:Rhin": { "id": "fr-rhin" },
+    "French:Thémis": { "id": "fr-themis" },
+    "French:Furet": { "id": "fr-furet" },
+    "French:Argus": { "id": "fr-argus" },
+
+    "Spanish:Nuestra Señora de la Santísima Trinidad": {
+      "id": "es-santisima-trinidad",
+      "altNames": ["Santísima Trinidad", "Santisima Trinidad"],
+      "flagOfficers": [
+        { "name": "Rear-Admiral Baltasar Hidalgo de Cisneros", "rank": "Jefe de escuadra", "role": "Divisional flag officer", "outcome": "Wounded; taken prisoner" }
+      ],
+      "notes": "The largest warship in the world at the time and the only four-decker present. Captured on the day and foundered under tow in the gale on 23 October.",
+      "importance": 1
+    },
+    "Spanish:Santa Ana": {
+      "id": "es-santa-ana",
+      "flagOfficers": [
+        { "name": "Vice-Admiral Ignacio María de Álava", "rank": "Teniente general", "role": "Second in command of the Spanish squadron", "outcome": "Severely wounded" }
+      ],
+      "notes": "Royal Sovereign broke the line under her stern and fought her for over two hours. Retaken by Cosmao's sortie from Cádiz on 23 October.",
+      "importance": 2
+    },
+    "Spanish:Principe de Asturias": {
+      "id": "es-principe-de-asturias",
+      "altNames": ["Príncipe de Asturias"],
+      "displayNameOverride": "Príncipe de Asturias",
+      "flagOfficers": [
+        { "name": "Admiral Federico Gravina", "rank": "Teniente general de la Armada", "role": "Commander of the Spanish squadron and of the observation squadron", "outcome": "Severely wounded; died of his wounds on 9 March 1806" },
+        { "name": "Rear-Admiral Antonio de Escaño", "rank": "Jefe de escuadra", "role": "Chief of staff", "outcome": "Wounded" }
+      ],
+      "notes": "Gravina's flagship. Escaped to Cádiz with the surviving remnant of the Combined Fleet.",
+      "importance": 2
+    },
+    "Spanish:San Juan Nepomuceno": {
+      "id": "es-san-juan-nepomuceno",
+      "notes": "Commodore Churruca, one of the ablest officers of the Spanish navy, was killed by a round shot; his crew fought on until the ship was overwhelmed from several sides.",
+      "importance": 2
+    },
+    "Spanish:Neptuno": { "id": "es-neptuno", "disambiguation": "Spanish Neptuno, not to be confused with the British HMS Neptune or the French Neptune" },
+    "Spanish:Rayo": { "id": "es-rayo" },
+    "Spanish:San Francisco de Asis": { "id": "es-san-francisco-de-asis", "displayNameOverride": "San Francisco de Asís" },
+    "Spanish:San Agustin": { "id": "es-san-agustin", "displayNameOverride": "San Agustín" },
+    "Spanish:San Leandro": { "id": "es-san-leandro" },
+    "Spanish:San Justo": { "id": "es-san-justo" },
+    "Spanish:Monarca": { "id": "es-monarca" },
+    "Spanish:Bahama": { "id": "es-bahama", "flagOfficers": [{ "name": "Commodore Dionisio Alcalá Galiano", "rank": "Brigadier", "role": "Commanding officer and squadron commodore", "outcome": "Killed in action" }] },
+    "Spanish:Montañés": { "id": "es-montanes" },
+    "Spanish:Argonauta": { "id": "es-argonauta" },
+    "Spanish:San Ildefonso": { "id": "es-san-ildefonso" }
+  }
+}

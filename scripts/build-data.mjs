@@ -1,0 +1,733 @@
+#!/usr/bin/env node
+/**
+ * Builds the application-ready dataset in data/processed/ from
+ *   - data/processed/wikipedia-import.json  (machine import, produced by sync:data)
+ *   - data/curated/*.json                   (hand-authored research layer)
+ *
+ * Outputs
+ *   data/processed/ships.json      every vessel, fully attributed
+ *   data/processed/timeline.json   battle metadata + ordered events
+ *   data/processed/tracks.json     geographic keyframes per vessel
+ *   data/processed/dispatches.json the Battle Dispatches feed
+ *   data/processed/sources.json    the source registry
+ *
+ * The position reconstruction model is documented in HISTORICAL_METHODOLOGY.md.
+ * It is fully deterministic: the same inputs always produce byte-identical output.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { makeProjection, dirFromBearing } from './lib/geo.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const CURATED = path.join(ROOT, 'data', 'curated');
+const PROCESSED = path.join(ROOT, 'data', 'processed');
+
+const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const write = (name, value, compact = false) => {
+  const file = path.join(PROCESSED, name);
+  fs.writeFileSync(file, `${JSON.stringify(value, null, compact ? 0 : 2)}\n`);
+  console.log(`  wrote data/processed/${name} (${(fs.statSync(file).size / 1024).toFixed(1)} kB)`);
+};
+
+const importData = read(path.join(PROCESSED, 'wikipedia-import.json'));
+const battle = read(path.join(CURATED, 'battle.json'));
+const fleet = read(path.join(CURATED, 'fleet.json'));
+const eventsFile = read(path.join(CURATED, 'events.json'));
+const engagementsFile = read(path.join(CURATED, 'engagements.json'));
+const sources = read(path.join(CURATED, 'sources.json'));
+
+const DATE = battle.date;
+/** "13:15" -> epoch milliseconds on the battle date (treated as UTC for determinism). */
+const t = (hhmm) => Date.parse(`${DATE}T${hhmm}:00Z`);
+const iso = (ms) => new Date(ms).toISOString().replace('.000Z', 'Z');
+const MIN = 60_000;
+
+/* ------------------------------------------------------------------ */
+/* 1. Ships                                                            */
+/* ------------------------------------------------------------------ */
+
+const RATE_BANDS = fleet.rateRule.bands;
+const rateFor = (guns) => RATE_BANDS.find((b) => guns >= b.minGuns)?.rate ?? 'Unrated';
+
+const TYPE_MAP = {
+  '2-decker': { category: 'ship-of-the-line', decks: 2, label: 'Two-decker ship of the line' },
+  '3-decker': { category: 'ship-of-the-line', decks: 3, label: 'Three-decker ship of the line' },
+  '4-decker': { category: 'ship-of-the-line', decks: 4, label: 'Four-decker ship of the line' },
+  Frigate: { category: 'frigate', decks: 1, label: 'Frigate' },
+  Brig: { category: 'brig', decks: 1, label: 'Brig' },
+  Schooner: { category: 'schooner', decks: 1, label: 'Schooner' },
+  Cutter: { category: 'cutter', decks: 1, label: 'Cutter' },
+};
+
+const UNKNOWN = 'Not established';
+
+/** Parse Wikipedia's outcome strings, e.g. "Captured 21 Oct\nFoundered 23 Oct". */
+function parseOutcome(outcome) {
+  if (!outcome) return [];
+  return outcome
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const m = /^([A-Za-z ]+?)\s*(\d{1,2}\s+[A-Za-z]{3,})?$/.exec(line);
+      const action = (m?.[1] ?? line).trim().toLowerCase();
+      const when = m?.[2]?.trim() ?? null;
+      return { action, date: when, raw: line };
+    });
+}
+
+const FATE_TERMS = {
+  captured: 'captured',
+  recaptured: 'recaptured',
+  escaped: 'escaped',
+  foundered: 'foundered',
+  wrecked: 'wrecked',
+  destroyed: 'destroyed',
+  scuttled: 'scuttled',
+};
+
+const slug = (s) =>
+  s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const NATION_PREFIX = { British: 'gb', French: 'fr', Spanish: 'es' };
+
+const alliedOrder = [
+  ...battle.alliedDivisions.van,
+  ...battle.alliedDivisions.centre,
+  ...battle.alliedDivisions.rear,
+];
+
+const ships = [];
+const byId = new Map();
+let britishColumnCounters = { weather: 0, lee: 0, detached: 0 };
+
+for (const row of importData.ships) {
+  const key = `${row.nation}:${row.name}`;
+  const overlay = fleet.ships[key] ?? {};
+  const id = overlay.id ?? `${NATION_PREFIX[row.nation]}-${slug(row.name)}`;
+  const type = TYPE_MAP[row.typeRaw] ?? { category: 'other', decks: null, label: row.typeRaw || UNKNOWN };
+  const isLine = !row.attached && type.category === 'ship-of-the-line';
+
+  let division = null;
+  let divisionOrder = null;
+  if (row.nation === 'British' && isLine) {
+    if (row.group === 'Weather column') division = 'weather-column';
+    else if (row.group === 'Lee column') division = 'lee-column';
+    else division = 'detached';
+    const bucket = division === 'weather-column' ? 'weather' : division === 'lee-column' ? 'lee' : 'detached';
+    britishColumnCounters[bucket] += 1;
+    divisionOrder = britishColumnCounters[bucket];
+  } else if (isLine) {
+    const idx = alliedOrder.indexOf(row.name);
+    if (idx < 0) throw new Error(`Combined Fleet ship missing from alliedDivisions: ${row.name}`);
+    division = idx < battle.alliedDivisions.van.length
+      ? 'van'
+      : idx < battle.alliedDivisions.van.length + battle.alliedDivisions.centre.length
+        ? 'centre'
+        : 'rear';
+    divisionOrder = idx + 1;
+  }
+
+  const outcomes = parseOutcome(row.outcome);
+  const capturedOnDay = outcomes.find((o) => o.action === 'captured' && /21 Oct/i.test(o.date ?? ''));
+  const finalOutcome = outcomes[outcomes.length - 1] ?? null;
+
+  const casualtySources = ['wikipedia-oob', 'adkin-2005'];
+  const attributionSources = ['wikipedia-oob'];
+
+  const ship = {
+    id,
+    displayName: overlay.displayNameOverride ?? row.name,
+    sortName: (overlay.displayNameOverride ?? row.name).normalize('NFD').replace(/[̀-ͯ]/g, ''),
+    altNames: overlay.altNames ?? [],
+    disambiguation: overlay.disambiguation ?? null,
+    nationAtBattle: row.nation,
+    fleet: row.nation === 'British' ? 'British' : 'Combined Fleet',
+    division,
+    divisionOrder,
+    lineIndex: isLine && row.nation !== 'British' ? alliedOrder.indexOf(row.name) : null,
+    isShipOfTheLine: isLine,
+    vesselCategory: type.category,
+    vesselTypeLabel: type.label,
+    decks: type.decks,
+    rate: type.category === 'ship-of-the-line' || type.category === 'frigate' ? rateFor(row.guns ?? 0) : 'Unrated',
+    rateBasis: 'Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).',
+    guns: row.guns ?? null,
+    gunsAlternatives: [],
+    commanders: row.commanders.map((c) => ({
+      text: c.replace(/\s*\[(killed in action|died of wounds|wounded in action)\]/g, '').trim(),
+      killedInAction: /\[killed in action\]/.test(c),
+      diedOfWounds: /\[died of wounds\]/.test(c),
+      wounded: /\[wounded in action\]/.test(c),
+    })),
+    flagOfficers: overlay.flagOfficers ?? [],
+    complement: row.complement ?? null,
+    complementNote: row.complement ? null : UNKNOWN,
+    casualties: {
+      killed: row.killed,
+      wounded: row.wounded,
+      total: row.casualtiesTotal,
+      note:
+        row.killed === null && row.casualtiesTotal === null
+          ? UNKNOWN
+          : row.wounded === null
+            ? 'Wounded not separately established'
+            : null,
+      sources: casualtySources,
+      confidence: 'high-confidence-reconstruction',
+    },
+    launchYear: row.launchYear ?? null,
+    launchYearBasis: row.launchYearBasis ?? null,
+    shipClass: row.infobox?.shipClass ?? UNKNOWN,
+    placeOfConstruction: row.infobox?.builder ?? UNKNOWN,
+    battleOutcomeRaw: row.outcome ?? null,
+    outcomes,
+    capturedDuringBattle: Boolean(capturedOnDay),
+    immediatePostBattleFate:
+      outcomes.length === 0
+        ? row.nation === 'British'
+          ? 'Survived the battle; no British ship of the line was lost.'
+          : UNKNOWN
+        : outcomes.map((o) => o.raw).join('; '),
+    finalFateDuringCampaign: finalOutcome
+      ? `${FATE_TERMS[finalOutcome.action] ?? finalOutcome.action}${finalOutcome.date ? ` on ${finalOutcome.date} 1805` : ''}`
+      : row.nation === 'British'
+        ? 'Survived the campaign'
+        : UNKNOWN,
+    laterHistory: row.extract ?? null,
+    presentDay: overlay.presentDay ?? {
+      status: fleet.defaults.presentDayStatus,
+      custodian: fleet.defaults.presentDayCustodian,
+      confidence: fleet.defaults.presentDayConfidence,
+      sources: ['goodwin-2005'],
+    },
+    notes: overlay.notes ?? null,
+    importance: overlay.importance ?? (isLine ? 4 : 5),
+    attribution: row.attribution,
+    wikidata: row.wikidata ? { id: row.wikidata.id, url: row.wikidata.url, license: row.wikidata.license } : null,
+    sources: attributionSources,
+    confidence: {
+      identity: 'documented',
+      guns: 'documented',
+      commander: 'documented',
+      casualties: 'high-confidence-reconstruction',
+      division: isLine && row.nation !== 'British' ? battle.alliedDivisions.confidence : 'documented',
+      fate: outcomes.length ? 'documented' : row.nation === 'British' ? 'documented' : 'approximate',
+    },
+  };
+  if (byId.has(id)) throw new Error(`Duplicate ship id: ${id}`);
+  byId.set(id, ship);
+  ships.push(ship);
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Timeline events                                                  */
+/* ------------------------------------------------------------------ */
+
+const allEventShipIds = new Set();
+const events = eventsFile.events
+  .map((e) => {
+    const timeMs = t(e.time);
+    for (const s of e.ships ?? []) allEventShipIds.add(s);
+    for (const eff of e.effects ?? []) allEventShipIds.add(eff.shipId);
+    return {
+      ...e,
+      timeMs,
+      timeIso: iso(timeMs),
+      rangeMs: e.range ? [t(e.range[0]), t(e.range[1])] : null,
+      effects: (e.effects ?? []).map((eff, i) => ({ ...eff, seq: i })),
+    };
+  })
+  .sort((a, b) => a.timeMs - b.timeMs || a.id.localeCompare(b.id));
+
+for (const id of allEventShipIds) {
+  if (!byId.has(id)) throw new Error(`Event refers to unknown ship id: ${id}`);
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Position reconstruction                                          */
+/* ------------------------------------------------------------------ */
+
+const centre = battle.geography.theatre.centre;
+const proj = makeProjection(centre.lat, centre.lon);
+
+/** Deterministic hash-based jitter in [-1, 1]; documented seed. */
+const RECONSTRUCTION_SEED = 18051021;
+function jitter(key, salt = 0) {
+  let h = RECONSTRUCTION_SEED ^ salt;
+  for (let i = 0; i < key.length; i += 1) {
+    h = Math.imul(h ^ key.charCodeAt(i), 2654435761);
+    h ^= h >>> 15;
+  }
+  return ((h >>> 0) / 0xffffffff) * 2 - 1;
+}
+
+/* --- Model constants (see HISTORICAL_METHODOLOGY.md) --------------- */
+const MODEL = {
+  lineBearingDeg: 15,           // geographic orientation of the Combined Fleet's line
+  lineSpacingM: 360,            // mean interval between ships in the line (~2 cables)
+  lineStaggerM: 190,            // deterministic along-line straggle amplitude
+  crescentBulgeM: 1150,         // leeward bow of the Combined Fleet's crescent
+  alliedHeadingBeforeWear: 195,
+  alliedHeadingAfterWear: 15,
+  wearStart: '08:00',
+  wearEnd: '10:00',
+  columnSpacingM: 330,
+  columnSeparationM: 2000,      // between weather and lee columns
+  approachBearingDeg: 92,       // British course during the run-in (wind WNW on the port quarter)
+  meleeDriftBearingDeg: 75,     // slow drift of the whole action towards the shore
+  meleeDriftKn: 0.45,
+  alongsideOffsetM: 95,
+  breakthroughGapM: 140,
+};
+
+const KN_TO_MS = 0.514444;
+
+/** Combined Fleet line-centre path (metres in the local projection). */
+const alliedCentrePath = [
+  { time: '05:30', x: 1400, y: 4200 },
+  { time: '08:00', x: 1150, y: -600 },
+  { time: '10:00', x: 1050, y: -1500 },
+  { time: '11:50', x: 1500, y: 100 },
+  { time: '13:00', x: 1900, y: 900 },
+  { time: '15:00', x: 2700, y: 1500 },
+  { time: '18:00', x: 3600, y: 2100 },
+].map((p) => ({ ...p, ms: t(p.time) }));
+
+function samplePath(pathPoints, ms) {
+  if (ms <= pathPoints[0].ms) return { x: pathPoints[0].x, y: pathPoints[0].y };
+  const last = pathPoints[pathPoints.length - 1];
+  if (ms >= last.ms) return { x: last.x, y: last.y };
+  for (let i = 1; i < pathPoints.length; i += 1) {
+    const a = pathPoints[i - 1];
+    const b = pathPoints[i];
+    if (ms <= b.ms) {
+      const f = (ms - a.ms) / (b.ms - a.ms);
+      // Smoothstep keeps the reconstructed motion free of visible corners.
+      const s = f * f * (3 - 2 * f);
+      return { x: a.x + (b.x - a.x) * s, y: a.y + (b.y - a.y) * s };
+    }
+  }
+  return { x: last.x, y: last.y };
+}
+
+const lineDir = dirFromBearing(MODEL.lineBearingDeg);
+const lineNormal = dirFromBearing(MODEL.lineBearingDeg + 90);
+
+const alliedLineShips = ships.filter((s) => s.isShipOfTheLine && s.nationAtBattle !== 'British');
+const alliedCount = alliedLineShips.length;
+
+function alliedFormationPos(ship, ms) {
+  const c = samplePath(alliedCentrePath, ms);
+  const idx = ship.lineIndex;
+  const u = (Math.floor(alliedCount / 2) - idx) * MODEL.lineSpacingM + jitter(ship.id, 1) * MODEL.lineStaggerM;
+  const tNorm = idx / (alliedCount - 1);
+  const bulge = Math.sin(Math.PI * tNorm) * MODEL.crescentBulgeM + jitter(ship.id, 2) * 260;
+  return {
+    x: c.x + lineDir.x * u + lineNormal.x * bulge,
+    y: c.y + lineDir.y * u + lineNormal.y * bulge,
+  };
+}
+
+function alliedHeading(ms) {
+  const a = t(MODEL.wearStart);
+  const b = t(MODEL.wearEnd);
+  if (ms <= a) return MODEL.alliedHeadingBeforeWear;
+  if (ms >= b) return MODEL.alliedHeadingAfterWear;
+  const f = (ms - a) / (b - a);
+  const s = f * f * (3 - 2 * f);
+  // Wearing turns the ship away from the wind: 195° -> 15° the long way round, through west.
+  return (MODEL.alliedHeadingBeforeWear + 180 * s) % 360;
+}
+
+/* --- British column geometry --------------------------------------- */
+
+const breakWeatherIdx = alliedOrder.indexOf('Bucentaure');
+const breakLeeIdx = alliedOrder.indexOf('Santa Ana');
+const VICTORY_BREAK = t('12:45');
+const RS_BREAK = t('12:10');
+
+function breakthroughPoint(alliedIdx, ms) {
+  const a = alliedLineShips.find((s) => s.lineIndex === alliedIdx);
+  const b = alliedLineShips.find((s) => s.lineIndex === alliedIdx + 1);
+  const pa = alliedFormationPos(a, ms);
+  const pb = b ? alliedFormationPos(b, ms) : pa;
+  return { x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2 };
+}
+
+const approachDir = dirFromBearing(MODEL.approachBearingDeg);
+const columnNormal = dirFromBearing(MODEL.approachBearingDeg - 90);
+
+/** Where a British column's leader starts at 05:30. */
+function columnStart(breakPointAtBreakTime, offsetAcross) {
+  const runM = 21000; // ~11.3 nautical miles of approach between 05:30 and contact
+  return {
+    x: breakPointAtBreakTime.x - approachDir.x * runM + columnNormal.x * offsetAcross,
+    y: breakPointAtBreakTime.y - approachDir.y * runM + columnNormal.y * offsetAcross,
+  };
+}
+
+const weatherBreakAt = breakthroughPoint(breakWeatherIdx, VICTORY_BREAK);
+const leeBreakAt = breakthroughPoint(breakLeeIdx, RS_BREAK);
+const weatherStart = columnStart(weatherBreakAt, +MODEL.columnSeparationM / 2);
+const leeStart = columnStart(leeBreakAt, -MODEL.columnSeparationM / 2);
+
+const START_MS = t('05:30');
+
+/* --- Engagements ---------------------------------------------------- */
+
+const engagements = engagementsFile.engagements.map((e, i) => {
+  if (!byId.has(e.a)) throw new Error(`Engagement ${i}: unknown ship ${e.a}`);
+  if (!byId.has(e.b)) throw new Error(`Engagement ${i}: unknown ship ${e.b}`);
+  return { ...e, startMs: t(e.start), endMs: t(e.end), index: i };
+});
+
+/** first moment a ship is under fire */
+const firstContact = new Map();
+for (const e of engagements) {
+  for (const id of [e.a, e.b]) {
+    firstContact.set(id, Math.min(firstContact.get(id) ?? Infinity, e.startMs));
+  }
+}
+
+/** The engagement a British ship is holding at a given time, if any. */
+function activeEngagement(shipId, ms) {
+  let best = null;
+  for (const e of engagements) {
+    if (e.a !== shipId && e.b !== shipId) continue;
+    if (ms < e.startMs || ms > e.endMs) continue;
+    if (!best || (e.primary && !best.primary) || (e.primary === best.primary && e.index < best.index)) best = e;
+  }
+  return best;
+}
+
+/** Withdrawal vectors applied after documented withdrawal events. */
+const withdrawals = new Map();
+for (const ev of events) {
+  for (const eff of ev.effects) {
+    if (eff.status === 'withdrawing') {
+      // Dumanoir's four stand away to the SW; the rest run NNE for Cádiz.
+      const towardsCadiz = ev.id !== 'ev-dumanoir-withdraws';
+      withdrawals.set(eff.shipId, {
+        fromMs: ev.timeMs,
+        bearing: towardsCadiz ? 22 : 225,
+        speedKn: towardsCadiz ? 2.4 : 3.0,
+      });
+    }
+  }
+}
+
+/** Ships that are stationary wrecks or gone after a documented event. */
+const immobilised = new Map();
+for (const ev of events) {
+  for (const eff of ev.effects) {
+    if (['dismasted', 'captured', 'sunk', 'exploded'].includes(eff.status)) {
+      if (!immobilised.has(eff.shipId)) immobilised.set(eff.shipId, ev.timeMs);
+    }
+  }
+}
+const sunkAt = new Map();
+for (const ev of events) {
+  for (const eff of ev.effects) {
+    if (eff.status === 'sunk' && !sunkAt.has(eff.shipId)) sunkAt.set(eff.shipId, ev.timeMs);
+  }
+}
+
+const driftDir = dirFromBearing(MODEL.meleeDriftBearingDeg);
+const driftSpeed = MODEL.meleeDriftKn * KN_TO_MS;
+
+/* --- British ship position ------------------------------------------ */
+
+const britishLine = ships.filter((s) => s.isShipOfTheLine && s.nationAtBattle === 'British');
+
+function britishApproach(ship, ms) {
+  const detached = ship.division === 'detached';
+  const weather = ship.division === 'weather-column';
+  const start = detached
+    ? { x: weatherStart.x + 1500, y: weatherStart.y + 11000 }
+    : weather
+      ? weatherStart
+      : leeStart;
+  const breakIdx = weather || detached ? breakWeatherIdx : breakLeeIdx;
+  const leaderBreakMs = weather || detached ? VICTORY_BREAK : RS_BREAK;
+  const order = ship.divisionOrder ?? 1;
+  // Each following ship reaches the enemy line progressively later.
+  const arriveMs = detached
+    ? t('12:30')
+    : leaderBreakMs + (order - 1) * 5.5 * MIN + jitter(ship.id, 3) * 2.5 * MIN;
+  const target = breakthroughPoint(breakIdx, arriveMs);
+  const back = (order - 1) * MODEL.columnSpacingM;
+  const across = jitter(ship.id, 4) * 150 + (detached ? 0 : 0);
+  const endPoint = {
+    x: target.x - approachDir.x * back + columnNormal.x * across,
+    y: target.y - approachDir.y * back + columnNormal.y * across,
+  };
+  const f = Math.max(0, Math.min(1, (ms - START_MS) / (arriveMs - START_MS)));
+  // Light airs: the approach accelerates slightly as the sea breeze fills in.
+  const s = Math.pow(f, 1.15);
+  return {
+    pos: {
+      x: start.x + (endPoint.x - start.x) * s,
+      y: start.y + (endPoint.y - start.y) * s,
+    },
+    arriveMs,
+  };
+}
+
+function positionOf(ship, ms) {
+  const sunk = sunkAt.get(ship.id);
+  if (sunk !== undefined && ms >= sunk) return null;
+
+  const withdrawal = withdrawals.get(ship.id);
+  const engagement = activeEngagement(ship.id, ms);
+
+  if (ship.nationAtBattle === 'British') {
+    const { pos, arriveMs } = britishApproach(ship, ms);
+    if (ms <= arriveMs) return { ...pos, heading: MODEL.approachBearingDeg };
+    if (engagement) {
+      const opponentId = engagement.a === ship.id ? engagement.b : engagement.a;
+      const opponent = byId.get(opponentId);
+      const opp = positionOf(opponent, ms);
+      if (opp) {
+        const side = jitter(`${ship.id}|${opponentId}`, 5) > 0 ? 1 : -1;
+        const off = dirFromBearing(opp.heading + 90 * side);
+        return {
+          x: opp.x + off.x * MODEL.alongsideOffsetM,
+          y: opp.y + off.y * MODEL.alongsideOffsetM,
+          heading: opp.heading + jitter(ship.id, 6) * 12,
+        };
+      }
+    }
+    // Through the line and drifting in the melee.
+    const dt = (ms - arriveMs) / 1000;
+    const through = MODEL.breakthroughGapM + Math.min(dt * 0.35, 900);
+    return {
+      x: pos.x + approachDir.x * through + driftDir.x * driftSpeed * dt,
+      y: pos.y + approachDir.y * through + driftDir.y * driftSpeed * dt,
+      heading: MODEL.approachBearingDeg + jitter(ship.id, 7) * 25,
+    };
+  }
+
+  // Combined Fleet
+  const contact = firstContact.get(ship.id) ?? Infinity;
+  const freezeMs = Math.min(contact, immobilised.get(ship.id) ?? Infinity);
+  const formationMs = Math.min(ms, freezeMs);
+  const base = alliedFormationPos(ship, formationMs);
+  let heading = alliedHeading(formationMs) + jitter(ship.id, 8) * 8;
+  let x = base.x;
+  let y = base.y;
+  if (ms > freezeMs) {
+    const dt = (ms - freezeMs) / 1000;
+    x += driftDir.x * driftSpeed * dt;
+    y += driftDir.y * driftSpeed * dt;
+    heading += jitter(ship.id, 9) * 20 * Math.min(1, dt / 3600);
+  }
+  if (withdrawal && ms > withdrawal.fromMs) {
+    const dt = (ms - withdrawal.fromMs) / 1000;
+    const d = dirFromBearing(withdrawal.bearing);
+    x += d.x * withdrawal.speedKn * KN_TO_MS * dt;
+    y += d.y * withdrawal.speedKn * KN_TO_MS * dt;
+    heading = withdrawal.bearing;
+  }
+  return { x, y, heading: ((heading % 360) + 360) % 360 };
+}
+
+/* --- Support vessels: standing off to windward ---------------------- */
+
+const supportVessels = ships.filter((s) => !s.isShipOfTheLine);
+function supportPosition(ship, ms) {
+  const british = ship.nationAtBattle === 'British';
+  const anchor = british ? leeStart : { x: 3000, y: 6500 };
+  const idx = supportVessels.indexOf(ship);
+  const c = samplePath(alliedCentrePath, ms);
+  const standOffM = british ? 4200 : 6500;
+  const bearing = british ? 250 : 30;
+  const d = dirFromBearing(bearing);
+  const f = Math.max(0, Math.min(1, (ms - START_MS) / (t('12:00') - START_MS)));
+  const target = {
+    x: c.x + d.x * standOffM + jitter(ship.id, 10) * 1400,
+    y: c.y + d.y * standOffM + jitter(ship.id, 11) * 1400 + idx * 120,
+  };
+  return {
+    x: anchor.x + (target.x - anchor.x) * f,
+    y: anchor.y + (target.y - anchor.y) * f,
+    heading: british ? MODEL.approachBearingDeg : alliedHeading(ms),
+  };
+}
+
+/* --- Keyframe times ------------------------------------------------- */
+
+const KEYFRAME_TIMES = [
+  '05:30', '06:00', '06:10', '07:00', '08:00', '09:00', '10:00', '11:00', '11:30',
+  '11:50', '12:00', '12:10', '12:20', '12:30', '12:45', '13:00', '13:15', '13:30',
+  '13:45', '14:00', '14:15', '14:30', '14:45', '15:00', '15:15', '15:30', '15:45',
+  '16:00', '16:15', '16:30', '16:45', '17:00', '17:15', '17:30', '17:45', '18:00',
+];
+
+const CONFIDENCE_BY_PHASE = (ms) => {
+  if (ms <= t('10:00')) return 'high-confidence-reconstruction';
+  if (ms <= t('12:45')) return 'high-confidence-reconstruction';
+  return 'approximate';
+};
+
+const UNCERTAINTY_BY_PHASE = (ms) => {
+  if (ms <= t('10:00')) return 2200;
+  if (ms <= t('12:10')) return 1400;
+  if (ms <= t('13:00')) return 900;
+  return 1600;
+};
+
+/**
+ * Plausibility governor.
+ *
+ * `positionOf` describes where the model *wants* a ship to be. A ship of the
+ * line in the very light airs of 21 October could not exceed roughly three
+ * knots, and an immobilised or dismasted ship far less. Each track is therefore
+ * integrated forward in time with a per-step speed cap, which removes any
+ * possibility of a vessel teleporting between keyframes when its engagement
+ * changes, and keeps every reconstructed leg inside a defensible speed.
+ */
+const MAX_KN = { under_way: 3.2, engaged: 1.6, immobilised: 0.7 };
+function speedCapKn(ship, ms) {
+  const imm = immobilised.get(ship.id);
+  if (imm !== undefined && ms >= imm) return MAX_KN.immobilised;
+  const contact = firstContact.get(ship.id) ?? Infinity;
+  if (ms >= contact) return MAX_KN.engaged;
+  return MAX_KN.under_way;
+}
+
+const tracks = [];
+for (const ship of ships) {
+  const keyframes = [];
+  let current = null;
+  let prevMs = null;
+  for (const hhmm of KEYFRAME_TIMES) {
+    const ms = t(hhmm);
+    const desired = ship.isShipOfTheLine ? positionOf(ship, ms) : supportPosition(ship, ms);
+    if (!desired) continue;
+    let p = desired;
+    if (current && prevMs !== null) {
+      const dt = (ms - prevMs) / 1000;
+      const capM = speedCapKn(ship, ms) * KN_TO_MS * dt;
+      const dx = desired.x - current.x;
+      const dy = desired.y - current.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > capM && dist > 0) {
+        p = { x: current.x + (dx / dist) * capM, y: current.y + (dy / dist) * capM, heading: desired.heading };
+      }
+    }
+    current = { x: p.x, y: p.y };
+    prevMs = ms;
+    const ll = proj.inverse(p.x, p.y);
+    keyframes.push({
+      t: hhmm,
+      timeMs: ms,
+      lat: Math.round(ll.lat * 1e5) / 1e5,
+      lon: Math.round(ll.lon * 1e5) / 1e5,
+      headingDeg: Math.round((((p.heading % 360) + 360) % 360) * 10) / 10,
+      uncertaintyRadiusM: UNCERTAINTY_BY_PHASE(ms),
+      confidence: CONFIDENCE_BY_PHASE(ms),
+      sources: ['nelson-dispatch', 'adkin-2005', 'rmg-timeline'],
+    });
+  }
+  tracks.push({ shipId: ship.id, keyframes });
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Dispatches                                                       */
+/* ------------------------------------------------------------------ */
+
+const NATION_OF = (id) => byId.get(id)?.nationAtBattle ?? null;
+
+const dispatches = events
+  .filter((e) => e.dispatch)
+  .map((e) => ({
+    id: `dsp-${e.id}`,
+    eventId: e.id,
+    timeMs: e.timeMs,
+    time: e.time,
+    precision: e.precision,
+    category: e.category,
+    type: e.type,
+    text: e.dispatch,
+    detail: e.detail ?? null,
+    quotation: e.quotation ?? null,
+    shipIds: e.ships ?? [],
+    primaryShipId: e.primaryShip ?? null,
+    primaryShipNation: e.primaryShip ? NATION_OF(e.primaryShip) : null,
+    sources: e.sources,
+    confidence: e.confidence,
+    marker: Boolean(e.marker),
+  }));
+
+for (const d of dispatches) {
+  if (d.text.length > 320) {
+    throw new Error(`Dispatch ${d.id} is ${d.text.length} characters; the limit is 320.`);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Write                                                            */
+/* ------------------------------------------------------------------ */
+
+const counts = {
+  british: ships.filter((s) => s.isShipOfTheLine && s.nationAtBattle === 'British').length,
+  french: ships.filter((s) => s.isShipOfTheLine && s.nationAtBattle === 'French').length,
+  spanish: ships.filter((s) => s.isShipOfTheLine && s.nationAtBattle === 'Spanish').length,
+  shipsOfTheLine: ships.filter((s) => s.isShipOfTheLine).length,
+  supportVessels: ships.filter((s) => !s.isShipOfTheLine).length,
+};
+
+console.log('Building processed dataset');
+write('ships.json', {
+  metadata: {
+    dataVersion: battle.dataVersion,
+    generatedBy: 'scripts/build-data.mjs',
+    counts,
+    unknownPlaceholder: UNKNOWN,
+    sourceArticle: importData.metadata.sourceArticle,
+  },
+  ships,
+});
+
+write('timeline.json', {
+  metadata: {
+    dataVersion: battle.dataVersion,
+    date: battle.date,
+    startMs: t('05:30'),
+    endMs: t('18:00'),
+    confidenceLevels: eventsFile.confidenceLevels,
+  },
+  battle,
+  events,
+  aftermathEvents: eventsFile.aftermathEvents,
+  engagements: engagements.map(({ index: _i, ...e }) => e),
+});
+
+write('tracks.json', {
+  metadata: {
+    dataVersion: battle.dataVersion,
+    projection: battle.geography.projection,
+    reconstructionSeed: RECONSTRUCTION_SEED,
+    model: MODEL,
+    keyframeTimes: KEYFRAME_TIMES,
+    note:
+      'Keyframe positions are an evidence-based reconstruction, not a record. Fleet order, division, ' +
+      'engagement pairings and the documented events are historical; the metre-level position of any ' +
+      'vessel at any minute is not, and every keyframe carries an uncertainty radius and confidence rating.',
+  },
+  tracks,
+}, true);
+
+write('dispatches.json', { metadata: { dataVersion: battle.dataVersion, count: dispatches.length }, dispatches });
+write('sources.json', sources);
+
+console.log('  ship counts:', JSON.stringify(counts));
+console.log(`  events: ${events.length}, dispatches: ${dispatches.length}, engagements: ${engagements.length}`);
+console.log(`  keyframes: ${tracks.reduce((a, x) => a + x.keyframes.length, 0)}`);
