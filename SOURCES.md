@@ -73,10 +73,35 @@ individual ships struck their colours.
 *Used for:* ship dimensions, rates, decks and construction details; the fate of individual
 vessels after the battle; the basis of the rating-by-gun-count rule.
 
+**Winfield, Rif. *British Warships in the Age of Sail*.** Seaforth Publishing.
+*Used for:* ship-specific British armament establishments and dated ordnance fits,
+including the carronade complements that the official rating excluded before 1817.
+
+**Winfield, Rif, and Roberts, Stephen S. *French Warships in the Age of Sail*.** Seaforth
+Publishing.
+*Used for:* ship-specific and class-standard French armament fits, including obusiers and
+carronades.
+
+**Tredrea, John; García-Torralba Pérez, Enrique; Blasco Felip, Manuel; and Winfield, Rif.
+*Spanish Warships in the Age of Sail*.** Seaforth Publishing.
+*Used for:* Spanish armament fits and ratings, including obuses, carronadas, pedreros and
+esmeriles.
+
 **Clayton, Tim, and Craig, Phil. *Trafalgar: The Men, the Battle, the Storm*.** London:
 Hodder & Stoughton, 2004. ISBN 978-0-340-83028-4.
 *Used for:* the narrative sequence of the melee; the fire and explosion of the French
 *Achille*; the gale of 22–29 October and the loss of the prizes.
+
+**González-Aller Hierro, José Ignacio (ed.). *La Campaña de Trafalgar: Corpus
+Documental*.** Ministerio de Defensa, Madrid. *(Tier 1: a documentary corpus.)*
+*Used for:* contemporary Spanish ordnance returns for 1805, including battle-day and
+near-battle-day armament for several vessels.
+
+**James, William. *The Naval History of Great Britain*.** London, 1822–1824.
+<https://www.e-rara.ch/download/pdf/22838061.pdf> *(Tier 1: near-contemporary.)*
+*Used for:* reports of guns actually mounted at Trafalgar, which for several ships exceed
+their official rates — James expressly recorded this — and the battle-day armament of
+*San Ildefonso*.
 
 ---
 
@@ -104,6 +129,14 @@ vessel). CC BY-SA 4.0.
 *Used for:* launch year, ship class and place of construction from the `Infobox ship`
 fields, and a one-sentence factual summary of each vessel's later history. Each ship record
 in the app carries that article's title, page id, revision id, retrieval date and licence.
+
+**Three Decks — Warships in the Age of Sail.** <https://threedecks.org/>, retrieved
+27 July 2026.
+*Used as:* a **searchable index into the specialist armament literature above**, not as the
+ultimate source. Its records identify the underlying printed works and, in some cases,
+archival references, and it is those works that are cited. Where a Three Decks entry is
+internally inconsistent — for example a *Formidable* record producing a total of 94 — it is
+rejected and the printed source's value is used instead.
 
 **Wikidata** — entities for the same 73 vessels.
 <https://www.wikidata.org/> · CC0 1.0 —

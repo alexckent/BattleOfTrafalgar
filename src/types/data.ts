@@ -76,6 +76,86 @@ export interface WikiAttribution {
   license: string;
 }
 
+/**
+ * Armament.
+ *
+ * A vessel's NOMINAL RATING and the number of pieces she actually MOUNTED were
+ * different concepts in 1805 and must not be collapsed into one number. Royal
+ * Navy ratings did not normally include supplementary carronades before 1817;
+ * French totals vary with whether obusiers and carronades are counted; Spanish
+ * totals may include obuses, carronadas, pedreros and esmeriles. A "seventy-four"
+ * could therefore mount anywhere between 74 and 92 pieces depending on the date
+ * and on what is being counted, which is why every configuration below carries
+ * its effective date, its counting scope, its source and its confidence.
+ */
+export type ArmamentConfidence =
+  | 'high'
+  | 'medium-to-high'
+  | 'medium'
+  | 'low'
+  | 'disputed'
+  | 'not-established';
+
+export type WeaponType = 'long_gun' | 'carronade' | 'obus' | 'pedrero' | 'esmeril';
+
+export interface Weapon {
+  quantity: number;
+  calibrePounds: number | null;
+  type: WeaponType;
+  batteryOrder: number | null;
+  note?: string;
+}
+
+export interface CountingScope {
+  longGuns: boolean;
+  carronades: boolean;
+  obuses: boolean;
+  pedreros: boolean;
+  esmeriles: boolean;
+}
+
+export interface ArmamentConfiguration {
+  effectiveDate: string;
+  mountedArtilleryCount: number;
+  relationshipToBattle: string;
+  countingScope: CountingScope;
+  weapons: Weapon[];
+  /** False when the consulted record could not be transcribed in full. */
+  itemisationComplete?: boolean;
+  confidence: ArmamentConfidence;
+  sourceRefs: string[];
+}
+
+export interface AlternativeReportedCount {
+  count: number;
+  effectiveDate?: string | null;
+  author?: string;
+  confidence: ArmamentConfidence;
+  note?: string;
+  sourceRefs?: string[];
+}
+
+export interface Armament {
+  nominalGunCount: number;
+  nominalCountBasis: string;
+  armamentConfigurations: ArmamentConfiguration[];
+  alternativeReportedCounts?: AlternativeReportedCount[];
+  /** Explicitly false where no dependable 1805 mounted total could be found. */
+  mountedTotalEstablished?: boolean;
+  researchNote?: string;
+}
+
+export interface GunsAlternative {
+  guns: number;
+  basis: string;
+  effectiveDate: string | null;
+  relationshipToBattle: string | null;
+  confidence: ArmamentConfidence;
+  established: boolean;
+  note?: string | null;
+  sources: string[];
+}
+
 export interface Ship {
   id: string;
   displayName: string;
@@ -94,7 +174,8 @@ export interface Ship {
   rate: string;
   rateBasis: string;
   guns: number | null;
-  gunsAlternatives: { guns: number; sources: string[] }[];
+  gunsAlternatives: GunsAlternative[];
+  armament: Armament | null;
   commanders: Commander[];
   flagOfficers: FlagOfficer[];
   complement: number | null;

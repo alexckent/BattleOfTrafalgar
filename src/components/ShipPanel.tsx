@@ -1,7 +1,14 @@
 import { useMemo, useState } from 'react';
 import { statusLabel } from '@/render/palette';
 import type { ShipRuntimeState } from '@/sim/state';
-import type { Nation, Ship, SourceRecord } from '@/types/data';
+import type {
+  Armament,
+  CountingScope,
+  Nation,
+  Ship,
+  SourceRecord,
+  WeaponType,
+} from '@/types/data';
 
 const FLAG_STATE_LABEL: Record<string, string> = {
   'own-colours': 'Flying her own colours',
@@ -52,6 +59,131 @@ function statusBucket(state: ShipRuntimeState): string {
     default:
       return 'active';
   }
+}
+
+
+const WEAPON_LABEL: Record<WeaponType, string> = {
+  long_gun: 'long guns',
+  carronade: 'carronades',
+  obus: 'obuses',
+  pedrero: 'pedreros',
+  esmeril: 'esmeriles',
+};
+
+function scopeSummary(scope: CountingScope): string {
+  const included = (
+    [
+      [scope.longGuns, 'long guns'],
+      [scope.carronades, 'carronades'],
+      [scope.obuses, 'obuses'],
+      [scope.pedreros, 'pedreros'],
+      [scope.esmeriles, 'esmeriles'],
+    ] as const
+  )
+    .filter(([on]) => on)
+    .map(([, label]) => label);
+  return included.length ? `counts ${included.join(', ')}` : 'counting scope not stated';
+}
+
+/**
+ * Armament.
+ *
+ * Deliberately shows the nominal rating and the mounted total as two separate
+ * facts, because they were two separate things. Where sources disagree, every
+ * reported total is shown rather than one being silently chosen.
+ */
+function ArmamentSection({ armament }: { armament: Armament }): JSX.Element {
+  const [open, setOpen] = useState(false);
+  const principal = armament.armamentConfigurations[0];
+  const established = armament.mountedTotalEstablished !== false;
+
+  return (
+    <section className="armament">
+      <h3>Armament</h3>
+      <dl className="shipcard__grid">
+        <div>
+          <dt>Nominal rating</dt>
+          <dd>
+            {armament.nominalGunCount} guns
+            <small className="armament__basis">{armament.nominalCountBasis}</small>
+          </dd>
+        </div>
+        <div>
+          <dt>Pieces actually mounted</dt>
+          <dd>
+            {established && principal ? (
+              <>
+                {principal.mountedArtilleryCount}
+                <small className="armament__basis">
+                  {principal.effectiveDate} · {principal.relationshipToBattle}
+                </small>
+              </>
+            ) : (
+              <span className="armament__unestablished">Not established for her service at Trafalgar</span>
+            )}
+          </dd>
+        </div>
+      </dl>
+
+      {principal ? (
+        <p className="armament__scope">
+          <span className={`badge badge--${principal.confidence}`}>{principal.confidence}</span>{' '}
+          {scopeSummary(principal.countingScope)}
+          {principal.itemisationComplete === false ? ' · batteries only partly transcribed' : ''}
+        </p>
+      ) : null}
+
+      <button type="button" className="linkish linkish--small" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        {open ? 'Hide the armament detail' : 'Armament detail and competing totals'}
+      </button>
+
+      {open ? (
+        <div className="armament__detail">
+          {armament.armamentConfigurations.map((config) => (
+            <div key={`${config.effectiveDate}-${config.mountedArtilleryCount}`} className="armament__config">
+              <h4>
+                {config.effectiveDate} — {config.mountedArtilleryCount} pieces
+              </h4>
+              <p className="armament__basis">{config.relationshipToBattle}</p>
+              {config.weapons.length > 0 ? (
+                <ul>
+                  {config.weapons.map((w, i) => (
+                    <li key={`${w.type}-${w.batteryOrder ?? i}`}>
+                      {w.quantity} ×{' '}
+                      {w.calibrePounds !== null ? `${w.calibrePounds}-pounder ` : ''}
+                      {WEAPON_LABEL[w.type]}
+                      {w.note ? ` — ${w.note}` : ''}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="armament__basis">Batteries not itemised in the consulted record.</p>
+              )}
+            </div>
+          ))}
+
+          {(armament.alternativeReportedCounts ?? []).length > 0 ? (
+            <>
+              <h4>Competing reported totals</h4>
+              <ul>
+                {(armament.alternativeReportedCounts ?? []).map((alt) => (
+                  <li key={`${alt.count}-${alt.author ?? ''}`}>
+                    <strong>{alt.count}</strong>
+                    {alt.author ? ` — ${alt.author}` : ''}
+                    {alt.effectiveDate ? ` (${alt.effectiveDate})` : ''}{' '}
+                    <span className={`badge badge--${alt.confidence}`}>{alt.confidence}</span>
+                    {alt.note ? <div className="armament__basis">{alt.note}</div> : null}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+
+          {armament.researchNote ? <p className="armament__note">{armament.researchNote}</p> : null}
+        </div>
+      ) : null}
+    </section>
+  );
 }
 
 /**
@@ -124,7 +256,7 @@ export function ShipPanel(props: Props): JSX.Element {
           <header className="shipcard__head">
             <h2>{selected.displayName}</h2>
             <p className="shipcard__sub">
-              {selected.vesselTypeLabel} · {selected.guns ?? '—'} guns · {selected.rate}
+              {selected.vesselTypeLabel} · {selected.guns ?? '—'}-gun rating · {selected.rate}
             </p>
             {selected.disambiguation ? <p className="shipcard__warn">{selected.disambiguation}</p> : null}
           </header>
@@ -224,6 +356,8 @@ export function ShipPanel(props: Props): JSX.Element {
               <dd>{selected.casualties.total ?? 'Not established'}</dd>
             </div>
           </dl>
+
+          {selected.armament ? <ArmamentSection armament={selected.armament} /> : null}
 
           <h3>Commanders</h3>
           <ul className="shipcard__list">

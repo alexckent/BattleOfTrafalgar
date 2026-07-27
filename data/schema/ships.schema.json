@@ -3,25 +3,59 @@
   "$id": "https://trafalgar1805.example/schema/ships.schema.json",
   "title": "Trafalgar vessel dataset",
   "type": "object",
-  "required": ["metadata", "ships"],
+  "required": [
+    "metadata",
+    "ships"
+  ],
   "properties": {
     "metadata": {
       "type": "object",
-      "required": ["dataVersion", "counts", "sourceArticle"],
+      "required": [
+        "dataVersion",
+        "counts",
+        "sourceArticle"
+      ],
       "properties": {
-        "dataVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-        "counts": { "type": "object" },
-        "unknownPlaceholder": { "type": "string" },
+        "dataVersion": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "counts": {
+          "type": "object"
+        },
+        "unknownPlaceholder": {
+          "type": "string"
+        },
         "sourceArticle": {
           "type": "object",
-          "required": ["title", "pageId", "revisionId", "retrievedAt", "project", "license"],
+          "required": [
+            "title",
+            "pageId",
+            "revisionId",
+            "retrievedAt",
+            "project",
+            "license"
+          ],
           "properties": {
-            "title": { "type": "string" },
-            "pageId": { "type": "integer" },
-            "revisionId": { "type": "integer" },
-            "retrievedAt": { "type": "string", "format": "date" },
-            "project": { "type": "string" },
-            "license": { "type": "string" }
+            "title": {
+              "type": "string"
+            },
+            "pageId": {
+              "type": "integer"
+            },
+            "revisionId": {
+              "type": "integer"
+            },
+            "retrievedAt": {
+              "type": "string",
+              "format": "date"
+            },
+            "project": {
+              "type": "string"
+            },
+            "license": {
+              "type": "string"
+            }
           }
         }
       }
@@ -29,70 +63,492 @@
     "ships": {
       "type": "array",
       "minItems": 60,
-      "items": { "$ref": "#/$defs/ship" }
+      "items": {
+        "$ref": "#/$defs/ship"
+      }
     }
   },
   "$defs": {
-    "confidence": { "enum": ["documented", "high-confidence-reconstruction", "approximate", "disputed"] },
+    "confidence": {
+      "enum": [
+        "documented",
+        "high-confidence-reconstruction",
+        "approximate",
+        "disputed"
+      ]
+    },
     "ship": {
       "type": "object",
       "additionalProperties": true,
       "required": [
-        "id", "displayName", "nationAtBattle", "fleet", "isShipOfTheLine", "vesselCategory",
-        "vesselTypeLabel", "rate", "guns", "commanders", "casualties", "presentDay",
-        "immediatePostBattleFate", "finalFateDuringCampaign", "sources", "confidence"
+        "id",
+        "displayName",
+        "nationAtBattle",
+        "fleet",
+        "isShipOfTheLine",
+        "vesselCategory",
+        "vesselTypeLabel",
+        "rate",
+        "guns",
+        "commanders",
+        "casualties",
+        "presentDay",
+        "immediatePostBattleFate",
+        "finalFateDuringCampaign",
+        "sources",
+        "confidence"
       ],
       "properties": {
-        "id": { "type": "string", "pattern": "^(gb|fr|es)-[a-z0-9-]+$" },
-        "displayName": { "type": "string", "minLength": 1 },
-        "altNames": { "type": "array", "items": { "type": "string" } },
-        "nationAtBattle": { "enum": ["British", "French", "Spanish"] },
-        "division": { "type": ["string", "null"] },
-        "divisionOrder": { "type": ["integer", "null"] },
-        "lineIndex": { "type": ["integer", "null"] },
-        "isShipOfTheLine": { "type": "boolean" },
-        "vesselCategory": { "enum": ["ship-of-the-line", "frigate", "brig", "schooner", "cutter", "other"] },
-        "decks": { "type": ["integer", "null"], "minimum": 1, "maximum": 4 },
-        "guns": { "type": ["integer", "null"], "minimum": 0, "maximum": 200 },
+        "id": {
+          "type": "string",
+          "pattern": "^(gb|fr|es)-[a-z0-9-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "altNames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "nationAtBattle": {
+          "enum": [
+            "British",
+            "French",
+            "Spanish"
+          ]
+        },
+        "division": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "divisionOrder": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "lineIndex": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "isShipOfTheLine": {
+          "type": "boolean"
+        },
+        "vesselCategory": {
+          "enum": [
+            "ship-of-the-line",
+            "frigate",
+            "brig",
+            "schooner",
+            "cutter",
+            "other"
+          ]
+        },
+        "decks": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 4
+        },
+        "guns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 200
+        },
         "commanders": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["text"],
+            "required": [
+              "text"
+            ],
             "properties": {
-              "text": { "type": "string" },
-              "killedInAction": { "type": "boolean" },
-              "diedOfWounds": { "type": "boolean" },
-              "wounded": { "type": "boolean" }
+              "text": {
+                "type": "string"
+              },
+              "killedInAction": {
+                "type": "boolean"
+              },
+              "diedOfWounds": {
+                "type": "boolean"
+              },
+              "wounded": {
+                "type": "boolean"
+              }
             }
           }
         },
-        "flagOfficers": { "type": "array" },
-        "complement": { "type": ["integer", "null"], "minimum": 0 },
+        "flagOfficers": {
+          "type": "array"
+        },
+        "complement": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
         "casualties": {
           "type": "object",
-          "required": ["killed", "wounded", "total", "sources", "confidence"],
+          "required": [
+            "killed",
+            "wounded",
+            "total",
+            "sources",
+            "confidence"
+          ],
           "properties": {
-            "killed": { "type": ["integer", "null"], "minimum": 0 },
-            "wounded": { "type": ["integer", "null"], "minimum": 0 },
-            "total": { "type": ["integer", "null"], "minimum": 0 },
-            "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } },
-            "confidence": { "$ref": "#/$defs/confidence" }
+            "killed": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "wounded": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "total": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "sources": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "confidence": {
+              "$ref": "#/$defs/confidence"
+            }
           }
         },
-        "launchYear": { "type": ["integer", "null"], "minimum": 1600, "maximum": 1805 },
+        "launchYear": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1600,
+          "maximum": 1805
+        },
         "presentDay": {
           "type": "object",
-          "required": ["status", "custodian", "confidence", "sources"],
+          "required": [
+            "status",
+            "custodian",
+            "confidence",
+            "sources"
+          ],
           "properties": {
-            "status": { "type": "string", "minLength": 1 },
-            "custodian": { "type": ["string", "null"] },
-            "confidence": { "$ref": "#/$defs/confidence" },
-            "sources": { "type": "array", "minItems": 1 }
+            "status": {
+              "type": "string",
+              "minLength": 1
+            },
+            "custodian": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "confidence": {
+              "$ref": "#/$defs/confidence"
+            },
+            "sources": {
+              "type": "array",
+              "minItems": 1
+            }
           }
         },
-        "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } },
-        "confidence": { "type": "object", "additionalProperties": { "$ref": "#/$defs/confidence" } }
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/confidence"
+          }
+        },
+        "armament": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/armament"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gunsAlternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "guns",
+              "basis",
+              "confidence",
+              "sources"
+            ],
+            "properties": {
+              "guns": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200
+              },
+              "basis": {
+                "type": "string"
+              },
+              "effectiveDate": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "relationshipToBattle": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confidence": {
+                "$ref": "#/$defs/armamentConfidence"
+              },
+              "established": {
+                "type": "boolean"
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "armamentConfidence": {
+      "enum": [
+        "high",
+        "medium-to-high",
+        "medium",
+        "low",
+        "disputed",
+        "not-established"
+      ]
+    },
+    "weapon": {
+      "type": "object",
+      "required": [
+        "quantity",
+        "type"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 80
+        },
+        "calibrePounds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 80
+        },
+        "type": {
+          "enum": [
+            "long_gun",
+            "carronade",
+            "obus",
+            "pedrero",
+            "esmeril"
+          ]
+        },
+        "batteryOrder": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "armamentConfiguration": {
+      "type": "object",
+      "required": [
+        "effectiveDate",
+        "mountedArtilleryCount",
+        "relationshipToBattle",
+        "countingScope",
+        "weapons",
+        "confidence",
+        "sourceRefs"
+      ],
+      "properties": {
+        "effectiveDate": {
+          "type": "string",
+          "minLength": 4
+        },
+        "mountedArtilleryCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "relationshipToBattle": {
+          "type": "string",
+          "minLength": 5
+        },
+        "countingScope": {
+          "type": "object",
+          "required": [
+            "longGuns",
+            "carronades",
+            "obuses",
+            "pedreros",
+            "esmeriles"
+          ],
+          "properties": {
+            "longGuns": {
+              "type": "boolean"
+            },
+            "carronades": {
+              "type": "boolean"
+            },
+            "obuses": {
+              "type": "boolean"
+            },
+            "pedreros": {
+              "type": "boolean"
+            },
+            "esmeriles": {
+              "type": "boolean"
+            }
+          }
+        },
+        "weapons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/weapon"
+          }
+        },
+        "confidence": {
+          "$ref": "#/$defs/armamentConfidence"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "itemisationComplete": {
+          "type": "boolean"
+        }
+      }
+    },
+    "armament": {
+      "type": "object",
+      "required": [
+        "nominalGunCount",
+        "nominalCountBasis",
+        "armamentConfigurations"
+      ],
+      "properties": {
+        "nominalGunCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "nominalCountBasis": {
+          "type": "string",
+          "minLength": 5
+        },
+        "armamentConfigurations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/armamentConfiguration"
+          }
+        },
+        "alternativeReportedCounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "count",
+              "confidence"
+            ],
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200
+              },
+              "effectiveDate": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "author": {
+                "type": "string"
+              },
+              "confidence": {
+                "$ref": "#/$defs/armamentConfidence"
+              },
+              "note": {
+                "type": "string"
+              },
+              "sourceRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "mountedTotalEstablished": {
+          "type": "boolean"
+        },
+        "researchNote": {
+          "type": "string"
+        }
       }
     }
   }

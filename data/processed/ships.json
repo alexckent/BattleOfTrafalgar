@@ -40,7 +40,75 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 64,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 72,
+          "basis": "mounted artillery",
+          "effectiveDate": "1794",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 64,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1794",
+            "mountedArtilleryCount": 72,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 26,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 26,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 12,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 2,
+                "calibrePounds": 24,
+                "type": "carronade",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 18,
+                "type": "carronade",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt Henry Digby",
@@ -129,7 +197,116 @@
       "rate": "First rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 104,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 104,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        },
+        {
+          "guns": 102,
+          "basis": "reported by William James",
+          "effectiveDate": "1805-10-21",
+          "relationshipToBattle": null,
+          "confidence": "medium",
+          "established": true,
+          "note": "Contemporary historian's total for the battle day differs slightly from the specialist establishment record.",
+          "sources": [
+            "james-naval-history"
+          ]
+        },
+        {
+          "guns": 100,
+          "basis": "nominal rating (Royal Navy official rating)",
+          "effectiveDate": null,
+          "relationshipToBattle": null,
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "tredrea-spanish"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 100,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 104,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 30,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 28,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 12,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 2,
+                "calibrePounds": 68,
+                "type": "carronade",
+                "batteryOrder": 5
+              },
+              {
+                "quantity": 2,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 6
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ],
+        "alternativeReportedCounts": [
+          {
+            "count": 102,
+            "effectiveDate": "1805-10-21",
+            "author": "William James",
+            "confidence": "medium",
+            "note": "Contemporary historian's total for the battle day differs slightly from the specialist establishment record.",
+            "sourceRefs": [
+              "james-naval-history"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Vice-Admiral Lord Nelson",
@@ -232,7 +409,99 @@
       "rate": "Second rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 98,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 98,
+          "basis": "mounted artillery",
+          "effectiveDate": "1799",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "disputed",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        },
+        {
+          "guns": 102,
+          "basis": "reported by William James",
+          "effectiveDate": "1805-10-21",
+          "relationshipToBattle": null,
+          "confidence": "medium",
+          "established": true,
+          "note": null,
+          "sources": [
+            "james-naval-history"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 98,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1799",
+            "mountedArtilleryCount": 98,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 8,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 2,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "disputed",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ],
+        "alternativeReportedCounts": [
+          {
+            "count": 102,
+            "effectiveDate": "1805-10-21",
+            "author": "William James",
+            "confidence": "medium",
+            "sourceRefs": [
+              "james-naval-history"
+            ]
+          }
+        ],
+        "researchNote": "The published establishment fit and William James's battle-day figure disagree by four pieces. Both are retained."
+      },
       "commanders": [
         {
           "text": "Capt Eliab Harvey",
@@ -321,7 +590,75 @@
       "rate": "Second rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 98,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 98,
+          "basis": "mounted artillery",
+          "effectiveDate": "1799",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 98,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1799",
+            "mountedArtilleryCount": 98,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 8,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 2,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt Thomas Fremantle",
@@ -408,7 +745,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "1790",
+          "relationshipToBattle": "design establishment",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1790",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "design establishment",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 28,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 14,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt Henry William Bayntun",
@@ -495,7 +894,75 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 82,
+          "basis": "mounted artillery",
+          "effectiveDate": "1803",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1803",
+            "mountedArtilleryCount": 82,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 12,
+                "calibrePounds": 32,
+                "type": "carronade",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 18,
+                "type": "carronade",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt Israel Pellew",
@@ -582,7 +1049,45 @@
       "rate": "First rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 100,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 100,
+          "basis": "mounted artillery",
+          "effectiveDate": "1790",
+          "relationshipToBattle": "design establishment",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 100,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1790",
+            "mountedArtilleryCount": 100,
+            "relationshipToBattle": "design establishment",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ],
+        "researchNote": "The consulted record gives a total of 100 including 14 carronades among the upper-deck armament, but does not itemise the batteries in a form that can be transcribed without risk of error. The breakdown is therefore left empty rather than guessed."
+      },
       "commanders": [
         {
           "text": "Rear-Admiral Lord Northesk",
@@ -682,7 +1187,75 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 64,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 72,
+          "basis": "mounted artillery",
+          "effectiveDate": "1794",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 64,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1794",
+            "mountedArtilleryCount": 72,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 26,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 26,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 12,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 2,
+                "calibrePounds": 24,
+                "type": "carronade",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 18,
+                "type": "carronade",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt Sir Edward Berry",
@@ -769,7 +1342,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "1798",
+          "relationshipToBattle": "design establishment",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1798",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "design establishment",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 28,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 14,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Lieut John Pilford (acting captain)",
@@ -856,7 +1491,75 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 76,
+          "basis": "mounted artillery",
+          "effectiveDate": "1787",
+          "relationshipToBattle": "earlier establishment used as a benchmark",
+          "confidence": "low",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1787",
+            "mountedArtilleryCount": 76,
+            "relationshipToBattle": "earlier establishment used as a benchmark",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 8,
+                "calibrePounds": 32,
+                "type": "carronade",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "low",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt Edward Codrington",
@@ -943,7 +1646,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "1793",
+          "relationshipToBattle": "design establishment",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1793",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "design establishment",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 28,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 14,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt Charles Mansfield",
@@ -1030,7 +1795,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 82,
+          "basis": "mounted artillery",
+          "effectiveDate": "1803-03",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1803-03",
+            "mountedArtilleryCount": 82,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 20,
+                "calibrePounds": 32,
+                "type": "carronade",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt Sir Francis Laforey",
@@ -1119,7 +1946,73 @@
       "rate": "First rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 100,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 100,
+          "basis": "mounted artillery",
+          "effectiveDate": "1786",
+          "relationshipToBattle": "design establishment",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 100,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1786",
+            "mountedArtilleryCount": 100,
+            "relationshipToBattle": "design establishment",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": null,
+                "type": "long_gun",
+                "batteryOrder": 1,
+                "note": "lower deck; calibre not given in the consulted record"
+              },
+              {
+                "quantity": 28,
+                "calibrePounds": null,
+                "type": "long_gun",
+                "batteryOrder": 2,
+                "note": "middle deck"
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": null,
+                "type": "long_gun",
+                "batteryOrder": 3,
+                "note": "upper deck"
+              },
+              {
+                "quantity": 14,
+                "calibrePounds": null,
+                "type": "long_gun",
+                "batteryOrder": 4,
+                "note": "lighter upperworks guns"
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Vice-Admiral Cuthbert Collingwood",
@@ -1219,7 +2112,78 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 86,
+          "basis": "mounted artillery",
+          "effectiveDate": "1800-10",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "disputed",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        },
+        {
+          "guns": 90,
+          "basis": "reported by William James",
+          "effectiveDate": "1805-10-21",
+          "relationshipToBattle": null,
+          "confidence": "medium",
+          "established": true,
+          "note": "James expressly recorded that several Trafalgar ships mounted more guns than their official rates.",
+          "sources": [
+            "james-naval-history"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1800-10",
+            "mountedArtilleryCount": 86,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 22,
+                "calibrePounds": null,
+                "type": "carronade",
+                "batteryOrder": null,
+                "note": "22 of the 86 pieces were carronades"
+              }
+            ],
+            "itemisationComplete": false,
+            "confidence": "disputed",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ],
+        "alternativeReportedCounts": [
+          {
+            "count": 90,
+            "effectiveDate": "1805-10-21",
+            "author": "William James",
+            "confidence": "medium",
+            "note": "James expressly recorded that several Trafalgar ships mounted more guns than their official rates.",
+            "sourceRefs": [
+              "james-naval-history"
+            ]
+          }
+        ],
+        "researchNote": "A clear example of the rating/mounted distinction: an official 74 mounting somewhere between 86 and 90 pieces."
+      },
       "commanders": [
         {
           "text": "Capt William Hargood",
@@ -1306,7 +2270,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 76,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 76,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 14,
+                "calibrePounds": 32,
+                "type": "carronade",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt George Duff",
@@ -1399,7 +2425,92 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 80,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 84,
+          "basis": "mounted artillery",
+          "effectiveDate": "1799",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "disputed",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        },
+        {
+          "guns": 90,
+          "basis": "reported by William James",
+          "effectiveDate": "1805-10-21",
+          "relationshipToBattle": null,
+          "confidence": "medium",
+          "established": true,
+          "note": null,
+          "sources": [
+            "james-naval-history"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 80,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1799",
+            "mountedArtilleryCount": 84,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 32,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 32,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 18,
+                "calibrePounds": 32,
+                "type": "carronade",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 2,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "disputed",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ],
+        "alternativeReportedCounts": [
+          {
+            "count": 90,
+            "effectiveDate": "1805-10-21",
+            "author": "William James",
+            "confidence": "medium",
+            "sourceRefs": [
+              "james-naval-history"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt Charles Tyler",
@@ -1486,7 +2597,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "1786",
+          "relationshipToBattle": "earlier establishment used as a benchmark",
+          "confidence": "low",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1786",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "earlier establishment used as a benchmark",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 28,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 14,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "low",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt John Cooke",
@@ -1579,7 +2752,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "1803-04-23",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1803-04-23",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 28,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 14,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt James Nicoll Morris",
@@ -1668,7 +2903,75 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 84,
+          "basis": "mounted artillery",
+          "effectiveDate": "1798-04",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1798-04",
+            "mountedArtilleryCount": 84,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 30,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 12,
+                "calibrePounds": 32,
+                "type": "carronade",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 18,
+                "type": "carronade",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt Richard King",
@@ -1755,7 +3058,76 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 84,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805-04-13",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805-04-13",
+            "mountedArtilleryCount": 84,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 12,
+                "calibrePounds": 32,
+                "type": "carronade",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 8,
+                "calibrePounds": null,
+                "type": "long_gun",
+                "batteryOrder": 4,
+                "note": "lighter long guns; calibre not given in the consulted record"
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 18,
+                "type": "carronade",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt Robert Moorsom",
@@ -1842,7 +3214,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 64,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 64,
+          "basis": "mounted artillery",
+          "effectiveDate": "1782-04",
+          "relationshipToBattle": "earlier establishment used as a benchmark",
+          "confidence": "low",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 64,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1782-04",
+            "mountedArtilleryCount": 64,
+            "relationshipToBattle": "earlier establishment used as a benchmark",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 26,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 26,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 10,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 2,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "low",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt Robert Redmill",
@@ -1931,7 +3365,75 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 80,
+          "basis": "mounted artillery",
+          "effectiveDate": "1804-07-23",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1804-07-23",
+            "mountedArtilleryCount": 80,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 28,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 12,
+                "calibrePounds": 32,
+                "type": "carronade",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 18,
+                "type": "carronade",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt William Rutherfurd",
@@ -2018,7 +3520,75 @@
       "rate": "Second rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 98,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 98,
+          "basis": "mounted artillery",
+          "effectiveDate": "1801",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 98,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1801",
+            "mountedArtilleryCount": 98,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 8,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 2,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt John Conn",
@@ -2105,7 +3675,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "1783",
+          "relationshipToBattle": "earlier establishment used as a benchmark",
+          "confidence": "low",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1783",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "earlier establishment used as a benchmark",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 28,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 14,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "low",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt Philip Durham",
@@ -2192,7 +3824,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "1793",
+          "relationshipToBattle": "design establishment",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1793",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "design establishment",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 28,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 14,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Lieut John Stockham (acting captain)",
@@ -2279,7 +3973,70 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "1762",
+          "relationshipToBattle": "earlier establishment used as a benchmark",
+          "confidence": "low",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1762",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "earlier establishment used as a benchmark",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 28,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 14,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "low",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ],
+        "researchNote": "No later ship-specific fit was located; the 1762 establishment is a benchmark only, and her 1805 carronade complement is unknown."
+      },
       "commanders": [
         {
           "text": "Capt George Hope",
@@ -2366,7 +4123,75 @@
       "rate": "Second rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 98,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 98,
+          "basis": "mounted artillery",
+          "effectiveDate": "1790",
+          "relationshipToBattle": "design establishment",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-bwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 98,
+        "nominalCountBasis": "Royal Navy official rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1790",
+            "mountedArtilleryCount": 98,
+            "relationshipToBattle": "design establishment",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 8,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 2,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-bwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Capt Richard Grindall",
@@ -2454,6 +4279,7 @@
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 36,
       "gunsAlternatives": [],
+      "armament": null,
       "commanders": [
         {
           "text": "Capt Henry Blackwood",
@@ -2541,6 +4367,7 @@
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 38,
       "gunsAlternatives": [],
+      "armament": null,
       "commanders": [
         {
           "text": "Capt Thomas Dundas",
@@ -2628,6 +4455,7 @@
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 36,
       "gunsAlternatives": [],
+      "armament": null,
       "commanders": [
         {
           "text": "Capt Thomas Bladen Capel",
@@ -2715,6 +4543,7 @@
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 36,
       "gunsAlternatives": [],
+      "armament": null,
       "commanders": [
         {
           "text": "Capt William Prowse",
@@ -2802,6 +4631,7 @@
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 8,
       "gunsAlternatives": [],
+      "armament": null,
       "commanders": [
         {
           "text": "Lieut John Richards La Penotière",
@@ -2889,6 +4719,7 @@
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 10,
       "gunsAlternatives": [],
+      "armament": null,
       "commanders": [
         {
           "text": "Lieut Robert Young",
@@ -2975,7 +4806,84 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 80,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 100,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "gonzalez-aller-corpus",
+            "tredrea-spanish",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 80,
+        "nominalCountBasis": "Spanish conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 100,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": true,
+              "pedreros": true,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 30,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 32,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 10,
+                "calibrePounds": 36,
+                "type": "obus",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 8,
+                "calibrePounds": 24,
+                "type": "obus",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 12,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 5
+              },
+              {
+                "quantity": 8,
+                "calibrePounds": 4,
+                "type": "pedrero",
+                "batteryOrder": 6
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "gonzalez-aller-corpus",
+              "tredrea-spanish",
+              "threedecks"
+            ]
+          }
+        ],
+        "researchNote": "An official 80 mounting 100 pieces once obuses and pedreros are counted."
+      },
       "commanders": [
         {
           "text": "Captain Cayetano Valdés y Flores",
@@ -3078,7 +4986,75 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 82,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "goodwin-2005",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "French conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 82,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 30,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 14,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 2,
+                "calibrePounds": 18,
+                "type": "carronade",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "goodwin-2005",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Captain Charles Berrenger",
@@ -3176,7 +5152,82 @@
       "rate": "First rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 100,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 100,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "gonzalez-aller-corpus",
+            "tredrea-spanish",
+            "threedecks"
+          ]
+        },
+        {
+          "guns": 80,
+          "basis": "nominal rating (Spanish conventional rating; the order-of-battle table gives 100, which is the mounted total)",
+          "effectiveDate": null,
+          "relationshipToBattle": null,
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "tredrea-spanish"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 80,
+        "nominalCountBasis": "Spanish conventional rating; the order-of-battle table gives 100, which is the mounted total",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 100,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 30,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 32,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 18,
+                "type": "carronade",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 32,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "gonzalez-aller-corpus",
+              "tredrea-spanish",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Commodore Enrique MacDonnell",
@@ -3279,7 +5330,70 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 80,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 84,
+          "basis": "mounted artillery",
+          "effectiveDate": "1803",
+          "relationshipToBattle": "class standard nearest the battle",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-roberts-fwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 80,
+        "nominalCountBasis": "French conventional rating; specialist classification gives 84",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1803",
+            "mountedArtilleryCount": 84,
+            "relationshipToBattle": "class standard nearest the battle",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": true,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 30,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 32,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 18,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 36,
+                "type": "obus",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-roberts-fwas",
+              "threedecks"
+            ]
+          }
+        ],
+        "researchNote": "One database entry producing a total of 94 appears internally inconsistent and has not been used; the Bucentaure-class standard of 84 is recorded instead."
+      },
       "commanders": [
         {
           "text": "Rear-Admiral Pierre Dumanoir le Pelley",
@@ -3390,7 +5504,70 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 78,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-roberts-fwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "French conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 78,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 16,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 36,
+                "type": "carronade",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-roberts-fwas",
+              "threedecks"
+            ]
+          }
+        ],
+        "researchNote": "The immediate database citation for this fit is weaker than the specialist book-backed records used elsewhere."
+      },
       "commanders": [
         {
           "text": "Captain Claude Touffet",
@@ -3488,7 +5665,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "1791",
+          "relationshipToBattle": "earlier establishment used as a benchmark",
+          "confidence": "low",
+          "established": true,
+          "sources": [
+            "winfield-roberts-fwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "French conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1791",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "earlier establishment used as a benchmark",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 12,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "low",
+            "sourceRefs": [
+              "winfield-roberts-fwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Captain Guillaume-Jean-Noël de Lavillegris",
@@ -3586,7 +5825,75 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 82,
+          "basis": "mounted artillery",
+          "effectiveDate": "1803",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "medium-to-high",
+          "established": true,
+          "sources": [
+            "tredrea-spanish",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Spanish conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1803",
+            "mountedArtilleryCount": 82,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": true,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 10,
+                "calibrePounds": 36,
+                "type": "obus",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 8,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 24,
+                "type": "obus",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "medium-to-high",
+            "sourceRefs": [
+              "tredrea-spanish",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Captain Luis Antonio Flórez y Pereyra",
@@ -3684,7 +5991,83 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 84,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805-10-21",
+          "relationshipToBattle": "battle day",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "gonzalez-aller-corpus",
+            "tredrea-spanish",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Spanish conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805-10-21",
+            "mountedArtilleryCount": 84,
+            "relationshipToBattle": "battle day",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": true,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 10,
+                "calibrePounds": 30,
+                "type": "obus",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 24,
+                "type": "obus",
+                "batteryOrder": 5
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 4,
+                "type": "obus",
+                "batteryOrder": 6
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "gonzalez-aller-corpus",
+              "tredrea-spanish",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Captain Felipe Jado Cagigal",
@@ -3782,7 +6165,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "1801",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-roberts-fwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "French conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1801",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 12,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-roberts-fwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Commander Jean-Baptiste-Joseph-René Poulain",
@@ -3878,7 +6323,107 @@
       "rate": "First rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 136,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 140,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "gonzalez-aller-corpus",
+            "tredrea-spanish",
+            "threedecks"
+          ]
+        },
+        {
+          "guns": 130,
+          "basis": "reported by Conventional rating",
+          "effectiveDate": "1805",
+          "relationshipToBattle": null,
+          "confidence": "medium",
+          "established": true,
+          "note": "The familiar 130 and 136 figures are ratings, not mounted totals.",
+          "sources": [
+            "tredrea-spanish"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 136,
+        "nominalCountBasis": "Spanish conventional rating; commonly given as 130 or 136 depending on convention",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 140,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": true,
+              "pedreros": true,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 32,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 34,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 36,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 16,
+                "calibrePounds": null,
+                "type": "obus",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 18,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 5
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": null,
+                "type": "pedrero",
+                "batteryOrder": 6
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "gonzalez-aller-corpus",
+              "tredrea-spanish",
+              "threedecks"
+            ]
+          }
+        ],
+        "alternativeReportedCounts": [
+          {
+            "count": 130,
+            "effectiveDate": "1805",
+            "author": "Conventional rating",
+            "confidence": "medium",
+            "note": "The familiar 130 and 136 figures are ratings, not mounted totals.",
+            "sourceRefs": [
+              "tredrea-spanish"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Rear-Admiral Baltasar Hidalgo de Cisneros",
@@ -3989,7 +6534,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 80,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 86,
+          "basis": "mounted artillery",
+          "effectiveDate": "1803-07-13",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "winfield-roberts-fwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 80,
+        "nominalCountBasis": "French conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1803-07-13",
+            "mountedArtilleryCount": 86,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 30,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 32,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 18,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 36,
+                "type": "carronade",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "winfield-roberts-fwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Vice-Admiral Pierre-Charles Villeneuve",
@@ -4105,7 +6712,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 80,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 86,
+          "basis": "mounted artillery",
+          "effectiveDate": "1803",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "winfield-roberts-fwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 80,
+        "nominalCountBasis": "French conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1803",
+            "mountedArtilleryCount": 86,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 30,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 32,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 18,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 36,
+                "type": "carronade",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "winfield-roberts-fwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Commodore Esprit-Tranquille Maistral",
@@ -4198,7 +6867,75 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 78,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "winfield-roberts-fwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "French conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 78,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 10,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 36,
+                "type": "carronade",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "winfield-roberts-fwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Captain Jean Jacques Étienne Lucas",
@@ -4296,7 +7033,45 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 64,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 75,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "tredrea-spanish",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 64,
+        "nominalCountBasis": "Spanish conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 75,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": true,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [],
+            "confidence": "high",
+            "sourceRefs": [
+              "tredrea-spanish",
+              "threedecks"
+            ]
+          }
+        ],
+        "researchNote": "The published 1805 total is 75 pieces, comprising long guns, carronadas and obuses. The consulted record's battery breakdown could not be transcribed with confidence, so the itemised list is deliberately left empty rather than guessed."
+      },
       "commanders": [
         {
           "text": "Captain José Quevedo",
@@ -4389,7 +7164,107 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 86,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805-10",
+          "relationshipToBattle": "battle month",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "gonzalez-aller-corpus",
+            "tredrea-spanish",
+            "threedecks"
+          ]
+        },
+        {
+          "guns": 70,
+          "basis": "reported by Specialist rating",
+          "effectiveDate": "1805",
+          "relationshipToBattle": null,
+          "confidence": "medium",
+          "established": true,
+          "note": "Specialist references rate her a 70 where the order-of-battle table gives 74.",
+          "sources": [
+            "tredrea-spanish"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Spanish conventional rating; specialist sources give a nominal 70",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805-10",
+            "mountedArtilleryCount": 86,
+            "relationshipToBattle": "battle month",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": true,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 12,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": null,
+                "type": "carronade",
+                "batteryOrder": 5
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": null,
+                "type": "obus",
+                "batteryOrder": 6
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "gonzalez-aller-corpus",
+              "tredrea-spanish",
+              "threedecks"
+            ]
+          }
+        ],
+        "alternativeReportedCounts": [
+          {
+            "count": 70,
+            "effectiveDate": "1805",
+            "author": "Specialist rating",
+            "confidence": "medium",
+            "note": "Specialist references rate her a 70 where the order-of-battle table gives 74.",
+            "sourceRefs": [
+              "tredrea-spanish"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Captain Miguel María Gastón de Iriarte",
@@ -4482,7 +7357,83 @@
       "rate": "First rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 112,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 126,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "gonzalez-aller-corpus",
+            "tredrea-spanish",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 112,
+        "nominalCountBasis": "Spanish conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 126,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": true,
+              "pedreros": true,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 30,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 32,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 32,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 18,
+                "calibrePounds": null,
+                "type": "obus",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 10,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 5
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": null,
+                "type": "pedrero",
+                "batteryOrder": 6
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "gonzalez-aller-corpus",
+              "tredrea-spanish",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Vice-Admiral Ignacio María de Álava",
@@ -4593,7 +7544,70 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 80,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 84,
+          "basis": "mounted artillery",
+          "effectiveDate": "1803",
+          "relationshipToBattle": "class standard nearest the battle",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-roberts-fwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 80,
+        "nominalCountBasis": "French conventional rating; specialist classification gives 84",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1803",
+            "mountedArtilleryCount": 84,
+            "relationshipToBattle": "class standard nearest the battle",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": true,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 30,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 32,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 18,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 36,
+                "type": "obus",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-roberts-fwas",
+              "threedecks"
+            ]
+          }
+        ],
+        "researchNote": "No ship-specific battle-day ordnance return was located; the Tonnant-class standard is used."
+      },
       "commanders": [
         {
           "text": "Captain Jean Joseph Hubert",
@@ -4691,7 +7705,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "1785",
+          "relationshipToBattle": "design establishment",
+          "confidence": "low",
+          "established": true,
+          "sources": [
+            "winfield-roberts-fwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "French conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1785",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "design establishment",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 12,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "low",
+            "sourceRefs": [
+              "winfield-roberts-fwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Captain Louis Alexis Baudoin",
@@ -4789,7 +7865,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "design",
+          "relationshipToBattle": "pre-capture design benchmark, NOT a French 1805 fit",
+          "confidence": "low",
+          "established": false,
+          "sources": [
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "French conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "design",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "pre-capture design benchmark, NOT a French 1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 10,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "low",
+            "sourceRefs": [
+              "threedecks"
+            ]
+          }
+        ],
+        "mountedTotalEstablished": false,
+        "researchNote": "No dependable ship-specific mounted total was found for Intrépide in French service in 1805. The figure above is the Spanish San Ildefonso-class design benchmark and must NOT be presented as her fit at Trafalgar."
+      },
       "commanders": [
         {
           "text": "Captain Louis-Antoine-Cyprien Infernet",
@@ -4887,7 +8025,77 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 80,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "gonzalez-aller-corpus",
+            "tredrea-spanish",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Spanish conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 80,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": true,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 10,
+                "calibrePounds": null,
+                "type": "obus",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": null,
+                "type": "obus",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "gonzalez-aller-corpus",
+              "tredrea-spanish",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Captain Teodoro de Argumosa Bourke",
@@ -4990,7 +8198,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 78,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "winfield-roberts-fwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "French conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 78,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 16,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 36,
+                "type": "carronade",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "winfield-roberts-fwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Commodore Julien Cosmao",
@@ -5083,7 +8353,101 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 86,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "gonzalez-aller-corpus",
+            "tredrea-spanish",
+            "threedecks"
+          ]
+        },
+        {
+          "guns": 70,
+          "basis": "reported by Specialist rating",
+          "effectiveDate": "1805",
+          "relationshipToBattle": null,
+          "confidence": "medium",
+          "established": true,
+          "note": "Specialist references rate her a 70 where the order-of-battle table gives 74.",
+          "sources": [
+            "tredrea-spanish"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Spanish conventional rating; specialist sources give a nominal 70",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 86,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": true,
+              "pedreros": true,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 10,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 14,
+                "calibrePounds": null,
+                "type": "obus",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": null,
+                "type": "pedrero",
+                "batteryOrder": 5
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "gonzalez-aller-corpus",
+              "tredrea-spanish",
+              "threedecks"
+            ]
+          }
+        ],
+        "alternativeReportedCounts": [
+          {
+            "count": 70,
+            "effectiveDate": "1805",
+            "author": "Specialist rating",
+            "confidence": "medium",
+            "note": "Specialist references rate her a 70 where the order-of-battle table gives 74.",
+            "sourceRefs": [
+              "tredrea-spanish"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Commodore Dionisio Alcalá Galiano",
@@ -5183,7 +8547,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 78,
+          "basis": "mounted artillery",
+          "effectiveDate": "1800",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "winfield-roberts-fwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "French conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1800",
+            "mountedArtilleryCount": 78,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": true,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 16,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 36,
+                "type": "obus",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "winfield-roberts-fwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Captain Pierre-Paulin Gourrège",
@@ -5281,7 +8707,71 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 76,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "gonzalez-aller-corpus",
+            "tredrea-spanish",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Spanish conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 76,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": true,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 10,
+                "calibrePounds": null,
+                "type": "obus",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 8,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "gonzalez-aller-corpus",
+              "tredrea-spanish",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Captain Francisco Alsedo y Bustamante",
@@ -5374,7 +8864,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 78,
+          "basis": "mounted artillery",
+          "effectiveDate": "1804",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "winfield-roberts-fwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "French conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1804",
+            "mountedArtilleryCount": 78,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 16,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 36,
+                "type": "carronade",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "winfield-roberts-fwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Rear-Admiral Charles-René Magon de Médine",
@@ -5485,7 +9037,83 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 80,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 102,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "gonzalez-aller-corpus",
+            "tredrea-spanish",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 80,
+        "nominalCountBasis": "Spanish conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 102,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": true,
+              "pedreros": true,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 30,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 32,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 12,
+                "calibrePounds": 30,
+                "type": "obus",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 8,
+                "calibrePounds": 24,
+                "type": "obus",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 16,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 5
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 4,
+                "type": "pedrero",
+                "batteryOrder": 6
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "gonzalez-aller-corpus",
+              "tredrea-spanish",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Captain José Antonio Pareja",
@@ -5583,7 +9211,44 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "pre-1801",
+          "relationshipToBattle": "pre-capture British configuration used as a benchmark",
+          "confidence": "low",
+          "established": false,
+          "sources": [
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "French conventional rating; formerly a British 74 taken in 1801",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "pre-1801",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "pre-capture British configuration used as a benchmark",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [],
+            "confidence": "low",
+            "sourceRefs": [
+              "threedecks"
+            ]
+          }
+        ],
+        "mountedTotalEstablished": false,
+        "researchNote": "Her British configuration totalled 74, but that cannot safely be assumed to be her French configuration at Trafalgar. No dependable French-service mounted total was found."
+      },
       "commanders": [
         {
           "text": "Captain Charles-Eusèbe Lhospitalier de la Villemadrin",
@@ -5676,7 +9341,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 78,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805",
+          "relationshipToBattle": "1805 fit",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "winfield-roberts-fwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "French conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805",
+            "mountedArtilleryCount": 78,
+            "relationshipToBattle": "1805 fit",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": true,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 16,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 36,
+                "type": "obus",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "winfield-roberts-fwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Captain Jacques Épron-Desjardins",
@@ -5769,7 +9496,68 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 78,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805-10-21",
+          "relationshipToBattle": "battle day, as reported by a contemporary historian",
+          "confidence": "medium-to-high",
+          "established": true,
+          "sources": [
+            "james-naval-history"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Spanish conventional rating; class establishment 74",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805-10-21",
+            "mountedArtilleryCount": 78,
+            "relationshipToBattle": "battle day, as reported by a contemporary historian",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": true,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 58,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 10,
+                "calibrePounds": 36,
+                "type": "carronade",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": 24,
+                "type": "carronade",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "medium-to-high",
+            "sourceRefs": [
+              "james-naval-history"
+            ]
+          }
+        ],
+        "researchNote": "William James gives the battle-day fit; the original class establishment was 74."
+      },
       "commanders": [
         {
           "text": "Captain Jose Ramón de Vargas y Varáez",
@@ -5862,7 +9650,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "1803",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "medium-to-high",
+          "established": true,
+          "sources": [
+            "winfield-roberts-fwas",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "French conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1803",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 12,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "medium-to-high",
+            "sourceRefs": [
+              "winfield-roberts-fwas",
+              "threedecks"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Captain Louis-Gabriel Deniéport",
@@ -5957,7 +9807,70 @@
       "rate": "First rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 112,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 112,
+          "basis": "mounted artillery",
+          "effectiveDate": "1794",
+          "relationshipToBattle": "earlier documented configuration; she was rearmed in November 1804",
+          "confidence": "medium",
+          "established": true,
+          "sources": [
+            "tredrea-spanish",
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 112,
+        "nominalCountBasis": "Spanish conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1794",
+            "mountedArtilleryCount": 112,
+            "relationshipToBattle": "earlier documented configuration; she was rearmed in November 1804",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 30,
+                "calibrePounds": 36,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 32,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 32,
+                "calibrePounds": 12,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 18,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "medium",
+            "sourceRefs": [
+              "tredrea-spanish",
+              "threedecks"
+            ]
+          }
+        ],
+        "researchNote": "She was rearmed in November 1804, but no complete, dependable post-rearmament breakdown was located. Her mounted total on the battle day is therefore likely to have been higher than the 1794 figure shown."
+      },
       "commanders": [
         {
           "text": "Admiral Federico Gravina",
@@ -6075,7 +9988,69 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 74,
+          "basis": "mounted artillery",
+          "effectiveDate": "pre-1795",
+          "relationshipToBattle": "pre-capture British configuration used as a benchmark",
+          "confidence": "low",
+          "established": false,
+          "sources": [
+            "threedecks"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "French conventional rating; formerly a British 74 taken in 1795",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "pre-1795",
+            "mountedArtilleryCount": 74,
+            "relationshipToBattle": "pre-capture British configuration used as a benchmark",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": false,
+              "pedreros": false,
+              "esmeriles": false
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 32,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 28,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 14,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": 9,
+                "type": "long_gun",
+                "batteryOrder": 4
+              }
+            ],
+            "confidence": "low",
+            "sourceRefs": [
+              "threedecks"
+            ]
+          }
+        ],
+        "mountedTotalEstablished": false,
+        "researchNote": "This is a benchmark from her British service, not a confirmed French 1805 fit."
+      },
       "commanders": [
         {
           "text": "Captain Jean-Gilles Filhol de Camas",
@@ -6173,7 +10148,113 @@
       "rate": "Third rate",
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 74,
-      "gunsAlternatives": [],
+      "gunsAlternatives": [
+        {
+          "guns": 92,
+          "basis": "mounted artillery",
+          "effectiveDate": "1805-06",
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "confidence": "high",
+          "established": true,
+          "sources": [
+            "gonzalez-aller-corpus",
+            "tredrea-spanish",
+            "threedecks"
+          ]
+        },
+        {
+          "guns": 86,
+          "basis": "reported by Same return, excluding esmeriles",
+          "effectiveDate": "1805-06",
+          "relationshipToBattle": null,
+          "confidence": "high",
+          "established": true,
+          "note": "The clearest example of why counting scope must be stored: the same ordnance return yields 92 with esmeriles and 86 without.",
+          "sources": [
+            "gonzalez-aller-corpus"
+          ]
+        }
+      ],
+      "armament": {
+        "nominalGunCount": 74,
+        "nominalCountBasis": "Spanish conventional rating",
+        "armamentConfigurations": [
+          {
+            "effectiveDate": "1805-06",
+            "mountedArtilleryCount": 92,
+            "relationshipToBattle": "nearest documented pre-battle configuration",
+            "countingScope": {
+              "longGuns": true,
+              "carronades": false,
+              "obuses": true,
+              "pedreros": false,
+              "esmeriles": true
+            },
+            "weapons": [
+              {
+                "quantity": 28,
+                "calibrePounds": 24,
+                "type": "long_gun",
+                "batteryOrder": 1
+              },
+              {
+                "quantity": 30,
+                "calibrePounds": 18,
+                "type": "long_gun",
+                "batteryOrder": 2
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": null,
+                "type": "esmeril",
+                "batteryOrder": 3
+              },
+              {
+                "quantity": 10,
+                "calibrePounds": null,
+                "type": "obus",
+                "batteryOrder": 4
+              },
+              {
+                "quantity": 8,
+                "calibrePounds": 8,
+                "type": "long_gun",
+                "batteryOrder": 5
+              },
+              {
+                "quantity": 6,
+                "calibrePounds": null,
+                "type": "obus",
+                "batteryOrder": 6
+              },
+              {
+                "quantity": 4,
+                "calibrePounds": null,
+                "type": "obus",
+                "batteryOrder": 7
+              }
+            ],
+            "confidence": "high",
+            "sourceRefs": [
+              "gonzalez-aller-corpus",
+              "tredrea-spanish",
+              "threedecks"
+            ]
+          }
+        ],
+        "alternativeReportedCounts": [
+          {
+            "count": 86,
+            "effectiveDate": "1805-06",
+            "author": "Same return, excluding esmeriles",
+            "confidence": "high",
+            "note": "The clearest example of why counting scope must be stored: the same ordnance return yields 92 with esmeriles and 86 without.",
+            "sourceRefs": [
+              "gonzalez-aller-corpus"
+            ]
+          }
+        ]
+      },
       "commanders": [
         {
           "text": "Commodore Cosme Damián Churruca",
@@ -6267,6 +10348,7 @@
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 40,
       "gunsAlternatives": [],
+      "armament": null,
       "commanders": [
         {
           "text": "Captain André-Jules-François de Martineng",
@@ -6360,6 +10442,7 @@
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 40,
       "gunsAlternatives": [],
+      "armament": null,
       "commanders": [
         {
           "text": "Captain Jean-Michel Mahé",
@@ -6453,6 +10536,7 @@
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 40,
       "gunsAlternatives": [],
+      "armament": null,
       "commanders": [
         {
           "text": "Captain Louis-Charles-Auguste Delamarre de Lamellerie",
@@ -6546,6 +10630,7 @@
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 40,
       "gunsAlternatives": [],
+      "armament": null,
       "commanders": [
         {
           "text": "Captain Michel Chesneau",
@@ -6639,6 +10724,7 @@
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 40,
       "gunsAlternatives": [],
+      "armament": null,
       "commanders": [
         {
           "text": "Captain Nicolas-Joseph-Pierre Jugan",
@@ -6732,6 +10818,7 @@
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 18,
       "gunsAlternatives": [],
+      "armament": null,
       "commanders": [
         {
           "text": "Lieutenant Pierre-Antoine-Toussaint Dumay",
@@ -6825,6 +10912,7 @@
       "rateBasis": "Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).",
       "guns": 16,
       "gunsAlternatives": [],
+      "armament": null,
       "commanders": [
         {
           "text": "Lieutenant Yves-Francois Taillard",

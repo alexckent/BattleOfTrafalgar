@@ -254,6 +254,20 @@ authoritative state transitions the runtime replays.
 Two rules the validator enforces: a strike must set `flagState: "struck"`, and a capture
 effect must **never** also set `captor-colours` — control and colours are separate facts.
 
+### Correct or extend a vessel's armament
+
+`data/curated/armament.json` keeps the **nominal rating** and the **pieces actually
+mounted** as separate facts, because in 1805 they were separate facts. Each configuration
+needs an effective date, a mounted total, its relationship to the battle, a counting scope
+(long guns, carronades, obuses, pedreros, esmeriles), a source and a confidence. Itemised
+batteries must add up to the stated total, or the configuration must set
+`"itemisationComplete": false` and the ship must carry a `researchNote` saying why.
+
+Where credible sources disagree, add every reported total to `alternativeReportedCounts`
+rather than choosing one. Where no dependable total exists for the service the vessel was
+in at Trafalgar, set `"mountedTotalEstablished": false` and explain it — do not leave it
+silently empty.
+
 ### Add a source citation
 
 Add the record to `data/curated/sources.json` with an id, a tier (1, 2 or 3), a title and a

@@ -1856,3 +1856,76 @@ a {
   white-space: nowrap;
   display: block;
 }
+
+/* ---------------------------------------------------------------- armament
+ * Nominal rating and mounted artillery are presented as two separate facts,
+ * because in 1805 they were two separate things.
+ */
+.armament {
+  margin-top: 12px;
+  border-top: 1px dashed rgba(201, 162, 74, 0.3);
+  padding-top: 8px;
+}
+
+.armament__basis {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+
+.armament__unestablished {
+  color: var(--warn);
+}
+
+.armament__scope {
+  font-size: 12px;
+  color: var(--ink-dim);
+  margin: 4px 0 6px;
+}
+
+.armament__detail {
+  font-size: 12px;
+  border-left: 2px solid var(--brass-dim);
+  padding-left: 10px;
+  margin-top: 6px;
+}
+
+.armament__detail h4 {
+  font-size: 12px;
+  color: var(--parchment);
+  margin: 8px 0 2px;
+}
+
+.armament__detail ul {
+  margin: 2px 0 6px;
+  padding-left: 16px;
+}
+
+.armament__config + .armament__config {
+  margin-top: 8px;
+}
+
+.armament__note {
+  font-style: italic;
+  color: var(--ink-dim);
+}
+
+.badge--high {
+  color: var(--ok);
+}
+
+.badge--medium-to-high {
+  color: #8fc7e8;
+}
+
+.badge--medium {
+  color: #8fc7e8;
+}
+
+.badge--low {
+  color: var(--warn);
+}
+
+.badge--not-established {
+  color: var(--warn);
+}

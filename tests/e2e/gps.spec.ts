@@ -150,7 +150,9 @@ test.describe('simulated cruise route', () => {
     await page.getByRole('menuitemradio', { name: 'Course Up' }).click();
     await page.getByRole('tab', { name: 'Ship' }).click();
     await expect(page.getByText('Chart heading from')).toBeVisible({ timeout: 20_000 });
-    await expect(page.getByText('GPS course')).toBeVisible();
+    // The source is shown both in the control bar and in the position panel.
+    await expect(page.locator('.position').getByText('GPS course')).toBeVisible();
+    await expect(page.locator('.quality__fill')).toBeVisible();
   });
 
   test('can clear the movement track', async ({ page }) => {

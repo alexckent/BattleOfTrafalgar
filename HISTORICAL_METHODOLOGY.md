@@ -18,8 +18,8 @@ Sources are graded into three tiers, and the tier of every source is shown in th
 
 | Tier | What it is | How it is used |
 | --- | --- | --- |
-| 1 | Contemporary records, national archives and specialist maritime museums — Collingwood's Trafalgar despatch in *The London Gazette*, the log of HMS *Victory* (TNA ADM 51/4514), Beatty's *Authentic Narrative* (1807), Royal Museums Greenwich, the National Museum of the Royal Navy, the Royal Navy, OpenStreetMap for geography | Highest authority. Settles chronology, strategic orientation and any disputed fact. |
-| 2 | Recognised scholarly monographs — Adkin, *The Trafalgar Companion* (2005); Goodwin, *The Ships of Trafalgar* (2005); Clayton & Craig, *Trafalgar* (2004) | Used for detail Tier 1 does not settle. Where two Tier 2 works disagree, the value is recorded as a documented dispute rather than silently resolved. |
+| 1 | Contemporary records, national archives and specialist maritime museums — Collingwood's Trafalgar despatch in *The London Gazette*, the log of HMS *Victory* (TNA ADM 51/4514), Beatty's *Authentic Narrative* (1807), James's *Naval History*, González-Aller's *Corpus Documental*, Royal Museums Greenwich, the National Museum of the Royal Navy, the Royal Navy, OpenStreetMap for geography | Highest authority. Settles chronology, strategic orientation and any disputed fact. |
+| 2 | Recognised scholarly monographs — Adkin, *The Trafalgar Companion* (2005); Goodwin, *The Ships of Trafalgar* (2005); Clayton & Craig, *Trafalgar* (2004); Winfield, *British Warships in the Age of Sail*; Winfield & Roberts, *French Warships in the Age of Sail*; Tredrea et al., *Spanish Warships in the Age of Sail* | Used for detail Tier 1 does not settle. Where two Tier 2 works disagree, the value is recorded as a documented dispute rather than silently resolved. |
 | 3 | Encyclopaedic summaries — English Wikipedia, Wikidata | A structured starting point for the order of battle and a cross-check. **Never the sole authority for a disputed or load-bearing fact.** Always attributed with page title, page id, revision id and retrieval date. |
 
 The full registry, including exactly what each source was used for, is in
@@ -61,6 +61,7 @@ data/curated/                 the hand-authored research layer
   sources.json                source registry and tier policy
   battle.json                 wind, geography, theatre, divisions, commanders
   fleet.json                  facts the machine import cannot supply, plus corrections
+  armament.json               dated armament configurations and counting scope
   events.json                 the documented events and their state effects
   engagements.json            documented ship-to-ship engagements
 
@@ -76,8 +77,8 @@ data/processed/               what the application actually loads
 
 `npm run sync:data` refreshes `data/raw/` and the machine-derived parts of
 `data/processed/`. It **never** overwrites `data/curated/`. `npm run validate:data`
-rebuilds the processed layer from the curated layer and then runs 2 651 checks against
-formal JSON Schemas and against historical and physical invariants; a failure fails the
+rebuilds the processed layer from the curated layer and then runs its full check suite
+against formal JSON Schemas and against historical and physical invariants; a failure fails the
 production build.
 
 Nothing in this pipeline runs at application runtime. The app performs no network request
@@ -173,6 +174,74 @@ Rate is not given in the source table. It is derived from the nominal gun count 
 British rating system as it stood in 1805 (100+ first, 90–98 second, 64–80 third, and so
 on), and every ship record carries a `rateBasis` field saying so. Non-British vessels are
 given the British-equivalent rate purely for size comparison.
+
+### Armament: rating is not the same as guns mounted
+
+This is the single most misunderstood number in any Trafalgar dataset, and it gets its own
+file, `data/curated/armament.json`.
+
+**A nominal rating and the number of pieces a ship actually mounted were different
+concepts in 1805.** Royal Navy ratings did not normally include supplementary carronades
+before the reforms of 1817. French totals differ according to whether obusiers and
+carronades are counted. Spanish totals may or may not include obuses, carronadas, pedreros
+and esmeriles. A vessel described as a "seventy-four" might carry 74, 78, 82, 84, 86, 90 or
+92 pieces depending on the date and on the counting convention. Collapsing that into one
+integer destroys real, sourced information.
+
+Every ship of the line therefore carries:
+
+| Field | Meaning |
+| --- | --- |
+| `nominalGunCount` | The official rating or conventional order-of-battle label |
+| `nominalCountBasis` | Which navy's rating convention produced that number |
+| `armamentConfigurations[]` | One or more dated configurations |
+| ↳ `effectiveDate` | When the fit is reported |
+| ↳ `mountedArtilleryCount` | Total pieces included by the stated counting scope |
+| ↳ `relationshipToBattle` | Battle day, 1805 fit, nearest pre-battle fit, design establishment, or pre-capture benchmark |
+| ↳ `countingScope` | Whether long guns, carronades, obuses, pedreros and esmeriles are counted |
+| ↳ `weapons[]` | Quantity, calibre, type and battery order |
+| ↳ `itemisationComplete` | False where the source could not be transcribed in full |
+| ↳ `confidence` | high, medium-to-high, medium, low, disputed or not-established |
+| ↳ `sourceRefs[]` | The printed sources |
+| `alternativeReportedCounts[]` | Competing credible totals, each attributed |
+| `mountedTotalEstablished` | Explicitly false where no dependable total was found |
+| `researchNote` | Any unresolved inconsistency, stated rather than hidden |
+
+Worked examples of why this matters:
+
+- **Spartiate**, an official British 74, mounted **82** pieces in March 1803 once her twenty
+  32-pounder carronades are counted — carronades the rating excluded.
+- **Neptuno**, an official Spanish 80, mounted **100** once her obuses and pedreros are
+  counted.
+- **San Juan Nepomuceno** is the clearest case of all: the same June 1805 ordnance return
+  yields **92** pieces including her six esmeriles and **86** excluding them. Both are
+  stored, with the scope that produces each.
+- **Belleisle** and **Tonnant** are recorded as *disputed*: the specialist establishment
+  gives 86 and 84, while William James — writing close to the event, and expressly noting
+  that several Trafalgar ships mounted more guns than their official rates — gives 90 for
+  each. Neither is discarded.
+- **San Agustín** has an exact battle-day fit of **84**, dated 21 October 1805.
+
+Three vessels are explicitly marked `mountedTotalEstablished: false`: the French
+**Intrépide**, **Swiftsure** and **Berwick**. The last two were British ships captured in
+1801 and 1795 and their pre-capture British fits are recorded only as benchmarks; assuming
+those were their French configurations at Trafalgar would be an invention. Intrépide's
+figure is a Spanish class-design benchmark for the same reason. These three are marked as
+unestablished rather than left silently empty.
+
+The armament sources are Winfield's *British Warships in the Age of Sail*, Winfield and
+Roberts's *French Warships in the Age of Sail*, Tredrea, García-Torralba Pérez, Blasco
+Felip and Winfield's *Spanish Warships in the Age of Sail*, González-Aller's *La Campaña de
+Trafalgar: Corpus Documental*, Goodwin's *The Ships of Trafalgar*, and William James's
+*Naval History*. The Three Decks database was used as a **searchable index into that
+printed literature**, never as the ultimate authority; where one of its entries is
+internally inconsistent — as with a Formidable record producing 94 — it is rejected and the
+printed source's value is used instead.
+
+The validation suite enforces all of this: itemised batteries must add up to the stated
+total, a total that is not fully itemised must carry a research note explaining why, every
+configuration must state its date, scope, source and confidence, and exactly those three
+French-service vessels must be marked unestablished.
 
 ### Values that could not be established
 

@@ -36,6 +36,7 @@ const fleet = read(path.join(CURATED, 'fleet.json'));
 const eventsFile = read(path.join(CURATED, 'events.json'));
 const engagementsFile = read(path.join(CURATED, 'engagements.json'));
 const sources = read(path.join(CURATED, 'sources.json'));
+const armamentFile = read(path.join(CURATED, 'armament.json'));
 
 const DATE = battle.date;
 /** "13:15" -> epoch milliseconds on the battle date (treated as UTC for determinism). */
@@ -103,6 +104,57 @@ const alliedOrder = [
   ...battle.alliedDivisions.rear,
 ];
 
+
+/**
+ * Nominal rating and mounted artillery were different concepts in 1805, so the
+ * alternative-count list is assembled from three places: the dated mounted
+ * configurations, any competing totals credible sources report, and a differing
+ * nominal rating in the specialist literature. Every entry keeps its basis.
+ */
+function gunsAlternativesFor(id, nominal) {
+  const entry = armamentFile.ships[id];
+  if (!entry) return [];
+  const out = [];
+  for (const config of entry.armamentConfigurations ?? []) {
+    if (config.mountedArtilleryCount === null || config.mountedArtilleryCount === undefined) continue;
+    // A mounted total that happens to equal the rating is still a separate,
+    // sourced fact — that the two were verified to coincide — so it is kept.
+    out.push({
+      guns: config.mountedArtilleryCount,
+      basis: 'mounted artillery',
+      effectiveDate: config.effectiveDate,
+      relationshipToBattle: config.relationshipToBattle,
+      confidence: config.confidence,
+      established: entry.mountedTotalEstablished !== false,
+      sources: config.sourceRefs,
+    });
+  }
+  for (const alt of entry.alternativeReportedCounts ?? []) {
+    out.push({
+      guns: alt.count,
+      basis: alt.author ? `reported by ${alt.author}` : 'alternative reported total',
+      effectiveDate: alt.effectiveDate ?? null,
+      relationshipToBattle: null,
+      confidence: alt.confidence,
+      established: true,
+      note: alt.note ?? null,
+      sources: alt.sourceRefs ?? [],
+    });
+  }
+  if (entry.nominalGunCount !== null && entry.nominalGunCount !== undefined && entry.nominalGunCount !== nominal) {
+    out.push({
+      guns: entry.nominalGunCount,
+      basis: `nominal rating (${entry.nominalCountBasis})`,
+      effectiveDate: null,
+      relationshipToBattle: null,
+      confidence: 'medium',
+      established: true,
+      sources: ['tredrea-spanish'],
+    });
+  }
+  return out;
+}
+
 const ships = [];
 const byId = new Map();
 let britishColumnCounters = { weather: 0, lee: 0, detached: 0 };
@@ -159,7 +211,8 @@ for (const row of importData.ships) {
     rate: type.category === 'ship-of-the-line' || type.category === 'frigate' ? rateFor(row.guns ?? 0) : 'Unrated',
     rateBasis: 'Derived from nominal gun count using the British rating system of 1805 (see data/curated/fleet.json rateRule).',
     guns: row.guns ?? null,
-    gunsAlternatives: [],
+    gunsAlternatives: gunsAlternativesFor(id, row.guns ?? null),
+    armament: armamentFile.ships[id] ?? null,
     commanders: row.commanders.map((c) => ({
       text: c.replace(/\s*\[(killed in action|died of wounds|wounded in action)\]/g, '').trim(),
       killedInAction: /\[killed in action\]/.test(c),

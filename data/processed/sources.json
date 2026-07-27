@@ -201,6 +201,66 @@
         "Coastline geometry",
         "Position of Cádiz, Cabo Trafalgar and neighbouring settlements"
       ]
+    },
+    {
+      "id": "winfield-bwas",
+      "tier": 2,
+      "type": "monograph",
+      "title": "Winfield, Rif. British Warships in the Age of Sail (Seaforth Publishing)",
+      "usedFor": [
+        "Ship-specific British armament establishments and dated ordnance fits, including carronade complements excluded from the official rating"
+      ]
+    },
+    {
+      "id": "winfield-roberts-fwas",
+      "tier": 2,
+      "type": "monograph",
+      "title": "Winfield, Rif and Roberts, Stephen S. French Warships in the Age of Sail (Seaforth Publishing)",
+      "usedFor": [
+        "Ship-specific and class-standard French armament fits, including obusiers and carronades"
+      ]
+    },
+    {
+      "id": "tredrea-spanish",
+      "tier": 2,
+      "type": "monograph",
+      "title": "Tredrea, John; García-Torralba Pérez, Enrique; Blasco Felip, Manuel; and Winfield, Rif. Spanish Warships in the Age of Sail (Seaforth Publishing)",
+      "usedFor": [
+        "Spanish armament fits and ratings, including obuses, carronadas, pedreros and esmeriles"
+      ]
+    },
+    {
+      "id": "gonzalez-aller-corpus",
+      "tier": 1,
+      "type": "documentary-corpus",
+      "title": "González-Aller Hierro, José Ignacio (ed.). La Campaña de Trafalgar: Corpus Documental (Ministerio de Defensa, Madrid)",
+      "usedFor": [
+        "Contemporary Spanish ordnance returns for 1805, including battle-day and near-battle-day armament for several vessels"
+      ]
+    },
+    {
+      "id": "james-naval-history",
+      "tier": 1,
+      "type": "contemporary-record",
+      "title": "James, William. The Naval History of Great Britain (London, 1822–1824)",
+      "url": "https://www.e-rara.ch/download/pdf/22838061.pdf",
+      "retrievedAt": "2026-07-27",
+      "usedFor": [
+        "Contemporary reports of guns actually mounted at Trafalgar, which for several ships exceed their official rates",
+        "Battle-day armament of San Ildefonso"
+      ]
+    },
+    {
+      "id": "threedecks",
+      "tier": 3,
+      "type": "database",
+      "title": "Three Decks — Warships in the Age of Sail",
+      "url": "https://threedecks.org/",
+      "retrievedAt": "2026-07-27",
+      "usedFor": [
+        "Searchable index into the specialist armament literature; each record identifies the underlying printed source, which is what is actually cited"
+      ],
+      "note": "Used as a finding aid, never as the ultimate authority. Where a Three Decks entry is internally inconsistent it is rejected and the printed source's value is used instead."
     }
   ]
 }

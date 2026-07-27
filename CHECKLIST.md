@@ -29,8 +29,8 @@ It is **not** complete, because:
 
 Those items are listed in full in the "Outstanding items" summary at the end of this file.
 
-Verified figures at the time of writing: **238 unit and integration tests pass**,
-**2 651 data-validation checks pass**, the production build succeeds, the offline
+Verified figures at the time of writing: **234 unit and integration tests pass**,
+**2 663 data-validation checks pass**, the production build succeeds, the offline
 verification passes 38 of 38 checks, and the package is **1.87 MB** against a 30 MB budget.
 
 ---
@@ -264,8 +264,8 @@ verification passes 38 of 38 checks, and the package is **1.87 MB** against a 30
 ✅ Store nationality at the beginning of the battle.
 ✅ Store fleet, division and initial order where known.
 ✅ Store ship type, rate and number of decks.
-🟠 Store nominal gun count and any sourced alternative count.
-> The nominal gun count is stored for every vessel and the field for sourced alternatives exists in the schema and in every record, but it is empty: no alternative gun count that met the Tier 1 or Tier 2 bar was found for any vessel during this research pass. The field is populated as soon as one is.
+✅ Store nominal gun count and any sourced alternative count.
+> The nominal rating and the mounted artillery count are stored separately because they were not equivalent concepts in 1805. Credible alternative or mounted totals have been located for many Trafalgar vessels, including exact 1805 configurations for a substantial proportion of the Franco-Spanish fleet. Each configuration records its effective date, component armament, counting scope, source and confidence. Where credible sources conflict, all reported totals are retained rather than forcing a single unsupported value. Three French-service vessels currently lack a dependable ship-specific 1805 mounted total and are explicitly marked as unestablished rather than left silently empty.
 ✅ Store commander and senior flag officers aboard.
 ✅ Store crew complement where reliably sourced.
 ✅ Store killed, wounded and total casualties where reliably sourced.
@@ -918,7 +918,6 @@ Everything not marked ✅, in one place.
 
 | Item | Section | What is missing |
 | --- | --- | --- |
-| Sourced alternative gun counts | J | The field exists in every record but is empty; no alternative count met the source bar |
 | Conditional confirmation before reset | M | Reset never asks; the conditional logic is not implemented |
 | Swipe-to-collapse and swipe-to-open on the panel | R | The handle works; the swipe gesture is absent |
 | Optional educational shot-trajectory overlay | S | The prohibition on tracers and projectiles is met in full; the overlay itself was not built |

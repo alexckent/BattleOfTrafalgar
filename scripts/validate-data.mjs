@@ -95,6 +95,7 @@ console.log(
 console.log(`  support vessels: ${ships.ships.length - line.length}`);
 
 const ids = new Set(ships.ships.map((s) => s.id));
+const byIdShip = new Map(ships.ships.map((s) => [s.id, s]));
 check('every ship id is unique', ids.size === ships.ships.length);
 check(
   'every ship has a nationality',
@@ -109,6 +110,107 @@ check(
   'no modern owner is invented for a vessel that no longer exists',
   ships.ships.every((s) => s.presentDay.custodian === null || /extant|survive|preserved/i.test(s.presentDay.status)),
 );
+
+console.log('\nArmament');
+/*
+ * Nominal rating and mounted artillery are different data concepts, and the
+ * difference is real history: Royal Navy ratings excluded supplementary
+ * carronades before 1817, and Spanish totals may or may not include obuses,
+ * pedreros and esmeriles. These checks make sure the distinction is actually
+ * carried in the data rather than collapsed into one number.
+ */
+const ARMAMENT_CONFIDENCE = ['high', 'medium-to-high', 'medium', 'low', 'disputed', 'not-established'];
+check('every ship of the line records an armament block', line.every((s) => s.armament !== null));
+check(
+  'every armament block separates the nominal rating from the mounted total',
+  line.every((s) => typeof s.armament?.nominalGunCount === 'number' && typeof s.armament?.nominalCountBasis === 'string'),
+);
+check(
+  'every armament configuration states its counting scope',
+  line.every((s) =>
+    (s.armament?.armamentConfigurations ?? []).every(
+      (c) =>
+        c.countingScope &&
+        ['longGuns', 'carronades', 'obuses', 'pedreros', 'esmeriles'].every((k) => typeof c.countingScope[k] === 'boolean'),
+    ),
+  ),
+);
+check(
+  'every armament configuration states its effective date and its relationship to the battle',
+  line.every((s) => (s.armament?.armamentConfigurations ?? []).every((c) => c.effectiveDate && c.relationshipToBattle)),
+);
+check(
+  'every armament configuration carries at least one source and a confidence rating',
+  line.every((s) =>
+    (s.armament?.armamentConfigurations ?? []).every(
+      (c) => (c.sourceRefs ?? []).length > 0 && ARMAMENT_CONFIDENCE.includes(c.confidence),
+    ),
+  ),
+);
+
+// Where the batteries are itemised, they must add up to the stated total.
+let armamentMismatches = [];
+for (const s of line) {
+  for (const c of s.armament?.armamentConfigurations ?? []) {
+    if (!c.weapons || c.weapons.length === 0) continue;
+    // A partial transcription is declared, not silently tolerated.
+    if (c.itemisationComplete === false) continue;
+    const sum = c.weapons.reduce((a, w) => a + w.quantity, 0);
+    if (sum !== c.mountedArtilleryCount) {
+      armamentMismatches.push(`${s.id} ${c.effectiveDate}: itemised ${sum}, stated ${c.mountedArtilleryCount}`);
+    }
+  }
+}
+check('itemised batteries add up to the stated mounted total', armamentMismatches.length === 0, armamentMismatches.join('; '));
+
+// A total that is not itemised must say why, rather than being silently empty.
+const unexplainedEmpty = line.filter((s) =>
+  (s.armament?.armamentConfigurations ?? []).some(
+    (c) => (c.weapons ?? []).length === 0 || c.itemisationComplete === false,
+  ) && !s.armament?.researchNote,
+);
+check(
+  'an armament total that is not fully itemised carries a research note explaining why',
+  unexplainedEmpty.length === 0,
+  unexplainedEmpty.map((s) => s.id).join(', '),
+);
+
+// The three French-service vessels with no dependable 1805 total must be
+// marked explicitly, not left to look like ordinary established values.
+const unestablished = line.filter((s) => s.armament?.mountedTotalEstablished === false).map((s) => s.id).sort();
+check(
+  'vessels with no dependable 1805 mounted total are explicitly marked',
+  JSON.stringify(unestablished) === JSON.stringify(['fr-berwick', 'fr-intrepide', 'fr-swiftsure']),
+  unestablished.join(', '),
+);
+check(
+  'every explicitly unestablished vessel explains itself in a research note',
+  line.filter((s) => s.armament?.mountedTotalEstablished === false).every((s) => (s.armament?.researchNote ?? '').length > 30),
+);
+check(
+  'every ship of the line carries at least one dated mounted or alternative count',
+  line.every((s) => s.gunsAlternatives.length > 0),
+  `${line.filter((s) => s.gunsAlternatives.length > 0).length} of ${line.length}`,
+);
+check(
+  'San Juan Nepomuceno records both the 92 and the 86 counting scopes',
+  (() => {
+    const s = byIdShip.get('es-san-juan-nepomuceno');
+    const counts = new Set(s.gunsAlternatives.map((a) => a.guns));
+    return counts.has(92) && counts.has(86);
+  })(),
+);
+check(
+  "Belleisle records both the specialist 86 and William James's 90",
+  (() => {
+    const counts = new Set(byIdShip.get('gb-belleisle').gunsAlternatives.map((a) => a.guns));
+    return counts.has(86) && counts.has(90);
+  })(),
+);
+console.log(
+  `  ${line.filter((s) => s.gunsAlternatives.length > 0).length} of ${line.length} ships of the line carry a mounted or alternative count`,
+);
+console.log(`  explicitly unestablished: ${unestablished.join(', ') || 'none'}`);
 
 /* ------------------------------------------------------------------ */
 /* 3. Events                                                           */

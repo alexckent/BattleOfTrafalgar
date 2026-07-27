@@ -198,6 +198,22 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
   });
   const compass = useDeviceOrientation(orientationMode === 'compass-up');
 
+  /*
+   * Switching the simulated cruise route on or off has to restart the position
+   * watch, because the two sources are different code paths. This reacts only
+   * to an actual transition, never on mount: permission must always come from a
+   * deliberate press on the welcome screen, never from a remembered preference.
+   */
+  const previousSimulated = useRef(settings.simulatedGps);
+  const requestGps = gps.request;
+  const stopGps = gps.stop;
+  useEffect(() => {
+    if (previousSimulated.current === settings.simulatedGps) return;
+    previousSimulated.current = settings.simulatedGps;
+    if (settings.simulatedGps || preferences.locationChoice === 'granted') requestGps();
+    else stopGps();
+  }, [settings.simulatedGps, preferences.locationChoice, requestGps, stopGps]);
+
   const smoother = useRef(new HeadingSmoother(1400));
   const [smoothHeading, setSmoothHeading] = useState(0);
 
