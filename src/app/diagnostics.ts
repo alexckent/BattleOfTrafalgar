@@ -16,10 +16,32 @@ export interface DiagnosticEntry {
 
 const MAX_ENTRIES = 120;
 const entries: DiagnosticEntry[] = [];
+const listeners = new Set<() => void>();
 
 function push(entry: DiagnosticEntry): void {
   entries.push(entry);
   if (entries.length > MAX_ENTRIES) entries.splice(0, entries.length - MAX_ENTRIES);
+  /*
+   * Mirror to the browser console as well as to the in-app log. A phone has no
+   * console, which is why the in-app Diagnostics screen exists; a desktop
+   * browser does, and swallowing errors there made faults much harder to
+   * diagnose than they needed to be. This is a local console write, not a
+   * report to anywhere.
+   */
+  if (entry.level !== 'info') {
+    const line = `[Trafalgar] ${entry.message}${entry.detail ? `\n${entry.detail}` : ''}`;
+    if (entry.level === 'error') console.error(line);
+    else console.warn(line);
+  }
+  for (const l of listeners) l();
+}
+
+/** Subscribe to new log entries (used by the live Diagnostics screen). */
+export function onDiagnostic(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
 }
 
 export function logInfo(message: string, detail?: string): void {
@@ -31,11 +53,12 @@ export function logWarn(message: string, detail?: string): void {
 }
 
 export function recordError(error: unknown, detail?: string): void {
+  const stack = error instanceof Error && error.stack ? error.stack : '';
   push({
     at: new Date().toISOString(),
     level: 'error',
     message: error instanceof Error ? `${error.name}: ${error.message}` : String(error),
-    ...(detail ? { detail } : {}),
+    ...(detail || stack ? { detail: [detail, stack].filter(Boolean).join('\n') } : {}),
   });
 }
 

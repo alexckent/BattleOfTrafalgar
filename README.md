@@ -364,6 +364,7 @@ public/          manifest, service worker, icons
 | [`PRIVACY.md`](PRIVACY.md) | What the app does with your position. (Nothing.) |
 | [`CHANGELOG.md`](CHANGELOG.md) | Release history. |
 | [`IPHONE_ACCEPTANCE.md`](IPHONE_ACCEPTANCE.md) | Step-by-step physical-device test plan. |
+| [`INSTALL_IPHONE.md`](INSTALL_IPHONE.md) | How to deploy it and install it on an iPhone. |
 
 ---
 

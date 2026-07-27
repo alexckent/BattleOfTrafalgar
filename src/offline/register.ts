@@ -94,6 +94,18 @@ export async function registerServiceWorker(): Promise<void> {
     const active = registration.active ?? navigator.serviceWorker.controller;
     if (active) void askVersion(active);
 
+    /*
+     * An update that finished downloading during an earlier visit is already
+     * sitting in `waiting` and will never fire `updatefound` again. Without
+     * this the readiness screen would never offer the switch, and the
+     * downloaded package would stay unused until the browser evicted the old
+     * worker on its own schedule.
+     */
+    if (registration.waiting && navigator.serviceWorker.controller) {
+      waitingWorker = registration.waiting;
+      emit({ updateState: 'ready' });
+    }
+
     registration.addEventListener('updatefound', () => {
       const installing = registration.installing;
       if (!installing) return;

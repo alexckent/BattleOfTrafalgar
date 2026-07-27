@@ -7,9 +7,39 @@ import { loadDataset, validateDataset } from '@/data/load';
 import { dispatchesFile, geography, shipsFile, sources, stubDataFetch, timeline, tracksFile } from '../fixtures';
 
 const realFetch = globalThis.fetch;
+const realCaches = Object.getOwnPropertyDescriptor(globalThis, 'caches');
 afterEach(() => {
   globalThis.fetch = realFetch;
+  if (realCaches) Object.defineProperty(globalThis, 'caches', realCaches);
+  else Reflect.deleteProperty(globalThis, 'caches');
 });
+
+/**
+ * A minimal Cache Storage holding the offline package.
+ *
+ * The readiness check reads the cache rather than the network on purpose: a
+ * network read would confirm a file that is not on the device at all. The
+ * tests therefore have to model the two independently, and several of them
+ * deliberately put different content in each.
+ */
+function stubPackageCache(bodies: Record<string, string | null>): void {
+  const cache = {
+    async match(request: RequestInfo | URL): Promise<Response | undefined> {
+      const key = String(request).split('/').pop() ?? '';
+      const body = bodies[key];
+      if (body === null || body === undefined) return undefined;
+      return new Response(body, { status: 200 });
+    },
+  };
+  Object.defineProperty(globalThis, 'caches', {
+    configurable: true,
+    writable: true,
+    value: {
+      keys: async () => ['trafalgar-1.0.0'],
+      open: async () => cache,
+    },
+  });
+}
 
 const MANIFEST = {
   name: 'Trafalgar 1805',
@@ -26,29 +56,23 @@ const MANIFEST = {
   ],
 };
 
-function stubIntegrityFetch(bodies: Record<string, string | null>): void {
+/** The manifest comes over the network; the files come out of the cache. */
+function stubIntegrityFetch(bodies: Record<string, string | null>, manifest: unknown = MANIFEST): void {
   globalThis.fetch = (async (input: RequestInfo | URL) => {
     const url = String(input);
     if (url.endsWith('asset-manifest.json')) {
-      return new Response(JSON.stringify(MANIFEST), { status: 200 });
+      return new Response(JSON.stringify(manifest), { status: 200 });
     }
-    const key = url.split('/').pop() ?? '';
-    const body = bodies[key];
-    if (body === null || body === undefined) return new Response('missing', { status: 404 });
-    return new Response(body, { status: 200 });
+    // Anything else reaching the network would be a bug in the check itself.
+    return new Response('network', { status: 200 });
   }) as typeof fetch;
+  stubPackageCache(bodies);
 }
 
 describe('offline integrity verification', () => {
   it('reports success when every mandatory file matches its digest', async () => {
     // Only the first file has a real digest in the fixture; use it alone.
-    globalThis.fetch = (async (input: RequestInfo | URL) => {
-      const url = String(input);
-      if (url.endsWith('asset-manifest.json')) {
-        return new Response(JSON.stringify({ ...MANIFEST, files: [MANIFEST.files[0]] }), { status: 200 });
-      }
-      return new Response('ab', { status: 200 });
-    }) as typeof fetch;
+    stubIntegrityFetch({ 'a.txt': 'ab' }, { ...MANIFEST, files: [MANIFEST.files[0]] });
     const result = await verifyOfflinePackage();
     expect(result.checked).toBe(1);
     expect(result.verified).toBe(1);
@@ -70,11 +94,54 @@ describe('offline integrity verification', () => {
     expect(result.mismatched.length).toBeGreaterThan(0);
   });
 
+  it('reports a file that is only on the network as missing from the package', async () => {
+    /*
+     * The point of the whole screen. `a.txt` is absent from the cache but the
+     * network would serve it happily, with a digest that matches. Reporting it
+     * as verified would tell the user it is safe to lose signal when it is not.
+     */
+    stubIntegrityFetch({ 'a.txt': null, 'b.txt': 'ab' });
+    const result = await verifyOfflinePackage();
+    expect(result.ok).toBe(false);
+    expect(result.missing).toContain('./a.txt');
+  });
+
+  it('says so plainly when the browser exposes no cache storage', async () => {
+    globalThis.fetch = (async () => new Response(JSON.stringify(MANIFEST), { status: 200 })) as typeof fetch;
+    Reflect.deleteProperty(globalThis, 'caches');
+    const result = await verifyOfflinePackage();
+    expect(result.ok).toBe(false);
+    expect(result.error).toMatch(/did not expose the offline cache/i);
+  });
+
   it('explains a missing integrity manifest instead of crashing', async () => {
     globalThis.fetch = (async () => new Response('nope', { status: 404 })) as typeof fetch;
     const result = await verifyOfflinePackage();
     expect(result.ok).toBe(false);
     expect(result.error).toMatch(/integrity manifest could not be read/i);
+  });
+
+  it('degrades gracefully when the browser exposes no Web Crypto at all', async () => {
+    /*
+     * Regression test. `verifyOfflinePackage` used to reference the bare global
+     * `crypto`; optional chaining does not guard an undeclared identifier, so
+     * where the global was absent it threw a ReferenceError and every file was
+     * reported missing instead of merely unverifiable. CI ran in exactly such an
+     * environment and the build failed there while passing locally.
+     */
+    const original = Object.getOwnPropertyDescriptor(globalThis, 'crypto');
+    Object.defineProperty(globalThis, 'crypto', { configurable: true, value: undefined });
+    try {
+      stubIntegrityFetch({ 'a.txt': 'ab', 'b.txt': 'ab' });
+      const result = await verifyOfflinePackage();
+      // Presence is still confirmed; the digests simply could not be computed.
+      expect(result.checked).toBe(2);
+      expect(result.verified).toBe(2);
+      expect(result.missing).toEqual([]);
+      expect(result.mismatched).toEqual([]);
+    } finally {
+      if (original) Object.defineProperty(globalThis, 'crypto', original);
+    }
   });
 
   it('reports progress while checking', async () => {

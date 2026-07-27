@@ -56,8 +56,11 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
   const { dataset, projection, options, onSelectShip, onUserPan, onInteraction, paused } = props;
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const surfaceRef = useRef<HTMLDivElement | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const rendererRef = useRef<ChartRenderer | null>(null);
+  /** Set by the boot effect: swap a failed WebGL renderer for the Canvas 2D one. */
+  const demoteRef = useRef<(() => boolean) | null>(null);
   const cameraRef = useRef<CameraState>({
     centreX: 0,
     centreY: 0,
@@ -84,27 +87,95 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
   /* ---------- renderer lifecycle ---------- */
   useEffect(() => {
     let cancelled = false;
-    const canvas = canvasRef.current;
     const wrap = wrapRef.current;
-    if (!canvas || !wrap) return undefined;
+    const surface = surfaceRef.current;
+    if (!wrap || !surface) return undefined;
 
     const width = wrap.clientWidth || 800;
     const height = wrap.clientHeight || 600;
     cameraRef.current = { ...cameraRef.current, widthPx: width, heightPx: height };
 
+    /*
+     * Every renderer instance gets a brand-new canvas element.
+     *
+     * Pixi's `destroy()` deliberately loses the WebGL context of the canvas it
+     * was handed, and a lost context can never be re-acquired on the same
+     * element. Sharing one canvas across renderer instances therefore left the
+     * *second* renderer holding a dead context — which does not fail at
+     * creation but much later, inside the render loop, as a shader-compile
+     * error. React StrictMode's development double-mount hit this on every
+     * page load, and so would any change of dataset or projection.
+     */
+    const attachCanvas = (): HTMLCanvasElement => {
+      canvasRef.current?.remove();
+      const canvas = document.createElement('canvas');
+      canvas.className = 'mapview__canvas';
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute(
+        'aria-label',
+        'Animated chart of the Battle of Trafalgar. Ship information is also available as text in the Ship tab of the Battle Dispatches panel.',
+      );
+      surface.replaceChildren(canvas);
+      canvasRef.current = canvas;
+      return canvas;
+    };
+
+    const startCanvas2d = (): ChartRenderer | null => {
+      try {
+        const fallback = new CanvasChartRenderer(attachCanvas(), dataset, projection);
+        fallback.resize(cameraRef.current.widthPx, cameraRef.current.heightPx);
+        return fallback;
+      } catch (err) {
+        recordError(err, 'Canvas 2D renderer');
+        return null;
+      }
+    };
+
+    /*
+     * A renderer that throws mid-frame is not the end of the chart: the WebGL
+     * backend is discarded and the Canvas 2D one takes over on a fresh canvas.
+     * Only when that also fails does the chart give up, and then it says why.
+     */
+    demoteRef.current = (): boolean => {
+      if (cancelled) return false;
+      const failed = rendererRef.current;
+      rendererRef.current = null;
+      demoteRef.current = null; // one demotion only; 2D has no lower rung
+      try {
+        failed?.destroy();
+      } catch (err) {
+        logWarn('The failed renderer could not be shut down cleanly', String(err));
+      }
+      const fallback = startCanvas2d();
+      if (!fallback) return false;
+      rendererRef.current = fallback;
+      logWarn('The WebGL chart failed while drawing; switched to the Canvas 2D renderer');
+      return true;
+    };
+
+    const discard = (renderer: ChartRenderer | null, canvas: HTMLCanvasElement | null): void => {
+      renderer?.destroy();
+      canvas?.remove();
+      if (canvasRef.current === canvas) canvasRef.current = null;
+    };
+
     const boot = async (): Promise<void> => {
       let renderer: ChartRenderer | null = null;
+      let own: HTMLCanvasElement | null = null;
       try {
         const { PixiChartRenderer } = await import('@/render/pixiRenderer');
-        renderer = await PixiChartRenderer.create(canvas, dataset, projection, width, height);
+        // A cancelled boot must not touch the canvas a later mount now owns.
+        if (cancelled) return;
+        own = attachCanvas();
+        renderer = await PixiChartRenderer.create(own, dataset, projection, width, height);
       } catch (err) {
         logWarn('WebGL renderer unavailable; falling back to Canvas 2D', String(err));
-        try {
-          const fallback = new CanvasChartRenderer(canvas, dataset, projection);
-          fallback.resize(width, height);
-          renderer = fallback;
-        } catch (err2) {
-          recordError(err2);
+        discard(null, own);
+        own = null;
+        if (cancelled) return;
+        renderer = startCanvas2d();
+        own = canvasRef.current;
+        if (!renderer) {
           if (!cancelled) {
             setFatal(
               'This browser can provide neither WebGL nor a 2D canvas, so the chart cannot be drawn. The dispatch feed, ship records and help screens still work.',
@@ -114,7 +185,7 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
         }
       }
       if (cancelled) {
-        renderer?.destroy();
+        discard(renderer, own);
         return;
       }
       rendererRef.current = renderer;
@@ -131,8 +202,11 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
     void boot();
     return () => {
       cancelled = true;
+      demoteRef.current = null;
       rendererRef.current?.destroy();
       rendererRef.current = null;
+      canvasRef.current?.remove();
+      canvasRef.current = null;
     };
   }, [dataset, projection]);
 
@@ -198,7 +272,13 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
         });
       } catch (err) {
         recordError(err, 'chart render');
-        setFatal('The chart renderer stopped with an error. Everything else in the app still works.');
+        // Try the simpler backend before giving up; the loop keeps running.
+        if (demoteRef.current?.()) return;
+        setFatal(
+          `The chart renderer stopped with an error and could not be restarted. Everything else in the app still works. The Diagnostics screen, in Settings, has the details — ${
+            err instanceof Error ? `${err.name}: ${err.message}` : String(err)
+          }`,
+        );
         if (rafRef.current) cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
       }
@@ -380,18 +460,24 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
   );
 
   return (
-    <div className="mapview" ref={wrapRef} data-paused={paused ? 'true' : 'false'}>
-      <canvas
-        ref={canvasRef}
-        className="mapview__canvas"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        onWheel={onWheel}
-        aria-label="Animated chart of the Battle of Trafalgar. Ship information is also available as text in the Ship tab of the Battle Dispatches panel."
-        role="img"
-      />
+    /*
+     * The gestures live on the wrapper, not on the canvas: the canvas element
+     * is created and replaced by the renderer lifecycle above, and handlers
+     * bound to a canvas that gets swapped would go with it. The wrapper covers
+     * exactly the same rectangle, so the pointer maths is unchanged.
+     */
+    <div
+      className="mapview"
+      ref={wrapRef}
+      data-paused={paused ? 'true' : 'false'}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+      onWheel={onWheel}
+    >
+      {/* The renderer's canvas is appended here; React owns nothing inside. */}
+      <div className="mapview__surface" ref={surfaceRef} />
       {fatal ? (
         <div className="mapview__fatal" role="alert">
           <p>{fatal}</p>

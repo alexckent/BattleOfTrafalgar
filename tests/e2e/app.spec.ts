@@ -7,6 +7,14 @@ test.describe('layout and orientation', () => {
     await expect(page.locator('canvas')).toBeVisible();
     await expect(page.getByRole('tab', { name: 'Battle Dispatches' })).toBeVisible();
     await expect(page.locator('.controls')).toBeVisible();
+    // The chart must actually be drawing: no renderer failure banner, and a
+    // canvas with real pixels behind it.
+    await expect(page.locator('.mapview__fatal')).toHaveCount(0);
+    await expect
+      .poll(() => page.evaluate(() => (document.querySelector('canvas') as HTMLCanvasElement).width), {
+        timeout: 10_000,
+      })
+      .toBeGreaterThan(0);
     // No horizontal overflow: the layout must never be cropped or scrollable.
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(1);
@@ -332,6 +340,19 @@ test.describe('help, credits and offline', () => {
     await page.getByRole('button', { name: /Run the offline readiness check/i }).click();
     await expect(page.getByText(/files cached and verified/i)).toBeVisible({ timeout: 60_000 });
     await expect(page.getByText(/offline package is complete/i)).toBeVisible();
+  });
+
+  test('the diagnostic log is reachable from Settings and shows what the app recorded', async ({ page }) => {
+    await enterWithoutGps(page);
+    await revealControls(page);
+    await page.getByRole('button', { name: 'Settings' }).click();
+    await page.getByRole('button', { name: /Open the diagnostic log/i }).click();
+    const screen = page.getByRole('dialog', { name: 'Diagnostics' });
+    await expect(screen).toBeVisible();
+    // The renderer must report a live backend, and the log must not be a stub.
+    await expect(screen.getByText(/webgl|canvas/)).toBeVisible();
+    await expect(screen.locator('.log')).toContainText(/Dataset loaded: \d+ vessels/);
+    await expect(screen.getByRole('button', { name: /Copy diagnostic report/i })).toBeVisible();
   });
 
   test('the legend explains nationality, control, status and the decorative markings', async ({ page }) => {

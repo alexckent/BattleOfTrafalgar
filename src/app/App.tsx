@@ -3,7 +3,7 @@ import { audioEngine } from '@/audio/engine';
 import { Controls } from '@/components/Controls';
 import { DispatchFeed } from '@/components/DispatchPanel';
 import { MapView, type MapViewHandle } from '@/components/MapView';
-import { CompassRose, Legend, MinimalHud, PlaceLabels, PositionPanel, ScaleBar } from '@/components/Overlays';
+import { CompassRose, Legend, LivePlaceLabels, LiveScaleBar, MinimalHud, PositionPanel } from '@/components/Overlays';
 import {
   CreditsScreen,
   DiagnosticsScreen,
@@ -28,7 +28,7 @@ import { useDeviceOrientation } from '@/sensors/useDeviceOrientation';
 import type { OrientationMode } from '@/sensors/types';
 import { PlaybackClock } from '@/sim/clock';
 import { createFleetStateReconstructor, type FleetState } from '@/sim/state';
-import { formatBattleTime } from '@/sim/timeline';
+import { formatBattleTime, interpolateTrack } from '@/sim/timeline';
 import { ErrorBoundary } from './ErrorBoundary';
 import { logInfo } from './diagnostics';
 import { useAutoHide, useOnlineStatus, useOrientationHint, useWakeLock } from './hooks';
@@ -350,14 +350,21 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
     if (follow.kind === 'ship' && follow.shipId) {
       const track = dataset.tracksById.get(follow.shipId);
       if (!track) return null;
-      const kf = track.keyframes;
-      if (kf.length === 0) return null;
-      // Reuse the interpolation the renderer uses so follow never lags.
-      const pos = kf.reduce((acc, k) => (k.timeMs <= timeMs ? k : acc), kf[0]!);
+      /*
+       * The renderer's own interpolation, not the last keyframe reached: track
+       * keyframes are 10–15 minutes apart and occasionally an hour, so
+       * following a hull by its last keyframe would leave the chart centred
+       * well astern of it and jump forward each time one was passed.
+       */
+      const pos = interpolateTrack(track, timeMs);
+      if (!pos) return null;
       return projection.forward(pos.lon, pos.lat);
     }
     return null;
   }, [follow, gps.fix, projection, dataset, timeMs]);
+
+  // Stable, so the overlays' camera watchers are never torn down and rebuilt.
+  const getCamera = useCallback(() => mapRef.current?.camera() ?? null, []);
 
   /* --- actions --- */
   const onInteraction = useCallback(() => revealControls(), [revealControls]);
@@ -522,11 +529,10 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           />
         </ErrorBoundary>
 
-        <PlaceLabels
+        <LivePlaceLabels
           features={dataset.geography.features}
-          project={(lon, lat) => {
-            const cam = mapRef.current?.camera();
-            if (!cam) return null;
+          getCamera={getCamera}
+          project={(cam, lon, lat) => {
             const w = projection.forward(lon, lat);
             const s = worldToScreen(cam, w.x, w.y);
             if (s.x < -60 || s.y < -30 || s.x > cam.widthPx + 60 || s.y > cam.heightPx + 30) return null;
@@ -540,7 +546,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
             palette={palette}
             onTapNorthUp={() => setAppState({ orientationMode: 'north-up', manualRotationDeg: 0 })}
           />
-          <ScaleBar metresPerPixel={1 / Math.max(1e-6, mapRef.current?.camera().scale ?? 0.02)} />
+          <LiveScaleBar getCamera={getCamera} />
         </div>
 
         <div className="app__topright">
@@ -830,6 +836,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           onChange={updateSettings}
           wakeLockSupported={wakeLock.supported}
           wakeLockHeld={wakeLock.held}
+          onOpenDiagnostics={() => setAppState({ screen: 'diagnostics' })}
         />
       ) : null}
       {screen === 'diagnostics' ? (

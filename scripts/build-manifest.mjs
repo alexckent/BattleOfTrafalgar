@@ -71,9 +71,23 @@ function main() {
 
   const precacheFiles = files.filter((f) => f.precache).map((f) => ({ url: f.url, sha256: f.sha256, bytes: f.bytes }));
 
+  /*
+   * A fingerprint of the package contents. The service worker's cache is named
+   * with it so that two deployments sharing a package version can never share
+   * a cache: an installing worker must never write into the cache the running
+   * app is being served from. Derived from the file digests, so it is stable
+   * across rebuilds of identical content and changes whenever anything ships.
+   */
+  const buildId = crypto
+    .createHash('sha256')
+    .update(precacheFiles.map((f) => `${f.url}:${f.sha256}`).sort().join('\n'))
+    .digest('hex')
+    .slice(0, 12);
+
   const manifest = {
     name: 'Trafalgar 1805: Live Battle Map',
     version: pkg.version,
+    buildId,
     dataVersion: battle.dataVersion,
     builtAt: new Date().toISOString(),
     algorithm: 'SHA-256',
@@ -90,6 +104,7 @@ function main() {
     /self\.__BUILD_MANIFEST__ = self\.__BUILD_MANIFEST__ \|\| \{[\s\S]*?\};/,
     `self.__BUILD_MANIFEST__ = ${JSON.stringify({
       version: manifest.version,
+      buildId: manifest.buildId,
       dataVersion: manifest.dataVersion,
       builtAt: manifest.builtAt,
       files: precacheFiles,
