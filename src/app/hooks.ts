@@ -42,11 +42,15 @@ export function useAutoHide(delayMs: number, pinned: boolean): {
     setVisible(false);
   }, [pinned]);
 
+  /*
+   * A hold suppresses hiding; it does not *show* the bar. Showing it here meant
+   * that opening any screen — or simply passing through the welcome screen on
+   * the way in — hauled the timeline up over the chart without being asked.
+   */
   const hold = useCallback(
     (key: string, held: boolean) => {
       if (held) {
         holds.current.add(key);
-        setVisible(true);
         if (timer.current) clearTimeout(timer.current);
       } else {
         holds.current.delete(key);
