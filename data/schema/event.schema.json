@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trafalgar1805.example/schema/event.schema.json",
+  "title": "Trafalgar battle events",
+  "type": "object",
+  "required": ["events"],
+  "properties": {
+    "events": { "type": "array", "minItems": 20, "items": { "$ref": "#/$defs/event" } }
+  },
+  "$defs": {
+    "confidence": { "enum": ["documented", "high-confidence-reconstruction", "approximate", "disputed"] },
+    "status": {
+      "enum": ["active", "engaged", "damaged", "heavily-damaged", "disabled", "dismasted", "on-fire",
+        "colours-struck", "captured", "escaped", "withdrawing", "sinking", "sunk", "exploded"]
+    },
+    "effect": {
+      "type": "object",
+      "required": ["shipId", "seq"],
+      "additionalProperties": false,
+      "properties": {
+        "shipId": { "type": "string" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "status": { "$ref": "#/$defs/status" },
+        "damage": { "enum": ["none", "light", "moderate", "heavy", "critical"] },
+        "flagState": { "enum": ["own-colours", "struck", "captor-colours", "destroyed"] },
+        "controlledBy": { "enum": ["British", "French", "Spanish"] },
+        "captorShipId": { "type": "string" },
+        "mastsLost": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "note": { "type": "string" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "time", "timeMs", "precision", "category", "type", "title", "ships", "sources", "confidence", "effects"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^ev-[a-z0-9-]+$" },
+        "time": { "type": "string", "pattern": "^[0-2]\\d:[0-5]\\d$" },
+        "timeMs": { "type": "integer" },
+        "precision": { "enum": ["exact", "approximate", "interval"] },
+        "range": { "type": ["array", "null"], "items": { "type": "string" }, "minItems": 2, "maxItems": 2 },
+        "marker": { "type": "boolean" },
+        "markerLabel": { "type": "string" },
+        "title": { "type": "string", "minLength": 3 },
+        "dispatch": { "type": "string", "maxLength": 320 },
+        "quotation": {
+          "type": "object",
+          "required": ["text", "attributedTo", "sources"],
+          "properties": {
+            "text": { "type": "string" },
+            "attributedTo": { "type": "string" },
+            "sources": { "type": "array", "minItems": 1 }
+          }
+        },
+        "ships": { "type": "array", "items": { "type": "string" } },
+        "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } }
+      }
+    }
+  }
+}

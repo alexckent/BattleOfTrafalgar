@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trafalgar1805.example/schema/tracks.schema.json",
+  "title": "Trafalgar vessel position keyframes",
+  "type": "object",
+  "required": ["metadata", "tracks"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["dataVersion", "reconstructionSeed", "keyframeTimes", "note", "projection"],
+      "properties": {
+        "reconstructionSeed": { "type": "integer" },
+        "note": { "type": "string", "minLength": 40 }
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 60,
+      "items": {
+        "type": "object",
+        "required": ["shipId", "keyframes"],
+        "properties": {
+          "shipId": { "type": "string" },
+          "keyframes": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/keyframe" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "keyframe": {
+      "type": "object",
+      "required": ["t", "timeMs", "lat", "lon", "headingDeg", "uncertaintyRadiusM", "confidence", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "t": { "type": "string", "pattern": "^[0-2]\\d:[0-5]\\d$" },
+        "timeMs": { "type": "integer" },
+        "lat": { "type": "number", "minimum": 35.5, "maximum": 37.5 },
+        "lon": { "type": "number", "minimum": -7.5, "maximum": -5.5 },
+        "headingDeg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "uncertaintyRadiusM": { "type": "number", "exclusiveMinimum": 0, "maximum": 10000 },
+        "confidence": { "enum": ["documented", "high-confidence-reconstruction", "approximate", "disputed"] },
+        "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,1147 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-07-27T09:49:05Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 240422994,
+      "lat": 36.5297438,
+      "lon": -6.2928976,
+      "tags": {
+        "capital": "6",
+        "ele": "13",
+        "heritage": "3",
+        "heritage:operator": "Junta de Andalucía",
+        "name": "Cádiz",
+        "name:ar": "قادس",
+        "name:be": "Кадыс",
+        "name:bn": "কাদিজ",
+        "name:ca": "Cadis",
+        "name:el": "Κάδιθ",
+        "name:eu": "Cádiz",
+        "name:fr": "Cadix",
+        "name:he": "קדיס",
+        "name:ja": "カディス",
+        "name:ko": "카디스",
+        "name:la": "Gadira",
+        "name:ml": "കാദിസ്",
+        "name:pl": "Kadyks",
+        "name:pt": "Cádis",
+        "name:ru": "Кадис",
+        "name:sr": "Кадиз",
+        "name:uk": "Кадіс",
+        "name:zh-Hans": "加的斯",
+        "name:zh-Hant": "加的斯",
+        "place": "city",
+        "population": "110123",
+        "population:date": "2025",
+        "ref:ine": "11012000101",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q15682",
+        "wikipedia": "es:Cádiz"
+      }
+    },
+    {
+      "type": "node",
+      "id": 248962452,
+      "lat": 37.0796909,
+      "lon": -5.6329514,
+      "tags": {
+        "capital": "8",
+        "ele": "133",
+        "name": "El Coronil",
+        "place": "village",
+        "population": "4582",
+        "population:date": "2025",
+        "ref:ine": "41036000101",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q1447700"
+      }
+    },
+    {
+      "type": "node",
+      "id": 304758173,
+      "lat": 36.1361147,
+      "lon": -5.845594,
+      "tags": {
+        "addr:postcode": "11393",
+        "ele": "3",
+        "name": "Zahara de los Atunes",
+        "name:ar": "زهراء",
+        "name:es": "Zahara de los Atunes",
+        "place": "village",
+        "population": "1061",
+        "population:date": "2025",
+        "ref:ine": "11007000801",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q140523",
+        "wikipedia": "es:Zahara de los Atunes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 476686530,
+      "lat": 36.8693137,
+      "lon": -6.1767017,
+      "tags": {
+        "capital": "8",
+        "ele": "69",
+        "name": "Trebujena",
+        "place": "village",
+        "population": "6913",
+        "population:date": "2025",
+        "ref:ine": "11037000101",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q1610648"
+      }
+    },
+    {
+      "type": "node",
+      "id": 486583893,
+      "lat": 36.9990019,
+      "lon": -6.5478919,
+      "tags": {
+        "alt_name": "Torre de la Higuera",
+        "name": "Matalascañas",
+        "place": "village",
+        "population": "3009",
+        "population:date": "2025",
+        "ref:ine": "21005000501"
+      }
+    },
+    {
+      "type": "node",
+      "id": 567205361,
+      "lat": 36.3881819,
+      "lon": -6.1550541,
+      "tags": {
+        "name": "Pinar de los Guisos",
+        "place": "village",
+        "population": "1363",
+        "population:date": "2025",
+        "ref:ine": "11015000410"
+      }
+    },
+    {
+      "type": "node",
+      "id": 888860074,
+      "lat": 36.8716918,
+      "lon": -5.8060565,
+      "tags": {
+        "capital": "8",
+        "ele": "128",
+        "name": "Espera",
+        "place": "village",
+        "population": "3587",
+        "population:date": "2025",
+        "ref:ine": "11017000102",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q1448444",
+        "wikipedia": "es:Espera"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1241645778,
+      "lat": 36.9973278,
+      "lon": -6.0004628,
+      "tags": {
+        "name": "Marismillas",
+        "place": "village",
+        "population": "1442",
+        "population:date": "2025",
+        "ref:ine": "41020000201",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "201011",
+        "source:name": "Nomenclator Geográfico Básico de España"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1241868080,
+      "lat": 36.102506,
+      "lon": -5.824983,
+      "tags": {
+        "name": "Cabo de Plata",
+        "natural": "cape",
+        "wikidata": "Q5738432"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1432103065,
+      "lat": 36.6566286,
+      "lon": -5.6564009,
+      "tags": {
+        "capital": "8",
+        "name": "Algar",
+        "place": "village",
+        "population": "1289",
+        "population:date": "2025",
+        "ref:ine": "11003000101",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q818936",
+        "wikipedia": "es:Algar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470837695,
+      "lat": 36.4618805,
+      "lon": -5.7238891,
+      "tags": {
+        "capital": "8",
+        "ele": "212",
+        "name": "Alcalá de los Gazules",
+        "place": "village",
+        "population": "4913",
+        "population:date": "2025",
+        "ref:ine": "11001000101",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q203042",
+        "wikipedia": "es:Alcalá de los Gazules"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470838004,
+      "lat": 36.7526913,
+      "lon": -5.8122092,
+      "tags": {
+        "capital": "8",
+        "ele": "181",
+        "name": "Arcos de la Frontera",
+        "name:ar": "أركش الفرنتيرة",
+        "name:es": "Arcos de la Frontera",
+        "place": "town",
+        "population": "21947",
+        "population:date": "2025",
+        "ref:ine": "11006000201",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q637863"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470838093,
+      "lat": 36.3449297,
+      "lon": -5.8137236,
+      "tags": {
+        "capital": "8",
+        "ele": "86",
+        "loc_name": "Benalup",
+        "name": "Benalup-Casas Viejas",
+        "place": "village",
+        "population": "7012",
+        "population:date": "2025",
+        "ref:ine": "11901000101",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q1632577"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470838115,
+      "lat": 36.8157427,
+      "lon": -5.7434863,
+      "tags": {
+        "capital": "8",
+        "ele": "157",
+        "name": "Bornos",
+        "place": "village",
+        "population": "6467",
+        "population:date": "2025",
+        "ref:ine": "11010000101",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q1451570",
+        "wikipedia": "es:Bornos"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470838212,
+      "lat": 36.4191096,
+      "lon": -6.1460683,
+      "tags": {
+        "capital": "8",
+        "ele": "13",
+        "name": "Chiclana de la Frontera",
+        "name:ar": "تشايكلانا دي لا فرونتيرا",
+        "name:el": "Τσικλάνα ντε λα Φροντέρα",
+        "name:es": "Chiclana de la Frontera",
+        "place": "town",
+        "population": "53262",
+        "population:date": "2025",
+        "ref:ine": "11015000401",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q277302",
+        "wikipedia": "en:Chiclana de la Frontera"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470838215,
+      "lat": 36.7355451,
+      "lon": -6.4348221,
+      "tags": {
+        "capital": "8",
+        "ele": "8",
+        "name": "Chipiona",
+        "name:ar": "شيبيونا",
+        "name:es": "Chipiona",
+        "name:ru": "Чипиона",
+        "place": "town",
+        "population": "15614",
+        "population:date": "2025",
+        "ref:ine": "11016000101",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q741749"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470838267,
+      "lat": 36.6004006,
+      "lon": -6.2252702,
+      "tags": {
+        "capital": "8",
+        "ele": "11",
+        "heritage": "3",
+        "heritage:operator": "Junta de Andalucía",
+        "name": "El Puerto de Santa María",
+        "name:ar": "إل بويرتو دي سانتا ماريا",
+        "name:es": "El Puerto de Santa María",
+        "name:ru": "Эль-Пуэрто-де-Санта-Мария",
+        "place": "town",
+        "population": "42092",
+        "population:date": "2025",
+        "ref:ine": "11027001401",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q203040",
+        "wikipedia": "en:El Puerto de Santa María"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470838461,
+      "lat": 36.9806706,
+      "lon": -5.9406692,
+      "tags": {
+        "capital": "8",
+        "ele": "72",
+        "name": "Las Cabezas de San Juan",
+        "place": "town",
+        "population": "14404",
+        "population:date": "2025",
+        "ref:ine": "41020000101",
+        "source": "ideandalucia.es 2008;Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q63052",
+        "wikipedia": "es:Las Cabezas de San Juan"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470838467,
+      "lat": 36.9193102,
+      "lon": -6.0764057,
+      "tags": {
+        "capital": "8",
+        "ele": "36",
+        "name": "Lebrija",
+        "name:ar": "نبريشة",
+        "name:es": "Lebrija",
+        "place": "town",
+        "population": "27332",
+        "population:date": "2025",
+        "ref:ine": "41053000501",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q261085"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470838520,
+      "lat": 36.4576714,
+      "lon": -5.9272725,
+      "tags": {
+        "capital": "7",
+        "ele": "247",
+        "name": "Medina Sidonia",
+        "name:ar": "شذونة",
+        "name:es": "Medina Sidonia",
+        "place": "town",
+        "population": "10106",
+        "population:date": "2025",
+        "ref:ine": "11023000901",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q642200",
+        "wikipedia": "es:Medina Sidonia"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470838638,
+      "lat": 36.5229634,
+      "lon": -5.864702,
+      "tags": {
+        "capital": "8",
+        "ele": "127",
+        "loc_name": "Paterna",
+        "name": "Paterna de Rivera",
+        "place": "village",
+        "population": "5342",
+        "population:date": "2025",
+        "ref:ine": "11025000101",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q1631804",
+        "wikipedia": "es:Paterna de Rivera"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470838787,
+      "lat": 36.5286856,
+      "lon": -6.1902161,
+      "tags": {
+        "capital": "8",
+        "ele": "9",
+        "heritage": "3",
+        "heritage:operator": "Junta de Andalucía",
+        "name": "Puerto Real",
+        "name:ar": "بويرتو ريال",
+        "name:es": "Puerto Real",
+        "place": "town",
+        "population": "32776",
+        "population:date": "2025",
+        "ref:ine": "11028000301",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q846159",
+        "wikipedia": "en:Puerto Real"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470838815,
+      "lat": 36.6228636,
+      "lon": -6.3599595,
+      "tags": {
+        "capital": "8",
+        "ele": "9",
+        "name": "Rota",
+        "name:ar": "روطة",
+        "name:es": "Rota",
+        "name:ru": "Рота",
+        "place": "town",
+        "population": "28165",
+        "population:date": "2025",
+        "ref:ine": "11030000401",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q15907",
+        "wikipedia": "en:Rota, Andalusia"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470838835,
+      "lat": 36.6062584,
+      "lon": -5.7997029,
+      "tags": {
+        "capital": "8",
+        "ele": "142",
+        "name": "San José del Valle",
+        "place": "village",
+        "population": "3924",
+        "population:date": "2025",
+        "ref:ine": "11902000601",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q1750939",
+        "wikipedia": "es:San José del Valle"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470839111,
+      "lat": 36.7761393,
+      "lon": -6.3534794,
+      "tags": {
+        "alt_name:ar": "المساجد",
+        "capital": "7",
+        "ele": "31",
+        "heritage": "3",
+        "heritage:operator": "Junta de Andalucía",
+        "name": "Sanlúcar de Barrameda",
+        "name:ar": "شلوقة",
+        "name:es": "Sanlúcar de Barrameda",
+        "name:ru": "Санлукар-де-Баррамеда",
+        "place": "town",
+        "population": "46942",
+        "population:date": "2025",
+        "ref:ine": "11032000701",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q210887",
+        "wikipedia": "es:Sanlúcar de Barrameda"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470839533,
+      "lat": 36.251937,
+      "lon": -5.9670492,
+      "tags": {
+        "capital": "8",
+        "ele": "197",
+        "name": "Vejer de la Frontera",
+        "name:ar": "بكة الفرنتيرة",
+        "name:es": "Vejer de la Frontera",
+        "place": "town",
+        "population": "8890",
+        "population:date": "2025",
+        "ref:ine": "11039001301",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q827393",
+        "wikipedia": "es:Vejer de la Frontera"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1470839549,
+      "lat": 36.8591822,
+      "lon": -5.6434544,
+      "tags": {
+        "capital": "8",
+        "ele": "137",
+        "name": "Villamartín",
+        "place": "town",
+        "population": "11987",
+        "population:date": "2025",
+        "ref:ine": "11041000301",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q1442451",
+        "wikipedia": "es:Villamartín"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1602144994,
+      "lat": 36.4002996,
+      "lon": -6.1098237,
+      "tags": {
+        "name": "Pago del Humo",
+        "place": "village",
+        "population": "2762",
+        "population:date": "2025",
+        "ref:ine": "11015000409"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1602144995,
+      "lat": 36.373594,
+      "lon": -6.1833806,
+      "tags": {
+        "name": "La Barrosa",
+        "place": "village",
+        "population": "3960",
+        "population:date": "2025",
+        "ref:ine": "11015000601"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1619083797,
+      "lat": 36.3990064,
+      "lon": -6.1727397,
+      "tags": {
+        "name": "Los Gallos-Cerromolino",
+        "place": "village",
+        "population": "4400",
+        "population:date": "2025",
+        "ref:ine": "11015000405"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1667054565,
+      "lat": 36.5485322,
+      "lon": -6.303655,
+      "tags": {
+        "man_made": "lighthouse",
+        "name": "Faro de las Puercas"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1986595704,
+      "lat": 36.6475792,
+      "lon": -5.9348618,
+      "tags": {
+        "name": "La Barca de la Florida",
+        "place": "village",
+        "population": "3845",
+        "population:date": "2025",
+        "ref:ine": "11020000301"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2245273211,
+      "lat": 36.0129082,
+      "lon": -5.6050213,
+      "tags": {
+        "addr:postcode": "11380",
+        "capital": "8",
+        "idee:name": "Tarifa",
+        "ine:municipio": "11035",
+        "name": "Tarifa",
+        "name:ar": "طريف",
+        "name:es": "Tarifa",
+        "name:he": "טריפה",
+        "name:ru": "Тарифа",
+        "place": "town",
+        "population": "13717",
+        "population:date": "2025",
+        "ref:ine": "11035001801",
+        "wikidata": "Q222702",
+        "wikipedia": "es:Tarifa"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2619450209,
+      "lat": 36.181632,
+      "lon": -6.0341283,
+      "tags": {
+        "alt_name:ar": "طرف الأغر;الطرف الأغر;جبل الأغر;رأس الطرف الأغر;طرف الغار",
+        "alt_name:cs": "Trafalgarský mys",
+        "name": "Cabo Trafalgar",
+        "name:ar": "رأس طرف الغار",
+        "name:be": "Мыс Трафальгар",
+        "name:bg": "Трафалгар",
+        "name:br": "Kab Trafalgar",
+        "name:bs": "Trafalgar",
+        "name:ca": "Cap Trafalgar",
+        "name:cs": "Trafalgar",
+        "name:de": "Kap Trafalgar",
+        "name:el": "Ακρωτήριο Τραφάλγκαρ",
+        "name:en": "Cape Trafalgar",
+        "name:eu": "Trafalgar",
+        "name:fa": "دماغه ترافالگار",
+        "name:fi": "Trafalgarinniemi",
+        "name:fr": "Cap de Trafalgar",
+        "name:he": "כף טרפלגר",
+        "name:hu": "Trafalgar-fok",
+        "name:id": "Tanjung Trafalgar",
+        "name:it": "Capo Trafalgar",
+        "name:ja": "トラファルガー岬",
+        "name:ko": "트라팔가르 곶",
+        "name:la": "Promunturium Iunionis",
+        "name:lb": "Kap Trafalgar",
+        "name:lt": "Trafalgaro kyšulys",
+        "name:mk": "Трафалгар",
+        "name:nl": "Kaap Trafalgar",
+        "name:nn": "Kapp Trafalgar",
+        "name:no": "Kapp Trafalgar",
+        "name:pl": "Przylądek Trafalgar",
+        "name:pt": "Cabo Trafalgar",
+        "name:ro": "Capul Trafalgar",
+        "name:ru": "Трафальгар",
+        "name:sv": "Kap Trafalgar",
+        "name:uk": "Мис Трафальґар",
+        "name:vi": "Mũi Trafalgar",
+        "name:zh": "特拉法加角",
+        "natural": "cape",
+        "place": "locality",
+        "wikidata": "Q203950",
+        "wikimedia_commons": "File:Faro Trafalgar Caños de Meca.jpg",
+        "wikipedia": "es:Cabo Trafalgar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2678375443,
+      "lat": 36.4646672,
+      "lon": -6.1983492,
+      "tags": {
+        "capital": "8",
+        "heritage": "3",
+        "heritage:operator": "Junta de Andalucía",
+        "idee:name": "San Fernando",
+        "ine:municipio": "11031",
+        "name": "San Fernando",
+        "name:ar": "سان فرناندو",
+        "name:es": "San Fernando",
+        "name:uk": "Сан-Фернандо",
+        "place": "city",
+        "population": "93476",
+        "population:date": "2025",
+        "ref:ine": "11031000201",
+        "website": "https://www.sanfernando.es/ayto/index.asp",
+        "wikidata": "Q741765",
+        "wikipedia": "es:San Fernando (Cádiz)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3319263345,
+      "lat": 36.7138861,
+      "lon": -6.0883489,
+      "tags": {
+        "name": "Guadalcacín",
+        "place": "village",
+        "population": "4457",
+        "population:date": "2025",
+        "ref:ine": "11020001101"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3417955531,
+      "lat": 36.0564557,
+      "lon": -5.6659736,
+      "tags": {
+        "name": "Punta de La Peña",
+        "natural": "cape"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3763482580,
+      "lat": 36.6816936,
+      "lon": -6.1377402,
+      "tags": {
+        "alt_name": "Jerez",
+        "alt_name:ar": "خيريز;خيريز دي لا فرونتيرا",
+        "alt_name:el": "Χερέθ",
+        "alt_name:fr": "Jerez de la Frontera",
+        "alt_name:lt": "Cheres",
+        "alt_name:ru": "Херес",
+        "capital": "7",
+        "ele": "56",
+        "heritage": "3",
+        "heritage:operator": "Junta de Andalucía",
+        "idee:name": "Jerez de la Frontera",
+        "ine:municipio": "11020",
+        "name": "Jerez de la Frontera",
+        "name:ar": "شريش",
+        "name:bn": "জেরেজ",
+        "name:de": "Jerez de la Frontera",
+        "name:el": "Χερέθ ντε λα Φροντέρα",
+        "name:en": "Jerez",
+        "name:fr": "Xérès",
+        "name:lt": "Cheres de la Frontera",
+        "name:ml": "ഹെറെസ്",
+        "name:ru": "Херес-де-ла-Фронтера",
+        "name:uk": "Херес-де-ла-Фронтера",
+        "place": "city",
+        "population": "193323",
+        "population:date": "2025",
+        "ref:ine": "11020001401",
+        "website": "https://www.jerez.es/",
+        "wikidata": "Q12303",
+        "wikipedia": "es:Jerez de la Frontera"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3933149286,
+      "lat": 36.1923983,
+      "lon": -5.9192837,
+      "tags": {
+        "capital": "8",
+        "ele": "9",
+        "name": "Barbate",
+        "name:ar": "برباط",
+        "name:es": "Barbate",
+        "place": "town",
+        "population": "18970",
+        "population:date": "2025",
+        "ref:ine": "11007000101",
+        "source": "Instituto Geográfico Nacional",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q13154"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4550972422,
+      "lat": 37.060659,
+      "lon": -5.8031769,
+      "tags": {
+        "capital": "8",
+        "name": "El Palmar de Troya",
+        "place": "village",
+        "population": "2234",
+        "population:date": "2025",
+        "ref:ine": "41904000101",
+        "wikidata": "Q1011422",
+        "wikipedia": "es:El Palmar de Troya"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4684639560,
+      "lat": 36.5772978,
+      "lon": -6.2541674,
+      "tags": {
+        "man_made": "lighthouse"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4724706223,
+      "lat": 36.8509564,
+      "lon": -5.6938649,
+      "tags": {
+        "name": "Coto de Bornos",
+        "place": "village",
+        "population": "927",
+        "population:date": "2025",
+        "ref:ine": "11010000201"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4832347827,
+      "lat": 36.0064717,
+      "lon": -5.6087197,
+      "tags": {
+        "alt_name": "Punta Marroquí",
+        "alt_name:ar": "نقطة المغربية",
+        "description:de": "Südlichster Punkt Festlandeuropas",
+        "name": "Punta de Tarifa",
+        "name:ar": "نقطة طريفة",
+        "name:az": "Mərakeş burnu",
+        "name:be": "Мыс Марокі",
+        "name:br": "Beg Tarifa",
+        "name:da": "Punta de Tarifa",
+        "name:de": "Punta de Tarifa",
+        "name:en": "Punta de Tarifa",
+        "name:et": "Marroquí neem",
+        "name:eu": "Tarifako punta",
+        "name:fr": "Pointe de Tarifa",
+        "name:gl": "Punta de Tarifa",
+        "name:it": "Punta de Tarifa",
+        "name:ja": "タリファ岬",
+        "name:ka": "მაროკის კონცხი",
+        "name:kk": "Марроки",
+        "name:ky": "Марроки тумшугу",
+        "name:nl": "Punta de Tarifa",
+        "name:nn": "Punta de Tarifa",
+        "name:no": "Punta de Tarifa",
+        "name:pl": "Przylądek Marroquí",
+        "name:pt": "Punta de Tarifa",
+        "name:ro": "Punta de Tarifa",
+        "name:ru": "Марроки",
+        "name:sr": "Пунта де Тарифа",
+        "name:sv": "Punta de Tarifa",
+        "name:th": "แหลมตารีฟา",
+        "name:uk": "Мароккі",
+        "name:zh": "塔里法角",
+        "natural": "cape",
+        "place": "locality",
+        "wikidata": "Q850202",
+        "wikipedia": "es:Punta de Tarifa"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4863437584,
+      "lat": 36.7247245,
+      "lon": -5.9307422,
+      "tags": {
+        "name": "Jédula",
+        "place": "village",
+        "population": "2379",
+        "population:date": "2025",
+        "postal_code": "11620",
+        "ref:ine": "11006000901"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6564059776,
+      "lat": 36.5209827,
+      "lon": -6.2730586,
+      "tags": {
+        "man_made": "lighthouse",
+        "seamark:type": "light_major"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7130247280,
+      "lat": 36.1435531,
+      "lon": -5.7001565,
+      "tags": {
+        "name": "Facinas",
+        "place": "village",
+        "population": "1192",
+        "population:date": "2025",
+        "ref:ine": "11035001001",
+        "wikidata": "Q3064133"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7178295401,
+      "lat": 36.8022871,
+      "lon": -6.366379,
+      "tags": {
+        "man_made": "lighthouse",
+        "name": "Faro Colorado"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7178298253,
+      "lat": 36.7957966,
+      "lon": -6.3734543,
+      "tags": {
+        "name": "Punta de Malandar",
+        "natural": "cape"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7178319073,
+      "lat": 36.7969171,
+      "lon": -6.3523513,
+      "tags": {
+        "name": "Punta del Bajo",
+        "natural": "cape"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9015424130,
+      "lat": 36.6756669,
+      "lon": -6.4112866,
+      "tags": {
+        "man_made": "lighthouse",
+        "name": "Faro Blanco"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10164367003,
+      "lat": 36.277054,
+      "lon": -6.0881874,
+      "tags": {
+        "alt_name": "Conil",
+        "capital": "8",
+        "ele": "11",
+        "name": "Conil de la Frontera",
+        "name:ar": "كونيل دي لا فرونتيرا",
+        "place": "town",
+        "population": "13827",
+        "population:date": "2025",
+        "ref:ine": "11014000301",
+        "source": "Instituto Geográfico Nacional",
+        "source:date": "2011-06",
+        "source:ele": "MDT5",
+        "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+        "wikidata": "Q832984"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10245462950,
+      "lat": 36.8534583,
+      "lon": -6.0388327,
+      "tags": {
+        "capital": "8",
+        "name": "El Cuervo de Sevilla",
+        "place": "town",
+        "population": "8275",
+        "population:date": "2025",
+        "ref:ine": "41903000101",
+        "wikidata": "Q62705",
+        "wikipedia": "es:El Cuervo de Sevilla"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11128322421,
+      "lat": 36.6091096,
+      "lon": -5.9435914,
+      "tags": {
+        "ele": "45",
+        "name": "Torrecera",
+        "place": "village",
+        "population": "1201",
+        "population:date": "2025",
+        "ref:ine": "11020003101",
+        "wikidata": "Q6150738",
+        "wikimedia_commons": "Category:Torrecera",
+        "wikipedia": "es:Torrecera"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11128322422,
+      "lat": 36.6197493,
+      "lon": -5.9702674,
+      "tags": {
+        "ele": "29",
+        "name": "El Torno",
+        "place": "village",
+        "population": "1208",
+        "population:date": "2025",
+        "ref:ine": "11020002901",
+        "wikidata": "Q5823577",
+        "wikimedia_commons": "Category:El Torno, Jerez de la Frontera",
+        "wikipedia": "es:El Torno (Jerez de la Frontera)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11133650131,
+      "lat": 36.2919495,
+      "lon": -6.0795266,
+      "tags": {
+        "ele": "32",
+        "name": "Casa de Postas",
+        "place": "village",
+        "population": "1801",
+        "population:date": "2025",
+        "ref:ine": "11014000299",
+        "wikidata": "Q125097650"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12110231563,
+      "lat": 36.6565137,
+      "lon": -5.9591679,
+      "tags": {
+        "name": "Magallanes",
+        "place": "village"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13245547455,
+      "lat": 36.7205042,
+      "lon": -6.4399515,
+      "tags": {
+        "name": "Punta del Camarón",
+        "natural": "cape"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13245547456,
+      "lat": 36.7057677,
+      "lon": -6.4319817,
+      "tags": {
+        "name": "Punta de Cuba",
+        "natural": "cape"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13245547457,
+      "lat": 36.737308,
+      "lon": -6.4425817,
+      "tags": {
+        "name": "Punta del Perro",
+        "natural": "cape"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13410873946,
+      "lat": 36.7162967,
+      "lon": -6.2121822,
+      "tags": {
+        "name": "Añina",
+        "place": "village"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14017660915,
+      "lat": 36.0892707,
+      "lon": -5.8121914,
+      "tags": {
+        "alt_name": "Cape Gracia",
+        "name": "Punta de Gracia",
+        "natural": "cape",
+        "wikidata": "Q5474575"
+      }
+    }
+  ]
+}

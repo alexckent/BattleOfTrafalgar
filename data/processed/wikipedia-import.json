@@ -1,0 +1,3512 @@
+{
+  "metadata": {
+    "generatedAt": "2026-07-27",
+    "generator": "scripts/sync-data.mjs",
+    "sourceArticle": {
+      "title": "Battle of Trafalgar order of battle",
+      "pageId": 2313325,
+      "revisionId": 1366239788,
+      "permanentUrl": "https://en.wikipedia.org/w/index.php?oldid=1366239788",
+      "retrievedAt": "2026-07-27",
+      "project": "en.wikipedia.org",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "counts": {
+      "shipsOfTheLine": 60,
+      "british": 27,
+      "french": 18,
+      "spanish": 15,
+      "attached": 13
+    }
+  },
+  "ships": [
+    {
+      "name": "Africa",
+      "wikipediaTitle": "HMS Africa (1781)",
+      "typeRaw": "2-decker",
+      "guns": 64,
+      "nation": "British",
+      "group": "Attacking the Head of the Franco-Spanish Fleet",
+      "attached": false,
+      "commanders": [
+        "Capt Henry Digby"
+      ],
+      "complement": 498,
+      "killed": 8,
+      "wounded": 44,
+      "casualtiesTotal": 52,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Africa (1781)",
+        "pageId": 1015611,
+        "revisionId": 1327122176,
+        "url": "https://en.wikipedia.org/wiki/HMS_Africa_(1781)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Africa was a 64-gun third-rate ship of the line of the Royal Navy, launched by William Barnard at Barnard's Thames Yard in Deptford on 11 April 1781.",
+      "infobox": {
+        "launched": "11 April 1781",
+        "launchYear": 1781,
+        "shipClass": null,
+        "builder": "Barnard, Deptford",
+        "fate": "Broken up, May 1814",
+        "honours": null
+      },
+      "launchYear": 1781,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q1479517",
+        "url": "https://www.wikidata.org/wiki/Q1479517",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q259174"
+        ],
+        "locationOfCreationIds": [
+          "Q2308650"
+        ]
+      }
+    },
+    {
+      "name": "Victory",
+      "wikipediaTitle": "HMS Victory (1765)",
+      "typeRaw": "3-decker",
+      "guns": 104,
+      "nation": "British",
+      "group": "Weather column",
+      "attached": false,
+      "commanders": [
+        "Vice-Admiral Lord Nelson [killed in action]",
+        "Capt Thomas Masterman Hardy"
+      ],
+      "complement": 821,
+      "killed": 57,
+      "wounded": 102,
+      "casualtiesTotal": 159,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Victory",
+        "pageId": 29302821,
+        "revisionId": 1366239524,
+        "url": "https://en.wikipedia.org/wiki/HMS_Victory",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Victory is a 104-gun first-rate wooden sailing ship of the line. With 248 years of service as of 2026, she is the world's oldest naval vessel still in commission. She was ordered for the Royal Navy in 1758, during the Seven Years' War, and laid down in 1759. That year saw British victories at Quebec, Minden, Lagos and Quiberon Bay and these may have influenced the choice of name when it was selected in October the following year. In particular, the action in Quiberon Bay had a profound effect on the course of the war; severely weakening the French Navy and shifting its focus away from the sea. There was therefore no urgency to complete the ship and the signing of the Treaty of Paris in February 1763 meant that when Victory was finally floated out in 1765, she was placed in ordinary. Her construction had taken 6,000 trees, 90% of them oak.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": "104-gun first-rate ship of the line",
+        "builder": "Chatham Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1765,
+      "launchYearBasis": "wikipedia-article-title-disambiguator",
+      "wikidata": {
+        "id": "Q213958",
+        "url": "https://www.wikidata.org/wiki/Q213958",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Téméraire",
+      "wikipediaTitle": "HMS Temeraire (1798)",
+      "typeRaw": "3-decker",
+      "guns": 98,
+      "nation": "British",
+      "group": "Weather column",
+      "attached": false,
+      "commanders": [
+        "Capt Eliab Harvey"
+      ],
+      "complement": 718,
+      "killed": 47,
+      "wounded": 76,
+      "casualtiesTotal": 123,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Temeraire (1798)",
+        "pageId": 1507963,
+        "revisionId": 1345247581,
+        "url": "https://en.wikipedia.org/wiki/HMS_Temeraire_(1798)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Temeraire was a 98-gun second-rate ship of the line of Royal Navy. Launched in 1798, she served in the French Revolutionary and Napoleonic Wars, mostly on blockades or convoy escort duties. She only fought in one fleet action, the Battle of Trafalgar, but became so well known for that action and the ship's subsequent depictions in art and literature that she has been remembered as The Fighting Temeraire.",
+      "infobox": {
+        "launched": "11 September 1798",
+        "launchYear": 1798,
+        "shipClass": null,
+        "builder": "Chatham Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1798,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q1565509",
+        "url": "https://www.wikidata.org/wiki/Q1565509",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2378263"
+        ],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Neptune",
+      "wikipediaTitle": "HMS Neptune (1797)",
+      "typeRaw": "3-decker",
+      "guns": 98,
+      "nation": "British",
+      "group": "Weather column",
+      "attached": false,
+      "commanders": [
+        "Capt Thomas Fremantle"
+      ],
+      "complement": 741,
+      "killed": 10,
+      "wounded": 34,
+      "casualtiesTotal": 44,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Neptune (1797)",
+        "pageId": 1507593,
+        "revisionId": 1348866783,
+        "url": "https://en.wikipedia.org/wiki/HMS_Neptune_(1797)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Neptune was a 98-gun second-rate ship of the line of the Royal Navy. She served on a number of stations during the French Revolutionary and Napoleonic Wars and was present at the Battle of Trafalgar in 1805.",
+      "infobox": {
+        "launched": "28 January 1797",
+        "launchYear": 1797,
+        "shipClass": null,
+        "builder": "Deptford Dockyard",
+        "fate": "Broken up in October 1818",
+        "honours": null
+      },
+      "launchYear": 1797,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q1565111",
+        "url": "https://www.wikidata.org/wiki/Q1565111",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2378263"
+        ],
+        "locationOfCreationIds": [
+          "Q2308650"
+        ]
+      }
+    },
+    {
+      "name": "Leviathan",
+      "wikipediaTitle": "HMS Leviathan (1790)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Weather column",
+      "attached": false,
+      "commanders": [
+        "Capt Henry William Bayntun"
+      ],
+      "complement": 623,
+      "killed": 4,
+      "wounded": 22,
+      "casualtiesTotal": 26,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Leviathan (1790)",
+        "pageId": 2019820,
+        "revisionId": 1365640226,
+        "url": "https://en.wikipedia.org/wiki/HMS_Leviathan_(1790)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Leviathan was a 74-gun third-rate ship of the line of the British Royal Navy, launched on 9 October 1790.",
+      "infobox": {
+        "launched": "9 October 1790",
+        "launchYear": 1790,
+        "shipClass": null,
+        "builder": "Chatham Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1790,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q1565013",
+        "url": "https://www.wikidata.org/wiki/Q1565013",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q4252740"
+        ],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Conqueror",
+      "wikipediaTitle": "HMS Conqueror (1801)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Weather column",
+      "attached": false,
+      "commanders": [
+        "Capt Israel Pellew"
+      ],
+      "complement": 573,
+      "killed": 3,
+      "wounded": 9,
+      "casualtiesTotal": 12,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Conqueror (1801)",
+        "pageId": 1513685,
+        "revisionId": 1326788617,
+        "url": "https://en.wikipedia.org/wiki/HMS_Conqueror_(1801)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Conqueror was a 74-gun third-rate ship of the line of the Royal Navy, launched on 23 November 1801 at Harwich. She was designed by Sir John Henslow as part of the middling class of 74s, and was the only ship built to her draught. Whereas the common class carried 28 18-pounder guns on their upper gun decks, the middling class carried 30, and only ten 9-pounder guns on their quarterdecks instead of the 12 of the common class.",
+      "infobox": {
+        "launched": "23 November 1801",
+        "launchYear": 1801,
+        "shipClass": "74-gun third rate ship of the line",
+        "builder": "Graham, Harwich",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1801,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3125005",
+        "url": "https://www.wikidata.org/wiki/Q3125005",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q990616"
+        ]
+      }
+    },
+    {
+      "name": "Britannia",
+      "wikipediaTitle": "HMS Britannia (1762)",
+      "typeRaw": "3-decker",
+      "guns": 100,
+      "nation": "British",
+      "group": "Weather column",
+      "attached": false,
+      "commanders": [
+        "Rear-Admiral Lord Northesk",
+        "Capt Charles Bullen"
+      ],
+      "complement": 854,
+      "killed": 10,
+      "wounded": 42,
+      "casualtiesTotal": 52,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Britannia (1762)",
+        "pageId": 1507706,
+        "revisionId": 1342064904,
+        "url": "https://en.wikipedia.org/wiki/HMS_Britannia_(1762)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Britannia was a 100-gun first-rate ship of the line of the Royal Navy. The vessel was laid down in 1751 and launched in 1762. Nicknamed Old Ironsides, she served in the American Revolutionary War, the French Revolutionary Wars and the Napoleonic Wars, including at the Battle of Trafalgar in 1805. One of the largest Royal Navy warships of her era, Britannia was one of only three British first-rates present at the battle, alongside HMS Victory and HMS Royal Sovereign. In 1806, the vessel was laid up and eventually converted into a hulk, before being broken up in 1825.",
+      "infobox": {
+        "launched": "19 October 1762",
+        "launchYear": 1762,
+        "shipClass": "1745 Establishment 100-gun first rate ship of the line",
+        "builder": "Portsmouth Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1762,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q829975",
+        "url": "https://www.wikidata.org/wiki/Q829975",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q4552789"
+        ],
+        "locationOfCreationIds": [
+          "Q72259"
+        ]
+      }
+    },
+    {
+      "name": "Agamemnon",
+      "wikipediaTitle": "HMS Agamemnon (1781)",
+      "typeRaw": "2-decker",
+      "guns": 64,
+      "nation": "British",
+      "group": "Weather column",
+      "attached": false,
+      "commanders": [
+        "Capt Sir Edward Berry"
+      ],
+      "complement": 498,
+      "killed": 2,
+      "wounded": 8,
+      "casualtiesTotal": 10,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Agamemnon (1781)",
+        "pageId": 1211904,
+        "revisionId": 1366179355,
+        "url": "https://en.wikipedia.org/wiki/HMS_Agamemnon_(1781)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Agamemnon was a 64-gun third-rate ship of the line of the Royal Navy. She saw service in the American War of Independence and French Revolutionary and Napoleonic Wars and fought in many major naval battles. She is remembered as Horatio Nelson's favourite ship, and she was named after the mythical ancient Greek king Agamemnon, the first ship of the Royal Navy to bear the name.",
+      "infobox": {
+        "launched": "10 April 1781",
+        "launchYear": 1781,
+        "shipClass": "Ardent-class ship of the line",
+        "builder": "Henry Adams, Bucklers Hard",
+        "fate": "Wrecked in Maldonado Bay Uruguay, 16 June 1809",
+        "honours": null
+      },
+      "launchYear": 1781,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q1541225",
+        "url": "https://www.wikidata.org/wiki/Q1541225",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q4253068"
+        ],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Ajax",
+      "wikipediaTitle": "HMS Ajax (1798)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Weather column",
+      "attached": false,
+      "commanders": [
+        "Lieut John Pilford (acting captain)"
+      ],
+      "complement": 702,
+      "killed": 2,
+      "wounded": 10,
+      "casualtiesTotal": 12,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Ajax (1798)",
+        "pageId": 1506210,
+        "revisionId": 1343187664,
+        "url": "https://en.wikipedia.org/wiki/HMS_Ajax_(1798)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Ajax was an Ajax-class 74-gun third-rate ship of the line of the British Royal Navy. She was built by John Randall & Co of Rotherhithe and launched on the Thames on 3 March 1798. Ajax participated in the Egyptian operation of 1801, the Battle of Cape Finisterre in 1805 and the Battle of Trafalgar, before she was lost to a disastrous fire in 1807 just prior the Dardanelles operation.",
+      "infobox": {
+        "launched": "3 March 1798",
+        "launchYear": 1798,
+        "shipClass": null,
+        "builder": "Randall, Rotherhithe",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1798,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q1564256",
+        "url": "https://www.wikidata.org/wiki/Q1564256",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q4253127"
+        ],
+        "locationOfCreationIds": [
+          "Q2886632"
+        ]
+      }
+    },
+    {
+      "name": "Orion",
+      "wikipediaTitle": "HMS Orion (1787)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Weather column",
+      "attached": false,
+      "commanders": [
+        "Capt Edward Codrington"
+      ],
+      "complement": 541,
+      "killed": 1,
+      "wounded": 23,
+      "casualtiesTotal": 24,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Orion (1787)",
+        "pageId": 1514299,
+        "revisionId": 1327487977,
+        "url": "https://en.wikipedia.org/wiki/HMS_Orion_(1787)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Orion was a 74-gun third rate ship of the line of the British Royal Navy, launched at Deptford on 1 June 1787 to the design of the Canada class, by William Bately. She took part in all the major actions of the French Revolutionary and Napoleonic Wars under a series of distinguished captains.",
+      "infobox": {
+        "launched": "1 June 1787",
+        "launchYear": 1787,
+        "shipClass": null,
+        "builder": "Barnard, Deptford",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1787,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q2574371",
+        "url": "https://www.wikidata.org/wiki/Q2574371",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q4253289"
+        ],
+        "locationOfCreationIds": [
+          "Q2308650"
+        ]
+      }
+    },
+    {
+      "name": "Minotaur",
+      "wikipediaTitle": "HMS Minotaur (1793)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Weather column",
+      "attached": false,
+      "commanders": [
+        "Capt Charles Mansfield"
+      ],
+      "complement": 625,
+      "killed": 3,
+      "wounded": 22,
+      "casualtiesTotal": 25,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Minotaur (1793)",
+        "pageId": 2050609,
+        "revisionId": 1343186879,
+        "url": "https://en.wikipedia.org/wiki/HMS_Minotaur_(1793)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Minotaur was a 74-gun third-rate ship of the line of the Royal Navy launched on 6 November 1793 at Woolwich. She was named after the mythological bull-headed monster of Crete. She fought in three major battles – Nile, Trafalgar, and Copenhagen (1807) – before she was wrecked, with heavy loss of life, in December 1810.",
+      "infobox": {
+        "launched": "6 November 1793",
+        "launchYear": 1793,
+        "shipClass": null,
+        "builder": "William Rule, Woolwich Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1793,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q2554524",
+        "url": "https://www.wikidata.org/wiki/Q2554524",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q4252740"
+        ],
+        "locationOfCreationIds": [
+          "Q1006232"
+        ]
+      }
+    },
+    {
+      "name": "Spartiate",
+      "wikipediaTitle": "HMS Spartiate (1798)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Weather column",
+      "attached": false,
+      "commanders": [
+        "Capt Sir Francis Laforey"
+      ],
+      "complement": 620,
+      "killed": 3,
+      "wounded": 22,
+      "casualtiesTotal": 25,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Spartiate (1798)",
+        "pageId": 1514239,
+        "revisionId": 1349304979,
+        "url": "https://en.wikipedia.org/wiki/HMS_Spartiate_(1798)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "The Spartiate was originally a French 74-gun ship of the line, launched in 1797. In 1798, she took part in the Battle of the Nile, where she became one of the nine ships captured by the Royal Navy.",
+      "infobox": {
+        "launched": "24 November 1797",
+        "launchYear": 1797,
+        "shipClass": null,
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1797,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3005752",
+        "url": "https://www.wikidata.org/wiki/Q3005752",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2240070"
+        ],
+        "locationOfCreationIds": [
+          "Q44160"
+        ]
+      }
+    },
+    {
+      "name": "Royal Sovereign",
+      "wikipediaTitle": "HMS Royal Sovereign (1786)",
+      "typeRaw": "3-decker",
+      "guns": 100,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Vice-Admiral Cuthbert Collingwood",
+        "Capt Edward Rotheram"
+      ],
+      "complement": 826,
+      "killed": 47,
+      "wounded": 94,
+      "casualtiesTotal": 141,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Royal Sovereign (1786)",
+        "pageId": 1286867,
+        "revisionId": 1347930888,
+        "url": "https://en.wikipedia.org/wiki/HMS_Royal_Sovereign_(1786)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Royal Sovereign was a 100-gun first-rate ship of the line of the Royal Navy, which served as the flagship of Admiral Collingwood at the Battle of Trafalgar. She was the third of seven Royal Navy ships to bear the name. She was launched at Plymouth Dockyard on 11 September 1786, at a cost of £67,458, and was the only ship built to her design. Because of the high number of Northumbrians on board the crew were known as the Tars of the Tyne.",
+      "infobox": {
+        "launched": "11 September 1786",
+        "launchYear": 1786,
+        "shipClass": "100-gun first-rate ship of the line",
+        "builder": "Plymouth Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1786,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q1565299",
+        "url": "https://www.wikidata.org/wiki/Q1565299",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Belleisle",
+      "wikipediaTitle": "HMS Belleisle (1795)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Capt William Hargood"
+      ],
+      "complement": 728,
+      "killed": 33,
+      "wounded": 94,
+      "casualtiesTotal": 127,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Belleisle (1795)",
+        "pageId": 2050594,
+        "revisionId": 1333466750,
+        "url": "https://en.wikipedia.org/wiki/HMS_Belleisle_(1795)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Lion was a 74-gun Téméraire-class ship of the line of the French Navy, which later served in the Royal Navy. She was named Lion on 23 April 1790 and built at Rochefort from August 1791 until June 1794. She was renamed Marat on 28 September 1793 (7 months before being launched) and then Formidable on 25 May 1795, with the changing fortunes of the French Revolution.",
+      "infobox": {
+        "launched": "29 April 1794",
+        "launchYear": 1794,
+        "shipClass": null,
+        "builder": null,
+        "fate": "}}",
+        "honours": null
+      },
+      "launchYear": 1794,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q5631539",
+        "url": "https://www.wikidata.org/wiki/Q5631539",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2240070"
+        ],
+        "locationOfCreationIds": [
+          "Q207587"
+        ]
+      }
+    },
+    {
+      "name": "Mars",
+      "wikipediaTitle": "HMS Mars (1794)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Capt George Duff [killed in action]",
+        "Lieut William Hennah"
+      ],
+      "complement": 615,
+      "killed": 27,
+      "wounded": 71,
+      "casualtiesTotal": 98,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Mars (1794)",
+        "pageId": 1517084,
+        "revisionId": 1341783098,
+        "url": "https://en.wikipedia.org/wiki/HMS_Mars_(1794)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Mars was a 74-gun third-rate ship of the line of the Royal Navy, launched on 25 October 1794 at Deptford Dockyard.",
+      "infobox": {
+        "launched": "25 October 1794",
+        "launchYear": 1794,
+        "shipClass": null,
+        "builder": "Deptford Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1794,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3018229",
+        "url": "https://www.wikidata.org/wiki/Q3018229",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q4252766"
+        ],
+        "locationOfCreationIds": [
+          "Q2308650"
+        ]
+      }
+    },
+    {
+      "name": "Tonnant",
+      "wikipediaTitle": "HMS Tonnant (1798)",
+      "typeRaw": "2-decker",
+      "guns": 80,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Capt Charles Tyler"
+      ],
+      "complement": 688,
+      "killed": 26,
+      "wounded": 50,
+      "casualtiesTotal": 76,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Tonnant",
+        "pageId": 1148608,
+        "revisionId": 1362488052,
+        "url": "https://en.wikipedia.org/wiki/HMS_Tonnant",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Tonnant (lit. 'Thundering') was an 80-gun ship of the line of the Royal Navy. She had previously been Tonnant of the French Navy and the lead ship of the Tonnant class. The British captured her in August 1793 during the Siege of Toulon but the French recaptured her when the siege was broken in December. Rear-Admiral Horatio Nelson captured her at Aboukir Bay off the coast of Egypt at the Battle of the Nile on 1 August 1798. She was taken into British service as HMS Tonnant. She went on to fight at the Battle of Trafalgar in 1805, during the Napoleonic Wars.",
+      "infobox": {
+        "launched": "24 October 1789",
+        "launchYear": 1789,
+        "shipClass": "80-gun",
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1789,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q1585247",
+        "url": "https://www.wikidata.org/wiki/Q1585247",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2976011"
+        ],
+        "locationOfCreationIds": [
+          "Q44160"
+        ]
+      }
+    },
+    {
+      "name": "Bellerophon",
+      "wikipediaTitle": "HMS Bellerophon (1786)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Capt John Cooke [killed in action]",
+        "Lieut William Pryce Cumby"
+      ],
+      "complement": 522,
+      "killed": 28,
+      "wounded": 127,
+      "casualtiesTotal": 155,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Bellerophon (1786)",
+        "pageId": 329612,
+        "revisionId": 1364286782,
+        "url": "https://en.wikipedia.org/wiki/HMS_Bellerophon_(1786)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Bellerophon, known to sailors as the \"Billy Ruffian\", was a 74-gun third-rate ship of the line of the Royal Navy. Launched in 1786, Bellerophon served for the entire duration of the French Revolutionary and Napoleonic Wars, mostly on blockades or convoy escort duties. She fought in three fleet actions: the Glorious First of June (1794), the Battle of the Nile (1798) and the Battle of Trafalgar (1805). While the ship was on blockade duty in 1815, Napoleon boarded Bellerophon so he could surrender to the ship's captain, ending 22 years of almost continuous war between Britain and France.",
+      "infobox": {
+        "launched": "6 October 1786",
+        "launchYear": 1786,
+        "shipClass": null,
+        "builder": "Edward Greaves and Co., Frindsbury",
+        "fate": "Broken up in 1836",
+        "honours": null
+      },
+      "launchYear": 1786,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q567834",
+        "url": "https://www.wikidata.org/wiki/Q567834",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2975754"
+        ],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Colossus",
+      "wikipediaTitle": "HMS Colossus (1803)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Capt James Nicoll Morris"
+      ],
+      "complement": 571,
+      "killed": 40,
+      "wounded": 160,
+      "casualtiesTotal": 200,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Colossus (1803)",
+        "pageId": 1510373,
+        "revisionId": 1345331048,
+        "url": "https://en.wikipedia.org/wiki/HMS_Colossus_(1803)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Colossus was the lead ship of her class of 74-gun, third-rate ships of the line built for the Royal Navy in the first decade of the 19th century. Completed in 1803, she played a minor role in the Napoleonic Wars, including participating in the Battle of Trafalgar two years later. She was broken up in 1826.",
+      "infobox": {
+        "launched": "23 April 1803",
+        "launchYear": 1803,
+        "shipClass": null,
+        "builder": "Deptford Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1803,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3125004",
+        "url": "https://www.wikidata.org/wiki/Q3125004",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q2308650"
+        ]
+      }
+    },
+    {
+      "name": "Achille",
+      "wikipediaTitle": "HMS Achille (1798)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Capt Richard King"
+      ],
+      "complement": 619,
+      "killed": 13,
+      "wounded": 59,
+      "casualtiesTotal": 72,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Achille (1798)",
+        "pageId": 2584966,
+        "revisionId": 1341781782,
+        "url": "https://en.wikipedia.org/wiki/HMS_Achille_(1798)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Achille was a 74-gun third-rate ship of the line of the Royal Navy. She was built by Cleverley Bros., a private shipyard at Gravesend, and launched on 16 April 1798. Her design was based on the lines of the captured French ship Pompée. She was the fourth Royal Navy ship to be named after the Greek hero Achilles in the French style.",
+      "infobox": {
+        "launched": "16 April 1798",
+        "launchYear": 1798,
+        "shipClass": null,
+        "builder": "Cleverley, Gravesend",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1798,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3124935",
+        "url": "https://www.wikidata.org/wiki/Q3124935",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2271558"
+        ],
+        "locationOfCreationIds": [
+          "Q676689"
+        ]
+      }
+    },
+    {
+      "name": "Revenge",
+      "wikipediaTitle": "HMS Revenge (1805)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Capt Robert Moorsom"
+      ],
+      "complement": 598,
+      "killed": 28,
+      "wounded": 51,
+      "casualtiesTotal": 79,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Revenge (1805)",
+        "pageId": 2016096,
+        "revisionId": 1344982968,
+        "url": "https://en.wikipedia.org/wiki/HMS_Revenge_(1805)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Revenge was a 74-gun third-rate ship of the line of the Royal Navy, launched on 13 April 1805. Sir John Henslow designed her as one of the large class 74s; she was the only ship built to her draught. As a large 74, she carried 24-pounder guns on her upper gun deck, rather than the 18-pounder guns found on the middling and common class 74s.",
+      "infobox": {
+        "launched": "13 April 1805",
+        "launchYear": 1805,
+        "shipClass": "74-gun third-rate ship of the line",
+        "builder": "Chatham Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1805,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q5634046",
+        "url": "https://www.wikidata.org/wiki/Q5634046",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q729006"
+        ]
+      }
+    },
+    {
+      "name": "Polyphemus",
+      "wikipediaTitle": "HMS Polyphemus (1782)",
+      "typeRaw": "2-decker",
+      "guns": 64,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Capt Robert Redmill"
+      ],
+      "complement": 484,
+      "killed": 2,
+      "wounded": 4,
+      "casualtiesTotal": 6,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Polyphemus (1782)",
+        "pageId": 1513852,
+        "revisionId": 1327766487,
+        "url": "https://en.wikipedia.org/wiki/HMS_Polyphemus_(1782)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Polyphemus, a 64-gun third-rate ship of the line of the Royal Navy, launched on 27 April 1782 at Sheerness. She participated in the 1801 Battle of Copenhagen, the Battle of Trafalgar, and the Siege of Santo Domingo. In 1813 she became a powder hulk and was broken up in 1827.",
+      "infobox": {
+        "launched": "27 April 1782",
+        "launchYear": 1782,
+        "shipClass": null,
+        "builder": "Sheerness Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1782,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q4040179",
+        "url": "https://www.wikidata.org/wiki/Q4040179",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q4253295"
+        ],
+        "locationOfCreationIds": [
+          "Q1003196"
+        ]
+      }
+    },
+    {
+      "name": "Swiftsure",
+      "wikipediaTitle": "HMS Swiftsure (1804)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Capt William Rutherfurd"
+      ],
+      "complement": 570,
+      "killed": 9,
+      "wounded": 8,
+      "casualtiesTotal": 17,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Swiftsure (1804)",
+        "pageId": 1514173,
+        "revisionId": 1349306150,
+        "url": "https://en.wikipedia.org/wiki/HMS_Swiftsure_(1804)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Swiftsure was the lead ship of her class of two 74-gun third-rate ships of the line built for the Royal Navy during the first decade of the 19th century. Completed in 1804, she participated in the Trafalgar campaign of 1805, including in the Battle of Trafalgar itself.",
+      "infobox": {
+        "launched": "23 July 1804",
+        "launchYear": 1804,
+        "shipClass": null,
+        "builder": "Henry Adams, Bucklers Hard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1804,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q4272330",
+        "url": "https://www.wikidata.org/wiki/Q4272330",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q4252778"
+        ],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Dreadnought",
+      "wikipediaTitle": "HMS Dreadnought (1801)",
+      "typeRaw": "3-decker",
+      "guns": 98,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Capt John Conn"
+      ],
+      "complement": 725,
+      "killed": 7,
+      "wounded": 26,
+      "casualtiesTotal": 33,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Dreadnought (1801)",
+        "pageId": 717425,
+        "revisionId": 1326783157,
+        "url": "https://en.wikipedia.org/wiki/HMS_Dreadnought_(1801)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Dreadnought was a Royal Navy 98-gun second rate. This ship of the line was launched at Portsmouth at midday on Saturday, 13 June 1801, after she had spent 13 years on the stocks. She was the first man-of-war launched since the Act of Union 1800 created the United Kingdom of Great Britain and Ireland, and at her head displayed a lion couchant on a scroll bearing the Royal arms as emblazoned on the Standard.",
+      "infobox": {
+        "launched": "13 June 1801",
+        "launchYear": 1801,
+        "shipClass": null,
+        "builder": "Portsmouth Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1801,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3125017",
+        "url": "https://www.wikidata.org/wiki/Q3125017",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2378263"
+        ],
+        "locationOfCreationIds": [
+          "Q72259"
+        ]
+      }
+    },
+    {
+      "name": "Defiance",
+      "wikipediaTitle": "HMS Defiance (1783)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Capt Philip Durham"
+      ],
+      "complement": 577,
+      "killed": 17,
+      "wounded": 53,
+      "casualtiesTotal": 70,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Defiance (1783)",
+        "pageId": 1148704,
+        "revisionId": 1325863921,
+        "url": "https://en.wikipedia.org/wiki/HMS_Defiance_(1783)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Defiance was a 74-gun third rate ship of the line of the Royal Navy, built by Randall and Co., at Rotherhithe on the River Thames, and launched on 10 December 1783.",
+      "infobox": {
+        "launched": "10 December 1783",
+        "launchYear": 1783,
+        "shipClass": null,
+        "builder": "Randall, Rotherhithe",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1783,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q402358",
+        "url": "https://www.wikidata.org/wiki/Q402358",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q421999"
+        ],
+        "locationOfCreationIds": [
+          "Q2886632"
+        ]
+      }
+    },
+    {
+      "name": "Thunderer",
+      "wikipediaTitle": "HMS Thunderer (1783)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Lieut John Stockham (acting captain)"
+      ],
+      "complement": 611,
+      "killed": 4,
+      "wounded": 12,
+      "casualtiesTotal": 16,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Thunderer (1783)",
+        "pageId": 1514144,
+        "revisionId": 1345246741,
+        "url": "https://en.wikipedia.org/wiki/HMS_Thunderer_(1783)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Thunderer was a ship of the line of the Royal Navy, built in 1783. She carried 74-guns, being classified as a third rate. During her service she took part in several prominent naval battles of the French Revolutionary Wars and the Napoleonic Wars; including the Glorious First of June, the Battle of Cape Finisterre and the Battle of Trafalgar.",
+      "infobox": {
+        "launched": "13 November 1783",
+        "launchYear": 1783,
+        "shipClass": null,
+        "builder": "John & William Wells, Rotherhithe",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1783,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q2005399",
+        "url": "https://www.wikidata.org/wiki/Q2005399",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q5193054"
+        ],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Defence",
+      "wikipediaTitle": "HMS Defence (1763)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Capt George Hope"
+      ],
+      "complement": 599,
+      "killed": 7,
+      "wounded": 29,
+      "casualtiesTotal": 36,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Defence (1763)",
+        "pageId": 1148652,
+        "revisionId": 1351727355,
+        "url": "https://en.wikipedia.org/wiki/HMS_Defence_(1763)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Defence was a 74-gun Bellona-class third-rate ship of the line of the Royal Navy, built by Israel Pownoll and launched on 31 March 1763 at Plymouth Dockyard. She was one of the most famous ships of the period, taking part in several of the most important naval battles of the French Revolutionary and Napoleonic Wars. In 1811 she was wrecked off the coast of Jutland with the loss of almost her entire crew.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": null,
+        "builder": "Israel Pownoll, Plymouth Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1763,
+      "launchYearBasis": "wikipedia-article-title-disambiguator",
+      "wikidata": {
+        "id": "Q1538037",
+        "url": "https://www.wikidata.org/wiki/Q1538037",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q816023"
+        ],
+        "locationOfCreationIds": [
+          "Q43382"
+        ]
+      }
+    },
+    {
+      "name": "Prince",
+      "wikipediaTitle": "HMS Prince (1788)",
+      "typeRaw": "3-decker",
+      "guns": 98,
+      "nation": "British",
+      "group": "Lee column",
+      "attached": false,
+      "commanders": [
+        "Capt Richard Grindall"
+      ],
+      "complement": 735,
+      "killed": 0,
+      "wounded": 0,
+      "casualtiesTotal": 0,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Prince (1788)",
+        "pageId": 1507882,
+        "revisionId": 1327175465,
+        "url": "https://en.wikipedia.org/wiki/HMS_Prince_(1788)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Prince was a 98-gun second rate ship of the line of the Royal Navy, launched on 4 July 1788 at Woolwich. She fought at the Battle of Trafalgar.",
+      "infobox": {
+        "launched": "4 July 1788",
+        "launchYear": 1788,
+        "shipClass": null,
+        "builder": "Woolwich Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1788,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q1164923",
+        "url": "https://www.wikidata.org/wiki/Q1164923",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2975929"
+        ],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Euryalus",
+      "wikipediaTitle": "HMS Euryalus (1803)",
+      "typeRaw": "Frigate",
+      "guns": 36,
+      "nation": "British",
+      "group": "Attached",
+      "attached": true,
+      "commanders": [
+        "Capt Henry Blackwood"
+      ],
+      "complement": 262,
+      "killed": 0,
+      "wounded": 0,
+      "casualtiesTotal": 0,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Euryalus (1803)",
+        "pageId": 2305154,
+        "revisionId": 1351482848,
+        "url": "https://en.wikipedia.org/wiki/HMS_Euryalus_(1803)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Euryalus was a 36-gun Apollo-class frigate of the Royal Navy which served in the Napoleonic Wars and War of 1812. Launched in 1803, during her career she was commanded by three prominent British naval officers of the Napoleonic era: Henry Blackwood, George Heneage Lawrence Dundas and Charles John Napier. Following the end of the Napoleonic Wars, Euryalus continued on active service for a number of years, before spending more than two decades as a prison hulk. She ended her career in Gibraltar where, in 1860, she was sold for breaking up.",
+      "infobox": {
+        "launched": "6 June 1803",
+        "launchYear": 1803,
+        "shipClass": "frigate",
+        "builder": "Balthazar & Edward Adams, Bucklers Hard",
+        "fate": "Broken up, 1860",
+        "honours": null
+      },
+      "launchYear": 1803,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3125026",
+        "url": "https://www.wikidata.org/wiki/Q3125026",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q4780256"
+        ],
+        "locationOfCreationIds": [
+          "Q4983328"
+        ]
+      }
+    },
+    {
+      "name": "Naiad",
+      "wikipediaTitle": "HMS Naiad (1797)",
+      "typeRaw": "Frigate",
+      "guns": 38,
+      "nation": "British",
+      "group": "Attached",
+      "attached": true,
+      "commanders": [
+        "Capt Thomas Dundas"
+      ],
+      "complement": 333,
+      "killed": 0,
+      "wounded": 0,
+      "casualtiesTotal": 0,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Naiad (1797)",
+        "pageId": 2320784,
+        "revisionId": 1359475070,
+        "url": "https://en.wikipedia.org/wiki/HMS_Naiad_(1797)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Naiad was a Royal Navy fifth-rate frigate that served in the Napoleonic Wars. She was built by Hall and Co. at Limehouse on the Thames, launched in 1797, and commissioned in 1798. She served in the French Revolutionary and Napoleonic Wars, and her last actions occurred in 1824–5. She was paid off in 1826. She then served for many years in Latin America as a coal depot, first for the Royal Navy and then for the Pacific Steam Navigation Company. She was broken up in 1898, 101 years after her launching.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": null,
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1797,
+      "launchYearBasis": "wikipedia-article-title-disambiguator",
+      "wikidata": {
+        "id": "Q5633471",
+        "url": "https://www.wikidata.org/wiki/Q5633471",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q42896934"
+        ],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Phoebe",
+      "wikipediaTitle": "HMS Phoebe (1795)",
+      "typeRaw": "Frigate",
+      "guns": 36,
+      "nation": "British",
+      "group": "Attached",
+      "attached": true,
+      "commanders": [
+        "Capt Thomas Bladen Capel"
+      ],
+      "complement": 256,
+      "killed": 0,
+      "wounded": 0,
+      "casualtiesTotal": 0,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Phoebe (1795)",
+        "pageId": 2158629,
+        "revisionId": 1336712663,
+        "url": "https://en.wikipedia.org/wiki/HMS_Phoebe_(1795)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Phoebe was a 36-gun fifth rate of the Royal Navy. She had a career of almost twenty years and fought in the French Revolutionary Wars, the Napoleonic Wars and the War of 1812. Overall, her crews were awarded six clasps to the Naval General Service Medals, with two taking place in the French Revolutionary Wars, three during the Napoleonic Wars and the sixth in the War of 1812. Three of the clasps carried the name Phoebe. During her career, Phoebe sailed to the Mediterranean and Baltic seas, the Indian Ocean, South East Asia, North and South America.",
+      "infobox": {
+        "launched": "24 September 1795",
+        "launchYear": 1795,
+        "shipClass": "frigate",
+        "builder": "John Dudman, Deptford Wharf",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1795,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q1565186",
+        "url": "https://www.wikidata.org/wiki/Q1565186",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q114347049"
+        ],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Sirius",
+      "wikipediaTitle": "HMS Sirius (1797)",
+      "typeRaw": "Frigate",
+      "guns": 36,
+      "nation": "British",
+      "group": "Attached",
+      "attached": true,
+      "commanders": [
+        "Capt William Prowse"
+      ],
+      "complement": 273,
+      "killed": 0,
+      "wounded": 0,
+      "casualtiesTotal": 0,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Sirius (1797)",
+        "pageId": 2328337,
+        "revisionId": 1327333346,
+        "url": "https://en.wikipedia.org/wiki/HMS_Sirius_(1797)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Sirius was a 36-gun fifth-rate frigate of the Royal Navy. Between 1797 and 1805, the Sirius was engaged in maintaining the blockade of Napoleonic Europe. She was lost in 1810 when her crew scuttled her after she grounded during the Battle of Grand Port.",
+      "infobox": {
+        "launched": "12 April 1797",
+        "launchYear": 1797,
+        "shipClass": null,
+        "builder": null,
+        "fate": "Destroyed by fire (scuttled), 25 August 1810",
+        "honours": null
+      },
+      "launchYear": 1797,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q5634348",
+        "url": "https://www.wikidata.org/wiki/Q5634348",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Pickle",
+      "wikipediaTitle": "HMS Pickle (1800)",
+      "typeRaw": "Schooner",
+      "guns": 8,
+      "nation": "British",
+      "group": "Attached",
+      "attached": true,
+      "commanders": [
+        "Lieut John Richards La Penotière"
+      ],
+      "complement": 42,
+      "killed": 0,
+      "wounded": 0,
+      "casualtiesTotal": 0,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Pickle (1800)",
+        "pageId": 1655934,
+        "revisionId": 1345237029,
+        "url": "https://en.wikipedia.org/wiki/HMS_Pickle_(1800)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Pickle was an 8-gun schooner of the Royal Navy. She was originally the 6-gun merchantman Sting that Lord Hugh Seymour purchased to use as a ship's tender on the Jamaica Station. She was present at the Battle of Trafalgar, and though too small to take part in the fighting she was the first ship to bring the news of the British victory to England. Pickle also participated in a notable single-ship action when she captured the French privateer Favorite in 1807. Pickle was wrecked in 1808 without loss of life.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": "Topsail schooner",
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1800,
+      "launchYearBasis": "wikipedia-article-title-disambiguator",
+      "wikidata": {
+        "id": "Q3125084",
+        "url": "https://www.wikidata.org/wiki/Q3125084",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Entreprenante",
+      "wikipediaTitle": "HMS Entreprenante (1799)",
+      "typeRaw": "Cutter",
+      "guns": 10,
+      "nation": "British",
+      "group": "Attached",
+      "attached": true,
+      "commanders": [
+        "Lieut Robert Young"
+      ],
+      "complement": 41,
+      "killed": 0,
+      "wounded": 0,
+      "casualtiesTotal": 0,
+      "outcome": null,
+      "attribution": {
+        "title": "HMS Entreprenante",
+        "pageId": 28654405,
+        "revisionId": 1336382322,
+        "url": "https://en.wikipedia.org/wiki/HMS_Entreprenante",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Entreprenante (also Entreprenant) was a 10-gun cutter that the Royal Navy captured from the French in 1798. The British commissioned her in 1799 and she served during the French Revolutionary and Napoleonic Wars, participating in the Battle of Trafalgar. She has been the only ship of the Royal Navy to bear the name. She took part in several small engagements, capturing Spanish and French ships before she was sold in 1812 for breaking up.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": "10-gun cutter",
+        "builder": null,
+        "fate": "Captured by the British in 1798",
+        "honours": null
+      },
+      "launchYear": 1799,
+      "launchYearBasis": "wikipedia-article-title-disambiguator",
+      "wikidata": {
+        "id": "Q5632312",
+        "url": "https://www.wikidata.org/wiki/Q5632312",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Neptuno",
+      "wikipediaTitle": "Spanish ship Neptuno (1795)",
+      "typeRaw": "2-decker",
+      "guns": 80,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Cayetano Valdés y Flores"
+      ],
+      "complement": 800,
+      "killed": 37,
+      "wounded": 47,
+      "casualtiesTotal": 84,
+      "outcome": "Captured 21 Oct\nRecaptured 23 Oct\nFoundered 23 Oct",
+      "attribution": {
+        "title": "Spanish ship Neptuno (1795)",
+        "pageId": 26739899,
+        "revisionId": 1357222246,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_Neptuno_(1795)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Neptuno was an 80-gun Neptuno-class ship of the line of the Spanish Navy. She was built in 1795 and took part in the French Revolutionary and Napoleonic Wars. She fought with the Franco-Spanish fleet in the battle of Trafalgar, and was wrecked in its aftermath.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": "80-gun Neptuno-class ship of the line",
+        "builder": "Royal Dockyard, Ferrol",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1795,
+      "launchYearBasis": "wikidata-P571",
+      "wikidata": {
+        "id": "Q950161",
+        "url": "https://www.wikidata.org/wiki/Q950161",
+        "license": "CC0 1.0",
+        "launchYear": 1795,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q6102195"
+        ]
+      }
+    },
+    {
+      "name": "Scipion",
+      "wikipediaTitle": "French ship Scipion (1801)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Charles Berrenger"
+      ],
+      "complement": 755,
+      "killed": 17,
+      "wounded": 22,
+      "casualtiesTotal": 39,
+      "outcome": "Escaped\nCaptured 4 Nov",
+      "attribution": {
+        "title": "French ship Scipion (1801)",
+        "pageId": 2416185,
+        "revisionId": 1328468032,
+        "url": "https://en.wikipedia.org/wiki/French_ship_Scipion_(1801)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Scipion was a 74-gun French ship of the line, built at Lorient to a design by Jacques Noel Sane. She was laid down as Orient in late 1798, and renamed Scipion in 1801. She was first commissioned in 1802 and joined the French Mediterranean fleet based at Toulon, in the squadron of Admiral Leissègues. Consequently, she was one of the ships afloat in that port when war with England reopened in May 1803. She participated in the Battle of Cape Finisterre and the Battle of Trafalgar. The British captured her in the subsequent Battle of Cape Ortegal. In 1810 she participated in the Java campaign, which in 1847 earned her surviving crew the Naval General Service Medal. She participated in the blockade of Toulon in 1813 and was paid off in 1814. She was broken up in 1819.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": null,
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1801,
+      "launchYearBasis": "wikipedia-article-title-disambiguator",
+      "wikidata": {
+        "id": "Q13582400",
+        "url": "https://www.wikidata.org/wiki/Q13582400",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2240070"
+        ],
+        "locationOfCreationIds": [
+          "Q44160"
+        ]
+      }
+    },
+    {
+      "name": "Rayo",
+      "wikipediaTitle": "Spanish ship Rayo (1749)",
+      "typeRaw": "3-decker",
+      "guns": 100,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Commodore Enrique MacDonnell"
+      ],
+      "complement": 830,
+      "killed": 4,
+      "wounded": 14,
+      "casualtiesTotal": 18,
+      "outcome": "Escaped\nCaptured 23 Oct\nFoundered 26 Oct",
+      "attribution": {
+        "title": "Spanish ship Rayo (1749)",
+        "pageId": 31495523,
+        "revisionId": 1327553016,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_Rayo_(1749)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Rayo was an 80-gun ship of the line (navío) of the Spanish Navy. As was traditional for Spanish ships not named after a saint, its second, dedicatory name (avocacion) was San Pedro Apóstol. She underwent rebuilding at Cartagena from 1803 to 1805, emerging as a three-decked ship with 100 guns. She then fought at the Battle of Trafalgar during the Napoleonic Wars and was dismasted as a result of damage sustained in the battle. When she sortied after Trafalgar in order to recover prizes, the warship was captured by the Royal Navy warship HMS Donegal. Subsequently, she ran aground and was wrecked in a storm, and her broken hull was burnt by Royal Navy sailors on 31 October.",
+      "infobox": {
+        "launched": "28 June 1749",
+        "launchYear": 1749,
+        "shipClass": "80-gun",
+        "builder": "Royal Dockyard, La Habana",
+        "fate": "Wrecked 26 October 1805; wreck burned 31 October",
+        "honours": null
+      },
+      "launchYear": 1749,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q9066797",
+        "url": "https://www.wikidata.org/wiki/Q9066797",
+        "license": "CC0 1.0",
+        "launchYear": 1749,
+        "vesselClassIds": [
+          "Q111695459"
+        ],
+        "locationOfCreationIds": [
+          "Q1563"
+        ]
+      }
+    },
+    {
+      "name": "Formidable",
+      "wikipediaTitle": "French ship Formidable (1795)",
+      "typeRaw": "2-decker",
+      "guns": 80,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Rear-Admiral Pierre Dumanoir le Pelley",
+        "Captain Jean-Marie Letellier"
+      ],
+      "complement": 840,
+      "killed": 22,
+      "wounded": 45,
+      "casualtiesTotal": 67,
+      "outcome": "Escaped\nCaptured 4 Nov",
+      "attribution": {
+        "title": "French ship Formidable (1795)",
+        "pageId": 2137297,
+        "revisionId": 1327256789,
+        "url": "https://en.wikipedia.org/wiki/French_ship_Formidable_(1795)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Formidable was an 80-gun Tonnant-class ship of the line of the French Navy, laid down in August 1794 and given the name Formidable, on 5 October, but renamed Figuieres on 4 December 1794, although the name was restored to Formidable on 31 May 1795 after she was launched at Toulon on 17 March 1795. She participated in the Battle of Algeciras, the Battle of Cape Finisterre and several other actions before the British captured her at the Battle of Cape Ortegal on 4 November 1805. The British took her into service as HMS Brave. She was sold to be broken up in April 1816.",
+      "infobox": {
+        "launched": "17 March 1795",
+        "launchYear": 1795,
+        "shipClass": "80-gun",
+        "builder": "Toulon",
+        "fate": "Broken up in April 1816",
+        "honours": null
+      },
+      "launchYear": 1795,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3077528",
+        "url": "https://www.wikidata.org/wiki/Q3077528",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2976011"
+        ],
+        "locationOfCreationIds": [
+          "Q44160"
+        ]
+      }
+    },
+    {
+      "name": "Duguay-Trouin",
+      "wikipediaTitle": "French ship Duguay-Trouin (1800)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Claude Touffet"
+      ],
+      "complement": 755,
+      "killed": 20,
+      "wounded": 24,
+      "casualtiesTotal": 44,
+      "outcome": "Escaped\nCaptured 4 Nov",
+      "attribution": {
+        "title": "HMS Implacable (1805)",
+        "pageId": 2415788,
+        "revisionId": 1345225828,
+        "url": "https://en.wikipedia.org/wiki/HMS_Implacable_(1805)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Implacable was a third-rate, 74-gun ship of the line of the Royal Navy. She was originally the French Navy's Téméraire-class ship of the line Duguay-Trouin, launched in 1800.",
+      "infobox": {
+        "launched": "24 March 1800",
+        "launchYear": 1800,
+        "shipClass": null,
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1800,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q63218",
+        "url": "https://www.wikidata.org/wiki/Q63218",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2240070"
+        ],
+        "locationOfCreationIds": [
+          "Q207587"
+        ]
+      }
+    },
+    {
+      "name": "Mont Blanc",
+      "wikipediaTitle": "French ship Mont Blanc (1793)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Guillaume-Jean-Noël de Lavillegris"
+      ],
+      "complement": 755,
+      "killed": 20,
+      "wounded": 20,
+      "casualtiesTotal": 40,
+      "outcome": "Escaped\nCaptured 4 Nov",
+      "attribution": {
+        "title": "French ship Mont Blanc (1793)",
+        "pageId": 2416074,
+        "revisionId": 1336432332,
+        "url": "https://en.wikipedia.org/wiki/French_ship_Mont_Blanc_(1793)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Mont Blanc was a 74-gun Téméraire-class ship of the line built for the French Navy during the 1790s. In the course of her career, she was renamed no less than four times, reflecting the tides of politics with the French Revolution.",
+      "infobox": {
+        "launched": "13 August 1791",
+        "launchYear": 1791,
+        "shipClass": null,
+        "builder": null,
+        "fate": "*Gunpowder hulk from 1811",
+        "honours": null
+      },
+      "launchYear": 1791,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3224754",
+        "url": "https://www.wikidata.org/wiki/Q3224754",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2240070"
+        ],
+        "locationOfCreationIds": [
+          "Q207587"
+        ]
+      }
+    },
+    {
+      "name": "San Francisco de Asis",
+      "wikipediaTitle": "Spanish ship San Francisco de Asis (1767)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Luis Antonio Flórez y Pereyra"
+      ],
+      "complement": 657,
+      "killed": 5,
+      "wounded": 12,
+      "casualtiesTotal": 17,
+      "outcome": "Escaped\nWrecked 23 Oct",
+      "attribution": {
+        "title": "Spanish ship San Francisco de Asis (1767)",
+        "pageId": 34971143,
+        "revisionId": 1326785922,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_San_Francisco_de_Asis_(1767)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "San Francisco de Asis was a 74-gun ship of the line of the Spanish Navy launched in 1767 from the royal shipyard in Guarnizo, Cantabria. She was wrecked after the Battle of Trafalgar in 1805 near Puerto de Santa Maria.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": "74-gun third rate",
+        "builder": null,
+        "fate": "Wrecked 23 October 1805",
+        "honours": null
+      },
+      "launchYear": 1767,
+      "launchYearBasis": "wikipedia-article-title-disambiguator",
+      "wikidata": {
+        "id": "Q7573464",
+        "url": "https://www.wikidata.org/wiki/Q7573464",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q5614177"
+        ]
+      }
+    },
+    {
+      "name": "San Agustin",
+      "wikipediaTitle": "Spanish ship San Agustín (1768)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Felipe Jado Cagigal"
+      ],
+      "complement": 711,
+      "killed": 181,
+      "wounded": 201,
+      "casualtiesTotal": 382,
+      "outcome": "Captured 21 Oct\nDestroyed 28 Oct",
+      "attribution": {
+        "title": "Spanish ship San Agustín (1768)",
+        "pageId": 3296337,
+        "revisionId": 1345038555,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_San_Agust%C3%ADn_(1768)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "San Agustín was a 74-gun ship of the line built at the royal shipyard in Guarnizo (Santander) and launched in 1768.",
+      "infobox": {
+        "launched": "1768",
+        "launchYear": 1768,
+        "shipClass": "74-gun ship of the line",
+        "builder": null,
+        "fate": "Wrecked, 22 October 1805",
+        "honours": null
+      },
+      "launchYear": 1768,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q6950348",
+        "url": "https://www.wikidata.org/wiki/Q6950348",
+        "license": "CC0 1.0",
+        "launchYear": 1768,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q5614177"
+        ]
+      }
+    },
+    {
+      "name": "Héros",
+      "wikipediaTitle": "French ship Héros (1801)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Commander Jean-Baptiste-Joseph-René Poulain [died of wounds]"
+      ],
+      "complement": 690,
+      "killed": 12,
+      "wounded": 24,
+      "casualtiesTotal": 36,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "French ship Héros (1801)",
+        "pageId": 2444466,
+        "revisionId": 1328468099,
+        "url": "https://en.wikipedia.org/wiki/French_ship_H%C3%A9ros_(1801)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Héros was a 74-gun Téméraire-class ship of the line built for the French Navy during the 1790s. Completed in 1801, she played a minor role in the Napoleonic Wars.",
+      "infobox": {
+        "launched": "10 May 1801",
+        "launchYear": 1801,
+        "shipClass": null,
+        "builder": null,
+        "fate": "Broken up at Ferrol, 1839",
+        "honours": null
+      },
+      "launchYear": 1801,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q5502476",
+        "url": "https://www.wikidata.org/wiki/Q5502476",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2240070"
+        ],
+        "locationOfCreationIds": [
+          "Q207587"
+        ]
+      }
+    },
+    {
+      "name": "Nuestra Señora de la Santísima Trinidad",
+      "wikipediaTitle": "Spanish ship Nuestra Señora de la Santísima Trinidad",
+      "typeRaw": "4-decker",
+      "guns": 136,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Rear-Admiral Baltasar Hidalgo de Cisneros",
+        "Captain Francisco Javier de Uriarte y Borja"
+      ],
+      "complement": 1048,
+      "killed": 216,
+      "wounded": 116,
+      "casualtiesTotal": 332,
+      "outcome": "Captured 21 Oct\nFoundered 23 Oct",
+      "attribution": {
+        "title": "Spanish ship Nuestra Señora de la Santísima Trinidad",
+        "pageId": 2565987,
+        "revisionId": 1360090090,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_Nuestra_Se%C3%B1ora_de_la_Sant%C3%ADsima_Trinidad",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Nuestra Señora de la Santísima Trinidad (\"Our Lady of the Most Holy Trinity\"), nicknamed La Real (the King), was a ship of the line of the Spanish Navy which was the largest warship in the world when launched. She originally mounted 112 guns, which was increased between 1795 and 1796 to 130 guns by closing in the spar deck between the quarterdeck and forecastle. In 1802 Santísima Trinidad was further upgraded to 140 guns, including four guns on the poop deck, effectively creating a continuous fourth gundeck, although the extra guns added were relatively small. She was the most heavily armed ship in the world when rebuilt, and bore the most guns of any ship of the line outfitted in the Age of Sail. Santísima Trinidad was captured by the Royal Navy on 21 October 1805 at the Battle of Trafalgar but was scuttled the next day.",
+      "infobox": {
+        "launched": "20 March 1769",
+        "launchYear": 1769,
+        "shipClass": "Ship of the line",
+        "builder": "Havana, Cuba",
+        "fate": "Captured at Trafalgar, 21 October 1805; scuttled 22 October.",
+        "honours": null
+      },
+      "launchYear": 1769,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q615189",
+        "url": "https://www.wikidata.org/wiki/Q615189",
+        "license": "CC0 1.0",
+        "launchYear": 1769,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q1563"
+        ]
+      }
+    },
+    {
+      "name": "Bucentaure",
+      "wikipediaTitle": "French ship Bucentaure (1803)",
+      "typeRaw": "2-decker",
+      "guns": 80,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Vice-Admiral Pierre-Charles Villeneuve",
+        "Captain Jean-Jacques Magendie"
+      ],
+      "complement": 888,
+      "killed": 197,
+      "wounded": 85,
+      "casualtiesTotal": 282,
+      "outcome": "Captured 21 Oct\nRecaptured 23 Oct\nWrecked 23 Oct",
+      "attribution": {
+        "title": "French ship Bucentaure (1803)",
+        "pageId": 1949761,
+        "revisionId": 1355952256,
+        "url": "https://en.wikipedia.org/wiki/French_ship_Bucentaure_(1803)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Bucentaure was an 86-gun ship of the line of the French Navy, and the lead ship of her class. She was the flagship of Vice-Admiral Latouche Tréville, who died on board on 18 August 1804, and later of Vice-Admiral Pierre-Charles Villeneuve as the flagship of the Franco-Spanish fleet at the Battle of Trafalgar.",
+      "infobox": {
+        "launched": "14 July 1803",
+        "launchYear": 1803,
+        "shipClass": null,
+        "builder": "Arsenal de Toulon",
+        "fate": "Wrecked on 23 October 1805",
+        "honours": null
+      },
+      "launchYear": 1803,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q519918",
+        "url": "https://www.wikidata.org/wiki/Q519918",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q11706500"
+        ],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Neptune",
+      "wikipediaTitle": "French ship Neptune (1803)",
+      "typeRaw": "2-decker",
+      "guns": 80,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Commodore Esprit-Tranquille Maistral"
+      ],
+      "complement": 888,
+      "killed": 15,
+      "wounded": 39,
+      "casualtiesTotal": 54,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "French ship Neptune (1803)",
+        "pageId": 2444258,
+        "revisionId": 1340303947,
+        "url": "https://en.wikipedia.org/wiki/French_ship_Neptune_(1803)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Neptune was an 80-gun Bucentaure-class ship of the line of the French Navy. Built during the last years of the French Revolutionary Wars she was launched at the beginning of the Napoleonic Wars. Her brief career with the French included several major battles, though she spent the last 12 years of her life under the Spanish flag.",
+      "infobox": {
+        "launched": "15 August 1803",
+        "launchYear": 1803,
+        "shipClass": "80-gun ship of the line",
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1803,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q205907",
+        "url": "https://www.wikidata.org/wiki/Q205907",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q11706500"
+        ],
+        "locationOfCreationIds": [
+          "Q44160"
+        ]
+      }
+    },
+    {
+      "name": "Redoutable",
+      "wikipediaTitle": "French ship Redoutable (1795)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Jean Jacques Étienne Lucas"
+      ],
+      "complement": 643,
+      "killed": 300,
+      "wounded": 222,
+      "casualtiesTotal": 522,
+      "outcome": "Captured 21 Oct\nFoundered 23 Oct",
+      "attribution": {
+        "title": "French ship Redoutable (1795)",
+        "pageId": 1946932,
+        "revisionId": 1365658928,
+        "url": "https://en.wikipedia.org/wiki/French_ship_Redoutable_(1795)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Redoutable was a 74-gun Téméraire-class ship of the line built for the French Navy during the 1790s. She took part in the battles of the French Revolutionary Wars in the Brest squadron, served in the Caribbean in 1803, and duelled with HMS Victory during the Battle of Trafalgar, killing Vice-admiral Horatio Nelson. Redoutable sank in the storm that followed the battle.",
+      "infobox": {
+        "launched": "31 May 1791 as Suffren",
+        "launchYear": 1791,
+        "shipClass": null,
+        "builder": "Brest Naval Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1791,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q1785916",
+        "url": "https://www.wikidata.org/wiki/Q1785916",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2240070"
+        ],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "San Leandro",
+      "wikipediaTitle": "Spanish ship San Leandro (1787)",
+      "typeRaw": "2-decker",
+      "guns": 64,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain José Quevedo"
+      ],
+      "complement": 606,
+      "killed": 8,
+      "wounded": 22,
+      "casualtiesTotal": 30,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "Spanish ship San Leandro (1787)",
+        "pageId": 74114684,
+        "revisionId": 1334492579,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_San_Leandro_(1787)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "San Leandro was a 64-gun San Fulgencio-class ship of the line (navío) built for the Royal Spanish Navy (Real Armada) in the 1780s. Completed in 1787, the ship spent the next several years on sea trials and conducting maneuvers before she was placed in ordinary (reserve) at the end of 1790. San Leandro was recommissioned in 1793 and spent the first half of the year escorting convoys and searching for French ships after Spain declared war on France in March. She played a minor role in the Siege of Toulon and helped to evacuate troops and civilian refugees when the port was abandoned. The ship was transferred to the Spanish West Indies in 1794 and remained there until returning to Cádiz in 1804.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": null,
+        "builder": "Royal Dockyard, Ferrol, Spain",
+        "fate": "Wrecked, 1814",
+        "honours": null
+      },
+      "launchYear": 1787,
+      "launchYearBasis": "wikipedia-article-title-disambiguator",
+      "wikidata": {
+        "id": "Q6119190",
+        "url": "https://www.wikidata.org/wiki/Q6119190",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q6102195"
+        ]
+      }
+    },
+    {
+      "name": "San Justo",
+      "wikipediaTitle": "Spanish ship San Justo (1779)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Miguel María Gastón de Iriarte"
+      ],
+      "complement": 694,
+      "killed": 0,
+      "wounded": 7,
+      "casualtiesTotal": 7,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "Spanish ship San Justo",
+        "pageId": 72936190,
+        "revisionId": 1365309167,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_San_Justo",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "San Justo was a 70-gun San Joaquin-class ship of the line of the Spanish Navy launched in 1779. She fought at the Battle of Cape Spartel in 1782 and the Battle of Trafalgar in 1805. In the latter battle, under the command of Miguel María Gastón de Iriarte, she was placed in the centre division, but managed to avoid being heavily engaged throughout the battle and had few casualties – none killed and just seven injured.",
+      "infobox": {
+        "launched": "11 November 1779",
+        "launchYear": 1779,
+        "shipClass": null,
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1779,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q6119183",
+        "url": "https://www.wikidata.org/wiki/Q6119183",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q162615"
+        ]
+      }
+    },
+    {
+      "name": "Santa Ana",
+      "wikipediaTitle": "Spanish ship Santa Ana (1784)",
+      "typeRaw": "3-decker",
+      "guns": 112,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Vice-Admiral Ignacio María de Álava",
+        "Captain José de Gardoqui"
+      ],
+      "complement": 1189,
+      "killed": 95,
+      "wounded": 137,
+      "casualtiesTotal": 232,
+      "outcome": "Captured 21 Oct\nRecaptured 23 Oct",
+      "attribution": {
+        "title": "Spanish ship Santa Ana (1784)",
+        "pageId": 31486255,
+        "revisionId": 1347386165,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_Santa_Ana_(1784)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Santa Ana was a 112-gun ship of the line of the Spanish Navy built to plans drawn by the shipwright Miguel de la Puente following a specification issued by José Romero y Fernández de Landa. Her actual constructor at Ferrol, Spain was Honorato Bouyón. She was the prototype and lead ship of the Santa Ana class, also known as los Meregildos, which were built during the following years at Ferrol and Havana and which formed the backbone of the Spanish Navy - the other ships were the Mexicano, Conde de Regla, Salvador del Mundo, Real Carlos, San Hermenegildo, Reina María Luisa and Príncipe de Asturias. Her dimensions were 213.4 Burgos feet (one foot = 0.2786m, so ~ 59m) long, 58 feet (~ 16m) in the beam and a total tonnage of 2,112 tonnes.",
+      "infobox": {
+        "launched": "28 September 1784",
+        "launchYear": 1784,
+        "shipClass": "Santa Ana-class ship of the line",
+        "builder": "Reales Astilleros de Esteiro, Ferrol",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1784,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3775702",
+        "url": "https://www.wikidata.org/wiki/Q3775702",
+        "license": "CC0 1.0",
+        "launchYear": 1784,
+        "vesselClassIds": [
+          "Q25382040"
+        ],
+        "locationOfCreationIds": [
+          "Q6102195"
+        ]
+      }
+    },
+    {
+      "name": "Indomptable",
+      "wikipediaTitle": "French ship Indomptable (1790)",
+      "typeRaw": "2-decker",
+      "guns": 80,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Jean Joseph Hubert [killed in action]"
+      ],
+      "complement": 887,
+      "killed": 20,
+      "wounded": 30,
+      "casualtiesTotal": 50,
+      "outcome": "Escaped\nWrecked 24 Oct",
+      "attribution": {
+        "title": "French ship Indomptable (1790)",
+        "pageId": 2445848,
+        "revisionId": 1327534828,
+        "url": "https://en.wikipedia.org/wiki/French_ship_Indomptable_(1790)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Indomptable (\"Indomitable\") was a Tonnant-class 80-gun ship of the line in the French Navy, laid down in 1788 and in active service from 1791. Engaged against the Royal Navy after 1794, she was damaged in the Battle of Trafalgar and wrecked near the Spanish city of Cádiz on 25/26 October 1805.",
+      "infobox": {
+        "launched": "20 December 1790",
+        "launchYear": 1790,
+        "shipClass": null,
+        "builder": null,
+        "fate": "Wrecked 25/26 October 1805",
+        "honours": null
+      },
+      "launchYear": 1790,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3204154",
+        "url": "https://www.wikidata.org/wiki/Q3204154",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2976011"
+        ],
+        "locationOfCreationIds": [
+          "Q12193"
+        ]
+      }
+    },
+    {
+      "name": "Fougueux",
+      "wikipediaTitle": "French ship Fougueux (1785)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Louis Alexis Baudoin [killed in action]"
+      ],
+      "complement": 755,
+      "killed": 60,
+      "wounded": 75,
+      "casualtiesTotal": 135,
+      "outcome": "Captured 21 Oct\nWrecked 22 Oct",
+      "attribution": {
+        "title": "French ship Fougueux (1785)",
+        "pageId": 2444399,
+        "revisionId": 1328468091,
+        "url": "https://en.wikipedia.org/wiki/French_ship_Fougueux_(1785)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Fougueux was a 74-gun Téméraire-class ship of the line built for the French Navy during the 1780s. Completed in 1785, she was captured during the Battle of Trafalgar, but was wrecked in a storm the following day.",
+      "infobox": {
+        "launched": "19 September 1785",
+        "launchYear": 1785,
+        "shipClass": null,
+        "builder": "Lorient shipyard",
+        "fate": "Wrecked, 22 October 1805",
+        "honours": null
+      },
+      "launchYear": 1785,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q5502462",
+        "url": "https://www.wikidata.org/wiki/Q5502462",
+        "license": "CC0 1.0",
+        "launchYear": 1785,
+        "vesselClassIds": [
+          "Q2240070"
+        ],
+        "locationOfCreationIds": [
+          "Q71724"
+        ]
+      }
+    },
+    {
+      "name": "Intrépide",
+      "wikipediaTitle": "French ship Intrépide (1800)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Louis-Antoine-Cyprien Infernet"
+      ],
+      "complement": 745,
+      "killed": 80,
+      "wounded": 162,
+      "casualtiesTotal": 242,
+      "outcome": "Captured 21 Oct\nDestroyed 24 Oct",
+      "attribution": {
+        "title": "French ship Intrépide (1800)",
+        "pageId": 2416274,
+        "revisionId": 1327492985,
+        "url": "https://en.wikipedia.org/wiki/French_ship_Intr%C3%A9pide_(1800)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Intrépide was a 74-gun third-rate ship of the line of the French navy. She was originally built at Ferrol, Spain in 1790 by José Romero y Fernández de Landa as the Spanish ship of the line Intrepido, one of the ten ships of the San Ildefonso Class, but was transferred to the French Navy in 1801 in accordance with the Third Treaty of San Ildefonso signed in 1800.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": null,
+        "builder": null,
+        "fate": "Scuttled on 23 October 1805",
+        "honours": null
+      },
+      "launchYear": 1799,
+      "launchYearBasis": "wikidata-P571",
+      "wikidata": {
+        "id": "Q3204283",
+        "url": "https://www.wikidata.org/wiki/Q3204283",
+        "license": "CC0 1.0",
+        "launchYear": 1799,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q485329"
+        ]
+      }
+    },
+    {
+      "name": "Monarca",
+      "wikipediaTitle": "Spanish ship Monarca (1794)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Teodoro de Argumosa Bourke"
+      ],
+      "complement": 667,
+      "killed": 101,
+      "wounded": 154,
+      "casualtiesTotal": 255,
+      "outcome": "Captured 21 Oct\nRecaptured 22 Oct\nFoundered 31 Oct",
+      "attribution": {
+        "title": "Spanish ship Monarca (1794)",
+        "pageId": 45579662,
+        "revisionId": 1345038355,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_Monarca_(1794)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Monarca was a 74-gun third-rate ship of the line of the Spanish Navy. She was ordered by a royal order of 28 September 1791, built in the Reales Astilleros de Esteiro shipyard and launched on 17 March 1794. Designed by José Romero Fernández de Landa and belonging to the San Ildefonso class, her main guns were distributed along two complete decks, with twenty-eight 24-pounders in her first battery (lower deck) and thirty 18-pounders in her second battery (upper deck). Additionally on completion she had ten 8-pounders on her quarterdeck and six 8-pounders on her forecastle, although these guns were altered during her life.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": null,
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1794,
+      "launchYearBasis": "wikidata-P571",
+      "wikidata": {
+        "id": "Q9034326",
+        "url": "https://www.wikidata.org/wiki/Q9034326",
+        "license": "CC0 1.0",
+        "launchYear": 1794,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q6102195"
+        ]
+      }
+    },
+    {
+      "name": "Pluton",
+      "wikipediaTitle": "French ship Pluton (1805)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Commodore Julien Cosmao"
+      ],
+      "complement": 755,
+      "killed": 60,
+      "wounded": 132,
+      "casualtiesTotal": 192,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "French ship Pluton (1805)",
+        "pageId": 2703277,
+        "revisionId": 1364858659,
+        "url": "https://en.wikipedia.org/wiki/French_ship_Pluton_(1805)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Pluton was a 74-gun petite Téméraire-class ship of the line built for the French Navy during the first decade of the 19th century. Completed in 1805, she played a minor role in the Napoleonic Wars. The ship served in the Trafalgar campaign that same year during which she was a part of the fleet led by Vice-Admiral Pierre-Charles Villeneuve that broke out of Toulon, passed through the Strait of Gibraltar and reached the West Indies. There Pluton led the French forces during the Battle of Diamond Rock, returned to Europe with the fleet and participated in the inconclusive Battle of Cape Finisterre in July and the subsequent Battle of Trafalgar in October.",
+      "infobox": {
+        "launched": "17 January 1805",
+        "launchYear": 1805,
+        "shipClass": null,
+        "builder": "Toulon",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1805,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3225708",
+        "url": "https://www.wikidata.org/wiki/Q3225708",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2240070"
+        ],
+        "locationOfCreationIds": [
+          "Q44160"
+        ]
+      }
+    },
+    {
+      "name": "Bahama",
+      "wikipediaTitle": "Spanish ship Bahama (1784)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Commodore Dionisio Alcalá Galiano [killed in action]"
+      ],
+      "complement": 690,
+      "killed": 75,
+      "wounded": 66,
+      "casualtiesTotal": 141,
+      "outcome": "Captured 21 Oct",
+      "attribution": {
+        "title": "Spanish ship Bahama",
+        "pageId": 39287801,
+        "revisionId": 1345011141,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_Bahama",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Bahama was a 74-gun ship of the line of the Spanish Navy. She was built in Havana on plans originally drawn by Ignacio Mullan for the 64-gun San Pedro de Alcantara, completed as a project of Gautier. She was later rebuilt as a 74-gun.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": null,
+        "builder": "Havana",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1780,
+      "launchYearBasis": "wikidata-P571",
+      "wikidata": {
+        "id": "Q5716352",
+        "url": "https://www.wikidata.org/wiki/Q5716352",
+        "license": "CC0 1.0",
+        "launchYear": 1780,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q1563"
+        ]
+      }
+    },
+    {
+      "name": "Aigle",
+      "wikipediaTitle": "French ship Aigle (1800)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Pierre-Paulin Gourrège [killed in action]"
+      ],
+      "complement": 755,
+      "killed": 70,
+      "wounded": 100,
+      "casualtiesTotal": 170,
+      "outcome": "Captured 21 Oct\nWrecked 23 Oct",
+      "attribution": {
+        "title": "French ship Aigle (1800)",
+        "pageId": 2416439,
+        "revisionId": 1327186874,
+        "url": "https://en.wikipedia.org/wiki/French_ship_Aigle_(1800)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Aigle was a 74-gun Téméraire-class ship of the line built for the French Navy during the 1790s. Completed in 1801, she played a minor role in the Napoleonic Wars.",
+      "infobox": {
+        "launched": "6 July 1800",
+        "launchYear": 1800,
+        "shipClass": null,
+        "builder": null,
+        "fate": "Wrecked 23 October 1805",
+        "honours": null
+      },
+      "launchYear": 1800,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q404385",
+        "url": "https://www.wikidata.org/wiki/Q404385",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2240070"
+        ],
+        "locationOfCreationIds": [
+          "Q207587"
+        ]
+      }
+    },
+    {
+      "name": "Montañés",
+      "wikipediaTitle": "Spanish ship Montañés (1794)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Francisco Alsedo y Bustamante"
+      ],
+      "complement": 715,
+      "killed": 20,
+      "wounded": 29,
+      "casualtiesTotal": 49,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "Spanish ship Montañés (1794)",
+        "pageId": 45579866,
+        "revisionId": 1354839038,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_Monta%C3%B1%C3%A9s_(1794)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Montañés was a 74-gun Montañés-class ship of the line of the Spanish Navy. The lead ship of her ship class, she was built in the Ferrol shipyards and paid for by the people of Cantabria. Following José Romero y Fernández de Landa's system under which the San Ildefonso class had been built, a new design was prepared by his successor, Julián Martín de Retamosa, to refine her buoyancy. She was launched in May 1794 and entered service the following year. With 2,400 copper plates on her hull, she was much faster than other ships of the same era, reaching 14 (rather than the average 10) knots downwind and 10 (rather than 8) knots upwind. It had been intended that future 74-gun ships should be built to her design, but instead Retamosa produced a fresh design for a longer 80-gun ship, to which the following Neptuno and Argomauta would be built.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": null,
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1794,
+      "launchYearBasis": "wikidata-P571",
+      "wikidata": {
+        "id": "Q4301987",
+        "url": "https://www.wikidata.org/wiki/Q4301987",
+        "license": "CC0 1.0",
+        "launchYear": 1794,
+        "vesselClassIds": [],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Algésiras",
+      "wikipediaTitle": "French ship Algésiras (1804)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Rear-Admiral Charles-René Magon de Médine [killed in action]",
+        "Commander Laurent Tourneur"
+      ],
+      "complement": 755,
+      "killed": 77,
+      "wounded": 142,
+      "casualtiesTotal": 219,
+      "outcome": "Captured 21 Oct\nRecaptured 23 Oct",
+      "attribution": {
+        "title": "French ship Algésiras (1804)",
+        "pageId": 2416431,
+        "revisionId": 1340004247,
+        "url": "https://en.wikipedia.org/wiki/French_ship_Alg%C3%A9siras_(1804)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Algésiras was a 74-gun short Téméraire-class ship of the line built for the French Navy during the first decade of the 19th century. Completed in 1804, she played a minor role in the Napoleonic Wars. The ship participated in the Battle of Cape Finisterre in 1805 and was heavily engaged during the subsequent Battle of Trafalgar. The British boarded and captured Algésiras during the battle, but her crew was able to recapture the ship during the storm that followed the battle. They sought shelter in Cádiz, Spain, afterward.",
+      "infobox": {
+        "launched": "8 July 1804",
+        "launchYear": 1804,
+        "shipClass": null,
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1804,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3006433",
+        "url": "https://www.wikidata.org/wiki/Q3006433",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2240070"
+        ],
+        "locationOfCreationIds": [
+          "Q71724"
+        ]
+      }
+    },
+    {
+      "name": "Argonauta",
+      "wikipediaTitle": "Spanish ship Argonauta (1798)",
+      "typeRaw": "2-decker",
+      "guns": 80,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain José Antonio Pareja [wounded in action]"
+      ],
+      "complement": 798,
+      "killed": 100,
+      "wounded": 203,
+      "casualtiesTotal": 303,
+      "outcome": "Captured 21 Oct\nScuttled 21 Oct",
+      "attribution": {
+        "title": "Spanish ship Argonauta (1798)",
+        "pageId": 45606526,
+        "revisionId": 1354839600,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_Argonauta_(1798)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Argonauta was an 80-gun ship of the line of the Spanish Navy. She initially had 24, 18 and 8 pounder guns spread over her lower, upper, quarter and forecastle decks, but by 1805 she carried 36-pounders instead of 24-pounders. Her original crew was 21 officers and 642 ratings and soldiers, though it was 956 at the Battle of Cape Finisterre and 800 at Trafalgar.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": null,
+        "builder": "Naval Dockyard, Ferrol",
+        "fate": "Sank 30 October 1805",
+        "honours": null
+      },
+      "launchYear": 1798,
+      "launchYearBasis": "wikidata-P571",
+      "wikidata": {
+        "id": "Q5703755",
+        "url": "https://www.wikidata.org/wiki/Q5703755",
+        "license": "CC0 1.0",
+        "launchYear": 1798,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q485329"
+        ]
+      }
+    },
+    {
+      "name": "Swiftsure",
+      "wikipediaTitle": "French ship Swiftsure (1801)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Charles-Eusèbe Lhospitalier de la Villemadrin"
+      ],
+      "complement": 755,
+      "killed": 68,
+      "wounded": 123,
+      "casualtiesTotal": 191,
+      "outcome": "Captured 21 Oct",
+      "attribution": {
+        "title": "HMS Swiftsure (1787)",
+        "pageId": 6890327,
+        "revisionId": 1358690905,
+        "url": "https://en.wikipedia.org/wiki/HMS_Swiftsure_(1787)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Swiftsure was a 74-gun third rate ship of the line of the British Royal Navy. She spent most of her career serving with the British, except for a brief period when she was captured by the French during the Napoleonic Wars in the action of 24 June 1801. She fought in several of the most famous engagements of the French Revolutionary and Napoleonic Wars, fighting for the British at the Battle of the Nile, and the French at the Battle of Trafalgar.",
+      "infobox": {
+        "launched": "4 April 1787",
+        "launchYear": 1787,
+        "shipClass": "Elizabeth class ship of the line",
+        "builder": "John & William Wells, Deptford",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1787,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3023221",
+        "url": "https://www.wikidata.org/wiki/Q3023221",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q421999"
+        ],
+        "locationOfCreationIds": [
+          "Q2308650"
+        ]
+      }
+    },
+    {
+      "name": "Argonaute",
+      "wikipediaTitle": "French ship Argonaute (1798)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Jacques Épron-Desjardins"
+      ],
+      "complement": 755,
+      "killed": 55,
+      "wounded": 132,
+      "casualtiesTotal": 187,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "French ship Argonaute (1798)",
+        "pageId": 10796024,
+        "revisionId": 1328468121,
+        "url": "https://en.wikipedia.org/wiki/French_ship_Argonaute_(1798)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Argonaute was a 74-gun Téméraire-class ship of the line built for the French Navy during the 1790s. Completed in 1799, she played a minor role in the Napoleonic Wars.",
+      "infobox": {
+        "launched": "22 December 1798",
+        "launchYear": 1798,
+        "shipClass": null,
+        "builder": "Lorient shipyard",
+        "fate": "Exchanged with Spain, 1806",
+        "honours": null
+      },
+      "launchYear": 1798,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q2861035",
+        "url": "https://www.wikidata.org/wiki/Q2861035",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2240070"
+        ],
+        "locationOfCreationIds": [
+          "Q71724"
+        ]
+      }
+    },
+    {
+      "name": "San Ildefonso",
+      "wikipediaTitle": "Spanish ship San Ildefonso (1785)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Jose Ramón de Vargas y Varáez"
+      ],
+      "complement": 716,
+      "killed": 34,
+      "wounded": 148,
+      "casualtiesTotal": 182,
+      "outcome": "Captured 21 Oct",
+      "attribution": {
+        "title": "Spanish ship San Ildefonso",
+        "pageId": 30594095,
+        "revisionId": 1365843557,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_San_Ildefonso",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "San Ildefonso was a ship of the Spanish Navy, built at Cartagena, Spain to a design by José Romero Fernández de Landa and launched in 1785. She was designed to be lighter than traditional Spanish vessels which had had difficulty matching the speed of ships of the Royal Navy. Though completed as a 74-gun ship, and always rated as such, San Ildefonso actually carried 80 cannons and obuses (howitzers) by the time of Trafalgar. She saw service against French and British vessels in the late 18th century, sailed twice to the Americas and was trapped in Cádiz by the British blockade. San Ildefonso was captured by the British third-rate HMS Defence at the Battle of Trafalgar and successfully weathered the storm afterwards to be taken into Royal Navy service as HMS Ildefonso.",
+      "infobox": {
+        "launched": "22 January 1785",
+        "launchYear": 1785,
+        "shipClass": "Seventy-four (third rate)",
+        "builder": null,
+        "fate": "Broken up in July 1816",
+        "honours": null
+      },
+      "launchYear": 1785,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q7573465",
+        "url": "https://www.wikidata.org/wiki/Q7573465",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q162615"
+        ]
+      }
+    },
+    {
+      "name": "Achille",
+      "wikipediaTitle": "French ship Achille (1804)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Louis-Gabriel Deniéport [killed in action]"
+      ],
+      "complement": 755,
+      "killed": 480,
+      "wounded": null,
+      "casualtiesTotal": 480,
+      "outcome": "Destroyed 21 Oct",
+      "attribution": {
+        "title": "French ship Achille (1804)",
+        "pageId": 2445948,
+        "revisionId": 1344966229,
+        "url": "https://en.wikipedia.org/wiki/French_ship_Achille_(1804)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Achille was a 74-gun Téméraire-class ship of the line built for the French Navy in the first decade of the 19th century. Completed in 1805, she played a minor role in the Napoleonic Wars. The ship participated in the Trafalgar campaign that same year, including the Battle of Cape Finisterre in July and was destroyed during the Battle of Trafalgar in October when her magazine exploded. At least 190 members of her crew were rescued. The recovery of one woman from the ship was the inspiration for a painting in 1817.",
+      "infobox": {
+        "launched": "17 November 1804",
+        "launchYear": 1804,
+        "shipClass": null,
+        "builder": "Arsenal de Rochefort",
+        "fate": "Sunk, 21 October 1805",
+        "honours": null
+      },
+      "launchYear": 1804,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q3201429",
+        "url": "https://www.wikidata.org/wiki/Q3201429",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q2240070"
+        ],
+        "locationOfCreationIds": [
+          "Q207587"
+        ]
+      }
+    },
+    {
+      "name": "Principe de Asturias",
+      "wikipediaTitle": "Spanish ship Principe de Asturias (1794)",
+      "typeRaw": "3-decker",
+      "guns": 112,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Admiral Federico Gravina [died of wounds]",
+        "Rear-Admiral Antonio de Escaño",
+        "Commodore Ángel Rafael de Hore"
+      ],
+      "complement": 1113,
+      "killed": 54,
+      "wounded": 109,
+      "casualtiesTotal": 163,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "Spanish ship Principe de Asturias (1794)",
+        "pageId": 31478714,
+        "revisionId": 1347385864,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_Principe_de_Asturias_(1794)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Príncipe de Asturias was a 112-gun ship of the line of the Spanish Navy named after Ferdinand, eldest surviving son of Charles IV of Spain and heir apparent with the title Prince of Asturias. She served during the Napoleonic Wars escorting convoys, and fought at different times against both the British and French navies. Her invocation name was Los Santos Reyes (the Holy Kings).",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": "Santa Ana-class ship of the line",
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1794,
+      "launchYearBasis": "wikidata-P571",
+      "wikidata": {
+        "id": "Q3020892",
+        "url": "https://www.wikidata.org/wiki/Q3020892",
+        "license": "CC0 1.0",
+        "launchYear": 1794,
+        "vesselClassIds": [
+          "Q25382040"
+        ],
+        "locationOfCreationIds": [
+          "Q61861374"
+        ]
+      }
+    },
+    {
+      "name": "Berwick",
+      "wikipediaTitle": "French ship Berwick (1795)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "French",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Captain Jean-Gilles Filhol de Camas [killed in action]"
+      ],
+      "complement": 755,
+      "killed": 75,
+      "wounded": 125,
+      "casualtiesTotal": 200,
+      "outcome": "Captured 21 Oct\nFoundered 22 Oct",
+      "attribution": {
+        "title": "HMS Berwick (1775)",
+        "pageId": 2997154,
+        "revisionId": 1345107822,
+        "url": "https://en.wikipedia.org/wiki/HMS_Berwick_(1775)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "HMS Berwick was a 74-gun Elizabeth-class third rate of the Royal Navy, launched at Portsmouth Dockyard on 18 April 1775, to a design by Sir Thomas Slade. She fought the French at the Battle of Ushant (1778) and the Dutch at the Battle of Dogger Bank (1781). The French captured her in the action of 8 March 1795 during the French Revolutionary Wars and she served with them with some success then and at the start of the Napoleonic Wars until the British recaptured her at the Battle of Trafalgar. Berwick sank shortly thereafter in a storm.",
+      "infobox": {
+        "launched": "18 April 1775",
+        "launchYear": 1775,
+        "shipClass": null,
+        "builder": "Portsmouth Dockyard",
+        "fate": "}}",
+        "honours": null
+      },
+      "launchYear": 1775,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q979333",
+        "url": "https://www.wikidata.org/wiki/Q979333",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q421999"
+        ],
+        "locationOfCreationIds": [
+          "Q72259"
+        ]
+      }
+    },
+    {
+      "name": "San Juan Nepomuceno",
+      "wikipediaTitle": "Spanish ship San Juan Nepomuceno (1765)",
+      "typeRaw": "2-decker",
+      "guns": 74,
+      "nation": "Spanish",
+      "group": null,
+      "attached": false,
+      "commanders": [
+        "Commodore Cosme Damián Churruca [killed in action]"
+      ],
+      "complement": 693,
+      "killed": 103,
+      "wounded": 151,
+      "casualtiesTotal": 254,
+      "outcome": "Captured 21 Oct",
+      "attribution": {
+        "title": "Spanish ship San Juan Nepomuceno",
+        "pageId": 2957990,
+        "revisionId": 1345116571,
+        "url": "https://en.wikipedia.org/wiki/Spanish_ship_San_Juan_Nepomuceno",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "San Juan Nepomuceno was a Spanish ship of the line launched in 1765 from the royal shipyard in Guarnizo (Cantabria). Like many 18th century Spanish warships she was named after a saint (John of Nepomuk). She was a solidly built ship of proven seaworthy qualities. Captured by the British Royal Navy during the Battle of Trafalgar, the ship was renamed first HMS Berwick, then HMS San Juan. The ship was sold out of service in 1816.",
+      "infobox": {
+        "launched": "18 October 1766 Guarnizo (Cantabria)",
+        "launchYear": 1766,
+        "shipClass": null,
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1766,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q740267",
+        "url": "https://www.wikidata.org/wiki/Q740267",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": [
+          "Q5614177"
+        ]
+      }
+    },
+    {
+      "name": "Cornélie",
+      "wikipediaTitle": "French frigate Cornélie (1797)",
+      "typeRaw": "Frigate",
+      "guns": 40,
+      "nation": "French",
+      "group": "Attached",
+      "attached": true,
+      "commanders": [
+        "Captain André-Jules-François de Martineng"
+      ],
+      "complement": null,
+      "killed": 0,
+      "wounded": 0,
+      "casualtiesTotal": 0,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "French frigate Cornélie (1797)",
+        "pageId": 23961811,
+        "revisionId": 1330473822,
+        "url": "https://en.wikipedia.org/wiki/French_frigate_Corn%C3%A9lie_(1797)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "The Cornélie was a 40-gun Virginie-class frigate of the French Navy.",
+      "infobox": {
+        "launched": "19 September 1797",
+        "launchYear": 1797,
+        "shipClass": null,
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1797,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q5502160",
+        "url": "https://www.wikidata.org/wiki/Q5502160",
+        "license": "CC0 1.0",
+        "launchYear": 1797,
+        "vesselClassIds": [],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Hermione",
+      "wikipediaTitle": "French frigate Hermione (1804)",
+      "typeRaw": "Frigate",
+      "guns": 40,
+      "nation": "French",
+      "group": "Attached",
+      "attached": true,
+      "commanders": [
+        "Captain Jean-Michel Mahé"
+      ],
+      "complement": null,
+      "killed": 0,
+      "wounded": 0,
+      "casualtiesTotal": 0,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "French frigate Hermione (1804)",
+        "pageId": 23961516,
+        "revisionId": 1321237287,
+        "url": "https://en.wikipedia.org/wiki/French_frigate_Hermione_(1804)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Hermione was a 40-gun Hortense-class frigate of the French Navy launched in 1804 and wrecked in 1808.",
+      "infobox": {
+        "launched": null,
+        "launchYear": null,
+        "shipClass": null,
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1804,
+      "launchYearBasis": "wikipedia-article-title-disambiguator",
+      "wikidata": {
+        "id": "Q4556148",
+        "url": "https://www.wikidata.org/wiki/Q4556148",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Hortense",
+      "wikipediaTitle": "French frigate Hortense (1803)",
+      "typeRaw": "Frigate",
+      "guns": 40,
+      "nation": "French",
+      "group": "Attached",
+      "attached": true,
+      "commanders": [
+        "Captain Louis-Charles-Auguste Delamarre de Lamellerie"
+      ],
+      "complement": null,
+      "killed": 0,
+      "wounded": 0,
+      "casualtiesTotal": 0,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "French frigate Hortense",
+        "pageId": 23961513,
+        "revisionId": 1330143050,
+        "url": "https://en.wikipedia.org/wiki/French_frigate_Hortense",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Hortense was a 40-gun Hortense-class frigate and lead vessel of her class of the French Navy.",
+      "infobox": {
+        "launched": "30 July 1803",
+        "launchYear": 1803,
+        "shipClass": null,
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1803,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q5502185",
+        "url": "https://www.wikidata.org/wiki/Q5502185",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Rhin",
+      "wikipediaTitle": "French frigate Rhin (1802)",
+      "typeRaw": "Frigate",
+      "guns": 40,
+      "nation": "French",
+      "group": "Attached",
+      "attached": true,
+      "commanders": [
+        "Captain Michel Chesneau"
+      ],
+      "complement": null,
+      "killed": 0,
+      "wounded": 0,
+      "casualtiesTotal": 0,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "French frigate Rhin",
+        "pageId": 23961813,
+        "revisionId": 1339816650,
+        "url": "https://en.wikipedia.org/wiki/French_frigate_Rhin",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Rhin was a 40-gun Virginie-class frigate of the French Navy launched in 1802. She was present at two major battles while in French service. The Royal Navy captured her in 1806, and Rhin served in the British navy until 1815 capturing numerous vessels. After the end of the Napoleonic Wars she was laid up and then served as a hospital ship for many years. Rhin was finally broken up in 1884.",
+      "infobox": {
+        "launched": "15 April 1802",
+        "launchYear": 1802,
+        "shipClass": null,
+        "builder": "Toulon",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1802,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q5502222",
+        "url": "https://www.wikidata.org/wiki/Q5502222",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Thémis",
+      "wikipediaTitle": "French frigate Thémis (1799)",
+      "typeRaw": "Frigate",
+      "guns": 40,
+      "nation": "French",
+      "group": "Attached",
+      "attached": true,
+      "commanders": [
+        "Captain Nicolas-Joseph-Pierre Jugan"
+      ],
+      "complement": null,
+      "killed": 0,
+      "wounded": 0,
+      "casualtiesTotal": 0,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "French frigate Thémis (1799)",
+        "pageId": 23962234,
+        "revisionId": 1327254647,
+        "url": "https://en.wikipedia.org/wiki/French_frigate_Th%C3%A9mis_(1799)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Thémis was a 40-gun Coquille-class frigate of the French Navy.",
+      "infobox": {
+        "launched": "13 August 1799",
+        "launchYear": 1799,
+        "shipClass": null,
+        "builder": null,
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1799,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q10382294",
+        "url": "https://www.wikidata.org/wiki/Q10382294",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [
+          "Q5169324"
+        ],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Furet",
+      "wikipediaTitle": "French brig Furet (1801)",
+      "typeRaw": "Brig",
+      "guns": 18,
+      "nation": "French",
+      "group": "Attached",
+      "attached": true,
+      "commanders": [
+        "Lieutenant Pierre-Antoine-Toussaint Dumay"
+      ],
+      "complement": 130,
+      "killed": 0,
+      "wounded": 0,
+      "casualtiesTotal": 0,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "French brig Furet (1801)",
+        "pageId": 23994752,
+        "revisionId": 1355518687,
+        "url": "https://en.wikipedia.org/wiki/French_brig_Furet_(1801)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Furet, launched in 1801, was an Abeille-class brig of the French Navy. HMS Hydra captured her on 27 February 1806, off Cadiz.",
+      "infobox": {
+        "launched": "24 December 1801",
+        "launchYear": 1801,
+        "shipClass": null,
+        "builder": "Toulon Dockyard",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1801,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q5502015",
+        "url": "https://www.wikidata.org/wiki/Q5502015",
+        "license": "CC0 1.0",
+        "launchYear": null,
+        "vesselClassIds": [],
+        "locationOfCreationIds": []
+      }
+    },
+    {
+      "name": "Argus",
+      "wikipediaTitle": "French brig Argus (1800)",
+      "typeRaw": "Brig",
+      "guns": 16,
+      "nation": "French",
+      "group": "Attached",
+      "attached": true,
+      "commanders": [
+        "Lieutenant Yves-Francois Taillard"
+      ],
+      "complement": 110,
+      "killed": 0,
+      "wounded": 0,
+      "casualtiesTotal": 0,
+      "outcome": "Escaped",
+      "attribution": {
+        "title": "French brig Argus (1800)",
+        "pageId": 23995060,
+        "revisionId": 1327164430,
+        "url": "https://en.wikipedia.org/wiki/French_brig_Argus_(1800)",
+        "retrievedAt": "2026-07-27",
+        "project": "en.wikipedia.org",
+        "license": "CC BY-SA 4.0"
+      },
+      "extract": "Argus was a 16-gun brig of the French Navy, launched in 1800 and broken up at Cayenne in 1807.",
+      "infobox": {
+        "launched": "20 July 1800",
+        "launchYear": 1800,
+        "shipClass": null,
+        "builder": "Jean Fouache and Enterprise Thibaudier, Le Havre",
+        "fate": null,
+        "honours": null
+      },
+      "launchYear": 1800,
+      "launchYearBasis": "wikipedia-infobox",
+      "wikidata": {
+        "id": "Q5502011",
+        "url": "https://www.wikidata.org/wiki/Q5502011",
+        "license": "CC0 1.0",
+        "launchYear": 1800,
+        "vesselClassIds": [],
+        "locationOfCreationIds": []
+      }
+    }
+  ]
+}

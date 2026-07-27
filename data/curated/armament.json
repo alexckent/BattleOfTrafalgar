@@ -1,0 +1,1282 @@
+{
+  "$comment": "Armament. A vessel's NOMINAL RATING and the number of pieces she actually MOUNTED were different data concepts in 1805, and conflating them loses real information. Royal Navy ratings did not normally include supplementary carronades before the reforms of 1817; French totals vary according to whether obusiers and carronades are counted; Spanish totals may or may not include obuses, carronadas, pedreros and esmeriles. A ship called a 'seventy-four' could therefore mount 74, 78, 82, 84, 86, 90 or 92 pieces depending on the date and on the counting scope. Every configuration below records its effective date, its component armament, what the count includes, its source and its confidence. Where credible sources conflict, all reported totals are retained rather than one being forced.",
+
+  "confidenceLevels": {
+    "high": "Exact 1805, battle-date, or closely documented contemporary configuration.",
+    "medium-to-high": "Reliable specialist configuration very close to 1805, with a minor open question.",
+    "medium": "Reliable specialist configuration close to 1805, but not confirmed for 21 October.",
+    "low": "Earlier establishment, class design, or pre-capture fit used as a benchmark only.",
+    "disputed": "Credible sources give materially different totals.",
+    "not-established": "No dependable ship-specific total was found for the vessel in the service she was in at Trafalgar."
+  },
+
+  "weaponTypes": {
+    "long_gun": "Long gun, the main battery type.",
+    "carronade": "Carronade (British) / carronade (French) / carronada (Spanish): short, light, large-calibre.",
+    "obus": "Obús (Spanish) / obusier (French): howitzer-type piece.",
+    "pedrero": "Pedrero: stone-throwing or anti-personnel piece.",
+    "esmeril": "Esmeril: very light swivel-mounted piece."
+  },
+
+  "batteryOrderNote": "Batteries are listed in the order the consulted source gives them, which conventionally runs from the lowest gun deck upwards. Deck positions are NOT asserted where the source does not label them.",
+
+  "ships": {
+    "gb-victory": {
+      "nominalGunCount": 100,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 104,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 30, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 28, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 30, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 12, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 2, "calibrePounds": 68, "type": "carronade", "batteryOrder": 5 },
+            { "quantity": 2, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 6 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ],
+      "alternativeReportedCounts": [
+        { "count": 102, "effectiveDate": "1805-10-21", "author": "William James", "confidence": "medium", "note": "Contemporary historian's total for the battle day differs slightly from the specialist establishment record.", "sourceRefs": ["james-naval-history"] }
+      ]
+    },
+    "gb-temeraire": {
+      "nominalGunCount": 98,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1799",
+          "mountedArtilleryCount": 98,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 8, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 2, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 5 }
+          ],
+          "confidence": "disputed",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ],
+      "alternativeReportedCounts": [
+        { "count": 102, "effectiveDate": "1805-10-21", "author": "William James", "confidence": "medium", "sourceRefs": ["james-naval-history"] }
+      ],
+      "researchNote": "The published establishment fit and William James's battle-day figure disagree by four pieces. Both are retained."
+    },
+    "gb-neptune": {
+      "nominalGunCount": 98,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1799",
+          "mountedArtilleryCount": 98,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 8, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 2, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 5 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-leviathan": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1790",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "design establishment",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 28, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 14, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-conqueror": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1803",
+          "mountedArtilleryCount": 82,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 12, "calibrePounds": 32, "type": "carronade", "batteryOrder": 3 },
+            { "quantity": 6, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 6, "calibrePounds": 18, "type": "carronade", "batteryOrder": 5 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-agamemnon": {
+      "nominalGunCount": 64,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1794",
+          "mountedArtilleryCount": 72,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 26, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 26, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 12, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 2, "calibrePounds": 24, "type": "carronade", "batteryOrder": 4 },
+            { "quantity": 6, "calibrePounds": 18, "type": "carronade", "batteryOrder": 5 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-britannia": {
+      "nominalGunCount": 100,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1790",
+          "mountedArtilleryCount": 100,
+          "relationshipToBattle": "design establishment",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ],
+      "researchNote": "The consulted record gives a total of 100 including 14 carronades among the upper-deck armament, but does not itemise the batteries in a form that can be transcribed without risk of error. The breakdown is therefore left empty rather than guessed."
+    },
+    "gb-ajax": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1798",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "design establishment",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 28, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 14, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-orion": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1787",
+          "mountedArtilleryCount": 76,
+          "relationshipToBattle": "earlier establishment used as a benchmark",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 8, "calibrePounds": 32, "type": "carronade", "batteryOrder": 3 },
+            { "quantity": 6, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 4, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 5 }
+          ],
+          "confidence": "low",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-minotaur": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1793",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "design establishment",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 28, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 14, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-spartiate": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1803-03",
+          "mountedArtilleryCount": 82,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 20, "calibrePounds": 32, "type": "carronade", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-royal-sovereign": {
+      "nominalGunCount": 100,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1786",
+          "mountedArtilleryCount": 100,
+          "relationshipToBattle": "design establishment",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": null, "type": "long_gun", "batteryOrder": 1, "note": "lower deck; calibre not given in the consulted record" },
+            { "quantity": 28, "calibrePounds": null, "type": "long_gun", "batteryOrder": 2, "note": "middle deck" },
+            { "quantity": 30, "calibrePounds": null, "type": "long_gun", "batteryOrder": 3, "note": "upper deck" },
+            { "quantity": 14, "calibrePounds": null, "type": "long_gun", "batteryOrder": 4, "note": "lighter upperworks guns" }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-belleisle": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1800-10",
+          "mountedArtilleryCount": 86,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [{ "quantity": 22, "calibrePounds": null, "type": "carronade", "batteryOrder": null, "note": "22 of the 86 pieces were carronades" }],
+          "itemisationComplete": false,
+          "confidence": "disputed",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ],
+      "alternativeReportedCounts": [
+        { "count": 90, "effectiveDate": "1805-10-21", "author": "William James", "confidence": "medium", "note": "James expressly recorded that several Trafalgar ships mounted more guns than their official rates.", "sourceRefs": ["james-naval-history"] }
+      ],
+      "researchNote": "A clear example of the rating/mounted distinction: an official 74 mounting somewhere between 86 and 90 pieces."
+    },
+    "gb-colossus": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1803-04-23",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 28, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 14, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-mars": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 76,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 14, "calibrePounds": 32, "type": "carronade", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-tonnant": {
+      "nominalGunCount": 80,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1799",
+          "mountedArtilleryCount": 84,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 32, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 32, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 18, "calibrePounds": 32, "type": "carronade", "batteryOrder": 3 },
+            { "quantity": 2, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "disputed",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ],
+      "alternativeReportedCounts": [
+        { "count": 90, "effectiveDate": "1805-10-21", "author": "William James", "confidence": "medium", "sourceRefs": ["james-naval-history"] }
+      ]
+    },
+    "gb-bellerophon": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1786",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "earlier establishment used as a benchmark",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 28, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 14, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "low",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-achille": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1798-04",
+          "mountedArtilleryCount": 84,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 30, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 12, "calibrePounds": 32, "type": "carronade", "batteryOrder": 3 },
+            { "quantity": 6, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 6, "calibrePounds": 18, "type": "carronade", "batteryOrder": 5 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-polyphemus": {
+      "nominalGunCount": 64,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1782-04",
+          "mountedArtilleryCount": 64,
+          "relationshipToBattle": "earlier establishment used as a benchmark",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 26, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 26, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 10, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 2, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "low",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-revenge": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805-04-13",
+          "mountedArtilleryCount": 84,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 12, "calibrePounds": 32, "type": "carronade", "batteryOrder": 3 },
+            { "quantity": 8, "calibrePounds": null, "type": "long_gun", "batteryOrder": 4, "note": "lighter long guns; calibre not given in the consulted record" },
+            { "quantity": 6, "calibrePounds": 18, "type": "carronade", "batteryOrder": 5 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-swiftsure": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1804-07-23",
+          "mountedArtilleryCount": 80,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 28, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 12, "calibrePounds": 32, "type": "carronade", "batteryOrder": 3 },
+            { "quantity": 6, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 6, "calibrePounds": 18, "type": "carronade", "batteryOrder": 5 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-defence": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1762",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "earlier establishment used as a benchmark",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 28, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 14, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "low",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ],
+      "researchNote": "No later ship-specific fit was located; the 1762 establishment is a benchmark only, and her 1805 carronade complement is unknown."
+    },
+    "gb-thunderer": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1793",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "design establishment",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 28, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 14, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-defiance": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1783",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "earlier establishment used as a benchmark",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 28, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 14, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "low",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-prince": {
+      "nominalGunCount": 98,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1790",
+          "mountedArtilleryCount": 98,
+          "relationshipToBattle": "design establishment",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 30, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 8, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 2, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 5 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-dreadnought": {
+      "nominalGunCount": 98,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1801",
+          "mountedArtilleryCount": 98,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 30, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 8, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 2, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 5 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+    "gb-africa": {
+      "nominalGunCount": 64,
+      "nominalCountBasis": "Royal Navy official rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1794",
+          "mountedArtilleryCount": 72,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 26, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 26, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 12, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 2, "calibrePounds": 24, "type": "carronade", "batteryOrder": 4 },
+            { "quantity": 6, "calibrePounds": 18, "type": "carronade", "batteryOrder": 5 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-bwas", "threedecks"]
+        }
+      ]
+    },
+
+    "fr-scipion": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "French conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 82,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 30, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 14, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 6, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 2, "calibrePounds": 18, "type": "carronade", "batteryOrder": 5 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["goodwin-2005", "threedecks"]
+        }
+      ]
+    },
+    "fr-formidable": {
+      "nominalGunCount": 80,
+      "nominalCountBasis": "French conventional rating; specialist classification gives 84",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1803",
+          "mountedArtilleryCount": 84,
+          "relationshipToBattle": "class standard nearest the battle",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": true, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 30, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 32, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 18, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 36, "type": "obus", "batteryOrder": 4 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-roberts-fwas", "threedecks"]
+        }
+      ],
+      "researchNote": "One database entry producing a total of 94 appears internally inconsistent and has not been used; the Bucentaure-class standard of 84 is recorded instead."
+    },
+    "fr-duguay-trouin": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "French conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 78,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 16, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 36, "type": "carronade", "batteryOrder": 4 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-roberts-fwas", "threedecks"]
+        }
+      ],
+      "researchNote": "The immediate database citation for this fit is weaker than the specialist book-backed records used elsewhere."
+    },
+    "fr-mont-blanc": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "French conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1791",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "earlier establishment used as a benchmark",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 12, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "low",
+          "sourceRefs": ["winfield-roberts-fwas", "threedecks"]
+        }
+      ]
+    },
+    "fr-heros": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "French conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1801",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 12, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-roberts-fwas", "threedecks"]
+        }
+      ]
+    },
+    "fr-bucentaure": {
+      "nominalGunCount": 80,
+      "nominalCountBasis": "French conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1803-07-13",
+          "mountedArtilleryCount": 86,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 30, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 32, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 18, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 6, "calibrePounds": 36, "type": "carronade", "batteryOrder": 4 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["winfield-roberts-fwas", "threedecks"]
+        }
+      ]
+    },
+    "fr-neptune": {
+      "nominalGunCount": 80,
+      "nominalCountBasis": "French conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1803",
+          "mountedArtilleryCount": 86,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 30, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 32, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 18, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 6, "calibrePounds": 36, "type": "carronade", "batteryOrder": 4 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["winfield-roberts-fwas", "threedecks"]
+        }
+      ]
+    },
+    "fr-redoutable": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "French conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 78,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 10, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 6, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 4, "calibrePounds": 36, "type": "carronade", "batteryOrder": 5 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["winfield-roberts-fwas", "threedecks"]
+        }
+      ]
+    },
+    "fr-intrepide": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "French conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "design",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "pre-capture design benchmark, NOT a French 1805 fit",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 10, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 6, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "low",
+          "sourceRefs": ["threedecks"]
+        }
+      ],
+      "mountedTotalEstablished": false,
+      "researchNote": "No dependable ship-specific mounted total was found for Intrépide in French service in 1805. The figure above is the Spanish San Ildefonso-class design benchmark and must NOT be presented as her fit at Trafalgar."
+    },
+    "fr-indomptable": {
+      "nominalGunCount": 80,
+      "nominalCountBasis": "French conventional rating; specialist classification gives 84",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1803",
+          "mountedArtilleryCount": 84,
+          "relationshipToBattle": "class standard nearest the battle",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": true, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 30, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 32, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 18, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 36, "type": "obus", "batteryOrder": 4 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-roberts-fwas", "threedecks"]
+        }
+      ],
+      "researchNote": "No ship-specific battle-day ordnance return was located; the Tonnant-class standard is used."
+    },
+    "fr-fougueux": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "French conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1785",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "design establishment",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 12, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "low",
+          "sourceRefs": ["winfield-roberts-fwas", "threedecks"]
+        }
+      ]
+    },
+    "fr-pluton": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "French conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 78,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 16, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 36, "type": "carronade", "batteryOrder": 4 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["winfield-roberts-fwas", "threedecks"]
+        }
+      ]
+    },
+    "fr-algesiras": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "French conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1804",
+          "mountedArtilleryCount": 78,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 16, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 36, "type": "carronade", "batteryOrder": 4 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["winfield-roberts-fwas", "threedecks"]
+        }
+      ]
+    },
+    "fr-aigle": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "French conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1800",
+          "mountedArtilleryCount": 78,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": true, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 16, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 36, "type": "obus", "batteryOrder": 4 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["winfield-roberts-fwas", "threedecks"]
+        }
+      ]
+    },
+    "fr-swiftsure": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "French conventional rating; formerly a British 74 taken in 1801",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "pre-1801",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "pre-capture British configuration used as a benchmark",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [],
+          "confidence": "low",
+          "sourceRefs": ["threedecks"]
+        }
+      ],
+      "mountedTotalEstablished": false,
+      "researchNote": "Her British configuration totalled 74, but that cannot safely be assumed to be her French configuration at Trafalgar. No dependable French-service mounted total was found."
+    },
+    "fr-argonaute": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "French conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 78,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": true, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 16, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 36, "type": "obus", "batteryOrder": 4 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["winfield-roberts-fwas", "threedecks"]
+        }
+      ]
+    },
+    "fr-berwick": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "French conventional rating; formerly a British 74 taken in 1795",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "pre-1795",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "pre-capture British configuration used as a benchmark",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 32, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 28, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 14, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 9, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "low",
+          "sourceRefs": ["threedecks"]
+        }
+      ],
+      "mountedTotalEstablished": false,
+      "researchNote": "This is a benchmark from her British service, not a confirmed French 1805 fit."
+    },
+    "fr-achille": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "French conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1803",
+          "mountedArtilleryCount": 74,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 12, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 4, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "medium-to-high",
+          "sourceRefs": ["winfield-roberts-fwas", "threedecks"]
+        }
+      ]
+    },
+
+    "es-neptuno": {
+      "nominalGunCount": 80,
+      "nominalCountBasis": "Spanish conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 100,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": true, "pedreros": true, "esmeriles": false },
+          "weapons": [
+            { "quantity": 30, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 32, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 10, "calibrePounds": 36, "type": "obus", "batteryOrder": 3 },
+            { "quantity": 8, "calibrePounds": 24, "type": "obus", "batteryOrder": 4 },
+            { "quantity": 12, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 5 },
+            { "quantity": 8, "calibrePounds": 4, "type": "pedrero", "batteryOrder": 6 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["gonzalez-aller-corpus", "tredrea-spanish", "threedecks"]
+        }
+      ],
+      "researchNote": "An official 80 mounting 100 pieces once obuses and pedreros are counted."
+    },
+    "es-rayo": {
+      "nominalGunCount": 80,
+      "nominalCountBasis": "Spanish conventional rating; the order-of-battle table gives 100, which is the mounted total",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 100,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 30, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 32, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 6, "calibrePounds": 18, "type": "carronade", "batteryOrder": 3 },
+            { "quantity": 32, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["gonzalez-aller-corpus", "tredrea-spanish", "threedecks"]
+        }
+      ]
+    },
+    "es-san-francisco-de-asis": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Spanish conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1803",
+          "mountedArtilleryCount": 82,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": true, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 10, "calibrePounds": 36, "type": "obus", "batteryOrder": 3 },
+            { "quantity": 8, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 6, "calibrePounds": 24, "type": "obus", "batteryOrder": 5 }
+          ],
+          "confidence": "medium-to-high",
+          "sourceRefs": ["tredrea-spanish", "threedecks"]
+        }
+      ]
+    },
+    "es-san-agustin": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Spanish conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805-10-21",
+          "mountedArtilleryCount": 84,
+          "relationshipToBattle": "battle day",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": true, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 10, "calibrePounds": 30, "type": "obus", "batteryOrder": 3 },
+            { "quantity": 6, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 6, "calibrePounds": 24, "type": "obus", "batteryOrder": 5 },
+            { "quantity": 4, "calibrePounds": 4, "type": "obus", "batteryOrder": 6 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["gonzalez-aller-corpus", "tredrea-spanish", "threedecks"]
+        }
+      ]
+    },
+    "es-santisima-trinidad": {
+      "nominalGunCount": 136,
+      "nominalCountBasis": "Spanish conventional rating; commonly given as 130 or 136 depending on convention",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 140,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": true, "pedreros": true, "esmeriles": false },
+          "weapons": [
+            { "quantity": 32, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 34, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 36, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 16, "calibrePounds": null, "type": "obus", "batteryOrder": 4 },
+            { "quantity": 18, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 5 },
+            { "quantity": 4, "calibrePounds": null, "type": "pedrero", "batteryOrder": 6 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["gonzalez-aller-corpus", "tredrea-spanish", "threedecks"]
+        }
+      ],
+      "alternativeReportedCounts": [
+        { "count": 130, "effectiveDate": "1805", "author": "Conventional rating", "confidence": "medium", "note": "The familiar 130 and 136 figures are ratings, not mounted totals.", "sourceRefs": ["tredrea-spanish"] }
+      ]
+    },
+    "es-san-leandro": {
+      "nominalGunCount": 64,
+      "nominalCountBasis": "Spanish conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 75,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": true, "pedreros": false, "esmeriles": false },
+          "weapons": [],
+          "confidence": "high",
+          "sourceRefs": ["tredrea-spanish", "threedecks"]
+        }
+      ],
+      "researchNote": "The published 1805 total is 75 pieces, comprising long guns, carronadas and obuses. The consulted record's battery breakdown could not be transcribed with confidence, so the itemised list is deliberately left empty rather than guessed."
+    },
+    "es-san-justo": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Spanish conventional rating; specialist sources give a nominal 70",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805-10",
+          "mountedArtilleryCount": 86,
+          "relationshipToBattle": "battle month",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": true, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 12, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 6, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 6, "calibrePounds": null, "type": "carronade", "batteryOrder": 5 },
+            { "quantity": 4, "calibrePounds": null, "type": "obus", "batteryOrder": 6 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["gonzalez-aller-corpus", "tredrea-spanish", "threedecks"]
+        }
+      ],
+      "alternativeReportedCounts": [
+        { "count": 70, "effectiveDate": "1805", "author": "Specialist rating", "confidence": "medium", "note": "Specialist references rate her a 70 where the order-of-battle table gives 74.", "sourceRefs": ["tredrea-spanish"] }
+      ]
+    },
+    "es-santa-ana": {
+      "nominalGunCount": 112,
+      "nominalCountBasis": "Spanish conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 126,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": true, "pedreros": true, "esmeriles": false },
+          "weapons": [
+            { "quantity": 30, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 32, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 32, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 18, "calibrePounds": null, "type": "obus", "batteryOrder": 4 },
+            { "quantity": 10, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 5 },
+            { "quantity": 4, "calibrePounds": null, "type": "pedrero", "batteryOrder": 6 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["gonzalez-aller-corpus", "tredrea-spanish", "threedecks"]
+        }
+      ]
+    },
+    "es-monarca": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Spanish conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 80,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": true, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 10, "calibrePounds": null, "type": "obus", "batteryOrder": 3 },
+            { "quantity": 6, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 4 },
+            { "quantity": 6, "calibrePounds": null, "type": "obus", "batteryOrder": 5 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["gonzalez-aller-corpus", "tredrea-spanish", "threedecks"]
+        }
+      ]
+    },
+    "es-bahama": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Spanish conventional rating; specialist sources give a nominal 70",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 86,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": true, "pedreros": true, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 10, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 14, "calibrePounds": null, "type": "obus", "batteryOrder": 4 },
+            { "quantity": 4, "calibrePounds": null, "type": "pedrero", "batteryOrder": 5 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["gonzalez-aller-corpus", "tredrea-spanish", "threedecks"]
+        }
+      ],
+      "alternativeReportedCounts": [
+        { "count": 70, "effectiveDate": "1805", "author": "Specialist rating", "confidence": "medium", "note": "Specialist references rate her a 70 where the order-of-battle table gives 74.", "sourceRefs": ["tredrea-spanish"] }
+      ]
+    },
+    "es-montanes": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Spanish conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 76,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": true, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 10, "calibrePounds": null, "type": "obus", "batteryOrder": 3 },
+            { "quantity": 8, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["gonzalez-aller-corpus", "tredrea-spanish", "threedecks"]
+        }
+      ]
+    },
+    "es-argonauta": {
+      "nominalGunCount": 80,
+      "nominalCountBasis": "Spanish conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805",
+          "mountedArtilleryCount": 102,
+          "relationshipToBattle": "1805 fit",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": true, "pedreros": true, "esmeriles": false },
+          "weapons": [
+            { "quantity": 30, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 32, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 12, "calibrePounds": 30, "type": "obus", "batteryOrder": 3 },
+            { "quantity": 8, "calibrePounds": 24, "type": "obus", "batteryOrder": 4 },
+            { "quantity": 16, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 5 },
+            { "quantity": 4, "calibrePounds": 4, "type": "pedrero", "batteryOrder": 6 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["gonzalez-aller-corpus", "tredrea-spanish", "threedecks"]
+        }
+      ]
+    },
+    "es-san-juan-nepomuceno": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Spanish conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805-06",
+          "mountedArtilleryCount": 92,
+          "relationshipToBattle": "nearest documented pre-battle configuration",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": true, "pedreros": false, "esmeriles": true },
+          "weapons": [
+            { "quantity": 28, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 30, "calibrePounds": 18, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 6, "calibrePounds": null, "type": "esmeril", "batteryOrder": 3 },
+            { "quantity": 10, "calibrePounds": null, "type": "obus", "batteryOrder": 4 },
+            { "quantity": 8, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 5 },
+            { "quantity": 6, "calibrePounds": null, "type": "obus", "batteryOrder": 6 },
+            { "quantity": 4, "calibrePounds": null, "type": "obus", "batteryOrder": 7 }
+          ],
+          "confidence": "high",
+          "sourceRefs": ["gonzalez-aller-corpus", "tredrea-spanish", "threedecks"]
+        }
+      ],
+      "alternativeReportedCounts": [
+        { "count": 86, "effectiveDate": "1805-06", "author": "Same return, excluding esmeriles", "confidence": "high", "note": "The clearest example of why counting scope must be stored: the same ordnance return yields 92 with esmeriles and 86 without.", "sourceRefs": ["gonzalez-aller-corpus"] }
+      ]
+    },
+    "es-san-ildefonso": {
+      "nominalGunCount": 74,
+      "nominalCountBasis": "Spanish conventional rating; class establishment 74",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1805-10-21",
+          "mountedArtilleryCount": 78,
+          "relationshipToBattle": "battle day, as reported by a contemporary historian",
+          "countingScope": { "longGuns": true, "carronades": true, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 58, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 4, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 10, "calibrePounds": 36, "type": "carronade", "batteryOrder": 3 },
+            { "quantity": 6, "calibrePounds": 24, "type": "carronade", "batteryOrder": 4 }
+          ],
+          "confidence": "medium-to-high",
+          "sourceRefs": ["james-naval-history"]
+        }
+      ],
+      "researchNote": "William James gives the battle-day fit; the original class establishment was 74."
+    },
+    "es-principe-de-asturias": {
+      "nominalGunCount": 112,
+      "nominalCountBasis": "Spanish conventional rating",
+      "armamentConfigurations": [
+        {
+          "effectiveDate": "1794",
+          "mountedArtilleryCount": 112,
+          "relationshipToBattle": "earlier documented configuration; she was rearmed in November 1804",
+          "countingScope": { "longGuns": true, "carronades": false, "obuses": false, "pedreros": false, "esmeriles": false },
+          "weapons": [
+            { "quantity": 30, "calibrePounds": 36, "type": "long_gun", "batteryOrder": 1 },
+            { "quantity": 32, "calibrePounds": 24, "type": "long_gun", "batteryOrder": 2 },
+            { "quantity": 32, "calibrePounds": 12, "type": "long_gun", "batteryOrder": 3 },
+            { "quantity": 18, "calibrePounds": 8, "type": "long_gun", "batteryOrder": 4 }
+          ],
+          "confidence": "medium",
+          "sourceRefs": ["tredrea-spanish", "threedecks"]
+        }
+      ],
+      "researchNote": "She was rearmed in November 1804, but no complete, dependable post-rearmament breakdown was located. Her mounted total on the battle day is therefore likely to have been higher than the 1794 figure shown."
+    }
+  }
+}

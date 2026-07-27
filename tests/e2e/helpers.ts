@@ -1,0 +1,89 @@
+import type { Page } from '@playwright/test';
+
+export const BATTLE_DATE = '1805-10-21';
+
+export function battleMs(hhmm: string): number {
+  return Date.parse(`${BATTLE_DATE}T${hhmm}:00Z`);
+}
+
+/** Dismiss the welcome screen without asking for any permission. */
+export async function enterWithoutGps(page: Page): Promise<void> {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Explore without GPS/i }).click();
+  await page.locator('[data-testid="app-root"]').waitFor();
+  await page.locator('canvas').waitFor();
+}
+
+/** Move the timeline to an exact historical time. */
+export async function seekTo(page: Page, hhmm: string): Promise<void> {
+  await revealControls(page);
+  await page.locator('.scrubber__input').evaluate((el, value) => {
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+    setter?.call(el, String(value));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }, battleMs(hhmm));
+  await page.waitForTimeout(350);
+}
+
+export async function revealControls(page: Page): Promise<void> {
+  if (await page.locator('.controls--hidden').count()) {
+    await page.locator('.hud').click();
+    await page.waitForTimeout(200);
+  }
+}
+
+export async function shownTime(page: Page): Promise<string> {
+  await revealControls(page);
+  return (await page.locator('.controls__time').textContent())?.trim() ?? '';
+}
+
+/** Pause playback so a test is not racing the clock. */
+export async function pause(page: Page): Promise<void> {
+  await revealControls(page);
+  const pauseButton = page.getByRole('button', { name: 'Pause playback' });
+  if (await pauseButton.count()) await pauseButton.click();
+}
+
+/** A two-finger pinch, using two synthetic pointers over the chart. */
+export async function pinch(page: Page, scale: number): Promise<void> {
+  const box = await page.locator('canvas').boundingBox();
+  if (!box) throw new Error('canvas has no box');
+  const cx = box.x + box.width / 2;
+  const cy = box.y + box.height / 2;
+  const start = 60;
+  const end = start * scale;
+  await page.evaluate(
+    ({ cx, cy, start, end }) => {
+      const canvas = document.querySelector('canvas')!;
+      const send = (type: string, id: number, x: number, y: number): void => {
+        canvas.dispatchEvent(
+          new PointerEvent(type, {
+            pointerId: id,
+            clientX: x,
+            clientY: y,
+            bubbles: true,
+            cancelable: true,
+            pointerType: 'touch',
+            isPrimary: id === 1,
+          }),
+        );
+      };
+      send('pointerdown', 1, cx - start, cy);
+      send('pointerdown', 2, cx + start, cy);
+      const steps = 10;
+      for (let i = 1; i <= steps; i += 1) {
+        const d = start + ((end - start) * i) / steps;
+        send('pointermove', 1, cx - d, cy);
+        send('pointermove', 2, cx + d, cy);
+      }
+      send('pointerup', 1, cx - end, cy);
+      send('pointerup', 2, cx + end, cy);
+    },
+    { cx, cy, start, end },
+  );
+  await page.waitForTimeout(400);
+}
+
+export async function scaleBarLabel(page: Page): Promise<string> {
+  return (await page.locator('.scalebar__label').textContent())?.trim() ?? '';
+}

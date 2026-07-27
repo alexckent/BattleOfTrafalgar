@@ -1,0 +1,2658 @@
+{
+  "Q567834": {
+    "id": "Q567834",
+    "label": "HMS Bellerophon",
+    "labelFr": "HMS Bellerophon",
+    "labelEs": "HMS Bellerophon",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2975754,
+          "id": "Q2975754"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q567834"
+  },
+  "Q1479517": {
+    "id": "Q1479517",
+    "label": "HMS Africa",
+    "labelFr": "HMS Africa",
+    "labelEs": "HMS Africa",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 259174,
+          "id": "Q259174"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2308650,
+          "id": "Q2308650"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q1479517"
+  },
+  "Q1585247": {
+    "id": "Q1585247",
+    "label": "HMS Tonnant",
+    "labelFr": "Tonnant",
+    "labelEs": "HMS Tonnant",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2976011,
+          "id": "Q2976011"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 44160,
+          "id": "Q44160"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q1585247"
+  },
+  "Q1541225": {
+    "id": "Q1541225",
+    "label": "HMS Agamemnon",
+    "labelFr": "HMS Agamemnon",
+    "labelEs": "HMS Agamemnon",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 4253068,
+          "id": "Q4253068"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 852190,
+          "id": "Q852190"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q1541225"
+  },
+  "Q1565299": {
+    "id": "Q1565299",
+    "label": "HMS Royal Sovereign",
+    "labelFr": "HMS Royal Sovereign (1786)",
+    "labelEs": "HMS Royal Sovereign",
+    "claims": {
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892367,
+          "id": "Q892367"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q1565299"
+  },
+  "Q1564256": {
+    "id": "Q1564256",
+    "label": "HMS Ajax",
+    "labelFr": "HMS Ajax (1798)",
+    "labelEs": "HMS Ajax",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 4253127,
+          "id": "Q4253127"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2886632,
+          "id": "Q2886632"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q1564256"
+  },
+  "Q1565111": {
+    "id": "Q1565111",
+    "label": "HMS Neptune",
+    "labelFr": "HMS Neptune",
+    "labelEs": "HMS Neptune",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2378263,
+          "id": "Q2378263"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2308650,
+          "id": "Q2308650"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892368,
+          "id": "Q892368"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q1565111"
+  },
+  "Q829975": {
+    "id": "Q829975",
+    "label": "HMS Britannia",
+    "labelFr": "HMS Britannia",
+    "labelEs": "HMS Britannia",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 4552789,
+          "id": "Q4552789"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 72259,
+          "id": "Q72259"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892367,
+          "id": "Q892367"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q829975"
+  },
+  "Q1565509": {
+    "id": "Q1565509",
+    "label": "HMS Temeraire",
+    "labelFr": "HMS Temeraire (1798)",
+    "labelEs": "HMS Temeraire",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2378263,
+          "id": "Q2378263"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892368,
+          "id": "Q892368"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q1565509"
+  },
+  "Q3125004": {
+    "id": "Q3125004",
+    "label": "HMS Colossus",
+    "labelFr": "HMS Colossus",
+    "labelEs": "HMS Colossus",
+    "claims": {
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2308650,
+          "id": "Q2308650"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3125004"
+  },
+  "Q3125005": {
+    "id": "Q3125005",
+    "label": "HMS Conqueror",
+    "labelFr": "HMS Conqueror",
+    "labelEs": "HMS Conqueror",
+    "claims": {
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 990616,
+          "id": "Q990616"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3125005"
+  },
+  "Q3005752": {
+    "id": "Q3005752",
+    "label": "HMS Spartiate",
+    "labelFr": "Spartiate",
+    "labelEs": "HMS Spartiate",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2240070,
+          "id": "Q2240070"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 44160,
+          "id": "Q44160"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3005752"
+  },
+  "Q2574371": {
+    "id": "Q2574371",
+    "label": "HMS Orion",
+    "labelFr": "HMS Orion",
+    "labelEs": "HMS Orion",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 4253289,
+          "id": "Q4253289"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2308650,
+          "id": "Q2308650"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q2574371"
+  },
+  "Q3018229": {
+    "id": "Q3018229",
+    "label": "HMS Mars",
+    "labelFr": "HMS Mars",
+    "labelEs": "HMS Mars",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 4252766,
+          "id": "Q4252766"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2308650,
+          "id": "Q2308650"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3018229"
+  },
+  "Q5634046": {
+    "id": "Q5634046",
+    "label": "HMS Revenge",
+    "labelFr": "HMS Revenge",
+    "labelEs": "HMS Revenge",
+    "claims": {
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 729006,
+          "id": "Q729006"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q5634046"
+  },
+  "Q1565013": {
+    "id": "Q1565013",
+    "label": "HMS Leviathan",
+    "labelFr": "HMS Leviathan (1790)",
+    "labelEs": "HMS Leviathan",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 4252740,
+          "id": "Q4252740"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q1565013"
+  },
+  "Q5631539": {
+    "id": "Q5631539",
+    "label": "HMS Belleisle",
+    "labelFr": "Lion",
+    "labelEs": "HMS Belleisle",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2240070,
+          "id": "Q2240070"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207587,
+          "id": "Q207587"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q5631539"
+  },
+  "Q2554524": {
+    "id": "Q2554524",
+    "label": "HMS Minotaur",
+    "labelFr": "HMS Minotaur",
+    "labelEs": "HMS Minotaur",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 4252740,
+          "id": "Q4252740"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 1006232,
+          "id": "Q1006232"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q2554524"
+  },
+  "Q3124935": {
+    "id": "Q3124935",
+    "label": "HMS Achille",
+    "labelFr": "HMS Achille",
+    "labelEs": "HMS Achille",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2271558,
+          "id": "Q2271558"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676689,
+          "id": "Q676689"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3124935"
+  },
+  "Q213958": {
+    "id": "Q213958",
+    "label": "HMS Victory",
+    "labelFr": "HMS Victory",
+    "labelEs": "HMS Victory",
+    "claims": {
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892367,
+          "id": "Q892367"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 575727,
+          "id": "Q575727"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 130326199,
+          "id": "Q130326199"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q213958"
+  },
+  "Q3125017": {
+    "id": "Q3125017",
+    "label": "HMS Dreadnought",
+    "labelFr": "HMS Dreadnought",
+    "labelEs": "HMS Dreadnought",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2378263,
+          "id": "Q2378263"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 72259,
+          "id": "Q72259"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 15888,
+          "id": "Q15888"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 892368,
+          "id": "Q892368"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3125017"
+  },
+  "Q1538037": {
+    "id": "Q1538037",
+    "label": "HMS Defence",
+    "labelFr": "HMS Defence",
+    "labelEs": "HMS Defence",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 816023,
+          "id": "Q816023"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 43382,
+          "id": "Q43382"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 852190,
+          "id": "Q852190"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q1538037"
+  },
+  "Q402358": {
+    "id": "Q402358",
+    "label": "HMS Defiance",
+    "labelFr": "HMS Defiance",
+    "labelEs": "HMS Defiance",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 421999,
+          "id": "Q421999"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2886632,
+          "id": "Q2886632"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q402358"
+  },
+  "Q1164923": {
+    "id": "Q1164923",
+    "label": "HMS Prince",
+    "labelFr": "HMS Prince",
+    "labelEs": "HMS Prince",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2975929,
+          "id": "Q2975929"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892368,
+          "id": "Q892368"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q1164923"
+  },
+  "Q4040179": {
+    "id": "Q4040179",
+    "label": "HMS Polyphemus",
+    "labelFr": "HMS Polyphemus",
+    "labelEs": "HMS Polyphemus",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 4253295,
+          "id": "Q4253295"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 1003196,
+          "id": "Q1003196"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q4040179"
+  },
+  "Q2005399": {
+    "id": "Q2005399",
+    "label": "HMS Thunderer",
+    "labelFr": "HMS Thunderer",
+    "labelEs": "HMS Thunderer",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 5193054,
+          "id": "Q5193054"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q2005399"
+  },
+  "Q4272330": {
+    "id": "Q4272330",
+    "label": "HMS Swiftsure",
+    "labelFr": "HMS Swiftsure (1804)",
+    "labelEs": "HMS Swiftsure",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 4252778,
+          "id": "Q4252778"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q4272330"
+  },
+  "Q3125084": {
+    "id": "Q3125084",
+    "label": "HMS Pickle",
+    "labelFr": "HMS Pickle",
+    "labelEs": null,
+    "claims": {
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 387025,
+          "id": "Q387025"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3125084"
+  },
+  "Q3077528": {
+    "id": "Q3077528",
+    "label": "Formidable",
+    "labelFr": "Formidable",
+    "labelEs": "Formidable",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2976011,
+          "id": "Q2976011"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 44160,
+          "id": "Q44160"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3077528"
+  },
+  "Q1565186": {
+    "id": "Q1565186",
+    "label": "HMS Phoebe",
+    "labelFr": "HMS Phoebe (1795)",
+    "labelEs": null,
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 114347049,
+          "id": "Q114347049"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892554,
+          "id": "Q892554"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q1565186"
+  },
+  "Q3125026": {
+    "id": "Q3125026",
+    "label": "HMS Euryalus",
+    "labelFr": "HMS Euryalus",
+    "labelEs": null,
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 4780256,
+          "id": "Q4780256"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 4983328,
+          "id": "Q4983328"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892554,
+          "id": "Q892554"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3125026"
+  },
+  "Q5633471": {
+    "id": "Q5633471",
+    "label": "HMS Naiad",
+    "labelFr": null,
+    "labelEs": null,
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 42896934,
+          "id": "Q42896934"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892554,
+          "id": "Q892554"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q5633471"
+  },
+  "Q5634348": {
+    "id": "Q5634348",
+    "label": "HMS Sirius",
+    "labelFr": "HMS Sirius",
+    "labelEs": null,
+    "claims": {
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892554,
+          "id": "Q892554"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q5634348"
+  },
+  "Q63218": {
+    "id": "Q63218",
+    "label": "HMS Implacable",
+    "labelFr": "Duguay-Trouin",
+    "labelEs": "Duguay-Trouin",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2240070,
+          "id": "Q2240070"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207587,
+          "id": "Q207587"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q63218"
+  },
+  "Q3224754": {
+    "id": "Q3224754",
+    "label": "Mont-Blanc",
+    "labelFr": "Mont-Blanc",
+    "labelEs": "Mont-Blanc",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2240070,
+          "id": "Q2240070"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207587,
+          "id": "Q207587"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3224754"
+  },
+  "Q13582400": {
+    "id": "Q13582400",
+    "label": "Scipion",
+    "labelFr": "Scipion",
+    "labelEs": "Scipion",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2240070,
+          "id": "Q2240070"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 44160,
+          "id": "Q44160"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q13582400"
+  },
+  "Q950161": {
+    "id": "Q950161",
+    "label": "Spanish ship Neptuno",
+    "labelFr": "Neptuno",
+    "labelEs": "Neptuno",
+    "claims": {
+      "inception": [
+        {
+          "time": "+1795-00-00T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 9,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 6102195,
+          "id": "Q6102195"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 11446,
+          "id": "Q11446"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q950161"
+  },
+  "Q5632312": {
+    "id": "Q5632312",
+    "label": "HMS Entreprenante",
+    "labelFr": "HMS Entreprenante",
+    "labelEs": null,
+    "claims": {
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 683363,
+          "id": "Q683363"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q5632312"
+  },
+  "Q9066797": {
+    "id": "Q9066797",
+    "label": "Rayo",
+    "labelFr": "Le Rayo",
+    "labelEs": "Rayo (1751)",
+    "claims": {
+      "inception": [
+        {
+          "time": "+1749-00-00T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 9,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        }
+      ],
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 111695459,
+          "id": "Q111695459"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 1563,
+          "id": "Q1563"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207452,
+          "id": "Q207452"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q9066797"
+  },
+  "Q7573464": {
+    "id": "Q7573464",
+    "label": "San Francisco de Asís",
+    "labelFr": "San Francisco de Asís",
+    "labelEs": "San Francisco de Asís",
+    "claims": {
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 5614177,
+          "id": "Q5614177"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207452,
+          "id": "Q207452"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q7573464"
+  },
+  "Q1785916": {
+    "id": "Q1785916",
+    "label": "Redoutable",
+    "labelFr": "Le Redoutable",
+    "labelEs": "Redoutable",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2240070,
+          "id": "Q2240070"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q1785916"
+  },
+  "Q519918": {
+    "id": "Q519918",
+    "label": "Bucentaure",
+    "labelFr": "Bucentaure",
+    "labelEs": "Bucentaure",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 11706500,
+          "id": "Q11706500"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q519918"
+  },
+  "Q3204283": {
+    "id": "Q3204283",
+    "label": "French ship Intrépide",
+    "labelFr": "L'Intrépide",
+    "labelEs": "Intrépide",
+    "claims": {
+      "inception": [
+        {
+          "time": "+1799-00-00T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 9,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 485329,
+          "id": "Q485329"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 11446,
+          "id": "Q11446"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3204283"
+  },
+  "Q3006433": {
+    "id": "Q3006433",
+    "label": "French ship Algésiras",
+    "labelFr": "L'Algésiras",
+    "labelEs": "Algeciras (1808)",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2240070,
+          "id": "Q2240070"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 71724,
+          "id": "Q71724"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3006433"
+  },
+  "Q404385": {
+    "id": "Q404385",
+    "label": "French ship Aigle",
+    "labelFr": "Aigle",
+    "labelEs": "Aigle",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2240070,
+          "id": "Q2240070"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207587,
+          "id": "Q207587"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q404385"
+  },
+  "Q205907": {
+    "id": "Q205907",
+    "label": "Neptune",
+    "labelFr": "Neptune",
+    "labelEs": "Neptune",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 11706500,
+          "id": "Q11706500"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 44160,
+          "id": "Q44160"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207452,
+          "id": "Q207452"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q205907"
+  },
+  "Q5502462": {
+    "id": "Q5502462",
+    "label": "Fougueux",
+    "labelFr": "Fougueux",
+    "labelEs": "Fougueux",
+    "claims": {
+      "inception": [
+        {
+          "time": "+1785-00-00T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 9,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        }
+      ],
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2240070,
+          "id": "Q2240070"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 71724,
+          "id": "Q71724"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q5502462"
+  },
+  "Q5502476": {
+    "id": "Q5502476",
+    "label": "Héros",
+    "labelFr": "Le Héros",
+    "labelEs": "Héros",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2240070,
+          "id": "Q2240070"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207587,
+          "id": "Q207587"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q5502476"
+  },
+  "Q3204154": {
+    "id": "Q3204154",
+    "label": "French ship Indomptable",
+    "labelFr": "L'Indomptable",
+    "labelEs": "Indomptable",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2976011,
+          "id": "Q2976011"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 12193,
+          "id": "Q12193"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3204154"
+  },
+  "Q615189": {
+    "id": "Q615189",
+    "label": "Nuestra Señora de la Santísima Trinidad",
+    "labelFr": "Santísima Trinidad",
+    "labelEs": "Santísima Trinidad",
+    "claims": {
+      "inception": [
+        {
+          "time": "+1769-00-00T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 9,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 1563,
+          "id": "Q1563"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207452,
+          "id": "Q207452"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q615189"
+  },
+  "Q3225708": {
+    "id": "Q3225708",
+    "label": "French ship Pluton",
+    "labelFr": "Le Pluton",
+    "labelEs": "Pluton",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2240070,
+          "id": "Q2240070"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 44160,
+          "id": "Q44160"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3225708"
+  },
+  "Q6950348": {
+    "id": "Q6950348",
+    "label": "Spanish ship San Agustín",
+    "labelFr": "San Agustín",
+    "labelEs": "San Agustín",
+    "claims": {
+      "inception": [
+        {
+          "time": "+1768-00-00T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 9,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 5614177,
+          "id": "Q5614177"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 11446,
+          "id": "Q11446"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q6950348"
+  },
+  "Q3023221": {
+    "id": "Q3023221",
+    "label": "HMS Swiftsure",
+    "labelFr": "Swiftsure",
+    "labelEs": "Swiftsure",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 421999,
+          "id": "Q421999"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2308650,
+          "id": "Q2308650"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3023221"
+  },
+  "Q3775702": {
+    "id": "Q3775702",
+    "label": "Santa Ana",
+    "labelFr": "Santa Ana",
+    "labelEs": "Santa Ana",
+    "claims": {
+      "inception": [
+        {
+          "time": "+1784-00-00T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 9,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        }
+      ],
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 25382040,
+          "id": "Q25382040"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 6102195,
+          "id": "Q6102195"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892367,
+          "id": "Q892367"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3775702"
+  },
+  "Q5716352": {
+    "id": "Q5716352",
+    "label": "Spanish ship Bahama",
+    "labelFr": "Bahama",
+    "labelEs": "Bahama",
+    "claims": {
+      "inception": [
+        {
+          "time": "+1780-00-00T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 9,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 1563,
+          "id": "Q1563"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 11446,
+          "id": "Q11446"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q5716352"
+  },
+  "Q9034326": {
+    "id": "Q9034326",
+    "label": "Spanish ship Monarca",
+    "labelFr": "Monarca",
+    "labelEs": "Monarca (1794)",
+    "claims": {
+      "inception": [
+        {
+          "time": "+1794-00-00T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 9,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 6102195,
+          "id": "Q6102195"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 11446,
+          "id": "Q11446"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q9034326"
+  },
+  "Q4301987": {
+    "id": "Q4301987",
+    "label": "Montañés",
+    "labelFr": "Montañés",
+    "labelEs": "Montañés",
+    "claims": {
+      "inception": [
+        {
+          "time": "+1794-00-00T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 9,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207452,
+          "id": "Q207452"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q4301987"
+  },
+  "Q5703755": {
+    "id": "Q5703755",
+    "label": "Argonauta",
+    "labelFr": "Argonauta",
+    "labelEs": "Argonauta (1796)",
+    "claims": {
+      "inception": [
+        {
+          "time": "+1798-00-00T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 9,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 485329,
+          "id": "Q485329"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 11446,
+          "id": "Q11446"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 852190,
+          "id": "Q852190"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q5703755"
+  },
+  "Q6119183": {
+    "id": "Q6119183",
+    "label": "San Justo",
+    "labelFr": "San Justo",
+    "labelEs": "San Justo (1779)",
+    "claims": {
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 162615,
+          "id": "Q162615"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207452,
+          "id": "Q207452"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q6119183"
+  },
+  "Q6119190": {
+    "id": "Q6119190",
+    "label": "San Leandro",
+    "labelFr": "San Leandro",
+    "labelEs": "San Leandro (1787)",
+    "claims": {
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 6102195,
+          "id": "Q6102195"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207452,
+          "id": "Q207452"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q6119190"
+  },
+  "Q3201429": {
+    "id": "Q3201429",
+    "label": "French ship Achille",
+    "labelFr": "L'Achille",
+    "labelEs": "Achille",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2240070,
+          "id": "Q2240070"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207587,
+          "id": "Q207587"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3201429"
+  },
+  "Q740267": {
+    "id": "Q740267",
+    "label": "San Juan Nepomuceno",
+    "labelFr": "San Juan Nepomuceno",
+    "labelEs": "San Juan Nepomuceno",
+    "claims": {
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 5614177,
+          "id": "Q5614177"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q740267"
+  },
+  "Q979333": {
+    "id": "Q979333",
+    "label": "HMS Berwick",
+    "labelFr": "HMS Berwick",
+    "labelEs": "Berwick",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 421999,
+          "id": "Q421999"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 72259,
+          "id": "Q72259"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q979333"
+  },
+  "Q2861035": {
+    "id": "Q2861035",
+    "label": "Argonaute",
+    "labelFr": "Argonaute",
+    "labelEs": "Argonaute",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 2240070,
+          "id": "Q2240070"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 71724,
+          "id": "Q71724"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892492,
+          "id": "Q892492"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q2861035"
+  },
+  "Q5502185": {
+    "id": "Q5502185",
+    "label": "French frigate Hortense",
+    "labelFr": "Hortense",
+    "labelEs": null,
+    "claims": {
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 11446,
+          "id": "Q11446"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q5502185"
+  },
+  "Q4556148": {
+    "id": "Q4556148",
+    "label": "French frigate Hermione",
+    "labelFr": "Hermione",
+    "labelEs": null,
+    "claims": {
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 11446,
+          "id": "Q11446"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q4556148"
+  },
+  "Q5502160": {
+    "id": "Q5502160",
+    "label": "French frigate Cornélie",
+    "labelFr": "Cornélie",
+    "labelEs": null,
+    "claims": {
+      "inception": [
+        {
+          "time": "+1797-00-00T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 9,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 11446,
+          "id": "Q11446"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q5502160"
+  },
+  "Q5502222": {
+    "id": "Q5502222",
+    "label": "Rhin",
+    "labelFr": null,
+    "labelEs": null,
+    "claims": {
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 11446,
+          "id": "Q11446"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q5502222"
+  },
+  "Q10382294": {
+    "id": "Q10382294",
+    "label": "Thémis",
+    "labelFr": "Thémis",
+    "labelEs": "Thémis",
+    "claims": {
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 5169324,
+          "id": "Q5169324"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 217406,
+          "id": "Q217406"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 892554,
+          "id": "Q892554"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q10382294"
+  },
+  "Q5502015": {
+    "id": "Q5502015",
+    "label": "French brig Furet",
+    "labelFr": null,
+    "labelEs": null,
+    "claims": {
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 11446,
+          "id": "Q11446"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q5502015"
+  },
+  "Q5502011": {
+    "id": "Q5502011",
+    "label": "French brig Argus",
+    "labelFr": null,
+    "labelEs": null,
+    "claims": {
+      "inception": [
+        {
+          "time": "+1800-00-00T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 9,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 11446,
+          "id": "Q11446"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q5502011"
+  },
+  "Q7573465": {
+    "id": "Q7573465",
+    "label": "Spanish ship San Ildefonso",
+    "labelFr": "San Ildefonso",
+    "labelEs": "San Ildefonso (1785)",
+    "claims": {
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 162615,
+          "id": "Q162615"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        },
+        {
+          "entity-type": "item",
+          "numeric-id": 172771,
+          "id": "Q172771"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207452,
+          "id": "Q207452"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q7573465"
+  },
+  "Q3020892": {
+    "id": "Q3020892",
+    "label": "Principe de Asturias",
+    "labelFr": "Príncipe de Asturias",
+    "labelEs": "Príncipe de Asturias",
+    "claims": {
+      "inception": [
+        {
+          "time": "+1794-00-00T00:00:00Z",
+          "timezone": 0,
+          "before": 0,
+          "after": 0,
+          "precision": 9,
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        }
+      ],
+      "vesselClass": [
+        {
+          "entity-type": "item",
+          "numeric-id": 25382040,
+          "id": "Q25382040"
+        }
+      ],
+      "locationOfCreation": [
+        {
+          "entity-type": "item",
+          "numeric-id": 61861374,
+          "id": "Q61861374"
+        }
+      ],
+      "operator": [
+        {
+          "entity-type": "item",
+          "numeric-id": 676404,
+          "id": "Q676404"
+        }
+      ],
+      "instanceOf": [
+        {
+          "entity-type": "item",
+          "numeric-id": 207452,
+          "id": "Q207452"
+        }
+      ]
+    },
+    "retrievedAt": "2026-07-27",
+    "license": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Q3020892"
+  }
+}

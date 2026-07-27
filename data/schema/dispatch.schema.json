@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trafalgar1805.example/schema/dispatch.schema.json",
+  "title": "Battle Dispatches feed",
+  "type": "object",
+  "required": ["metadata", "dispatches"],
+  "properties": {
+    "metadata": { "type": "object", "required": ["dataVersion", "count"] },
+    "dispatches": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["id", "eventId", "timeMs", "time", "precision", "category", "type", "text", "shipIds", "sources", "confidence"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^dsp-ev-[a-z0-9-]+$" },
+          "eventId": { "type": "string" },
+          "time": { "type": "string", "pattern": "^[0-2]\\d:[0-5]\\d$" },
+          "precision": { "enum": ["exact", "approximate", "interval"] },
+          "text": { "type": "string", "minLength": 10, "maxLength": 320 },
+          "detail": { "type": ["string", "null"] },
+          "quotation": { "type": ["object", "null"] },
+          "shipIds": { "type": "array", "items": { "type": "string" } },
+          "primaryShipId": { "type": ["string", "null"] },
+          "primaryShipNation": { "type": ["string", "null"], "enum": ["British", "French", "Spanish", null] },
+          "sources": { "type": "array", "minItems": 1 },
+          "confidence": { "enum": ["documented", "high-confidence-reconstruction", "approximate", "disputed"] },
+          "marker": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}
