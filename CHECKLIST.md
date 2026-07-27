@@ -30,8 +30,9 @@ It is **not** complete, because:
 Those items are listed in full in the "Outstanding items" summary at the end of this file.
 
 Verified figures at the time of writing: **234 unit and integration tests pass**,
+**92 end-to-end tests pass** across the iPhone 12 Pro Max landscape and portrait profiles,
 **2 663 data-validation checks pass**, the production build succeeds, the offline
-verification passes 38 of 38 checks, and the package is **1.87 MB** against a 30 MB budget.
+verification passes 38 of 38 checks, and the package is **1.99 MB** against a 30 MB budget.
 
 ---
 
