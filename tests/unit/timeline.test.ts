@@ -345,3 +345,56 @@ describe('dynamic playback', () => {
     expect(clock.get().speed).toBe(300);
   });
 });
+
+describe("Dumanoir's van", () => {
+  /*
+   * The documented sequence, in order: the van stands on to the north-east all
+   * afternoon, wears at last at about two o'clock and comes down towards the
+   * fighting on the disengaged side, then hauls off to the south-west and
+   * escapes. Formidable, Duguay-Trouin, Mont Blanc and Scipion were taken
+   * together a fortnight later at Cape Ortegal, which is why they are not among
+   * the prizes here. The ships that ran north-east for Cádiz were Gravina's.
+   */
+  const DUMANOIR = ['fr-formidable', 'fr-duguay-trouin', 'fr-mont-blanc', 'fr-scipion'];
+  const at = (id: string, hhmm: string) => interpolateTrack(dataset.tracksById.get(id)!, t(hhmm))!;
+
+  it('stands to the north-east through the early afternoon', () => {
+    for (const id of DUMANOIR) {
+      const noon = at(id, '12:00');
+      const two = at(id, '13:45');
+      expect(two.lat, id).toBeGreaterThan(noon.lat);
+    }
+  });
+
+  it('wears and comes south towards the action at about two o’clock', () => {
+    for (const id of DUMANOIR) {
+      const before = at(id, '14:00');
+      const after = at(id, '15:15');
+      expect(after.lat, id).toBeLessThan(before.lat);
+    }
+  });
+
+  it('leaves the field to the south-west, not towards Cádiz', () => {
+    for (const id of DUMANOIR) {
+      const wearing = at(id, '15:45');
+      const dusk = at(id, '18:00');
+      expect(dusk.lat, `${id} should end south of where she turned away`).toBeLessThan(wearing.lat);
+      expect(dusk.lon, `${id} should end west of where she turned away`).toBeLessThan(wearing.lon);
+    }
+  });
+
+  it("sends Gravina's survivors the other way, north-east for Cádiz", () => {
+    const gravina = at('es-principe-de-asturias', '17:00');
+    const dusk = at('es-principe-de-asturias', '18:00');
+    expect(dusk.lat).toBeGreaterThan(gravina.lat);
+    expect(dusk.lon).toBeGreaterThan(gravina.lon);
+  });
+
+  it('records the direction as history, with its own note and sources', () => {
+    const wears = timeline.events.find((e) => e.id === 'ev-dumanoir-wears')!;
+    const leaves = timeline.events.find((e) => e.id === 'ev-dumanoir-withdraws')!;
+    expect(wears.sources.length).toBeGreaterThanOrEqual(2);
+    expect(leaves.confidence).toBe('documented');
+    expect(leaves.title).toMatch(/south-west/);
+  });
+});

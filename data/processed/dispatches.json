@@ -1,7 +1,7 @@
 {
   "metadata": {
     "dataVersion": "1.1.0",
-    "count": 38
+    "count": 39
   },
   "dispatches": [
     {
@@ -315,6 +315,33 @@
       ],
       "confidence": "high-confidence-reconstruction",
       "marker": false
+    },
+    {
+      "id": "dsp-ev-dumanoir-wears",
+      "eventId": "ev-dumanoir-wears",
+      "timeMs": -5181530400000,
+      "time": "14:00",
+      "precision": "approximate",
+      "category": "manoeuvre",
+      "type": "manoeuvre",
+      "text": "Dumanoir's van, which has stood on to the north-east all afternoon, wears at last and comes down towards the fighting on the disengaged side.",
+      "detail": "Villeneuve had signalled the van to come to the assistance of the centre well over an hour earlier. In the very light airs the four ships took a long time to come round, and by the time they were standing south the centre and rear were already broken. This is the manoeuvre Dumanoir was afterwards court-martialled over — and acquitted of.",
+      "quotation": null,
+      "shipIds": [
+        "fr-formidable",
+        "fr-duguay-trouin",
+        "fr-mont-blanc",
+        "fr-scipion"
+      ],
+      "primaryShipId": "fr-formidable",
+      "primaryShipNation": "French",
+      "sources": [
+        "adkin-2005",
+        "james-naval-history",
+        "wikipedia-trafalgar"
+      ],
+      "confidence": "high-confidence-reconstruction",
+      "marker": true
     },
     {
       "id": "dsp-ev-fougueux-taken",

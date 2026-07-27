@@ -83,11 +83,20 @@ export async function currentOrientation(page: Page): Promise<string> {
   return labels[0] ?? '';
 }
 
+/**
+ * Bring the control bar up and wait until it really is up.
+ *
+ * The bar hides itself again after a few seconds, so checking once and moving
+ * on races the timer: an action a moment later could find it gone. This keeps
+ * asking until it is visible.
+ */
 export async function revealControls(page: Page): Promise<void> {
-  if (await page.locator('.controls--hidden').count()) {
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    if ((await page.locator('.controls--hidden').count()) === 0) return;
     await page.locator('.hud').click();
-    await page.waitForTimeout(200);
+    await page.waitForTimeout(150);
   }
+  await page.locator('.controls:not(.controls--hidden)').waitFor({ timeout: 5000 });
 }
 
 /**

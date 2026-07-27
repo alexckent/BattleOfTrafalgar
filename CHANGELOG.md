@@ -73,6 +73,15 @@ Historical data version 1.1.0 — the position reconstruction changed materially
 
 ### Added — history
 
+- **Dumanoir's van now wears round.** The four ships of the van stood north-east all
+  afternoon and then, in the reconstruction, simply flipped to south-west at a quarter to
+  four. The documented manoeuvre in between was missing: they wore at about two o'clock and
+  came down towards the fighting on the disengaged side before hauling off. That leg is now
+  a marked event of its own, which is also the manoeuvre Dumanoir was court-martialled over.
+- **Departure bearings are data, not a rule in the build script.** Each is recorded beside
+  the manoeuvre it belongs to with its own note, sources and confidence, and a ship may now
+  be given several legs in order rather than one bearing for the rest of the day.
+
 - **James "Jack" Spratt of Defiance**, who swam to Aigle with his cutlass between his teeth
   when no boat could be got across, is now in the dispatch feed. The boarding and capture of
   Aigle are documented; the manner of his crossing rests largely on his own later account and

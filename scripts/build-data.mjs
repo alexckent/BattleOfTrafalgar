@@ -461,20 +461,55 @@ function activeEngagement(shipId, ms) {
   return best;
 }
 
-/** Withdrawal vectors applied after documented withdrawal events. */
-const withdrawals = new Map();
+/**
+ * Movement vectors from the documented manoeuvres.
+ *
+ * A vessel can be given more than one in the course of the day — Dumanoir's van
+ * wore round and stood south towards the action before it hauled off to the
+ * south-west — so these are kept as an ordered list per ship and applied leg by
+ * leg. The bearings live in `events.json` beside the manoeuvre they belong to,
+ * with their own note and confidence, rather than being a rule in this script:
+ * the direction the van left in is a historical claim, and it belongs with the
+ * rest of the history.
+ */
+const movements = new Map();
 for (const ev of events) {
-  for (const eff of ev.effects) {
-    if (eff.status === 'withdrawing') {
-      // Dumanoir's four stand away to the SW; the rest run NNE for Cádiz.
-      const towardsCadiz = ev.id !== 'ev-dumanoir-withdraws';
-      withdrawals.set(eff.shipId, {
-        fromMs: ev.timeMs,
-        bearing: towardsCadiz ? 22 : 225,
-        speedKn: towardsCadiz ? 2.4 : 3.0,
-      });
-    }
+  if (!ev.movement) continue;
+  const ships = ev.movement.shipIds ?? ev.ships ?? [];
+  for (const id of ships) {
+    if (!movements.has(id)) movements.set(id, []);
+    movements.get(id).push({
+      fromMs: ev.timeMs,
+      bearing: ev.movement.bearingDeg,
+      speedKn: ev.movement.speedKn,
+    });
   }
+}
+for (const legs of movements.values()) legs.sort((a, b) => a.fromMs - b.fromMs);
+
+/**
+ * Where a vessel's documented manoeuvres have carried her by `ms`, and the
+ * heading she is on. Each leg runs until the next one begins, so a ship that
+ * wears round ends up displaced along both bearings rather than teleporting on
+ * to the second one.
+ */
+function movementOffset(shipId, ms) {
+  const legs = movements.get(shipId);
+  if (!legs) return null;
+  let x = 0;
+  let y = 0;
+  let heading = null;
+  for (let i = 0; i < legs.length; i += 1) {
+    const leg = legs[i];
+    if (ms <= leg.fromMs) break;
+    const until = Math.min(ms, legs[i + 1]?.fromMs ?? ms);
+    const dt = (until - leg.fromMs) / 1000;
+    const d = dirFromBearing(leg.bearing);
+    x += d.x * leg.speedKn * KN_TO_MS * dt;
+    y += d.y * leg.speedKn * KN_TO_MS * dt;
+    heading = leg.bearing;
+  }
+  return heading === null ? null : { x, y, heading };
 }
 
 /** Ships that are stationary wrecks or gone after a documented event. */
@@ -551,7 +586,7 @@ function positionOf(ship, ms) {
   const sunk = sunkAt.get(ship.id);
   if (sunk !== undefined && ms >= sunk) return null;
 
-  const withdrawal = withdrawals.get(ship.id);
+  const movement = movementOffset(ship.id, ms);
   const engagement = activeEngagement(ship.id, ms);
 
   if (ship.nationAtBattle === 'British') {
@@ -595,12 +630,10 @@ function positionOf(ship, ms) {
     y += driftDir.y * driftSpeed * dt;
     heading += jitter(ship.id, 9) * 20 * Math.min(1, dt / 3600);
   }
-  if (withdrawal && ms > withdrawal.fromMs) {
-    const dt = (ms - withdrawal.fromMs) / 1000;
-    const d = dirFromBearing(withdrawal.bearing);
-    x += d.x * withdrawal.speedKn * KN_TO_MS * dt;
-    y += d.y * withdrawal.speedKn * KN_TO_MS * dt;
-    heading = withdrawal.bearing;
+  if (movement) {
+    x += movement.x;
+    y += movement.y;
+    heading = movement.heading;
   }
   return { x, y, heading: ((heading % 360) + 360) % 360 };
 }
