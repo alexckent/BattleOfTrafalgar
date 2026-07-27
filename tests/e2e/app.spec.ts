@@ -208,7 +208,7 @@ test.describe('map interaction', () => {
   });
 
   test('zooms with a two-finger pinch', async ({ page }) => {
-    await enterWithoutGps(page);
+    await enterWithoutGps(page, { furniture: true });
     const before = await scaleBarLabel(page);
     await pinch(page, 2.6);
     await page.waitForTimeout(600);
@@ -452,9 +452,8 @@ test.describe('view modes', () => {
      * viewer looking at empty sea. Playback runs on for several seconds here and
      * the ships must still be on screen at the end of it.
      */
-    await revealControls(page);
+    // Playback is already running on entry; let it run on for a few seconds.
     const framedOnArrival = await scaleBarMetres(page);
-    await page.getByRole('button', { name: 'Play', exact: true }).click();
     await page.waitForTimeout(6000);
     /*
      * The scale bar is the only view of the camera a test has from outside, so

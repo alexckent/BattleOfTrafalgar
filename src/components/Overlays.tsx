@@ -376,7 +376,7 @@ export function FleetStrengthPanel({
         <h2>Fleet strength</h2>
         <button
           type="button"
-          className="btn btn--icon"
+          className="btn btn--icon btn--small"
           onClick={onClose}
           aria-label="Hide the fleet strength panel"
         >
@@ -399,13 +399,12 @@ export function FleetStrengthPanel({
           {row('Crippled', british.crippled, allied.crippled, 'warn')}
           {row('Struck or taken', british.lost, allied.lost, 'bad')}
           {row('Sunk or blown up', british.destroyed, allied.destroyed, 'bad')}
-          {row('Prizes held', british.prizes, allied.prizes)}
-          {row('Started with', british.started, allied.started)}
         </tbody>
       </table>
-      <p className="strength__note">
-        Ships of the line only, counted under the flag each began the day under. A vessel taken by the other side is a
-        loss here and a prize there.
+      {/* The rest is a footnote rather than four more rows of table on a phone. */}
+      <p className="strength__footnote">
+        Prizes held {british.prizes}/{allied.prizes} · started {british.started}/{allied.started} · ships of the line
+        only, each counted under the flag she began the day under.
       </p>
     </section>
   );
