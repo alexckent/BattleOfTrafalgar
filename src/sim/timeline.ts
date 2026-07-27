@@ -121,6 +121,22 @@ export interface ClockState {
 }
 
 export const PLAYBACK_SPEEDS = [1, 5, 10, 30, 60, 120, 300] as const;
+
+/**
+ * Dynamic playback.
+ *
+ * The morning of 21 October is six hours of two fleets creeping towards one
+ * another in almost no wind; the battle itself is five hours of everything
+ * happening at once. One speed cannot serve both. Dynamic runs the approach at
+ * 300×, so the whole forenoon passes in about a minute, and drops to 120× the
+ * moment the first shots are fired, which is where there is something to watch.
+ */
+export const DYNAMIC_SPEEDS = { beforeFirstFire: 300, afterFirstFire: 120 } as const;
+
+/** The magnitude Dynamic playback uses at a given historical time. */
+export function dynamicSpeedAt(timeMs: number, firstFireMs: number): number {
+  return timeMs < firstFireMs ? DYNAMIC_SPEEDS.beforeFirstFire : DYNAMIC_SPEEDS.afterFirstFire;
+}
 export type PlaybackSpeed = (typeof PLAYBACK_SPEEDS)[number];
 
 /** Advance the clock. Pure: same inputs always give the same output. */

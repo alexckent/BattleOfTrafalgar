@@ -23,7 +23,8 @@ describe('battle-theatre geofence', () => {
   it('announces entry exactly once', () => {
     const d = new TheatreEntryDetector(theatre);
     expect(d.update(36.9, -6.9).justEntered).toBe(false); // outside
-    expect(d.update(36.5, -6.4).justEntered).toBe(false); // approaching
+    // Well outside the 26 km theatre but inside the 40 km approach band.
+    expect(d.update(36.6, -6.45).justEntered).toBe(false); // approaching
     expect(d.update(36.29, -6.3).justEntered).toBe(true); // entered
     expect(d.update(36.29, -6.31).justEntered).toBe(false); // still inside
     expect(d.update(36.9, -6.9).justEntered).toBe(false); // left again

@@ -1,4 +1,4 @@
-import { advanceClock, type ClockState } from './timeline';
+import { advanceClock, dynamicSpeedAt, type ClockState } from './timeline';
 
 /**
  * The playback clock.
@@ -19,10 +19,20 @@ export class PlaybackClock {
   scrubbing = false;
   /** When true, playback runs round from nightfall to first light again. */
   loop = false;
+  /**
+   * Dynamic playback: the speed is chosen from the historical time rather than
+   * by the user — fast through the approach, slower once the guns open. The
+   * direction of travel is still the user's.
+   */
+  dynamic = false;
+  /** When the first shots are fired; the moment Dynamic changes gear. */
+  firstFireMs: number | null = null;
 
   constructor(bounds: { startMs: number; endMs: number }) {
     this.bounds = bounds;
-    this.state = { timeMs: bounds.startMs, playing: false, speed: 60 };
+    // 300× runs the whole twelve and a half hours in about two and a half
+    // minutes, which is the pace the battle reads best at on a phone.
+    this.state = { timeMs: bounds.startMs, playing: false, speed: 300 };
   }
 
   get(): ClockState {
@@ -88,6 +98,17 @@ export class PlaybackClock {
   seek(timeMs: number): void {
     const clamped = Math.max(this.bounds.startMs, Math.min(this.bounds.endMs, timeMs));
     this.set({ ...this.state, timeMs: clamped });
+    // Scrubbing across the first shots changes gear immediately, not on the
+    // next frame, so the displayed speed always matches where the timeline is.
+    this.applyDynamicSpeed();
+  }
+
+  /** Set the speed Dynamic playback calls for, keeping the direction. */
+  private applyDynamicSpeed(): void {
+    if (!this.dynamic || this.firstFireMs === null) return;
+    const magnitude = dynamicSpeedAt(this.state.timeMs, this.firstFireMs);
+    const wanted = this.state.speed < 0 ? -magnitude : magnitude;
+    if (wanted !== this.state.speed) this.set({ ...this.state, speed: wanted });
   }
 
   step(deltaMs: number): void {
@@ -118,6 +139,7 @@ export class PlaybackClock {
       const delta = now - this.lastFrameMs;
       this.lastFrameMs = now;
       if (this.state.playing && !this.scrubbing) {
+        this.applyDynamicSpeed();
         this.set(advanceClock(this.state, delta, this.bounds, this.loop));
       }
       this.frame = requestAnimationFrame(tick);

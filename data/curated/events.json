@@ -438,6 +438,23 @@
       ]
     },
     {
+      "id": "ev-spratt-swims-to-aigle",
+      "time": "15:05",
+      "precision": "approximate",
+      "range": ["14:30", "15:30"],
+      "category": "combat",
+      "type": "engagement",
+      "marker": false,
+      "title": "Spratt of Defiance swims to Aigle with his cutlass in his teeth",
+      "dispatch": "Defiance cannot get a boat across to Aigle, so Master's Mate James Spratt — \"Jack Spratt\" to the lower deck — goes over the side and swims to her with his cutlass between his teeth, climbing in through a stern port ahead of the boarding party.",
+      "detail": "Defiance had run down on the already-battered Aigle and could not lay her aboard at once. Spratt led the boarders by swimming across with a cutlass in his teeth and a tomahawk in his belt, entered through a stern port, and held on until the rest of the party came over. He was afterwards very badly wounded in the leg and refused amputation, and kept the leg. The boarding and capture of Aigle by Defiance are documented; the manner of Spratt's crossing rests largely on his own later account and on the standard secondary histories that repeat it, which is why this is recorded as a high-confidence reconstruction rather than as documented fact.",
+      "ships": ["gb-defiance", "fr-aigle"],
+      "primaryShip": "gb-defiance",
+      "sources": ["adkin-2005", "clayton-craig-2004", "james-naval-history"],
+      "confidence": "high-confidence-reconstruction",
+      "effects": []
+    },
+    {
       "id": "ev-aigle-taken",
       "time": "15:30",
       "precision": "approximate",

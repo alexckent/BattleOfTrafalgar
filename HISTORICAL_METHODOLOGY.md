@@ -372,6 +372,34 @@ presentational: no tack or leeway angle is claimed for any individual ship.
 
 Every moving leg in the shipped dataset is now within **7°** of its course made good.
 
+### Formation from first light, and hulls that do not overlap
+
+The British columns exist from 05:30, not merely at contact. Each ship used to interpolate
+from one shared column-start point to her own station, which put the whole fleet on a single
+mark at first light — **286 overlapping pairs at 05:30** — and left the two columns lying
+through one another until well after six o'clock. The fleet had in fact been in its order of
+sailing overnight; Nelson's 06:10 signal was to bear up together, not to form up from a
+heap. Each ship therefore holds her station astern of her leader for the whole approach, at
+an interval closing from about two and a half cables at dawn to under two by the time the
+leaders break the line. The frigates and small craft likewise begin spread across their own
+patch of sea rather than piled on one anchor point.
+
+After the formation model, the engagement relaxation and the speed governor have all had
+their say, a final repulsion pass parts any two hulls closer than their two half-lengths
+plus a boat's width. The hull sizes are the renderer's own, so the separation the data
+guarantees is the separation the chart draws.
+
+The exceptions are the pairs recorded as physically in contact, marked `locked` in
+`engagements.json`: Redoutable fell aboard Victory and was then boarded from Téméraire,
+which Fougueux in turn ran into, making four ships fast together; Algésiras drove her
+bowsprit into Tonnant's mizzen rigging; Aigle fell aboard Bellerophon, and was later carried
+by boarders from Defiance. Those pairs are left touching, because touching is what they
+were. `validate-data.mjs` fails the build if any other pair overlaps.
+
+Widening the reconstruction at first light pushed the tail of Collingwood's column past the
+declared theatre radius, so that radius went from 24 km to 26 km — the declaration has
+always been that it encloses every reconstructed position, and it still does.
+
 ### Engagement geometry: the pairings are positional evidence
 
 Two ships of the line recorded as engaged at Trafalgar were firing into each other across a

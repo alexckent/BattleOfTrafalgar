@@ -1,5 +1,5 @@
 {
-  "$comment": "Documented ship-to-ship engagements. These drive (a) the reconstructed positions during the melee — an engaged pair is drawn close alongside — and (b) the broadside firing animation. Firing is generated ONLY from these structured engagements; it is never random, and it never changes any historical outcome. `intensity` scales the modelled rate of fire (a full broadside every 90–180 seconds at intensity 1.0, consistent with well-drilled crews of the period), not the outcome.",
+  "$comment": "Documented ship-to-ship engagements. `locked: true` marks pairs recorded as physically in contact — fallen aboard one another, lashed together, or foul in the rigging — which are the only pairs the position model is allowed to draw hull to hull. These drive (a) the reconstructed positions during the melee — an engaged pair is drawn close alongside — and (b) the broadside firing animation. Firing is generated ONLY from these structured engagements; it is never random, and it never changes any historical outcome. `intensity` scales the modelled rate of fire (a full broadside every 90–180 seconds at intensity 1.0, consistent with well-drilled crews of the period), not the outcome.",
   "confidence": "high-confidence-reconstruction",
   "sources": ["nelson-dispatch", "adkin-2005", "goodwin-2005", "clayton-craig-2004", "wikipedia-oob"],
   "note": "Pairings and their broad sequence are well attested; the precise minute at which each pair opened and ceased fire is a reconstruction bounded by the documented events in events.json.",
@@ -21,11 +21,11 @@
     { "a": "gb-mars", "b": "fr-fougueux", "start": "12:35", "end": "13:05", "intensity": 0.5 },
     { "a": "gb-mars", "b": "fr-algesiras", "start": "13:05", "end": "13:45", "intensity": 0.5 },
 
-    { "a": "gb-tonnant", "b": "fr-algesiras", "start": "12:40", "end": "14:30", "intensity": 1.0, "primary": true },
+    { "a": "gb-tonnant", "b": "fr-algesiras", "start": "12:40", "end": "14:30", "intensity": 1.0, "primary": true, "locked": true, "lockedNote": "Algésiras ran her bowsprit into Tonnant's mizzen rigging and the two lay locked together while her boarders were repelled." },
     { "a": "gb-tonnant", "b": "es-monarca", "start": "12:45", "end": "13:20", "intensity": 0.5 },
     { "a": "gb-tonnant", "b": "es-san-juan-nepomuceno", "start": "13:30", "end": "14:20", "intensity": 0.5 },
 
-    { "a": "gb-bellerophon", "b": "fr-aigle", "start": "12:35", "end": "13:40", "intensity": 1.0, "primary": true },
+    { "a": "gb-bellerophon", "b": "fr-aigle", "start": "12:35", "end": "13:40", "intensity": 1.0, "primary": true, "locked": true, "lockedNote": "Aigle fell aboard Bellerophon and the two ships fought muzzle to muzzle, grenades from Aigle's tops setting Bellerophon's deck alight." },
     { "a": "gb-bellerophon", "b": "es-monarca", "start": "12:30", "end": "14:45", "intensity": 0.8 },
     { "a": "gb-bellerophon", "b": "es-bahama", "start": "12:50", "end": "13:30", "intensity": 0.5 },
     { "a": "gb-bellerophon", "b": "fr-swiftsure", "start": "13:00", "end": "13:35", "intensity": 0.5 },
@@ -43,7 +43,7 @@
     { "a": "gb-revenge", "b": "fr-achille", "start": "13:20", "end": "14:20", "intensity": 0.7 },
     { "a": "gb-revenge", "b": "es-principe-de-asturias", "start": "13:30", "end": "14:40", "intensity": 0.8, "primary": true },
 
-    { "a": "gb-defiance", "b": "fr-aigle", "start": "14:10", "end": "15:30", "intensity": 1.0, "primary": true },
+    { "a": "gb-defiance", "b": "fr-aigle", "start": "14:10", "end": "15:30", "intensity": 1.0, "primary": true, "locked": true, "lockedNote": "Defiance lashed herself to Aigle to carry her by boarding." },
     { "a": "gb-defiance", "b": "es-san-juan-nepomuceno", "start": "15:40", "end": "16:15", "intensity": 0.6 },
     { "a": "gb-defiance", "b": "fr-berwick", "start": "15:00", "end": "15:35", "intensity": 0.5 },
 
@@ -67,11 +67,11 @@
     { "a": "gb-prince", "b": "es-santisima-trinidad", "start": "14:20", "end": "15:10", "intensity": 0.7 },
 
     { "a": "gb-victory", "b": "fr-bucentaure", "start": "12:45", "end": "13:05", "intensity": 1.0 },
-    { "a": "gb-victory", "b": "fr-redoutable", "start": "12:55", "end": "14:20", "intensity": 1.0, "primary": true },
+    { "a": "gb-victory", "b": "fr-redoutable", "start": "12:55", "end": "14:20", "intensity": 1.0, "primary": true, "locked": true, "lockedNote": "Redoutable fell aboard Victory and the two remained foul of one another for the rest of the action." },
     { "a": "gb-victory", "b": "fr-neptune", "start": "12:40", "end": "13:15", "intensity": 0.6 },
 
-    { "a": "gb-temeraire", "b": "fr-redoutable", "start": "13:05", "end": "14:20", "intensity": 1.0, "primary": true },
-    { "a": "gb-temeraire", "b": "fr-fougueux", "start": "13:20", "end": "14:00", "intensity": 0.9 },
+    { "a": "gb-temeraire", "b": "fr-redoutable", "start": "13:05", "end": "14:20", "intensity": 1.0, "primary": true, "locked": true, "lockedNote": "Téméraire ran aboard Redoutable on the side away from Victory, making three ships fast together." },
+    { "a": "gb-temeraire", "b": "fr-fougueux", "start": "13:20", "end": "14:00", "intensity": 0.9, "locked": true, "lockedNote": "Fougueux ran into Téméraire's starboard side and was lashed there and boarded, completing the four ships locked together." },
 
     { "a": "gb-neptune", "b": "fr-bucentaure", "start": "13:00", "end": "14:15", "intensity": 0.9 },
     { "a": "gb-neptune", "b": "es-santisima-trinidad", "start": "13:10", "end": "15:10", "intensity": 1.0, "primary": true },

@@ -13,8 +13,21 @@ export function battleMs(hhmm: string): number {
  * the permission first makes the browser refuse, which is the no-fix path a
  * user gets when they decline the prompt.
  */
-export async function enterWithoutGps(page: Page): Promise<void> {
+export async function enterWithoutGps(page: Page, options: { furniture?: boolean } = {}): Promise<void> {
   await page.context().clearPermissions();
+  /*
+   * The compass rose and the scale bar are off by default — the chart gets the
+   * screen — so a test that needs to read them asks for them up front, through
+   * the same stored settings the Settings screen writes.
+   */
+  if (options.furniture) {
+    await page.addInitScript(() => {
+      localStorage.setItem(
+        'trafalgar1805:v1',
+        JSON.stringify({ settings: { showCompass: true, showScaleBar: true } }),
+      );
+    });
+  }
   await page.goto('/');
   await page.getByRole('button', { name: 'GO' }).click();
   await page.locator('[data-testid="app-root"]').waitFor();

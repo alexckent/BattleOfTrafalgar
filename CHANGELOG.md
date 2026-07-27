@@ -53,6 +53,32 @@ Historical data version 1.1.0 — the position reconstruction changed materially
 - **Trackpad pinch** zooms about the pointer, alongside the existing touch pinch, drag,
   double-tap and wheel.
 
+### Changed — the reconstruction, again
+
+- **The British columns exist from first light.** Every ship interpolated from one shared
+  column-start point, so at 05:30 the whole fleet stood on a single mark — 286 overlapping
+  pairs — and the two columns lay through one another until after six. Each ship now holds
+  her station astern of her leader for the whole approach, at an interval closing from about
+  two and a half cables at dawn to under two at contact. The frigates and small craft start
+  spread out rather than piled on one anchor point.
+- **No two hulls occupy the same water.** A final repulsion pass parts anything closer than
+  two half-lengths plus a margin, using the renderer's own hull sizes. The exceptions are the
+  pairs documented as physically in contact — Victory/Redoutable/Téméraire/Fougueux locked
+  together, Algésiras foul of Tonnant's rigging, Aigle aboard Bellerophon and then boarded
+  from Defiance — now marked `locked` in the engagement data. `validate-data.mjs` fails the
+  build if any other pair overlaps.
+- The declared theatre radius goes from 24 km to 26 km, because it is defined as enclosing
+  every reconstructed position and the tail of Collingwood's column at dawn is now further
+  astern.
+
+### Added — history
+
+- **James "Jack" Spratt of Defiance**, who swam to Aigle with his cutlass between his teeth
+  when no boat could be got across, is now in the dispatch feed. The boarding and capture of
+  Aigle are documented; the manner of his crossing rests largely on his own later account and
+  the standard secondary histories that repeat it, so it is recorded as a high-confidence
+  reconstruction and says so in its own detail text.
+
 ### Changed — the way in
 
 - **One button on the welcome screen.** *Explore without GPS* and *Enable compass* are gone.
@@ -61,6 +87,29 @@ Historical data version 1.1.0 — the position reconstruction changed materially
   path, only a second button that claimed there was. Compass permission is now requested at
   the moment Compass Up is chosen, which is the only moment it is any use.
 - The application is credited to **Alex Kent** on the welcome screen and in Credits.
+
+### Changed — pacing, panels and defaults
+
+- **Show action now follows the ships, not just the dispatch.** Re-framing once when a
+  dispatch was passed left the ships it named sailing out of the frame within seconds at
+  speed, leaving nothing but sea. The camera keeps them in view continuously, pads the frame
+  to a minimum span so an alongside pair does not fill the screen edge to edge, and falls
+  back to the whole action when a dispatch names nobody who can be placed.
+- **Dynamic playback, and the new default.** The morning is six hours of two fleets creeping
+  towards each other; the battle is five hours of everything at once. Dynamic runs the
+  approach at 300× and drops to 120× the moment the first shots are fired — read from the
+  timeline, so correcting the event corrects the playback. Choosing a fixed speed hands
+  control back. The default fixed speed is now 300× rather than 60×.
+- **Fleet strength is shown by default**, at the head of the side panel above the Battle
+  Dispatches and Ship tabs, rather than floating over the chart.
+- **Dispatches are newest first.** At speed the feed fills faster than it can be read, and
+  the newest item should not have to be chased to the foot of a growing list.
+- **The compass rose and the scale bar are off by default.** Both remain in Settings, and
+  the chart starts clear.
+- **One sound switch, not two.** `Enable sound` and `Muted` were four states for a thing
+  with two; there is now a single *Play sounds*, on by default, and a mute button on the
+  control bar.
+- **Fit battle is gone from the menu**, superseded by the view modes it duplicated.
 
 ### Changed — controls
 

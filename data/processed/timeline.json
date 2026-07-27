@@ -130,9 +130,9 @@
           "lat": 36.285,
           "lon": -6.305
         },
-        "radiusKm": 24,
+        "radiusKm": 26,
         "approachRadiusKm": 40,
-        "note": "The battle theatre is defined as a circle in geographic coordinates, not in screen coordinates. Its centre lies about 27 km on a bearing of 297° (west-north-west) from Cabo Trafalgar, consistent with contemporary accounts placing the action some 20–25 nautical miles west to west-north-west of the cape. The radius is chosen to enclose every reconstructed vessel position for the whole of 21 October.",
+        "note": "The battle theatre is defined as a circle in geographic coordinates, not in screen coordinates. Its centre lies about 27 km on a bearing of 297° (west-north-west) from Cabo Trafalgar, consistent with contemporary accounts placing the action some 20–25 nautical miles west to west-north-west of the cape. The radius is chosen to enclose every reconstructed vessel position for the whole of 21 October, which at first light means the tail of Collingwood's lee column, still some way astern of its leader; `validate-data.mjs` fails the build if any keyframe falls outside it.",
         "confidence": "high-confidence-reconstruction",
         "sources": [
           "rmg-timeline",
@@ -1174,6 +1174,39 @@
       ]
     },
     {
+      "id": "ev-spratt-swims-to-aigle",
+      "time": "15:05",
+      "precision": "approximate",
+      "range": [
+        "14:30",
+        "15:30"
+      ],
+      "category": "combat",
+      "type": "engagement",
+      "marker": false,
+      "title": "Spratt of Defiance swims to Aigle with his cutlass in his teeth",
+      "dispatch": "Defiance cannot get a boat across to Aigle, so Master's Mate James Spratt — \"Jack Spratt\" to the lower deck — goes over the side and swims to her with his cutlass between his teeth, climbing in through a stern port ahead of the boarding party.",
+      "detail": "Defiance had run down on the already-battered Aigle and could not lay her aboard at once. Spratt led the boarders by swimming across with a cutlass in his teeth and a tomahawk in his belt, entered through a stern port, and held on until the rest of the party came over. He was afterwards very badly wounded in the leg and refused amputation, and kept the leg. The boarding and capture of Aigle by Defiance are documented; the manner of Spratt's crossing rests largely on his own later account and on the standard secondary histories that repeat it, which is why this is recorded as a high-confidence reconstruction rather than as documented fact.",
+      "ships": [
+        "gb-defiance",
+        "fr-aigle"
+      ],
+      "primaryShip": "gb-defiance",
+      "sources": [
+        "adkin-2005",
+        "clayton-craig-2004",
+        "james-naval-history"
+      ],
+      "confidence": "high-confidence-reconstruction",
+      "effects": [],
+      "timeMs": -5181526500000,
+      "timeIso": "1805-10-21T15:05:00Z",
+      "rangeMs": [
+        -5181528600000,
+        -5181525000000
+      ]
+    },
+    {
       "id": "ev-trinidad-strikes",
       "time": "15:10",
       "precision": "approximate",
@@ -2119,6 +2152,8 @@
       "end": "14:30",
       "intensity": 1,
       "primary": true,
+      "locked": true,
+      "lockedNote": "Algésiras ran her bowsprit into Tonnant's mizzen rigging and the two lay locked together while her boarders were repelled.",
       "startMs": -5181535200000,
       "endMs": -5181528600000
     },
@@ -2147,6 +2182,8 @@
       "end": "13:40",
       "intensity": 1,
       "primary": true,
+      "locked": true,
+      "lockedNote": "Aigle fell aboard Bellerophon and the two ships fought muzzle to muzzle, grenades from Aigle's tops setting Bellerophon's deck alight.",
       "startMs": -5181535500000,
       "endMs": -5181531600000
     },
@@ -2277,6 +2314,8 @@
       "end": "15:30",
       "intensity": 1,
       "primary": true,
+      "locked": true,
+      "lockedNote": "Defiance lashed herself to Aigle to carry her by boarding.",
       "startMs": -5181529800000,
       "endMs": -5181525000000
     },
@@ -2437,6 +2476,8 @@
       "end": "14:20",
       "intensity": 1,
       "primary": true,
+      "locked": true,
+      "lockedNote": "Redoutable fell aboard Victory and the two remained foul of one another for the rest of the action.",
       "startMs": -5181534300000,
       "endMs": -5181529200000
     },
@@ -2456,6 +2497,8 @@
       "end": "14:20",
       "intensity": 1,
       "primary": true,
+      "locked": true,
+      "lockedNote": "Téméraire ran aboard Redoutable on the side away from Victory, making three ships fast together.",
       "startMs": -5181533700000,
       "endMs": -5181529200000
     },
@@ -2465,6 +2508,8 @@
       "start": "13:20",
       "end": "14:00",
       "intensity": 0.9,
+      "locked": true,
+      "lockedNote": "Fougueux ran into Téméraire's starboard side and was lashed there and boarded, completing the four ships locked together.",
       "startMs": -5181532800000,
       "endMs": -5181530400000
     },
