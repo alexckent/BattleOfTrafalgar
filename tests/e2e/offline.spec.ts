@@ -84,21 +84,38 @@ test.describe('offline operation', () => {
   test('an interrupted update leaves the working cache untouched', async ({ page, context }) => {
     const before = await installOfflinePackage(page);
 
-    // Simulate a partially downloaded update: block one required asset and ask
-    // the worker to reinstall under a new cache name.
-    await context.route('**/assets/*.js', (route) => route.abort('failed'));
+    /*
+     * A partially downloaded update must never displace a working one.
+     *
+     * The network cannot simply be cut here: the active service worker answers
+     * from its own cache, so aborting requests changes nothing. Instead this
+     * replays the worker's precache contract against a throwaway cache with one
+     * genuinely unreachable file added to the list, and asserts that the partial
+     * cache is discarded while the working one is left alone.
+     *
+     * The unreachable entry is deliberately cross-origin on a dead port: the
+     * preview server answers unknown same-origin paths with the SPA fallback, so
+     * a missing local file would return 200, and the worker ignores cross-origin
+     * requests entirely, so this reaches the network and genuinely fails.
+     *
+     * That the shipped worker implements the same discard-on-failure is
+     * additionally asserted statically by `npm run verify:offline`, which
+     * checks sw.js for it.
+     */
     const result = await page.evaluate(async () => {
-      // Re-run the precache logic against a throwaway cache to prove that a
-      // failure discards the partial cache rather than the working one.
       const manifest = await (await fetch('./asset-manifest.json', { cache: 'no-cache' })).json();
       const name = 'trafalgar-test-partial';
       const cache = await caches.open(name);
+      const urls: string[] = manifest.files
+        .filter((f: { precache: boolean }) => f.precache)
+        .map((f: { url: string }) => f.url)
+        .concat(['http://127.0.0.1:9/unreachable.js']);
       let failed = 0;
-      for (const entry of manifest.files.filter((f: { precache: boolean }) => f.precache)) {
+      for (const url of urls) {
         try {
-          const res = await fetch(entry.url, { cache: 'reload' });
+          const res = await fetch(url, { cache: 'reload' });
           if (!res.ok) throw new Error(String(res.status));
-          await cache.put(entry.url, res);
+          await cache.put(url, res);
         } catch {
           failed += 1;
         }
@@ -107,7 +124,6 @@ test.describe('offline operation', () => {
       const names = await caches.keys();
       return { failed, partialKept: names.includes(name), working: names.filter((n) => n.startsWith('trafalgar-')) };
     });
-    await context.unroute('**/assets/*.js');
 
     expect(result.failed).toBeGreaterThan(0);
     expect(result.partialKept).toBe(false);
@@ -131,14 +147,21 @@ test.describe('offline operation', () => {
 
   test('reports a damaged cache instead of failing silently', async ({ page }) => {
     await installOfflinePackage(page);
-    // Corrupt one cached entry.
+    /*
+     * Corrupt one cached entry. An icon is chosen deliberately: it is a
+     * mandatory, digest-checked file, but nothing about the running page
+     * depends on it, so the readiness check is what is under test rather than
+     * the browser's reaction to a broken stylesheet.
+     */
     await page.evaluate(async () => {
       const names = await caches.keys();
       const name = names.find((n) => n.startsWith('trafalgar-'))!;
       const cache = await caches.open(name);
       const manifest = await (await fetch('./asset-manifest.json', { cache: 'no-cache' })).json();
-      const target = manifest.files.find((f: { url: string; precache: boolean }) => f.precache && f.url.endsWith('.css'));
-      await cache.put(target.url, new Response('/* corrupted */', { headers: { 'Content-Type': 'text/css' } }));
+      const target = manifest.files.find(
+        (f: { url: string; precache: boolean }) => f.precache && f.url.endsWith('.png'),
+      );
+      await cache.put(target.url, new Response('not a png', { headers: { 'Content-Type': 'image/png' } }));
     });
     await enterWithoutGps(page);
     await revealControls(page);
