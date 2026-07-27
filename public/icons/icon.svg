@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Trafalgar 1805">
+  <defs>
+    <radialGradient id="sea" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#1d4353"/>
+      <stop offset="100%" stop-color="#08181f"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sea)"/>
+  <g fill="none" stroke="#c9a24a" stroke-opacity="0.28" stroke-width="2">
+    <circle cx="256" cy="256" r="196"/>
+    <circle cx="256" cy="256" r="150"/>
+    <path d="M256 60 V452 M60 256 H452 M118 118 L394 394 M394 118 L118 394"/>
+  </g>
+  <g transform="translate(256 256)">
+    <polygon points="0,-150 34,0 0,44 -34,0" fill="#e4453a"/>
+    <polygon points="0,150 34,0 0,-44 -34,0" fill="#e8dcc0" opacity="0.72"/>
+  </g>
+  <g fill="#e8dcc0" font-family="Georgia, serif" text-anchor="middle">
+    <text x="256" y="52" font-size="34" letter-spacing="6">N</text>
+    <text x="256" y="480" font-size="30" letter-spacing="8" fill="#c9a24a">1805</text>
+  </g>
+</svg>

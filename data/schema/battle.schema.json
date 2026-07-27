@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trafalgar1805.example/schema/battle.schema.json",
+  "title": "Trafalgar battle metadata and timeline",
+  "type": "object",
+  "required": ["metadata", "battle", "events", "engagements"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["dataVersion", "date", "startMs", "endMs"],
+      "properties": {
+        "dataVersion": { "type": "string" },
+        "date": { "const": "1805-10-21" },
+        "startMs": { "type": "integer" },
+        "endMs": { "type": "integer" }
+      }
+    },
+    "battle": {
+      "type": "object",
+      "required": ["belligerents", "wind", "geography", "commanders", "alliedDivisions"],
+      "properties": {
+        "belligerents": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["nation", "shipsOfTheLine", "sources"],
+            "properties": {
+              "nation": { "enum": ["British", "French", "Spanish"] },
+              "shipsOfTheLine": { "type": "integer", "minimum": 1 },
+              "sources": { "type": "array", "minItems": 1 }
+            }
+          }
+        },
+        "wind": {
+          "type": "object",
+          "required": ["directionFromDeg", "speedKn", "sources", "confidence"],
+          "properties": {
+            "directionFromDeg": { "type": "number", "minimum": 260, "maximum": 340 },
+            "speedKn": { "type": "number", "minimum": 0, "maximum": 8 },
+            "beaufort": { "type": "integer", "minimum": 0, "maximum": 3 },
+            "sources": { "type": "array", "minItems": 1 }
+          }
+        },
+        "geography": {
+          "type": "object",
+          "required": ["crs", "projection", "capeTrafalgar", "cadiz", "theatre", "bounds"],
+          "properties": {
+            "crs": { "type": "string" },
+            "capeTrafalgar": { "$ref": "#/$defs/point" },
+            "cadiz": { "$ref": "#/$defs/point" },
+            "theatre": {
+              "type": "object",
+              "required": ["centre", "radiusKm", "approachRadiusKm", "sources"],
+              "properties": {
+                "centre": { "$ref": "#/$defs/point" },
+                "radiusKm": { "type": "number", "exclusiveMinimum": 0 },
+                "approachRadiusKm": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            }
+          }
+        },
+        "commanders": { "type": "array", "minItems": 4 },
+        "alliedDivisions": {
+          "type": "object",
+          "required": ["van", "centre", "rear", "sources", "confidence"],
+          "properties": {
+            "van": { "type": "array", "minItems": 1 },
+            "centre": { "type": "array", "minItems": 1 },
+            "rear": { "type": "array", "minItems": 1 }
+          }
+        }
+      }
+    },
+    "events": { "type": "array", "minItems": 20 },
+    "engagements": { "type": "array", "minItems": 20, "items": { "$ref": "#/$defs/engagement" } }
+  },
+  "$defs": {
+    "point": {
+      "type": "object",
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": { "type": "number", "minimum": 35.5, "maximum": 37.5 },
+        "lon": { "type": "number", "minimum": -7.5, "maximum": -5.5 }
+      }
+    },
+    "engagement": {
+      "type": "object",
+      "required": ["a", "b", "startMs", "endMs", "intensity"],
+      "properties": {
+        "a": { "type": "string" },
+        "b": { "type": "string" },
+        "intensity": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,359 @@
+#!/usr/bin/env node
+/**
+ * npm run validate:data
+ *
+ * Rebuilds the processed dataset from the curated sources and then validates it
+ * against formal JSON Schemas and against a set of historical and physical
+ * invariants. Any critical failure exits non-zero, which fails the production
+ * build and the CI workflow.
+ */
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Ajv from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
+import { distanceM, pointInMultiPolygon } from './lib/geo.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PROCESSED = path.join(ROOT, 'data', 'processed');
+const SCHEMA = path.join(ROOT, 'data', 'schema');
+
+const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+
+const errors = [];
+const warnings = [];
+const checks = [];
+
+function check(name, condition, detail = '') {
+  checks.push({ name, ok: Boolean(condition) });
+  if (!condition) errors.push(`${name}${detail ? `: ${detail}` : ''}`);
+}
+function warn(name, condition, detail = '') {
+  if (!condition) warnings.push(`${name}${detail ? `: ${detail}` : ''}`);
+}
+
+/* Rebuild first, so the processed data can never drift from the curated data. */
+console.log('Rebuilding processed data from curated sources…');
+execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'build-data.mjs')], { stdio: 'inherit' });
+
+const ships = read(path.join(PROCESSED, 'ships.json'));
+const timeline = read(path.join(PROCESSED, 'timeline.json'));
+const tracks = read(path.join(PROCESSED, 'tracks.json'));
+const dispatches = read(path.join(PROCESSED, 'dispatches.json'));
+const sources = read(path.join(PROCESSED, 'sources.json'));
+const geography = read(path.join(PROCESSED, 'geography.geojson'));
+
+/* ------------------------------------------------------------------ */
+/* 1. Schema validation                                                */
+/* ------------------------------------------------------------------ */
+
+console.log('\nSchema validation');
+const ajv = new Ajv({ allErrors: true, strict: false });
+addFormats(ajv);
+
+const schemaFiles = {
+  'ships.schema.json': ships,
+  'battle.schema.json': timeline,
+  'event.schema.json': { events: timeline.events },
+  'tracks.schema.json': tracks,
+  'dispatch.schema.json': dispatches,
+  'source.schema.json': sources,
+};
+
+for (const [file, data] of Object.entries(schemaFiles)) {
+  const schemaPath = path.join(SCHEMA, file);
+  if (!fs.existsSync(schemaPath)) {
+    errors.push(`Missing schema ${file}`);
+    continue;
+  }
+  const validate = ajv.compile(read(schemaPath));
+  const ok = validate(data);
+  check(`schema ${file}`, ok, ok ? '' : ajv.errorsText(validate.errors, { separator: '\n    ' }));
+  console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${file}`);
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Fleet composition                                                */
+/* ------------------------------------------------------------------ */
+
+console.log('\nFleet composition');
+const line = ships.ships.filter((s) => s.isShipOfTheLine);
+const byNation = (n) => line.filter((s) => s.nationAtBattle === n).length;
+check('exactly 27 British ships of the line', byNation('British') === 27, `found ${byNation('British')}`);
+check('exactly 18 French ships of the line', byNation('French') === 18, `found ${byNation('French')}`);
+check('exactly 15 Spanish ships of the line', byNation('Spanish') === 15, `found ${byNation('Spanish')}`);
+check('exactly 60 ships of the line in total', line.length === 60, `found ${line.length}`);
+check(
+  'the British fleet is not described as 27 vessels in total',
+  ships.ships.filter((s) => s.nationAtBattle === 'British').length > 27,
+  'support vessels are missing',
+);
+console.log(
+  `  British ${byNation('British')} · French ${byNation('French')} · Spanish ${byNation('Spanish')} · total ${line.length}`,
+);
+console.log(`  support vessels: ${ships.ships.length - line.length}`);
+
+const ids = new Set(ships.ships.map((s) => s.id));
+check('every ship id is unique', ids.size === ships.ships.length);
+check(
+  'every ship has a nationality',
+  ships.ships.every((s) => ['British', 'French', 'Spanish'].includes(s.nationAtBattle)),
+);
+check('every ship has at least one source', ships.ships.every((s) => s.sources.length > 0));
+check(
+  'every ship distinguishes its vessel category',
+  ships.ships.every((s) => ['ship-of-the-line', 'frigate', 'brig', 'schooner', 'cutter', 'other'].includes(s.vesselCategory)),
+);
+check(
+  'no modern owner is invented for a vessel that no longer exists',
+  ships.ships.every((s) => s.presentDay.custodian === null || /extant|survive|preserved/i.test(s.presentDay.status)),
+);
+
+/* ------------------------------------------------------------------ */
+/* 3. Events                                                           */
+/* ------------------------------------------------------------------ */
+
+console.log('\nEvents and state transitions');
+const events = timeline.events;
+check(
+  'timeline events are in chronological order',
+  events.every((e, i) => i === 0 || e.timeMs >= events[i - 1].timeMs),
+);
+check(
+  'every event ship reference exists',
+  events.every((e) => e.ships.every((id) => ids.has(id))),
+);
+check(
+  'every event effect ship reference exists',
+  events.every((e) => e.effects.every((eff) => ids.has(eff.shipId))),
+);
+check('every event has at least one source', events.every((e) => e.sources.length > 0));
+check(
+  'every event has a confidence rating',
+  events.every((e) => ['documented', 'high-confidence-reconstruction', 'approximate', 'disputed'].includes(e.confidence)),
+);
+
+// Replay the state machine and assert the historical invariants.
+const state = new Map(ships.ships.map((s) => [s.id, { status: 'active', captures: 0, recaptures: 0, active: true, flag: 'own-colours', control: s.nationAtBattle, sunkAt: null, activeAt: timeline.metadata.startMs }]));
+for (const e of events) {
+  for (const eff of e.effects) {
+    const s = state.get(eff.shipId);
+    if (!s) continue;
+    if (eff.status === 'sunk' || eff.status === 'exploded') {
+      check(
+        `${eff.shipId} cannot sink before it becomes active`,
+        s.activeAt <= e.timeMs,
+        `sunk at ${e.time}`,
+      );
+      s.sunkAt = e.timeMs;
+    }
+    if (eff.status === 'captured') {
+      s.captures += 1;
+      check(
+        `${eff.shipId} is not captured twice without an intervening recapture`,
+        s.captures - s.recaptures <= 1,
+        `captured ${s.captures} times, recaptured ${s.recaptures}`,
+      );
+      s.control = eff.controlledBy ?? s.control;
+      // The crucial distinction: capture must not silently imply a flag change.
+      check(
+        `${eff.shipId}: capture does not implicitly hoist the captor's ensign`,
+        eff.flagState === undefined || eff.flagState !== 'captor-colours',
+        'the effect set captor-colours in the same effect as the capture',
+      );
+    }
+    if (eff.status === 'recaptured') s.recaptures += 1;
+    if (eff.flagState) s.flag = eff.flagState;
+    if (s.sunkAt !== null && e.timeMs > s.sunkAt && eff.status && eff.status !== 'sunk') {
+      warnings.push(`${eff.shipId}: state change after sinking at ${e.time}`);
+    }
+  }
+}
+
+// Flag state and control must never be treated as the same field.
+const strikeEvents = events.filter((e) => e.type === 'strike');
+check(
+  'every strike sets the flag to struck rather than to the captor colours',
+  strikeEvents.every((e) => e.effects.some((eff) => eff.flagState === 'struck')),
+);
+check(
+  'a capture effect and a flag effect are separate fields',
+  events.every((e) =>
+    e.effects.every((eff) => !(eff.status === 'captured' && eff.flagState === 'captor-colours')),
+  ),
+);
+
+// Named checks required by the historical baseline.
+const byId = new Map(events.map((e) => [e.id, e]));
+const rs = byId.get('ev-rs-breaks-line');
+const vic = byId.get('ev-victory-breaks-line');
+check('Royal Sovereign breaks the line before Victory', rs && vic && rs.timeMs < vic.timeMs);
+check('Nelson shot is present', byId.has('ev-nelson-shot'));
+check("Nelson's death is present", byId.has('ev-nelson-dies'));
+check('Bucentaure striking is present', byId.has('ev-bucentaure-strikes'));
+check(
+  "Bucentaure's surrender is not described as a fleet-wide surrender",
+  !/fleet (has )?surrender/i.test(byId.get('ev-bucentaure-strikes')?.dispatch ?? ''),
+);
+check('the action continues past 16:00', events.some((e) => e.timeMs > Date.parse('1805-10-21T16:00:00Z')));
+check("Achille's explosion is present", byId.has('ev-achille-explodes'));
+check("Dumanoir's withdrawal is present", byId.has('ev-dumanoir-withdraws'));
+const required = [
+  'ev-first-light', 'ev-two-columns', 'ev-first-fire', 'ev-rs-breaks-line', 'ev-victory-breaks-line',
+  'ev-nelson-shot', 'ev-bucentaure-strikes', 'ev-nelson-dies', 'ev-achille-explodes', 'ev-dumanoir-withdraws',
+];
+for (const id of required) check(`timeline marker ${id} exists`, byId.has(id));
+check('every required marker is flagged as a timeline marker', required.every((id) => byId.get(id)?.marker));
+
+/* ------------------------------------------------------------------ */
+/* 4. Dispatches                                                       */
+/* ------------------------------------------------------------------ */
+
+console.log('\nDispatches');
+check('every dispatch maps to an event', dispatches.dispatches.every((d) => byId.has(d.eventId)));
+check(
+  'every timeline marker has at least one dispatch',
+  events.filter((e) => e.marker).every((e) => dispatches.dispatches.some((d) => d.eventId === e.id)),
+);
+check(
+  'no dispatch invents a first-person quotation',
+  dispatches.dispatches.every((d) => !/[“"][^”"]*\b(I|my|we)\b/.test(d.text) || d.quotation),
+);
+const longOnes = dispatches.dispatches.filter((d) => d.text.length > 320);
+check('dispatches stay within the length budget', longOnes.length === 0, longOnes.map((d) => d.id).join(', '));
+const overTweet = dispatches.dispatches.filter((d) => d.text.length > 280).length;
+warn(
+  'standard dispatches are around 280 characters or fewer',
+  overTweet === 0,
+  `${overTweet} dispatch(es) exceed 280 characters (hard limit is 320)`,
+);
+check(
+  'every dispatch carries sources and a confidence rating',
+  dispatches.dispatches.every((d) => d.sources.length > 0 && d.confidence),
+);
+check('dispatches are unique by id', new Set(dispatches.dispatches.map((d) => d.id)).size === dispatches.dispatches.length);
+
+/* ------------------------------------------------------------------ */
+/* 5. Tracks                                                           */
+/* ------------------------------------------------------------------ */
+
+console.log('\nTracks and physical plausibility');
+/** Documented plausibility threshold for a ship of the line in light airs. */
+const MAX_PLAUSIBLE_KN = 4.5;
+const KN = 0.514444;
+const land = geography.features.find((f) => f.properties.kind === 'land');
+
+check('every simulated ship has position data', ships.ships.every((s) => tracks.tracks.some((t) => t.shipId === s.id)));
+check('every track refers to an existing ship', tracks.tracks.every((t) => ids.has(t.shipId)));
+check('every keyframe has a confidence rating', tracks.tracks.every((t) => t.keyframes.every((k) => k.confidence)));
+check('every keyframe has at least one source', tracks.tracks.every((t) => t.keyframes.every((k) => k.sources.length > 0)));
+check(
+  'every keyframe has an uncertainty radius',
+  tracks.tracks.every((t) => t.keyframes.every((k) => typeof k.uncertaintyRadiusM === 'number' && k.uncertaintyRadiusM > 0)),
+);
+
+let maxKn = 0;
+let maxWhere = '';
+let onLand = 0;
+let landWhere = '';
+for (const t of tracks.tracks) {
+  let prev = null;
+  for (const k of t.keyframes) {
+    if (land && pointInMultiPolygon(k.lon, k.lat, land.geometry.coordinates)) {
+      onLand += 1;
+      if (!landWhere) landWhere = `${t.shipId} at ${k.t}`;
+    }
+    if (prev) {
+      const d = distanceM(prev.lat, prev.lon, k.lat, k.lon);
+      const dt = (k.timeMs - prev.timeMs) / 1000;
+      const kn = dt > 0 ? d / dt / KN : 0;
+      if (kn > maxKn) {
+        maxKn = kn;
+        maxWhere = `${t.shipId} ${prev.t}→${k.t}`;
+      }
+      check(
+        `no impossible jump between keyframes (${t.shipId} ${prev.t}→${k.t})`,
+        d < 6000,
+        `${Math.round(d)} m`,
+      );
+    }
+    prev = k;
+  }
+}
+check(
+  `speed between keyframes stays below the documented ${MAX_PLAUSIBLE_KN} kn threshold`,
+  maxKn <= MAX_PLAUSIBLE_KN,
+  `worst leg ${maxKn.toFixed(2)} kn at ${maxWhere}`,
+);
+check('no vessel passes over land', onLand === 0, landWhere);
+console.log(`  fastest reconstructed leg: ${maxKn.toFixed(2)} kn (${maxWhere})`);
+
+// The battle theatre must be offshore, west to north-west of Cape Trafalgar.
+const cape = timeline.battle.geography.capeTrafalgar;
+const cadiz = timeline.battle.geography.cadiz;
+const centre = timeline.battle.geography.theatre.centre;
+const bearing = ((Math.atan2(
+  Math.sin(((centre.lon - cape.lon) * Math.PI) / 180) * Math.cos((centre.lat * Math.PI) / 180),
+  Math.cos((cape.lat * Math.PI) / 180) * Math.sin((centre.lat * Math.PI) / 180) -
+    Math.sin((cape.lat * Math.PI) / 180) * Math.cos((centre.lat * Math.PI) / 180) * Math.cos(((centre.lon - cape.lon) * Math.PI) / 180),
+) * 180) / Math.PI + 360) % 360;
+check(
+  'the battle theatre lies west to north-west of Cape Trafalgar',
+  bearing > 265 && bearing < 330,
+  `bearing ${bearing.toFixed(0)}°`,
+);
+check('Cape Trafalgar is south-east of Cádiz', cape.lat < cadiz.lat && cape.lon > cadiz.lon);
+check(
+  'Cádiz and Cape Trafalgar are on the same coastline (within 60 km)',
+  distanceM(cape.lat, cape.lon, cadiz.lat, cadiz.lon) < 60_000,
+);
+let outsideTheatre = 0;
+for (const t of tracks.tracks) {
+  for (const k of t.keyframes) {
+    if (distanceM(centre.lat, centre.lon, k.lat, k.lon) > timeline.battle.geography.theatre.radiusKm * 1000) {
+      outsideTheatre += 1;
+    }
+  }
+}
+check('every reconstructed position falls inside the declared theatre', outsideTheatre === 0, `${outsideTheatre} outside`);
+
+/* ------------------------------------------------------------------ */
+/* 6. Sources                                                          */
+/* ------------------------------------------------------------------ */
+
+console.log('\nSources');
+const sourceIds = new Set(sources.sources.map((s) => s.id));
+const allRefs = new Set();
+for (const s of ships.ships) for (const id of s.sources) allRefs.add(id);
+for (const s of ships.ships) for (const id of s.casualties.sources) allRefs.add(id);
+for (const e of events) for (const id of e.sources) allRefs.add(id);
+for (const d of dispatches.dispatches) for (const id of d.sources) allRefs.add(id);
+for (const t of tracks.tracks) for (const k of t.keyframes) for (const id of k.sources) allRefs.add(id);
+const unknownRefs = [...allRefs].filter((id) => !sourceIds.has(id));
+check('every source reference resolves to a source record', unknownRefs.length === 0, unknownRefs.join(', '));
+check('every source record declares a tier', sources.sources.every((s) => [1, 2, 3].includes(s.tier)));
+check(
+  'Wikipedia attribution records the page id, revision id and retrieval date',
+  Boolean(
+    ships.metadata.sourceArticle?.pageId &&
+      ships.metadata.sourceArticle?.revisionId &&
+      ships.metadata.sourceArticle?.retrievedAt,
+  ),
+);
+check(
+  'geographic data carries its licence and attribution',
+  Boolean(geography.metadata?.license && geography.metadata?.attribution && geography.metadata?.licenseUrl),
+);
+
+/* ------------------------------------------------------------------ */
+
+console.log('\n─────────────────────────────────────────────');
+console.log(`${checks.filter((c) => c.ok).length} of ${checks.length} checks passed`);
+for (const w of warnings) console.log(`  warning: ${w}`);
+if (errors.length > 0) {
+  console.error(`\n${errors.length} validation error(s):`);
+  for (const e of errors) console.error(`  ✗ ${e}`);
+  process.exit(1);
+}
+console.log('All data validation checks passed.');

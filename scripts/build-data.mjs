@@ -444,8 +444,6 @@ const driftSpeed = MODEL.meleeDriftKn * KN_TO_MS;
 
 /* --- British ship position ------------------------------------------ */
 
-const britishLine = ships.filter((s) => s.isShipOfTheLine && s.nationAtBattle === 'British');
-
 function britishApproach(ship, ms) {
   const detached = ship.division === 'detached';
   const weather = ship.division === 'weather-column';
@@ -707,7 +705,11 @@ write('timeline.json', {
   battle,
   events,
   aftermathEvents: eventsFile.aftermathEvents,
-  engagements: engagements.map(({ index: _i, ...e }) => e),
+  engagements: engagements.map((e) => {
+    const copy = { ...e };
+    delete copy.index;
+    return copy;
+  }),
 });
 
 write('tracks.json', {

@@ -1,0 +1,24 @@
+{
+  "name": "Trafalgar 1805: Live Battle Map",
+  "short_name": "Trafalgar 1805",
+  "description": "An offline animated reconstruction of the Battle of Trafalgar on a geographically accurate chart, with live GPS position and compass orientation modes.",
+  "id": "trafalgar-1805-live-battle-map",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
+  "orientation": "any",
+  "background_color": "#0a1a21",
+  "theme_color": "#12232b",
+  "categories": ["education", "navigation", "travel"],
+  "lang": "en-GB",
+  "dir": "ltr",
+  "icons": [
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

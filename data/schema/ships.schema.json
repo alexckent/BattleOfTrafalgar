@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trafalgar1805.example/schema/ships.schema.json",
+  "title": "Trafalgar vessel dataset",
+  "type": "object",
+  "required": ["metadata", "ships"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["dataVersion", "counts", "sourceArticle"],
+      "properties": {
+        "dataVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "counts": { "type": "object" },
+        "unknownPlaceholder": { "type": "string" },
+        "sourceArticle": {
+          "type": "object",
+          "required": ["title", "pageId", "revisionId", "retrievedAt", "project", "license"],
+          "properties": {
+            "title": { "type": "string" },
+            "pageId": { "type": "integer" },
+            "revisionId": { "type": "integer" },
+            "retrievedAt": { "type": "string", "format": "date" },
+            "project": { "type": "string" },
+            "license": { "type": "string" }
+          }
+        }
+      }
+    },
+    "ships": {
+      "type": "array",
+      "minItems": 60,
+      "items": { "$ref": "#/$defs/ship" }
+    }
+  },
+  "$defs": {
+    "confidence": { "enum": ["documented", "high-confidence-reconstruction", "approximate", "disputed"] },
+    "ship": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id", "displayName", "nationAtBattle", "fleet", "isShipOfTheLine", "vesselCategory",
+        "vesselTypeLabel", "rate", "guns", "commanders", "casualties", "presentDay",
+        "immediatePostBattleFate", "finalFateDuringCampaign", "sources", "confidence"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^(gb|fr|es)-[a-z0-9-]+$" },
+        "displayName": { "type": "string", "minLength": 1 },
+        "altNames": { "type": "array", "items": { "type": "string" } },
+        "nationAtBattle": { "enum": ["British", "French", "Spanish"] },
+        "division": { "type": ["string", "null"] },
+        "divisionOrder": { "type": ["integer", "null"] },
+        "lineIndex": { "type": ["integer", "null"] },
+        "isShipOfTheLine": { "type": "boolean" },
+        "vesselCategory": { "enum": ["ship-of-the-line", "frigate", "brig", "schooner", "cutter", "other"] },
+        "decks": { "type": ["integer", "null"], "minimum": 1, "maximum": 4 },
+        "guns": { "type": ["integer", "null"], "minimum": 0, "maximum": 200 },
+        "commanders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "properties": {
+              "text": { "type": "string" },
+              "killedInAction": { "type": "boolean" },
+              "diedOfWounds": { "type": "boolean" },
+              "wounded": { "type": "boolean" }
+            }
+          }
+        },
+        "flagOfficers": { "type": "array" },
+        "complement": { "type": ["integer", "null"], "minimum": 0 },
+        "casualties": {
+          "type": "object",
+          "required": ["killed", "wounded", "total", "sources", "confidence"],
+          "properties": {
+            "killed": { "type": ["integer", "null"], "minimum": 0 },
+            "wounded": { "type": ["integer", "null"], "minimum": 0 },
+            "total": { "type": ["integer", "null"], "minimum": 0 },
+            "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "confidence": { "$ref": "#/$defs/confidence" }
+          }
+        },
+        "launchYear": { "type": ["integer", "null"], "minimum": 1600, "maximum": 1805 },
+        "presentDay": {
+          "type": "object",
+          "required": ["status", "custodian", "confidence", "sources"],
+          "properties": {
+            "status": { "type": "string", "minLength": 1 },
+            "custodian": { "type": ["string", "null"] },
+            "confidence": { "$ref": "#/$defs/confidence" },
+            "sources": { "type": "array", "minItems": 1 }
+          }
+        },
+        "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "confidence": { "type": "object", "additionalProperties": { "$ref": "#/$defs/confidence" } }
+      }
+    }
+  }
+}
