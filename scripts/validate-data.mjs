@@ -420,6 +420,65 @@ for (const t of tracks.tracks) {
 }
 check('every reconstructed position falls inside the declared theatre', outsideTheatre === 0, `${outsideTheatre} outside`);
 
+/*
+ * No two hulls in the same water.
+ *
+ * Two ships drawn on top of one another is not a reconstruction of anything, so
+ * the position model parts them. The only exceptions are the pairs recorded as
+ * physically in contact — fallen aboard one another, lashed together, or foul
+ * in the rigging — which carry `locked` in the engagement data.
+ */
+const hullLengthOf = (ship) => {
+  switch (ship.vesselCategory) {
+    case 'ship-of-the-line':
+      return 47 + ((ship.guns ?? 74) - 60) * 0.19;
+    case 'frigate':
+      return 43;
+    case 'brig':
+      return 27;
+    case 'schooner':
+      return 22;
+    case 'cutter':
+      return 18;
+    default:
+      return 25;
+  }
+};
+const shipById = new Map(ships.ships.map((s) => [s.id, s]));
+const lockedTogether = new Set();
+for (const e of timeline.engagements) {
+  if (e.locked) {
+    lockedTogether.add(`${e.a}|${e.b}`);
+    lockedTogether.add(`${e.b}|${e.a}`);
+  }
+}
+let overlapping = 0;
+let worstOverlap = '';
+const keyframeTimes = tracks.tracks[0]?.keyframes.map((k) => k.t) ?? [];
+for (const time of keyframeTimes) {
+  const here = tracks.tracks
+    .map((t) => ({ id: t.shipId, k: t.keyframes.find((k) => k.t === time) }))
+    .filter((p) => p.k);
+  for (let i = 0; i < here.length; i += 1) {
+    for (let j = i + 1; j < here.length; j += 1) {
+      const a = here[i];
+      const b = here[j];
+      if (lockedTogether.has(`${a.id}|${b.id}`)) continue;
+      const need = (hullLengthOf(shipById.get(a.id)) + hullLengthOf(shipById.get(b.id))) / 2;
+      const apart = distanceM(a.k.lat, a.k.lon, b.k.lat, b.k.lon);
+      if (apart < need) {
+        overlapping += 1;
+        if (!worstOverlap) worstOverlap = `${a.id}/${b.id} at ${time}: ${Math.round(apart)} m, needs ${Math.round(need)} m`;
+      }
+    }
+  }
+}
+check(
+  'no two hulls overlap except pairs documented as locked together',
+  overlapping === 0,
+  overlapping ? `${overlapping} overlapping pairs; first ${worstOverlap}` : '',
+);
+
 /* ------------------------------------------------------------------ */
 /* 6. Sources                                                          */
 /* ------------------------------------------------------------------ */

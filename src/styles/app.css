@@ -1235,7 +1235,8 @@ a {
 
 .feed__jump {
   position: absolute;
-  bottom: 12px;
+  /* The newest dispatch is at the head of the list now. */
+  top: 64px;
   left: 50%;
   transform: translateX(-50%);
 }
@@ -2081,7 +2082,7 @@ a {
 }
 
 .strength__table {
-  margin-top: 8px;
+  margin-top: 6px;
   width: 100%;
   border-collapse: collapse;
   font-size: 12px;

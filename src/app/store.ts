@@ -26,8 +26,11 @@ export interface Settings {
   reducedMotion: boolean;
   colourBlindMode: boolean;
   highContrast: boolean;
+  /**
+   * One switch, not two. There used to be an `enabled` flag and a separate
+   * `muted` flag, which meant four states for a thing with two.
+   */
   soundEnabled: boolean;
-  muted: boolean;
   diagnostics: boolean;
   simulatedGps: boolean;
   showAftermath: boolean;
@@ -53,16 +56,15 @@ export const DEFAULT_SETTINGS: Settings = {
   reducedMotion: false,
   colourBlindMode: false,
   highContrast: false,
-  soundEnabled: false,
-  muted: true,
+  soundEnabled: true,
   diagnostics: false,
   simulatedGps: false,
   showAftermath: false,
-  showCompass: true,
-  showScaleBar: true,
+  showCompass: false,
+  showScaleBar: false,
   showPlaceLabels: true,
   showLegend: false,
-  showFleetStrength: false,
+  showFleetStrength: true,
 };
 
 export interface Preferences {

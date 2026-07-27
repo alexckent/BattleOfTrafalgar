@@ -54,8 +54,13 @@ export function HelpScreen({ onClose }: { onClose: () => void }): JSX.Element {
             <strong>Play / Pause</strong> — the large ► button. The space bar does the same on a keyboard.
           </li>
           <li>
-            <strong>Speed</strong> — the dropdown offers 1×, 5×, 10×, 30×, 60×, 120× and a 300× overview speed. You
-            can change speed while it is running, in either direction of travel.
+            <strong>Speed</strong> — the dropdown starts on <strong>Dynamic</strong>, which runs the six-hour approach
+            at 300× and drops to 120× the moment the first shots are fired. Fixed speeds of 1×, 5×, 10×, 30×, 60×,
+            120× and 300× are there too, and can be changed while it is running, in either direction of travel.
+          </li>
+          <li>
+            <strong>Sound</strong> — the 🔊 button on the bar mutes and unmutes. Everything you hear is synthesised on
+            the device; no audio is downloaded.
           </li>
           <li>
             <strong>Reverse</strong> — the ⇄ button flips the direction. A red “REVERSE” indicator appears while
@@ -89,8 +94,8 @@ export function HelpScreen({ onClose }: { onClose: () => void }): JSX.Element {
             <strong>Fixed</strong> leaves the chart exactly where you put it and never moves it.
           </li>
           <li>
-            <strong>Show action</strong> closes in on the ships named by each new dispatch, so the chart follows the
-            story as it is told.
+            <strong>Show action</strong> closes in on the ships named by each new dispatch and keeps them in frame as
+            they sail, so the chart follows the story as it is told.
           </li>
           <li>
             Whichever is chosen, panning, pinching or zooming takes precedence: the chart stops moving itself for a
@@ -101,8 +106,8 @@ export function HelpScreen({ onClose }: { onClose: () => void }): JSX.Element {
       <section>
         <h2>Fleet strength</h2>
         <p>
-          The <strong>Fleet strength</strong> panel, top right, counts both sides at the moment on the timeline: still
-          fighting, crippled, struck or taken, and sunk or blown up. Ships of the line only — the measure every
+          The <strong>Fleet strength</strong> panel, at the head of the side panel, counts both sides at the moment on
+          the timeline: still fighting, crippled, struck or taken, and sunk or blown up. Ships of the line only — the measure every
           contemporary account uses — and each vessel is counted under the flag she began the day under, so a prize is
           a loss to one side and a gain to the other rather than being counted twice.
         </p>
@@ -711,8 +716,11 @@ export function SettingsScreen({
       </section>
       <section>
         <h2>Sound</h2>
-        {toggle('soundEnabled', 'Enable sound', 'Synthesised sea, wind and gunfire. Off until you turn it on.')}
-        {toggle('muted', 'Muted')}
+        {toggle(
+          'soundEnabled',
+          'Play sounds',
+          'Synthesised sea, wind and gunfire — nothing is downloaded. There is a mute button on the control bar as well.',
+        )}
       </section>
       <section>
         <h2>Diagnostics</h2>

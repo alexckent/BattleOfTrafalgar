@@ -1,0 +1,67 @@
+import { broadsidesInWindow, type Broadside } from '@/render/effects';
+import type { FleetState } from '@/sim/state';
+import type { Engagement } from '@/types/data';
+
+/**
+ * Turning the battle into gunfire.
+ *
+ * The engine could make a cannon sound and the scene knew which broadsides had
+ * been fired, but nothing joined the two: `cannon()` was never called from
+ * anywhere, so the app played sea and wind through five hours of close action
+ * in silence.
+ *
+ * This picks the broadsides fired in the historical interval the clock has just
+ * crossed. It is deliberately *not* a subscription to the renderer: the sound
+ * has to survive the chart being suspended, and it must be as reproducible as
+ * everything else here — the same interval always yields the same guns.
+ */
+
+/** Beyond this much historical time in one step, assume a scrub, not playback. */
+export const MAX_SOUNDED_STEP_MS = 120_000;
+
+/** At most this many guns are sounded per step, nearest first. */
+export const MAX_GUNS_PER_STEP = 4;
+
+export interface SoundedGun {
+  broadside: Broadside;
+  /** 0..1: 1 is alongside the middle of the view, 0 is off the chart. */
+  proximity: number;
+}
+
+/**
+ * How loud a ship at `distanceM` from the centre of the view should be.
+ *
+ * A gun fired outside the visible chart is not silent — the whole action was
+ * audible for miles — but it is faint, and one alongside the view centre is
+ * not. The falloff is linear in the visible half-span so it tracks the zoom
+ * without needing to know about it.
+ */
+export function proximityFor(distanceM: number, visibleHalfSpanM: number): number {
+  if (!Number.isFinite(distanceM) || visibleHalfSpanM <= 0) return 0.05;
+  const reach = visibleHalfSpanM * 2;
+  return Math.max(0.05, Math.min(1, 1 - distanceM / reach));
+}
+
+/**
+ * The guns fired between two historical instants.
+ *
+ * Returns nothing at all when the clock has jumped — a scrub, a loop, or a
+ * reversal — because replaying a quarter of an hour of gunfire in one instant
+ * is a noise, not a battle. Reverse playback is silent for the same reason:
+ * guns firing backwards are not a sound anything makes.
+ */
+export function gunsBetween(
+  engagements: readonly Engagement[],
+  fleet: FleetState,
+  fromMs: number,
+  toMs: number,
+  proximityOf: (shipId: string) => number,
+): SoundedGun[] {
+  const step = toMs - fromMs;
+  if (step <= 0 || step > MAX_SOUNDED_STEP_MS) return [];
+  const fired = broadsidesInWindow(engagements, fleet, fromMs, toMs);
+  return fired
+    .map((broadside) => ({ broadside, proximity: proximityOf(broadside.shipId) }))
+    .sort((a, b) => b.proximity - a.proximity)
+    .slice(0, MAX_GUNS_PER_STEP);
+}

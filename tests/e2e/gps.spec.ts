@@ -62,7 +62,7 @@ test.describe('permission handling', () => {
   });
 
   test('falls back to North Up when the compass is unavailable', async ({ page }) => {
-    await enterWithoutGps(page);
+    await enterWithoutGps(page, { furniture: true });
     await setOrientation(page, 'Compass Up');
     await expect(page.locator('.compass')).toHaveAttribute('aria-label', /Chart rotated 0 degrees/);
     await expect(page.getByText(/deflected by the steel structure/i)).toBeVisible();
@@ -125,7 +125,7 @@ test.describe('simulated cruise route', () => {
   });
 
   test('drives Course Up rotation as the simulated vessel moves', async ({ page }) => {
-    await enterWithoutGps(page);
+    await enterWithoutGps(page, { furniture: true });
     await menuAction(page, 'Settings');
     await page.getByLabel(/built-in simulated cruise route/i).check();
     await page.getByRole('button', { name: 'Close' }).click();

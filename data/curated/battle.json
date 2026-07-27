@@ -58,9 +58,9 @@
     "cadiz": { "lat": 36.52974, "lon": -6.2929, "source": "osm", "osmId": "node/Cádiz" },
     "theatre": {
       "centre": { "lat": 36.285, "lon": -6.305 },
-      "radiusKm": 24,
+      "radiusKm": 26,
       "approachRadiusKm": 40,
-      "note": "The battle theatre is defined as a circle in geographic coordinates, not in screen coordinates. Its centre lies about 27 km on a bearing of 297° (west-north-west) from Cabo Trafalgar, consistent with contemporary accounts placing the action some 20–25 nautical miles west to west-north-west of the cape. The radius is chosen to enclose every reconstructed vessel position for the whole of 21 October.",
+      "note": "The battle theatre is defined as a circle in geographic coordinates, not in screen coordinates. Its centre lies about 27 km on a bearing of 297° (west-north-west) from Cabo Trafalgar, consistent with contemporary accounts placing the action some 20–25 nautical miles west to west-north-west of the cape. The radius is chosen to enclose every reconstructed vessel position for the whole of 21 October, which at first light means the tail of Collingwood's lee column, still some way astern of its leader; `validate-data.mjs` fails the build if any keyframe falls outside it.",
       "confidence": "high-confidence-reconstruction",
       "sources": ["rmg-timeline", "nelson-dispatch", "adkin-2005"]
     },

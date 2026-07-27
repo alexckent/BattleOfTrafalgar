@@ -27,7 +27,6 @@ export interface MainMenuProps {
   onToggleFleetStrength: () => void;
   pinned: boolean;
   onTogglePin: () => void;
-  onFitBattle: () => void;
   onFindMe: () => void;
   onOpenEvents: () => void;
   onOpenScreen: (screen: 'help' | 'settings' | 'credits' | 'offline' | 'diagnostics') => void;
@@ -37,7 +36,7 @@ export function MainMenu(props: MainMenuProps): JSX.Element | null {
   const {
     open, onClose, viewMode, onViewMode, orientationMode, onOrientationMode, headingSourceLabel,
     gpsAvailable, showLegend, showFleetStrength, onToggleLegend, onToggleFleetStrength,
-    pinned, onTogglePin, onFitBattle, onFindMe, onOpenEvents, onOpenScreen,
+    pinned, onTogglePin, onFindMe, onOpenEvents, onOpenScreen,
   } = props;
   const panelRef = useRef<HTMLDivElement | null>(null);
 
@@ -124,9 +123,6 @@ export function MainMenu(props: MainMenuProps): JSX.Element | null {
             aria-pressed={showFleetStrength}
           >
             Fleet strength
-          </button>
-          <button type="button" className="btn" onClick={act(onFitBattle)}>
-            Fit battle
           </button>
           <button type="button" className="btn" onClick={act(onFindMe)} disabled={!gpsAvailable}>
             Find me

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { enterWithoutGps, revealControls } from './helpers';
+import { enterWithoutGps, menuAction } from './helpers';
 
 /**
  * Offline behaviour.
@@ -38,8 +38,7 @@ test.describe('offline operation', () => {
     expect(count).toBeGreaterThanOrEqual(20);
 
     await enterWithoutGps(page);
-    await revealControls(page);
-    await page.getByRole('button', { name: 'Offline readiness' }).click();
+    await menuAction(page, 'Offline readiness');
     await page.getByRole('button', { name: /Run the offline readiness check/i }).click();
     await expect(page.getByText(/files cached and verified/i)).toBeVisible({ timeout: 90_000 });
     await expect(page.getByText(/offline package is complete/i)).toBeVisible();
@@ -164,8 +163,7 @@ test.describe('offline operation', () => {
       await cache.put(target.url, new Response('not a png', { headers: { 'Content-Type': 'image/png' } }));
     });
     await enterWithoutGps(page);
-    await revealControls(page);
-    await page.getByRole('button', { name: 'Offline readiness' }).click();
+    await menuAction(page, 'Offline readiness');
     await page.getByRole('button', { name: /Run the offline readiness check/i }).click();
     await expect(page.getByText(/Corrupt: 1 file/i)).toBeVisible({ timeout: 90_000 });
     await expect(page.getByRole('button', { name: /Delete the offline package and re-download/i })).toBeVisible();

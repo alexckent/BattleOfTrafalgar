@@ -56,14 +56,20 @@ export function DispatchFeed(props: Props): JSX.Element {
   } = props;
 
   const listRef = useRef<HTMLOListElement | null>(null);
-  const [nearBottom, setNearBottom] = useState(true);
+  const [atLatest, setAtLatest] = useState(true);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
 
   const visible = useMemo(() => {
     let out = dispatches.filter((d) => d.timeMs <= visibleUpToMs);
     if (filterShipId) out = out.filter((d) => d.shipIds.includes(filterShipId));
     if (categoryFilter) out = out.filter((d) => d.category === categoryFilter);
-    return out;
+    /*
+     * Newest first. At speed the feed fills faster than it can be read, and a
+     * reader who wants to know what just happened should not have to chase the
+     * foot of a growing list to find it. Ties keep the underlying order, which
+     * is the deterministic event order.
+     */
+    return [...out].reverse();
   }, [dispatches, visibleUpToMs, filterShipId, categoryFilter]);
 
   const categories = useMemo(() => [...new Set(dispatches.map((d) => d.category))].sort(), [dispatches]);
@@ -71,22 +77,23 @@ export function DispatchFeed(props: Props): JSX.Element {
   const onScroll = useCallback(() => {
     const el = listRef.current;
     if (!el) return;
-    setNearBottom(el.scrollHeight - el.scrollTop - el.clientHeight < 80);
+    setAtLatest(el.scrollTop < 80);
   }, []);
 
   // Auto-scroll only when the reader is already at the newest item; otherwise
-  // their reading position is preserved.
+  // their reading position is preserved. The newest item is now at the top, so
+  // "already there" means scrolled to the top.
   useEffect(() => {
     const el = listRef.current;
-    if (!el || !nearBottom) return;
-    el.scrollTop = el.scrollHeight;
-  }, [visible.length, nearBottom]);
+    if (!el || !atLatest) return;
+    el.scrollTop = 0;
+  }, [visible.length, atLatest]);
 
   const jumpToLatest = useCallback(() => {
     const el = listRef.current;
     if (!el) return;
-    el.scrollTop = el.scrollHeight;
-    setNearBottom(true);
+    el.scrollTop = 0;
+    setAtLatest(true);
   }, []);
 
   const sourceById = useMemo(() => new Map(sources.map((s) => [s.id, s])), [sources]);
@@ -207,9 +214,9 @@ export function DispatchFeed(props: Props): JSX.Element {
         })}
       </ol>
 
-      {!nearBottom ? (
+      {!atLatest ? (
         <button type="button" className="feed__jump btn btn--small" onClick={jumpToLatest}>
-          ↓ Latest dispatch
+          ↑ Latest dispatch
         </button>
       ) : null}
     </div>

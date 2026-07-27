@@ -198,7 +198,7 @@ test.describe('playback', () => {
 
 test.describe('map interaction', () => {
   test('zooms with the plus and minus controls and updates the scale bar', async ({ page }) => {
-    await enterWithoutGps(page);
+    await enterWithoutGps(page, { furniture: true });
     await revealControls(page);
     const before = await scaleBarLabel(page);
     await page.getByRole('button', { name: 'Zoom in' }).click();
@@ -225,19 +225,18 @@ test.describe('map interaction', () => {
   });
 
   test('fits the battle and refuses to zoom out beyond the useful limit', async ({ page }) => {
-    await enterWithoutGps(page);
+    await enterWithoutGps(page, { furniture: true });
     await revealControls(page);
     for (let i = 0; i < 12; i += 1) await page.getByRole('button', { name: 'Zoom out' }).click();
     await page.waitForTimeout(900);
     const label = await scaleBarLabel(page);
     expect(label).toMatch(/km/);
-    await menuAction(page, 'Fit battle');
-    await page.waitForTimeout(900);
-    expect(await scaleBarLabel(page)).toBeTruthy();
+    // Fit to battle is the default view mode, so the chart re-frames itself.
+    await expect.poll(() => scaleBarLabel(page), { timeout: 20_000 }).toMatch(/km|m/);
   });
 
   test('rotates the chart between North Up and Course Up', async ({ page }) => {
-    await enterWithoutGps(page);
+    await enterWithoutGps(page, { furniture: true });
     await setOrientation(page, 'Course Up');
     expect(await currentOrientation(page)).toBe('Course Up');
     // With no position fix, Course Up must fall back safely to north up.
@@ -245,7 +244,7 @@ test.describe('map interaction', () => {
   });
 
   test('returns to North Up when the compass rose is tapped', async ({ page }) => {
-    await enterWithoutGps(page);
+    await enterWithoutGps(page, { furniture: true });
     await setOrientation(page, 'Compass Up');
     await page.locator('.compass').click();
     expect(await currentOrientation(page)).toBe('North Up');
@@ -292,8 +291,23 @@ test.describe('showing and hiding the timeline', () => {
 });
 
 test.describe('on-screen furniture', () => {
-  test('every chart overlay can be turned off, and the chart keeps working', async ({ page }) => {
+  test('the compass and the scale bar are off by default and can be turned on', async ({ page }) => {
     await enterWithoutGps(page);
+    // The chart starts clear: nothing over the sea that was not asked for.
+    await expect(page.locator('.compass')).toHaveCount(0);
+    await expect(page.locator('.scalebar')).toHaveCount(0);
+
+    await menuAction(page, 'Settings');
+    for (const label of ['Compass rose', 'Scale bar']) {
+      await page.getByRole('checkbox', { name: label }).check();
+    }
+    await page.getByRole('button', { name: 'Close' }).click();
+    await expect(page.locator('.compass')).toBeVisible();
+    await expect(page.locator('.scalebar')).toBeVisible();
+  });
+
+  test('every chart overlay can be turned off, and the chart keeps working', async ({ page }) => {
+    await enterWithoutGps(page, { furniture: true });
     await expect(page.locator('.compass')).toBeVisible();
     await expect(page.locator('.scalebar')).toBeVisible();
 
@@ -310,13 +324,25 @@ test.describe('on-screen furniture', () => {
     await expect(page.locator('.mapview__fatal')).toHaveCount(0);
   });
 
-  test('the legend and the fleet strength panel are shown from the menu', async ({ page }) => {
+  test('the fleet strength panel is shown by default, above the dispatch tabs', async ({ page }) => {
     await enterWithoutGps(page);
-    // Neither is on the chart until it is asked for.
-    await expect(page.getByRole('region', { name: 'Map legend' })).toHaveCount(0);
-    await expect(page.getByRole('region', { name: 'Fleet strength' })).toHaveCount(0);
+    const strength = page.getByRole('region', { name: 'Fleet strength' });
+    await expect(strength).toBeVisible();
+    // It belongs to the side panel, not to the chart, and sits above the tabs.
+    const order = await page.evaluate(() => {
+      const panel = document.querySelector('.app__panel');
+      const s = panel?.querySelector('.strength');
+      const tabs = panel?.querySelector('.app__tabs');
+      if (!s || !tabs) return 'missing';
+      return s.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING ? 'above' : 'below';
+    });
+    expect(order).toBe('above');
+  });
 
-    await menuAction(page, 'Fleet strength');
+  test('the legend and the fleet strength panel are controlled from the menu', async ({ page }) => {
+    await enterWithoutGps(page);
+    await expect(page.getByRole('region', { name: 'Map legend' })).toHaveCount(0);
+
     const strength = page.getByRole('region', { name: 'Fleet strength' });
     await expect(strength).toBeVisible();
     await expect(strength).toContainText('Fighting');
@@ -325,6 +351,8 @@ test.describe('on-screen furniture', () => {
     await expect(strength).toContainText('33');
     await strength.getByRole('button', { name: /Hide the fleet strength panel/i }).click();
     await expect(strength).toHaveCount(0);
+    await menuAction(page, 'Fleet strength');
+    await expect(page.getByRole('region', { name: 'Fleet strength' })).toBeVisible();
 
     await menuAction(page, 'Legend');
     const legend = page.getByRole('region', { name: 'Map legend' });
@@ -346,9 +374,34 @@ test.describe('on-screen furniture', () => {
   });
 });
 
+test.describe('playback pacing and sound', () => {
+  test('starts on Dynamic, fast through the approach and slower once the guns open', async ({ page }) => {
+    await enterWithoutGps(page);
+    await revealControls(page);
+    const speed = page.getByRole('combobox', { name: 'Playback speed' });
+    await expect(speed).toHaveValue('dynamic');
+    // Before the first shots at 11:50 the approach runs at 300×.
+    await expect(page.getByRole('option', { name: 'Dynamic (300×)' })).toBeAttached();
+    await seekTo(page, '13:00');
+    await revealControls(page);
+    await expect(page.getByRole('option', { name: 'Dynamic (120×)' })).toBeAttached();
+    // Choosing a fixed speed hands control back to the user.
+    await page.getByRole('combobox', { name: 'Playback speed' }).selectOption('30');
+    await expect(page.getByRole('combobox', { name: 'Playback speed' })).toHaveValue('30');
+  });
+
+  test('mutes and unmutes from the control bar', async ({ page }) => {
+    await enterWithoutGps(page);
+    await revealControls(page);
+    await page.getByRole('button', { name: 'Mute the sound' }).click();
+    await revealControls(page);
+    await expect(page.getByRole('button', { name: 'Unmute the sound' })).toBeVisible();
+  });
+});
+
 test.describe('view modes', () => {
   test('Fit to battle re-frames the action by itself', async ({ page }) => {
-    await enterWithoutGps(page);
+    await enterWithoutGps(page, { furniture: true });
     await revealControls(page);
     await expect(page.getByRole('combobox', { name: 'Chart view mode' })).toHaveValue('fit');
     for (let i = 0; i < 6; i += 1) await page.getByRole('button', { name: 'Zoom in' }).click();
@@ -360,7 +413,7 @@ test.describe('view modes', () => {
   });
 
   test('Fixed leaves the chart exactly where it was put', async ({ page }) => {
-    await enterWithoutGps(page);
+    await enterWithoutGps(page, { furniture: true });
     await revealControls(page);
     await page.getByRole('combobox', { name: 'Chart view mode' }).selectOption('fixed');
     await revealControls(page);
@@ -372,7 +425,7 @@ test.describe('view modes', () => {
   });
 
   test('Show action closes in on the ships a dispatch names', async ({ page }) => {
-    await enterWithoutGps(page);
+    await enterWithoutGps(page, { furniture: true });
     await pause(page);
     await seekTo(page, '12:50');
     await page.waitForTimeout(1500);
@@ -385,6 +438,32 @@ test.describe('view modes', () => {
     await page.waitForTimeout(1200);
     await seekTo(page, '12:50');
     await expect.poll(() => scaleBarMetres(page), { timeout: 20_000 }).toBeLessThan(framedWhole);
+  });
+
+  test('Show action keeps the ships in frame as they sail, not just at the dispatch', async ({ page }) => {
+    await enterWithoutGps(page, { furniture: true });
+    await revealControls(page);
+    await page.getByRole('combobox', { name: 'Chart view mode' }).selectOption('action');
+    await seekTo(page, '13:00');
+
+    /*
+     * The failure this pins: re-framing only when a dispatch was passed left the
+     * named ships sailing out of the viewport within seconds at speed, and the
+     * viewer looking at empty sea. Playback runs on for several seconds here and
+     * the ships must still be on screen at the end of it.
+     */
+    await revealControls(page);
+    const framedOnArrival = await scaleBarMetres(page);
+    await page.getByRole('button', { name: 'Play', exact: true }).click();
+    await page.waitForTimeout(6000);
+    /*
+     * The scale bar is the only view of the camera a test has from outside, so
+     * this proves the chart is still framed close on the action rather than
+     * having drifted or fallen back to the whole battle. That it is still
+     * framed on the *right* ships is covered by the unit-level model.
+     */
+    expect(await scaleBarMetres(page)).toBeLessThanOrEqual(framedOnArrival * 2);
+    expect(await scaleBarMetres(page)).toBeLessThan(20_000);
   });
 });
 

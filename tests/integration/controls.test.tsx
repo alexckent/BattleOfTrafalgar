@@ -26,6 +26,10 @@ function renderControls(overrides: Partial<Parameters<typeof Controls>[0]> = {})
     onSeek: vi.fn(),
     onStep: vi.fn(),
     onSpeed: vi.fn(),
+    onDynamicSpeed: vi.fn(),
+    dynamicSpeed: false,
+    soundEnabled: true,
+    onToggleSound: vi.fn(),
     onReverse: vi.fn(),
     onScrubStart: vi.fn(),
     onScrubEnd: vi.fn(),
@@ -53,6 +57,24 @@ describe('playback controls', () => {
     const props = renderControls({ speed: -30 });
     await user.selectOptions(screen.getByRole('combobox', { name: 'Playback speed' }), '120');
     expect(props.onSpeed).toHaveBeenCalledWith(-120);
+  });
+
+  it('offers Dynamic, and shows the speed it is currently running at', async () => {
+    const user = userEvent.setup();
+    const props = renderControls({ dynamicSpeed: true, speed: 300 });
+    const select = screen.getByRole('combobox', { name: 'Playback speed' });
+    expect(select).toHaveValue('dynamic');
+    expect(screen.getByRole('option', { name: 'Dynamic (300×)' })).toBeInTheDocument();
+    await user.selectOptions(select, '30');
+    expect(props.onSpeed).toHaveBeenCalledWith(30);
+    expect(props.onDynamicSpeed).not.toHaveBeenCalled();
+  });
+
+  it('hands the speed back to the battle when Dynamic is chosen', async () => {
+    const user = userEvent.setup();
+    const props = renderControls({ dynamicSpeed: false, speed: 30 });
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Playback speed' }), 'dynamic');
+    expect(props.onDynamicSpeed).toHaveBeenCalled();
   });
 
   it('wires play, reset, step and reverse', async () => {
@@ -122,6 +144,15 @@ describe('playback controls', () => {
     expect([...select.querySelectorAll('option')].map((o) => o.value)).toEqual(['fit', 'fixed', 'action']);
     await user.selectOptions(select, 'action');
     expect(props.onViewMode).toHaveBeenCalledWith('action');
+  });
+
+  it('mutes and unmutes from the bar, without going into Settings', async () => {
+    const user = userEvent.setup();
+    const props = renderControls({ soundEnabled: true });
+    await user.click(screen.getByRole('button', { name: 'Mute the sound' }));
+    expect(props.onToggleSound).toHaveBeenCalled();
+    renderControls({ soundEnabled: false });
+    expect(screen.getByRole('button', { name: 'Unmute the sound' })).toBeInTheDocument();
   });
 
   it('carries no menu button of its own: the bar is for the transport only', () => {

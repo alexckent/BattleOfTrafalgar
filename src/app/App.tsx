@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { audioEngine } from '@/audio/engine';
+import { gunsBetween, proximityFor } from '@/audio/battleAudio';
 import { Controls } from '@/components/Controls';
 import { DispatchFeed } from '@/components/DispatchPanel';
 import { MainMenu } from '@/components/MainMenu';
@@ -136,6 +137,10 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
   const clockRef = useRef<PlaybackClock | null>(null);
   if (!clockRef.current) clockRef.current = new PlaybackClock(bounds);
   const clock = clockRef.current;
+  // Dynamic is the default: fast through the approach, slower once the guns
+  // open. Choosing a fixed speed from the dropdown hands control back.
+  const [dynamicSpeed, setDynamicSpeed] = useState(true);
+  clock.dynamic = dynamicSpeed;
 
   const reconstruct = useMemo(
     () => createFleetStateReconstructor(dataset.ships, dataset.timeline.events),
@@ -178,6 +183,15 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
    * restarts playback mid-battle.
    */
   clock.loop = settings.loopAtEnd;
+  /*
+   * Dynamic playback needs to know when the guns open; it is read from the
+   * timeline rather than written down twice, so correcting the event corrects
+   * the playback.
+   */
+  clock.firstFireMs =
+    dataset.timeline.events.find((e) => e.type === 'first-fire')?.timeMs ??
+    dataset.timeline.engagements[0]?.startMs ??
+    null;
   const preferences = useAppState((s) => s.preferences);
   const selectedShipId = useAppState((s) => s.selectedShipId);
   const panelOpen = useAppState((s) => s.panelOpen);
@@ -301,19 +315,57 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
 
   /* --- audio --- */
   useEffect(() => {
-    if (!settings.soundEnabled || settings.muted) {
+    if (!settings.soundEnabled) {
       audioEngine.setOptions({ enabled: false, muted: true, intensity: 0 });
       return;
     }
     void audioEngine.start().then(() => {
       audioEngine.setOptions({ enabled: true, muted: false, intensity: 0.8 });
     });
-  }, [settings.soundEnabled, settings.muted]);
+  }, [settings.soundEnabled]);
   useEffect(() => {
     const onVis = (): void => audioEngine.setVisible(document.visibilityState === 'visible');
     document.addEventListener('visibilitychange', onVis);
     return () => document.removeEventListener('visibilitychange', onVis);
   }, []);
+
+  /*
+   * Gunfire.
+   *
+   * The engine could make a cannon sound and the scene knew which broadsides
+   * had been fired, but nothing joined the two, so five hours of close action
+   * played out to sea and wind alone. Each tick sounds the guns fired in the
+   * historical interval the clock has just crossed, loudest — nearest the
+   * middle of the view — first. The engine's own limiter keeps a fleet action
+   * from becoming a continuous roar.
+   */
+  useEffect(() => {
+    if (!settings.soundEnabled) return undefined;
+    let last = clock.get().timeMs;
+    const id = setInterval(() => {
+      const now = clock.get().timeMs;
+      if (!clock.get().playing || document.visibilityState !== 'visible') {
+        last = now;
+        return;
+      }
+      const camera = mapRef.current?.camera();
+      const halfSpanM = camera ? Math.min(camera.widthPx, camera.heightPx) / 2 / camera.scale : 4000;
+      const proximityOf = (shipId: string): number => {
+        const track = dataset.tracksById.get(shipId);
+        const pos = track ? interpolateTrack(track, now) : null;
+        if (!pos || !camera) return 0.35;
+        const world = projection.forward(pos.lon, pos.lat);
+        return proximityFor(Math.hypot(world.x - camera.centreX, world.y - camera.centreY), halfSpanM);
+      };
+      for (const gun of gunsBetween(dataset.timeline.engagements, reconstruct(now), last, now, proximityOf)) {
+        audioEngine.cannon(gun.proximity);
+        // The shot arriving is a quieter, drier sound a moment later.
+        window.setTimeout(() => audioEngine.impact(gun.proximity * 0.6), 260);
+      }
+      last = now;
+    }, 140);
+    return () => clearInterval(id);
+  }, [settings.soundEnabled, clock, dataset, projection, reconstruct]);
 
   /* --- derived data --- */
   const palette = useMemo(
@@ -433,12 +485,6 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
     [dataset, projection],
   );
 
-  const fitBattle = useCallback(() => {
-    const points = battlePoints(timeMs);
-    if (points.length > 0) mapRef.current?.fitTo(points);
-    leaveFollow();
-  }, [battlePoints, timeMs, leaveFollow]);
-
   /* --- automatic camera --------------------------------------------- */
 
   /*
@@ -459,9 +505,17 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
   }, [viewMode, battlePoints, cameraIsMine, clock]);
 
   /*
-   * Show action: close in on whatever the newest dispatch is about. Driven by
-   * the dispatch the timeline has most recently passed, so scrubbing — in
-   * either direction — re-frames exactly as playback does.
+   * Show action: close in on whatever the newest dispatch is about, and *stay*
+   * on it.
+   *
+   * Re-framing once, when the dispatch is passed, was not enough: at 300× the
+   * ships it named sailed out of the frame within a second or two and left the
+   * viewer looking at empty sea until the next dispatch happened along. So the
+   * camera keeps the named ships in view continuously, following them as they
+   * move, and only re-frames properly when a new dispatch arrives. Before the
+   * first dispatch of the day — and whenever a dispatch names nobody who can be
+   * placed on the chart — it falls back to framing the whole action, which is
+   * never nothing.
    */
   const focusedDispatchRef = useRef<string | null>(null);
   useEffect(() => {
@@ -469,36 +523,58 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
       focusedDispatchRef.current = null;
       return undefined;
     }
+
+    /** Where the ships of a dispatch are at this instant. */
+    const pointsFor = (shipIds: readonly string[], atMs: number): { x: number; y: number }[] =>
+      shipIds.flatMap((id) => {
+        const track = dataset.tracksById.get(id);
+        const pos = track ? interpolateTrack(track, atMs) : null;
+        return pos ? [projection.forward(pos.lon, pos.lat)] : [];
+      });
+
     const apply = (): void => {
+      if (cameraIsMine() || getAppState().follow.kind !== 'none') return;
       const now = clock.get().timeMs;
       let current: (typeof dataset.dispatches)[number] | null = null;
       for (const d of dataset.dispatches) {
         if (d.timeMs <= now && (!current || d.timeMs >= current.timeMs)) current = d;
       }
-      if (!current || current.id === focusedDispatchRef.current) return;
+      const points = current ? pointsFor(current.shipIds, now) : [];
+      if (points.length === 0) {
+        // Nothing to close in on yet: keep the whole action in view instead.
+        const whole = battlePoints(now);
+        if (whole.length > 0) mapRef.current?.fitTo(whole);
+        return;
+      }
       /*
-       * The dispatch is only marked as focused once the camera has actually
-       * moved to it. Marking it earlier meant a dispatch reached during the
-       * gesture stand-off, or while following a ship, was treated as already
-       * shown, and Show action then sat idle until the *next* dispatch came
-       * along instead of resuming when the stand-off ended.
+       * A pair of ships alongside each other occupies a few hundred metres, and
+       * fitting exactly to them would put the camera at its zoom limit with the
+       * hulls touching the edges. Padding the extent to a minimum span keeps
+       * the surrounding action, and the ships' own movement, inside the frame.
        */
-      if (cameraIsMine() || getAppState().follow.kind !== 'none') return;
-      const points = current.shipIds
-        .map((id) => dataset.tracksById.get(id))
-        .flatMap((track) => {
-          const pos = track ? interpolateTrack(track, now) : null;
-          return pos ? [projection.forward(pos.lon, pos.lat)] : [];
-        });
-      // Nothing to look at — a fleet-wide signal, say — is left as it is.
-      if (points.length === 0) return;
-      mapRef.current?.fitTo(points);
-      focusedDispatchRef.current = current.id;
+      const MINIMUM_SPAN_M = 1600;
+      const xs = points.map((p) => p.x);
+      const ys = points.map((p) => p.y);
+      const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+      const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+      const half = Math.max(
+        MINIMUM_SPAN_M / 2,
+        (Math.max(...xs) - Math.min(...xs)) / 2,
+        (Math.max(...ys) - Math.min(...ys)) / 2,
+      );
+      mapRef.current?.fitTo([
+        { x: cx - half, y: cy - half },
+        { x: cx + half, y: cy + half },
+      ]);
+      if (current) focusedDispatchRef.current = current.id;
     };
+
     apply();
-    const id = setInterval(apply, 500);
+    // Often enough to hold moving ships in frame at 300×, cheap enough to
+    // leave running: it only ever sets the camera's target.
+    const id = setInterval(apply, 400);
     return () => clearInterval(id);
-  }, [viewMode, dataset, projection, cameraIsMine, clock]);
+  }, [viewMode, dataset, projection, battlePoints, cameraIsMine, clock]);
 
   const setOrientation = useCallback(
     (mode: OrientationMode) => {
@@ -699,19 +775,10 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           onToggleFleetStrength={() => updateSettings({ showFleetStrength: !settings.showFleetStrength })}
           pinned={settings.controlsPinned}
           onTogglePin={() => updateSettings({ controlsPinned: !settings.controlsPinned })}
-          onFitBattle={fitBattle}
           onFindMe={findMe}
           onOpenEvents={() => setEventsOpen(true)}
           onOpenScreen={(next) => setAppState({ screen: next, previousScreen: 'map' })}
         />
-
-        {settings.showFleetStrength ? (
-          <FleetStrengthPanel
-            british={fleetStrength(dataset.ships, fleet, 'British')}
-            allied={fleetStrength(dataset.ships, fleet, 'Allied')}
-            onClose={() => updateSettings({ showFleetStrength: false })}
-          />
-        ) : null}
 
         {settings.showLegend ? (
           <Legend
@@ -781,7 +848,14 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           }}
           onSeek={(ms) => clock.seek(ms)}
           onStep={(ms) => clock.step(ms)}
-          onSpeed={(s) => clock.setSpeed(s)}
+          dynamicSpeed={dynamicSpeed}
+          onSpeed={(s) => {
+            setDynamicSpeed(false);
+            clock.setSpeed(s);
+          }}
+          onDynamicSpeed={() => setDynamicSpeed(true)}
+          soundEnabled={settings.soundEnabled}
+          onToggleSound={() => updateSettings({ soundEnabled: !settings.soundEnabled })}
           onReverse={() => clock.reverse()}
           onScrubStart={() => {
             clock.scrubbing = true;
@@ -846,6 +920,13 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
                   window.addEventListener('pointermove', move);
                   window.addEventListener('pointerup', up);
                 }}
+              />
+            ) : null}
+            {settings.showFleetStrength ? (
+              <FleetStrengthPanel
+                british={fleetStrength(dataset.ships, fleet, 'British')}
+                allied={fleetStrength(dataset.ships, fleet, 'Allied')}
+                onClose={() => updateSettings({ showFleetStrength: false })}
               />
             ) : null}
             <div className="app__tabs" role="tablist" aria-label="Panel sections">

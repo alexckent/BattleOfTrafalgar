@@ -52,6 +52,10 @@ describe('automated accessibility checks', () => {
         onSeek={vi.fn()}
         onStep={vi.fn()}
         onSpeed={vi.fn()}
+        onDynamicSpeed={vi.fn()}
+        dynamicSpeed={false}
+        soundEnabled
+        onToggleSound={vi.fn()}
         onReverse={vi.fn()}
         onScrubStart={vi.fn()}
         onScrubEnd={vi.fn()}
@@ -134,6 +138,10 @@ describe('accessible names and semantics', () => {
         onSeek={vi.fn()}
         onStep={vi.fn()}
         onSpeed={vi.fn()}
+        onDynamicSpeed={vi.fn()}
+        dynamicSpeed={false}
+        soundEnabled
+        onToggleSound={vi.fn()}
         onReverse={vi.fn()}
         onScrubStart={vi.fn()}
         onScrubEnd={vi.fn()}

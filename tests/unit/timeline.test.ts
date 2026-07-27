@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { advanceClock, formatBattleTime, interpolateTrack, trackAfter, trackUpTo } from '@/sim/timeline';
+import {
+  advanceClock,
+  dynamicSpeedAt,
+  formatBattleTime,
+  interpolateTrack,
+  trackAfter,
+  trackUpTo,
+} from '@/sim/timeline';
 import { PlaybackClock } from '@/sim/clock';
 import { dataset, t, timeline } from '../fixtures';
 
@@ -214,5 +221,127 @@ describe('looping at the end of the battle', () => {
     expect(next.playing).toBe(true);
     expect(next.timeMs).toBeGreaterThan(bounds.endMs - 120_000);
     expect(next.timeMs).toBeLessThanOrEqual(bounds.endMs);
+  });
+});
+
+describe('hulls do not occupy the same water', () => {
+  /*
+   * At first light the whole British fleet used to be stacked on one point —
+   * 286 overlapping pairs at 05:30 — because every ship interpolated from the
+   * same column-start position to her own station. The columns now exist from
+   * the beginning, and a separation pass parts anything still too close.
+   */
+  const hullLengthM = (ship: { vesselCategory: string; guns: number | null }): number => {
+    switch (ship.vesselCategory) {
+      case 'ship-of-the-line':
+        return 47 + ((ship.guns ?? 74) - 60) * 0.19;
+      case 'frigate':
+        return 43;
+      case 'brig':
+        return 27;
+      case 'schooner':
+        return 22;
+      case 'cutter':
+        return 18;
+      default:
+        return 25;
+    }
+  };
+  const R = 6371008.8;
+  const rad = Math.PI / 180;
+  const apart = (a: { lat: number; lon: number }, b: { lat: number; lon: number }): number =>
+    Math.hypot((b.lon - a.lon) * rad * Math.cos(36.285 * rad) * R, (b.lat - a.lat) * rad * R);
+
+  const locked = new Set<string>();
+  for (const e of timeline.engagements as unknown as { a: string; b: string; locked?: boolean }[]) {
+    if (e.locked) {
+      locked.add(`${e.a}|${e.b}`);
+      locked.add(`${e.b}|${e.a}`);
+    }
+  }
+
+  it('keeps every pair of hulls apart, except those documented as locked together', () => {
+    const offenders: string[] = [];
+    for (const time of dataset.tracks[0]!.keyframes.map((k) => k.t)) {
+      const here = dataset.tracks
+        .map((track) => ({ id: track.shipId, k: track.keyframes.find((k) => k.t === time) }))
+        .filter((p): p is { id: string; k: NonNullable<typeof p.k> } => Boolean(p.k));
+      for (let i = 0; i < here.length; i += 1) {
+        for (let j = i + 1; j < here.length; j += 1) {
+          const a = here[i]!;
+          const b = here[j]!;
+          if (locked.has(`${a.id}|${b.id}`)) continue;
+          const need =
+            (hullLengthM(dataset.shipsById.get(a.id)!) + hullLengthM(dataset.shipsById.get(b.id)!)) / 2;
+          if (apart(a.k, b.k) < need) offenders.push(`${a.id}/${b.id} at ${time}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it('has the British in two columns at first light, not in a heap', () => {
+    const atDawn = (id: string) => dataset.tracksById.get(id)!.keyframes[0]!;
+    const victory = atDawn('gb-victory');
+    const temeraire = atDawn('gb-temeraire');
+    // Téméraire is next astern of Victory: in station, not on top of her.
+    const gap = apart(victory, temeraire);
+    expect(gap).toBeGreaterThan(300);
+    expect(gap).toBeLessThan(900);
+    // And the two columns are a sea mile or so apart.
+    const royalSovereign = atDawn('gb-royal-sovereign');
+    expect(apart(victory, royalSovereign)).toBeGreaterThan(1500);
+  });
+});
+
+describe('the Spratt dispatch', () => {
+  it('is in the feed, names both ships and says what rests on his own account', () => {
+    const spratt = dataset.dispatches.find((d) => d.id.includes('spratt'));
+    expect(spratt).toBeDefined();
+    expect(spratt!.text).toMatch(/cutlass/i);
+    expect(spratt!.shipIds).toEqual(expect.arrayContaining(['gb-defiance', 'fr-aigle']));
+    expect(spratt!.confidence).toBe('high-confidence-reconstruction');
+    expect(spratt!.detail).toMatch(/his own later account/i);
+    expect(spratt!.sources.length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('dynamic playback', () => {
+  const firstFire = t('11:50');
+
+  it('runs the approach fast and the battle slower', () => {
+    expect(dynamicSpeedAt(t('06:00'), firstFire)).toBe(300);
+    expect(dynamicSpeedAt(t('11:49'), firstFire)).toBe(300);
+    expect(dynamicSpeedAt(firstFire, firstFire)).toBe(120);
+    expect(dynamicSpeedAt(t('16:00'), firstFire)).toBe(120);
+  });
+
+  it('changes gear as the clock passes the first shots, keeping the direction', () => {
+    const clock = new PlaybackClock({ startMs: t('05:30'), endMs: t('18:00') });
+    clock.dynamic = true;
+    clock.firstFireMs = firstFire;
+    clock.seek(t('09:00'));
+    expect(clock.get().speed).toBe(300);
+    clock.seek(t('13:00'));
+    expect(clock.get().speed).toBe(120);
+    // Reversing keeps the magnitude the battle calls for, in the other direction.
+    clock.reverse();
+    expect(clock.get().speed).toBe(-120);
+    clock.seek(t('07:00'));
+    expect(clock.get().speed).toBe(-300);
+  });
+
+  it('leaves the speed alone once a fixed one is chosen', () => {
+    const clock = new PlaybackClock({ startMs: t('05:30'), endMs: t('18:00') });
+    clock.dynamic = false;
+    clock.firstFireMs = firstFire;
+    clock.setSpeed(10);
+    clock.seek(t('13:00'));
+    expect(clock.get().speed).toBe(10);
+  });
+
+  it('starts at 300×, which is the pace the approach needs', () => {
+    const clock = new PlaybackClock({ startMs: t('05:30'), endMs: t('18:00') });
+    expect(clock.get().speed).toBe(300);
   });
 });

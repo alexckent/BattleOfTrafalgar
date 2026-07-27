@@ -331,7 +331,8 @@ const MODEL = {
   alliedHeadingAfterWear: 15,
   wearStart: '08:00',
   wearEnd: '10:00',
-  columnSpacingM: 330,
+  columnSpacingM: 330,          // interval between ships in column at contact
+  columnSpacingStartM: 520,     // and at first light, before they closed up
   columnSeparationM: 2000,      // between weather and lee columns
   approachBearingDeg: 92,       // British course during the run-in (wind WNW on the port quarter)
   meleeDriftBearingDeg: 75,     // slow drift of the whole action towards the shore
@@ -513,19 +514,34 @@ function britishApproach(ship, ms) {
     ? t('12:30')
     : leaderBreakMs + (order - 1) * 5.5 * MIN + jitter(ship.id, 3) * 2.5 * MIN;
   const target = breakthroughPoint(breakIdx, arriveMs);
-  const back = (order - 1) * MODEL.columnSpacingM;
-  const across = jitter(ship.id, 4) * 150 + (detached ? 0 : 0);
-  const endPoint = {
-    x: target.x - approachDir.x * back + columnNormal.x * across,
-    y: target.y - approachDir.y * back + columnNormal.y * across,
-  };
+  const across = jitter(ship.id, 4) * 150;
+  /*
+   * The columns exist from first light, not just at contact.
+   *
+   * Each ship used to interpolate from one shared column-start point to her own
+   * station, which put the entire fleet on the same spot at 05:30 and left the
+   * two lines lying through one another until well after six o'clock. The
+   * British had in fact been in their order of sailing overnight; Nelson's
+   * 06:10 signal was to bear up together, not to form up from a heap. So each
+   * ship holds her station astern of her leader for the whole approach, at an
+   * interval that closes from about two and a half cables at dawn to under two
+   * by the time the leaders break the line — the columns did close up as they
+   * ran down, and Collingwood was famously impatient about it.
+   */
+  const station = (spacing) => (order - 1) * spacing;
+  const place = (origin, back) => ({
+    x: origin.x - approachDir.x * back + columnNormal.x * across,
+    y: origin.y - approachDir.y * back + columnNormal.y * across,
+  });
+  const startPoint = place(start, detached ? 0 : station(MODEL.columnSpacingStartM));
+  const endPoint = place(target, detached ? 0 : station(MODEL.columnSpacingM));
   const f = Math.max(0, Math.min(1, (ms - START_MS) / (arriveMs - START_MS)));
   // Light airs: the approach accelerates slightly as the sea breeze fills in.
   const s = Math.pow(f, 1.15);
   return {
     pos: {
-      x: start.x + (endPoint.x - start.x) * s,
-      y: start.y + (endPoint.y - start.y) * s,
+      x: startPoint.x + (endPoint.x - startPoint.x) * s,
+      y: startPoint.y + (endPoint.y - startPoint.y) * s,
     },
     arriveMs,
   };
@@ -605,9 +621,20 @@ function supportPosition(ship, ms) {
     x: c.x + d.x * standOffM + jitter(ship.id, 10) * 1400,
     y: c.y + d.y * standOffM + jitter(ship.id, 11) * 1400 + idx * 120,
   };
+  /*
+   * The frigates and small craft begin spread out, not piled on one mark: they
+   * were repeating signals and shepherding the fleet, not moored in a line. A
+   * deterministic offset per vessel gives each her own patch of sea from first
+   * light, which also keeps the hull-separation pass from having to shove
+   * thirteen coincident vessels apart.
+   */
+  const spread = {
+    x: anchor.x + jitter(ship.id, 15) * 900 + idx * 140,
+    y: anchor.y + jitter(ship.id, 16) * 900 - idx * 90,
+  };
   return {
-    x: anchor.x + (target.x - anchor.x) * f,
-    y: anchor.y + (target.y - anchor.y) * f,
+    x: spread.x + (target.x - spread.x) * f,
+    y: spread.y + (target.y - spread.y) * f,
     heading: british ? MODEL.approachBearingDeg : alliedHeading(ms),
   };
 }
@@ -778,6 +805,90 @@ function closeWithOpponents(positions, ms) {
   }
 }
 
+/**
+ * Hulls do not occupy the same water.
+ *
+ * Two ships drawn on top of one another is not a reconstruction of anything.
+ * After the formation model and the engagement relaxation have had their say, a
+ * short repulsion pass pushes apart any pair closer than their two half-lengths
+ * plus a boat's width of margin.
+ *
+ * The exceptions are the pairs that genuinely were touching: Redoutable fell
+ * aboard Victory and was then boarded from Téméraire, which Fougueux in turn
+ * ran into; Algésiras drove her bowsprit into Tonnant's mizzen rigging; Aigle
+ * fell aboard Bellerophon and was later carried by boarders from Defiance. Those
+ * are marked `locked` in the engagement data and are left alone — hulls in
+ * contact is exactly what they were.
+ *
+ * The hull sizes mirror `hullDimensions` in the renderer, so the separation the
+ * data guarantees is the separation the chart draws.
+ */
+const HULL_MARGIN_M = 22;
+
+function hullLengthM(ship) {
+  switch (ship.vesselCategory) {
+    case 'ship-of-the-line':
+      return 47 + ((ship.guns ?? 74) - 60) * 0.19;
+    case 'frigate':
+      return 43;
+    case 'brig':
+      return 27;
+    case 'schooner':
+      return 22;
+    case 'cutter':
+      return 18;
+    default:
+      return 25;
+  }
+}
+
+const hullLength = new Map(ships.map((s) => [s.id, hullLengthM(s)]));
+
+/** Pairs documented as physically in contact, keyed both ways round. */
+const lockedPairs = new Set();
+for (const e of engagements) {
+  if (e.locked) {
+    lockedPairs.add(`${e.a}|${e.b}`);
+    lockedPairs.add(`${e.b}|${e.a}`);
+  }
+}
+
+function separateHulls(positions) {
+  const ids = [...positions.keys()];
+  for (let pass = 0; pass < 4; pass += 1) {
+    let moved = false;
+    for (let i = 0; i < ids.length; i += 1) {
+      for (let j = i + 1; j < ids.length; j += 1) {
+        const a = ids[i];
+        const b = ids[j];
+        if (lockedPairs.has(`${a}|${b}`)) continue;
+        const pa = positions.get(a);
+        const pb = positions.get(b);
+        const need = (hullLength.get(a) + hullLength.get(b)) / 2 + HULL_MARGIN_M;
+        let dx = pb.x - pa.x;
+        let dy = pb.y - pa.y;
+        let dist = Math.hypot(dx, dy);
+        if (dist >= need) continue;
+        if (dist < 1e-6) {
+          // Exactly coincident: part them along a deterministic bearing rather
+          // than dividing by zero.
+          const a0 = jitter(`${a}|${b}`, 14) * Math.PI;
+          dx = Math.sin(a0);
+          dy = Math.cos(a0);
+          dist = 1;
+        }
+        const push = (need - dist) / 2 / dist;
+        pa.x -= dx * push;
+        pa.y -= dy * push;
+        pb.x += dx * push;
+        pb.y += dy * push;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+}
+
 /*
  * Positions are now solved for the whole fleet at each keyframe time rather
  * than ship by ship, because the engagement relaxation above is a constraint
@@ -826,37 +937,58 @@ for (const ship of ships) {
   }
 }
 
-const tracks = [];
-for (const ship of ships) {
-  const keyframes = [];
-  const points = [];
-  let current = null;
-  let prevMs = null;
-  for (const { hhmm, ms, positions } of desiredByTime) {
+// Last word on geometry: no two hulls in the same water.
+for (const { positions } of desiredByTime) separateHulls(positions);
+
+/*
+ * Integration, time-step by time-step across the whole fleet.
+ *
+ * Ship by ship would be simpler, but the speed governor moves a vessel away
+ * from the position the separation pass chose for her, so the hulls have to be
+ * parted again *after* the cap has been applied — which needs every ship's
+ * capped position for the same instant at once.
+ */
+const integrated = new Map(ships.map((s) => [s.id, []]));
+const current = new Map();
+let prevMs = null;
+for (const { hhmm, ms, positions } of desiredByTime) {
+  const step = new Map();
+  for (const ship of ships) {
     const desired = positions.get(ship.id);
     if (!desired) continue;
-    let p = desired;
-    if (current && prevMs !== null) {
+    const was = current.get(ship.id);
+    let p = { x: desired.x, y: desired.y, heading: desired.heading };
+    if (was && prevMs !== null) {
       const dt = (ms - prevMs) / 1000;
       const capM = speedCapKn(ship, ms) * KN_TO_MS * dt;
-      const dx = desired.x - current.x;
-      const dy = desired.y - current.y;
+      const dx = desired.x - was.x;
+      const dy = desired.y - was.y;
       const dist = Math.hypot(dx, dy);
       if (dist > capM && dist > 0) {
-        p = { x: current.x + (dx / dist) * capM, y: current.y + (dy / dist) * capM, heading: desired.heading };
+        p = { x: was.x + (dx / dist) * capM, y: was.y + (dy / dist) * capM, heading: desired.heading };
       }
     }
-    current = { x: p.x, y: p.y };
-    prevMs = ms;
-    points.push({ hhmm, ms, x: p.x, y: p.y, heading: p.heading });
+    step.set(ship.id, p);
   }
+  separateHulls(step);
+  for (const [id, p] of step) {
+    current.set(id, { x: p.x, y: p.y });
+    integrated.get(id).push({ hhmm, ms, x: p.x, y: p.y, heading: p.heading });
+  }
+  prevMs = ms;
+}
+
+const tracks = [];
+for (const ship of ships) {
+  const points = integrated.get(ship.id) ?? [];
+  if (points.length === 0) continue;
 
   // Headings are settled against the integrated track, not the desired one.
   reconcileHeadings(ship, points);
 
-  for (const p of points) {
+  const keyframes = points.map((p) => {
     const ll = proj.inverse(p.x, p.y);
-    keyframes.push({
+    return {
       t: p.hhmm,
       timeMs: p.ms,
       lat: Math.round(ll.lat * 1e5) / 1e5,
@@ -865,8 +997,8 @@ for (const ship of ships) {
       uncertaintyRadiusM: UNCERTAINTY_BY_PHASE(p.ms),
       confidence: CONFIDENCE_BY_PHASE(p.ms),
       sources: ['nelson-dispatch', 'adkin-2005', 'rmg-timeline'],
-    });
-  }
+    };
+  });
   tracks.push({ shipId: ship.id, keyframes });
 }
 

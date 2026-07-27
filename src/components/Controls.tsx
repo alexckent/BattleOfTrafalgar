@@ -18,11 +18,16 @@ interface Props {
   onSeek: (ms: number) => void;
   onStep: (ms: number) => void;
   onSpeed: (speed: number) => void;
+  /** Hand the speed back to the clock, which picks it from the battle. */
+  onDynamicSpeed: () => void;
+  dynamicSpeed: boolean;
   onReverse: () => void;
   onScrubStart: () => void;
   onScrubEnd: () => void;
   onZoom: (factor: number) => void;
   onViewMode: (mode: ViewMode) => void;
+  soundEnabled: boolean;
+  onToggleSound: () => void;
   onInteraction: () => void;
 }
 
@@ -37,8 +42,8 @@ const STEP_LARGE_MS = 600_000;
 export function Controls(props: Props): JSX.Element {
   const {
     timeMs, startMs, endMs, playing, speed, markers, precisionLabel, visible, viewMode,
-    onPlayPause, onReset, onSeek, onStep, onSpeed, onReverse,
-    onScrubStart, onScrubEnd, onZoom, onViewMode, onInteraction,
+    dynamicSpeed, onPlayPause, onReset, onSeek, onStep, onSpeed, onDynamicSpeed, onReverse,
+    onScrubStart, onScrubEnd, onZoom, onViewMode, soundEnabled, onToggleSound, onInteraction,
   } = props;
 
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -240,10 +245,15 @@ export function Controls(props: Props): JSX.Element {
           <span className="visually-hidden">Playback speed</span>
           <select
             className="select"
-            value={magnitude}
-            onChange={(e) => onSpeed(reverse ? -Number(e.target.value) : Number(e.target.value))}
+            value={dynamicSpeed ? 'dynamic' : String(magnitude)}
+            onChange={(e) => {
+              if (e.target.value === 'dynamic') onDynamicSpeed();
+              else onSpeed(reverse ? -Number(e.target.value) : Number(e.target.value));
+            }}
             aria-label="Playback speed"
           >
+            {/* Fast through the approach, slower once the guns open. */}
+            <option value="dynamic">Dynamic ({magnitude}×)</option>
             {PLAYBACK_SPEEDS.map((s) => (
               <option key={s} value={s}>
                 {s}× speed
@@ -266,6 +276,16 @@ export function Controls(props: Props): JSX.Element {
         </button>
         <button type="button" className="btn btn--icon" onClick={() => onZoom(1 / 1.6)} aria-label="Zoom out">
           −
+        </button>
+
+        <button
+          type="button"
+          className={`btn btn--icon${soundEnabled ? '' : ' btn--active'}`}
+          onClick={onToggleSound}
+          aria-pressed={!soundEnabled}
+          aria-label={soundEnabled ? 'Mute the sound' : 'Unmute the sound'}
+        >
+          {soundEnabled ? '🔊' : '🔇'}
         </button>
 
         <label className="controls__select">
