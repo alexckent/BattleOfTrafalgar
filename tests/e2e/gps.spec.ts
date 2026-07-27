@@ -23,9 +23,11 @@ test.describe('permission handling', () => {
     await revealControls(page);
     // Everything historical still works with no fix at all.
     await expect(page.getByRole('button', { name: 'Find me' })).toBeDisabled();
-    await page.getByRole('button', { name: 'Play' , exact: true }).click();
-    await page.waitForTimeout(1200);
-    await expect(page.locator('.controls__time')).not.toHaveText('05:30');
+    // Playback starts on entry, so the clock must be advancing. Poll rather
+    // than asserting on a control that may have auto-hidden in the meantime.
+    await expect
+      .poll(async () => page.locator('.hud__time, .controls__time').first().textContent(), { timeout: 20_000 })
+      .not.toBe('05:30');
   });
 
   test('does not ask for any permission before GO is pressed', async ({ page }) => {

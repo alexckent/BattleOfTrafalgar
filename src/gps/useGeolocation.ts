@@ -165,10 +165,16 @@ export function useGeolocation(options: { simulated: boolean; enabled: boolean }
     setState((prev) => ({ ...prev, track: [] }));
   }, []);
 
+  // Stop watching when the caller disables the hook. `stop` must NOT be
+  // returned as this effect's cleanup: React runs the previous cleanup when
+  // `enabled` flips false -> true, which would immediately cancel the watch
+  // that was just registered by the GO button.
   useEffect(() => {
     if (!enabled) stop();
-    return stop;
   }, [enabled, stop]);
+
+  // Release the watch on unmount only.
+  useEffect(() => stop, [stop]);
 
   // Drive the "age of fix" display without re-rendering the whole tree often.
   useEffect(() => {

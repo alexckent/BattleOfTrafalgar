@@ -94,7 +94,8 @@ test.describe('playback', () => {
 
   test('changes speed while playing', async ({ page }) => {
     await enterWithoutGps(page);
-    await revealControls(page);
+    // Entering the map starts playback, so pause first for a known state.
+    await pause(page);
     // Pin the controls so the assertion is not racing the auto-hide timer.
     await page.getByRole('button', { name: /Pin controls open/i }).click();
     await page.getByRole('button', { name: 'Play', exact: true }).click();
