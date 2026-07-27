@@ -37,7 +37,6 @@ function processedData(): Plugin {
         'dispatches.json',
         'sources.json',
         'geography.geojson',
-        'wikipedia-import.json',
       ]) {
         const from = path.join(PROCESSED, name);
         if (existsSync(from)) cpSync(from, path.join(out, name));

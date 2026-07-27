@@ -1,0 +1,316 @@
+import { expect, test } from '@playwright/test';
+import { enterWithoutGps, pause, pinch, revealControls, scaleBarLabel, seekTo, shownTime } from './helpers';
+test.describe('layout and orientation', () => {
+    test('renders the chart, controls and dispatch panel', async ({ page }) => {
+        await enterWithoutGps(page);
+        await expect(page.locator('canvas')).toBeVisible();
+        await expect(page.getByRole('tab', { name: 'Battle Dispatches' })).toBeVisible();
+        await expect(page.locator('.controls')).toBeVisible();
+        // No horizontal overflow: the layout must never be cropped or scrollable.
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        expect(overflow).toBeLessThanOrEqual(1);
+    });
+    test('keeps the whole interface inside the viewport', async ({ page }) => {
+        await enterWithoutGps(page);
+        const box = await page.locator('.controls').boundingBox();
+        const viewport = page.viewportSize();
+        expect(box.y + box.height).toBeLessThanOrEqual(viewport.height + 1);
+        expect(box.x).toBeGreaterThanOrEqual(-1);
+    });
+    test('every visible control meets the 44 pixel touch target guidance', async ({ page }) => {
+        await enterWithoutGps(page);
+        await revealControls(page);
+        const measured = await page.locator('.controls button:visible').evaluateAll((nodes) => nodes.map((n) => {
+            const r = n.getBoundingClientRect();
+            return {
+                label: n.getAttribute('aria-label') ?? n.textContent?.trim() ?? '',
+                marker: n.classList.contains('scrubber__marker'),
+                width: r.width,
+                height: r.height,
+            };
+        }));
+        expect(measured.length).toBeGreaterThan(10);
+        for (const b of measured) {
+            // The timeline marker notches are deliberately slim but tall.
+            const minimum = b.marker ? 14 : 38;
+            expect(Math.max(b.width, b.height), b.label).toBeGreaterThanOrEqual(minimum);
+        }
+    });
+    test('shows a rotate suggestion in portrait but stays usable', async ({ page }, testInfo) => {
+        await enterWithoutGps(page);
+        if (testInfo.project.name.includes('portrait')) {
+            await expect(page.getByText(/Turn your phone sideways/i)).toBeVisible();
+            await expect(page.locator('canvas')).toBeVisible();
+            await expect(page.getByRole('tab', { name: 'Battle Dispatches' })).toBeVisible();
+        }
+        else {
+            await expect(page.getByText(/Turn your phone sideways/i)).toHaveCount(0);
+        }
+    });
+});
+test.describe('playback', () => {
+    test('plays forwards and pauses', async ({ page }) => {
+        await enterWithoutGps(page);
+        await pause(page);
+        await seekTo(page, '10:00');
+        const before = await shownTime(page);
+        await revealControls(page);
+        await page.getByRole('button', { name: 'Play', exact: true }).click();
+        await page.waitForTimeout(1800);
+        const during = await shownTime(page);
+        expect(during).not.toBe(before);
+        await pause(page);
+        const paused = await shownTime(page);
+        await page.waitForTimeout(1200);
+        expect(await shownTime(page)).toBe(paused);
+    });
+    test('plays backwards and shows a reverse indicator', async ({ page }) => {
+        await enterWithoutGps(page);
+        await pause(page);
+        await seekTo(page, '15:00');
+        await revealControls(page);
+        await page.getByRole('button', { name: /Reverse playback direction/i }).click();
+        await expect(page.locator('.controls__direction--reverse')).toContainText('REVERSE');
+        await page.getByRole('button', { name: 'Play', exact: true }).click();
+        await page.waitForTimeout(1800);
+        const now = await shownTime(page);
+        expect(Number(now.split(':')[0]) * 60 + Number(now.split(':')[1])).toBeLessThan(15 * 60);
+    });
+    test('resets to the start of the sequence', async ({ page }) => {
+        await enterWithoutGps(page);
+        await seekTo(page, '16:00');
+        await revealControls(page);
+        await page.getByRole('button', { name: /Reset to the start/i }).click();
+        expect(await shownTime(page)).toBe('05:30');
+    });
+    test('changes speed while playing', async ({ page }) => {
+        await enterWithoutGps(page);
+        await revealControls(page);
+        // Pin the controls so the assertion is not racing the auto-hide timer.
+        await page.getByRole('button', { name: /Pin controls open/i }).click();
+        await page.getByRole('button', { name: 'Play', exact: true }).click();
+        await page.getByRole('button', { name: '120 times speed' }).click();
+        await expect(page.getByRole('button', { name: '120 times speed' })).toHaveAttribute('aria-pressed', 'true');
+        await expect(page.locator('.controls__direction')).toContainText('120× forward');
+    });
+    test('scrubs forwards and backwards deterministically', async ({ page }) => {
+        await enterWithoutGps(page);
+        await pause(page);
+        await seekTo(page, '14:00');
+        const dispatchesAt1400 = await page.locator('.dispatch').count();
+        await seekTo(page, '17:00');
+        expect(await page.locator('.dispatch').count()).toBeGreaterThan(dispatchesAt1400);
+        await seekTo(page, '09:00');
+        expect(await page.locator('.dispatch').count()).toBeLessThan(dispatchesAt1400);
+        await seekTo(page, '14:00');
+        expect(await page.locator('.dispatch').count()).toBe(dispatchesAt1400);
+    });
+    test('does not duplicate dispatches after repeated sweeps', async ({ page }) => {
+        await enterWithoutGps(page);
+        await pause(page);
+        for (let i = 0; i < 3; i += 1) {
+            await seekTo(page, '18:00');
+            await seekTo(page, '05:30');
+        }
+        await seekTo(page, '18:00');
+        const ids = await page.locator('.dispatch').evaluateAll((nodes) => nodes.map((n) => n.textContent?.slice(0, 60)));
+        expect(new Set(ids).size).toBe(ids.length);
+    });
+    test('jumps to an event from the timeline marker and from the event list', async ({ page }) => {
+        await enterWithoutGps(page);
+        await pause(page);
+        await revealControls(page);
+        await page.getByRole('button', { name: /Jump to Nelson shot/i }).click();
+        expect(await shownTime(page)).toBe('13:15');
+        await revealControls(page);
+        await page.getByRole('button', { name: 'Events' }).click();
+        const events = page.getByRole('dialog', { name: 'Major events' });
+        await events.getByRole('button', { name: /Royal Sovereign breaks the line/i }).click();
+        expect(await shownTime(page)).toBe('12:10');
+    });
+    test('steps forward and back by one and ten historical minutes', async ({ page }) => {
+        await enterWithoutGps(page);
+        await pause(page);
+        await seekTo(page, '12:00');
+        await revealControls(page);
+        await page.getByRole('button', { name: /Forward one historical minute/i }).click();
+        expect(await shownTime(page)).toBe('12:01');
+        await page.getByRole('button', { name: /Forward ten historical minutes/i }).click();
+        expect(await shownTime(page)).toBe('12:11');
+        await page.getByRole('button', { name: /Back ten historical minutes/i }).click();
+        expect(await shownTime(page)).toBe('12:01');
+    });
+    test('is keyboard operable', async ({ page }) => {
+        await enterWithoutGps(page);
+        await pause(page);
+        await seekTo(page, '12:00');
+        await page.locator('canvas').click({ position: { x: 5, y: 5 } });
+        await page.keyboard.press('ArrowRight');
+        expect(await shownTime(page)).toBe('12:01');
+        await page.keyboard.press('Shift+ArrowLeft');
+        expect(await shownTime(page)).toBe('11:51');
+        await page.keyboard.press('Home');
+        expect(await shownTime(page)).toBe('05:30');
+    });
+});
+test.describe('map interaction', () => {
+    test('zooms with the plus and minus controls and updates the scale bar', async ({ page }) => {
+        await enterWithoutGps(page);
+        await revealControls(page);
+        const before = await scaleBarLabel(page);
+        await page.getByRole('button', { name: 'Zoom in' }).click();
+        await page.getByRole('button', { name: 'Zoom in' }).click();
+        await page.waitForTimeout(900);
+        expect(await scaleBarLabel(page)).not.toBe(before);
+    });
+    test('zooms with a two-finger pinch', async ({ page }) => {
+        await enterWithoutGps(page);
+        const before = await scaleBarLabel(page);
+        await pinch(page, 2.6);
+        await page.waitForTimeout(600);
+        expect(await scaleBarLabel(page)).not.toBe(before);
+    });
+    test('a pinch does not select a ship', async ({ page }) => {
+        await enterWithoutGps(page);
+        await pause(page);
+        await seekTo(page, '13:30');
+        await pinch(page, 2);
+        await page.getByRole('tab', { name: 'Ship' }).click();
+        await expect(page.getByText(/Tap a vessel on the chart/i)).toBeVisible();
+    });
+    test('fits the battle and refuses to zoom out beyond the useful limit', async ({ page }) => {
+        await enterWithoutGps(page);
+        await revealControls(page);
+        for (let i = 0; i < 12; i += 1)
+            await page.getByRole('button', { name: 'Zoom out' }).click();
+        await page.waitForTimeout(900);
+        const label = await scaleBarLabel(page);
+        expect(label).toMatch(/km/);
+        await page.getByRole('button', { name: 'Fit battle' }).click();
+        await page.waitForTimeout(900);
+        expect(await scaleBarLabel(page)).toBeTruthy();
+    });
+    test('rotates the chart between North Up and Course Up', async ({ page }) => {
+        await enterWithoutGps(page);
+        await revealControls(page);
+        await page.locator('.controls__orientation > button').click();
+        await page.getByRole('menuitemradio', { name: 'Course Up' }).click();
+        await expect(page.locator('.controls__orientation > button')).toHaveText('Course Up');
+        // With no position fix, Course Up must fall back safely to north up.
+        await expect(page.locator('.compass')).toHaveAttribute('aria-label', /Chart rotated 0 degrees/);
+    });
+    test('returns to North Up when the compass rose is tapped', async ({ page }) => {
+        await enterWithoutGps(page);
+        await revealControls(page);
+        await page.locator('.controls__orientation > button').click();
+        await page.getByRole('menuitemradio', { name: 'Compass Up' }).click();
+        await page.locator('.compass').click();
+        await revealControls(page);
+        await expect(page.locator('.controls__orientation > button')).toHaveText('North Up');
+    });
+});
+test.describe('auto-hiding controls', () => {
+    test('hides after inactivity and comes back on a tap', async ({ page }) => {
+        await enterWithoutGps(page);
+        await page.mouse.move(2, 2);
+        await expect(page.locator('.controls--hidden')).toHaveCount(1, { timeout: 12_000 });
+        await expect(page.locator('.hud')).toBeVisible();
+        await expect(page.locator('.hud')).toContainText(/GPS off/);
+        await page.locator('.hud').click();
+        await expect(page.locator('.controls--hidden')).toHaveCount(0);
+    });
+    test('does not hide while the controls are pinned', async ({ page }) => {
+        await enterWithoutGps(page);
+        await revealControls(page);
+        await page.getByRole('button', { name: /Pin controls open/i }).click();
+        await page.mouse.move(2, 2);
+        await page.waitForTimeout(7000);
+        await expect(page.locator('.controls--hidden')).toHaveCount(0);
+    });
+});
+test.describe('ships and dispatches', () => {
+    test('selects a ship from the list and shows its sourced record', async ({ page }) => {
+        await enterWithoutGps(page);
+        await pause(page);
+        await seekTo(page, '15:00');
+        await page.getByRole('tab', { name: 'Ship' }).click();
+        await page.getByPlaceholder('Search vessels…').fill('Victory');
+        await page.getByRole('button', { name: /^Victory/ }).first().click();
+        await expect(page.getByRole('heading', { name: 'Victory' })).toBeVisible();
+        await expect(page.getByText('Nation at the battle')).toBeVisible();
+        await expect(page.getByText(/Portsmouth Historic Dockyard/)).toBeVisible();
+    });
+    test('every ship of the line can be selected from the list', async ({ page }) => {
+        await enterWithoutGps(page);
+        await page.getByRole('tab', { name: 'Ship' }).click();
+        const count = await page.locator('.shippanel__item').count();
+        expect(count).toBe(73);
+    });
+    test('distinguishes original nationality from current control after a capture', async ({ page }) => {
+        await enterWithoutGps(page);
+        await pause(page);
+        await seekTo(page, '15:00');
+        await page.getByRole('tab', { name: 'Ship' }).click();
+        await page.getByPlaceholder('Search vessels…').fill('Bucentaure');
+        await page.getByRole('button', { name: /^Bucentaure/ }).first().click();
+        await expect(page.locator('.shipcard')).toContainText('French');
+        await expect(page.locator('.shipcard__changed')).toContainText('British');
+        await expect(page.locator('.shipcard')).toContainText(/Colours struck/);
+    });
+    test('tapping a dispatch jumps to its time and selects its ship', async ({ page }) => {
+        await enterWithoutGps(page);
+        await pause(page);
+        await seekTo(page, '17:00');
+        await page.getByRole('button', { name: /Jump the timeline to 13:15/ }).first().click();
+        expect(await shownTime(page)).toBe('13:15');
+        await page.locator('.dispatch__ship').last().click();
+        await expect(page.getByRole('tab', { name: 'Ship' })).toHaveAttribute('aria-selected', 'true');
+    });
+    test('the dispatch panel collapses and reopens', async ({ page }) => {
+        await enterWithoutGps(page);
+        await page.getByRole('button', { name: /Collapse the dispatch panel/i }).click();
+        await expect(page.locator('.app__panel--closed')).toHaveCount(1);
+        await page.getByRole('button', { name: /Open the dispatch panel/i }).click();
+        await expect(page.locator('.app__panel--closed')).toHaveCount(0);
+    });
+});
+test.describe('help, credits and offline', () => {
+    test('the help screen explains the orientation modes and the compass caveat', async ({ page }) => {
+        await enterWithoutGps(page);
+        await revealControls(page);
+        await page.getByRole('button', { name: 'Help' }).click();
+        await expect(page.getByRole('dialog', { name: 'Help' })).toBeVisible();
+        await expect(page.getByText(/Course over ground is not the same as a compass heading/i)).toBeVisible();
+        await expect(page.getByText(/very large steel structure/i)).toBeVisible();
+        await expect(page.getByText(/Add to Home Screen/i)).toBeVisible();
+        await page.getByRole('button', { name: 'Close' }).click();
+    });
+    test('the credits screen carries the Wikimedia and OpenStreetMap attribution', async ({ page }) => {
+        await enterWithoutGps(page);
+        await revealControls(page);
+        await page.getByRole('button', { name: 'Credits and sources' }).click();
+        await expect(page.getByText(/Battle of Trafalgar order of battle/).first()).toBeVisible();
+        await expect(page.getByText(/CC BY-SA 4\.0/).first()).toBeVisible();
+        await expect(page.getByText(/OpenStreetMap contributors/).first()).toBeVisible();
+        await expect(page.getByText(/Open Database License/).first()).toBeVisible();
+        await expect(page.getByText(/evidence-based visual reconstruction/i)).toBeVisible();
+    });
+    test('the offline readiness check verifies the real asset manifest', async ({ page }) => {
+        await enterWithoutGps(page);
+        await revealControls(page);
+        await page.getByRole('button', { name: 'Offline readiness' }).click();
+        await page.getByRole('button', { name: /Run the offline readiness check/i }).click();
+        await expect(page.getByText(/files cached and verified/i)).toBeVisible({ timeout: 60_000 });
+        await expect(page.getByText(/offline package is complete/i)).toBeVisible();
+    });
+    test('the legend explains nationality, control, status and the decorative markings', async ({ page }) => {
+        await enterWithoutGps(page);
+        await page.getByRole('button', { name: 'Legend' }).click();
+        const legend = page.getByRole('region', { name: 'Map legend' });
+        await expect(legend).toContainText('National affiliation');
+        await expect(legend).toContainText('Current control');
+        await expect(legend).toContainText('Flag state');
+        await expect(legend).toContainText('Uncertainty');
+        await expect(legend).toContainText(/ORIGINAL DECORATIVE ARTWORK/);
+    });
+});

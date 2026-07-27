@@ -101,8 +101,19 @@ function main() {
   }
   fs.writeFileSync(swPath, injected);
 
-  // The service worker changed, so its own digest in the manifest is stale;
-  // it is recorded as null on purpose (a worker is never precached by itself).
+  // Injecting the manifest changes sw.js, so its recorded size must be updated
+  // to the post-injection byte count. Its digest stays null on purpose: a
+  // service worker is never precached by itself, and the browser fetches it
+  // through its own update mechanism rather than through the cache.
+  const swEntry = manifest.files.find((f) => f.url === './sw.js');
+  if (swEntry) {
+    const before = swEntry.bytes;
+    swEntry.bytes = Buffer.byteLength(injected);
+    manifest.sizes.totalBytes += swEntry.bytes - before;
+    if (!swEntry.optional) manifest.sizes.coreBytes += swEntry.bytes - before;
+  }
+  fs.writeFileSync(path.join(DIST, 'asset-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
+
   const mb = (n) => `${(n / 1024 / 1024).toFixed(2)} MB`;
   console.log(`Asset manifest: ${files.length} files, core ${mb(coreBytes)}, total ${mb(totalBytes)}`);
   console.log(`  core budget  ${mb(CORE_BUDGET_BYTES)}  ${coreBytes <= CORE_BUDGET_BYTES ? 'OK' : 'EXCEEDED'}`);

@@ -75,10 +75,17 @@ async function precache() {
         `First failure: ${failures[0].url} (${failures[0].reason})`,
     );
   }
-  await cache.put(
-    MANIFEST_CACHE_KEY,
-    new Response(JSON.stringify(MANIFEST), { headers: { 'Content-Type': 'application/json' } }),
-  );
+  // Cache the real integrity manifest verbatim so the in-app readiness check
+  // reads exactly the same document offline as it would online. It is NOT
+  // replaced with the worker's own reduced copy, which lacks the per-file
+  // `precache` and `optional` flags the check relies on.
+  try {
+    const manifestResponse = await fetch(new Request(MANIFEST_CACHE_KEY, { cache: 'reload' }));
+    if (manifestResponse.ok) await cache.put(MANIFEST_CACHE_KEY, manifestResponse);
+  } catch {
+    // The manifest is a convenience for the readiness screen, not part of the
+    // mandatory package: its absence must not fail an otherwise good install.
+  }
 }
 
 self.addEventListener('install', (event) => {

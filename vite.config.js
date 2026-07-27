@@ -1,0 +1,74 @@
+/// <reference types="vitest" />
+import { cpSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const PROCESSED = path.join(ROOT, 'data', 'processed');
+/**
+ * Serves `data/processed/` at `/data/` in dev, and copies it into `dist/data/`
+ * on build. The processed dataset therefore exists exactly once in the
+ * repository — it is not duplicated into `public/`.
+ */
+function processedData() {
+    return {
+        name: 'trafalgar-processed-data',
+        configureServer(server) {
+            server.middlewares.use((req, res, next) => {
+                const url = req.url?.split('?')[0] ?? '';
+                if (!url.startsWith('/data/'))
+                    return next();
+                const file = path.join(PROCESSED, url.slice('/data/'.length));
+                if (!file.startsWith(PROCESSED) || !existsSync(file))
+                    return next();
+                res.setHeader('Content-Type', url.endsWith('.geojson') ? 'application/geo+json' : 'application/json');
+                res.end(readFileSync(file));
+                return undefined;
+            });
+        },
+        closeBundle() {
+            const out = path.join(ROOT, 'dist', 'data');
+            mkdirSync(out, { recursive: true });
+            for (const name of [
+                'ships.json',
+                'timeline.json',
+                'tracks.json',
+                'dispatches.json',
+                'sources.json',
+                'geography.geojson',
+            ]) {
+                const from = path.join(PROCESSED, name);
+                if (existsSync(from))
+                    cpSync(from, path.join(out, name));
+            }
+        },
+    };
+}
+export default defineConfig(({ command }) => ({
+    // GitHub Pages serves the site from /<repo>/, so asset URLs must be relative.
+    base: command === 'build' ? './' : '/',
+    plugins: [react(), processedData()],
+    resolve: { alias: { '@': path.join(ROOT, 'src') } },
+    build: {
+        target: 'es2022',
+        sourcemap: false,
+        assetsInlineLimit: 0,
+        rollupOptions: {
+            output: {
+                manualChunks: {
+                    pixi: ['pixi.js'],
+                    react: ['react', 'react-dom'],
+                },
+            },
+        },
+    },
+    server: { port: 5173, host: true },
+    test: {
+        environment: 'jsdom',
+        globals: true,
+        include: ['tests/unit/**/*.test.ts', 'tests/unit/**/*.test.tsx', 'tests/integration/**/*.test.tsx'],
+        setupFiles: ['tests/setup.ts'],
+        css: false,
+    },
+}));

@@ -221,7 +221,12 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
   const onPointerDown = useCallback(
     (e: React.PointerEvent) => {
       onInteraction();
-      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      try {
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      } catch {
+        // Synthetic pointers (tests, some assistive tools) cannot be captured;
+        // the gesture still works without capture.
+      }
       pointers.current.set(e.pointerId, pointerPos(e));
       if (pointers.current.size === 2) {
         const [a, b] = [...pointers.current.values()];

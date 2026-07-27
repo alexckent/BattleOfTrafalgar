@@ -662,6 +662,35 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         </button>
         {panelOpen ? (
           <>
+            {landscape ? (
+              <div
+                className="app__splitter"
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="Resize the dispatch panel"
+                aria-valuenow={panelWidth}
+                aria-valuemin={260}
+                aria-valuemax={560}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowLeft') setAppState({ panelWidth: Math.min(560, panelWidth + 24) });
+                  if (e.key === 'ArrowRight') setAppState({ panelWidth: Math.max(260, panelWidth - 24) });
+                }}
+                onPointerDown={(e) => {
+                  const startX = e.clientX;
+                  const startWidth = panelWidth;
+                  const move = (ev: PointerEvent): void => {
+                    setAppState({ panelWidth: Math.max(260, Math.min(560, startWidth - (ev.clientX - startX))) });
+                  };
+                  const up = (): void => {
+                    window.removeEventListener('pointermove', move);
+                    window.removeEventListener('pointerup', up);
+                  };
+                  window.addEventListener('pointermove', move);
+                  window.addEventListener('pointerup', up);
+                }}
+              />
+            ) : null}
             <div className="app__tabs" role="tablist" aria-label="Panel sections">
               <button
                 type="button"
