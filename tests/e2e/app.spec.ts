@@ -386,6 +386,7 @@ test.describe('playback pacing and sound', () => {
     await revealControls(page);
     await expect(page.getByRole('option', { name: 'Dynamic (120×)' })).toBeAttached();
     // Choosing a fixed speed hands control back to the user.
+    await revealControls(page);
     await page.getByRole('combobox', { name: 'Playback speed' }).selectOption('30');
     await expect(page.getByRole('combobox', { name: 'Playback speed' })).toHaveValue('30');
   });

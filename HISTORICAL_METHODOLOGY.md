@@ -428,6 +428,30 @@ pair beyond the range of aimed fire, the gunfire is simply not drawn. Full weigh
 half apart would be a visual claim the reconstruction cannot support; the engagement is
 still listed in the ship record and in the dispatches, which is where the evidence lives.
 
+### Where the survivors went
+
+Two groups left the field in opposite directions, and the reconstruction keeps them apart.
+
+**Dumanoir's van — south-west.** Rear-Admiral Dumanoir le Pelley's four — *Formidable*
+(his flag), *Duguay-Trouin*, *Mont Blanc* and *Scipion* — stood on to the north-east through
+the early afternoon, which is precisely what he was afterwards court-martialled over and
+acquitted of. They wore at about two o'clock, came down towards the fighting on the
+disengaged side, exchanged fire in passing, and then hauled off **to the south-west** and
+escaped. They were taken together a fortnight afterwards at the Battle of Cape Ortegal on
+4 November 1805 — which is why they appear in the order of battle as "Escaped, captured
+4 Nov" rather than among the prizes of the 21st, and why a chart of the battle itself shows
+them leaving to the south-west even though they ended up in the north.
+
+**Gravina's survivors — north-east for Cádiz.** *Príncipe de Asturias* and about ten others
+of the centre and rear ran for Cádiz, some 25 nautical miles to the north-north-east.
+
+Each bearing is recorded in `events.json` beside the manoeuvre it belongs to, with its own
+note, sources and confidence, rather than as a rule in the build script: which way a squadron
+left is a historical claim and belongs with the history. A vessel may be given more than one
+leg — the van's wear-round and its later departure are two — and the legs are applied in
+order, so a ship that turns is displaced along both bearings rather than teleporting on to
+the second.
+
 ### The plausibility governor
 
 The model describes where a ship *wants* to be. Each track is then integrated forward in
