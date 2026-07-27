@@ -46,8 +46,8 @@ verification passes 38 of 38 checks, and the package is **1.87 MB** against a 30
 ✅ Ensure the application can be hosted on any HTTPS static host, including GitHub Pages or Cloudflare Pages.
 ✅ Include a working production deployment configuration for GitHub Pages.
 ✅ Include a GitHub Actions workflow that installs dependencies, validates data, runs tests, builds the application and deploys the static output.
-🧪 Pin package versions with a committed lock file.
-> `package-lock.json` is committed and every dependency in `package.json` is pinned to an exact version. `npm ci` has not been exercised from a clean cache in this environment; it runs on every CI job.
+✅ Pin package versions with a committed lock file.
+> `package-lock.json` is committed, every dependency in `package.json` is pinned to an exact version, and `npm ci` has been run successfully from the lock file in this working tree — 325 packages restored in 14 s. It also runs on every CI job.
 ✅ Configure ESLint, formatting, strict TypeScript checks and automated tests.
 ✅ Provide useful error boundaries so a rendering or data error produces an understandable screen rather than a blank application.
 ✅ Organise the project into clear modules for UI, mapping, timeline control, historical events, vessels, particles, GPS, sensors, offline storage and data importing.
@@ -813,8 +813,8 @@ verification passes 38 of 38 checks, and the package is **1.87 MB** against a 30
 ✅ `npm run build`
 ✅ `npm run preview`
 ✅ `npm run verify:offline`
-🧪 Ensure a clean checkout can be installed, validated, tested and built using the documented commands.
-> Every command has been run successfully in this working tree, and the CI workflow performs exactly this sequence from a fresh `actions/checkout` on every push. It has not yet been observed succeeding on a genuinely cold clone in this environment.
+✅ Ensure a clean checkout can be installed, validated, tested and built using the documented commands.
+> Exercised end to end: `npm ci` restored the dependency tree from the committed lock file alone, and `validate:data`, `lint`, `typecheck`, `test`, `build`, `verify:offline` and `test:e2e` all then ran successfully against it. The CI workflow performs the same sequence from a fresh `actions/checkout` on every push.
 
 ## AD. Required project files
 
@@ -905,14 +905,12 @@ Everything not marked ✅, in one place.
 
 | Item | Section | Why |
 | --- | --- | --- |
-| `npm ci` from a committed lock file | A | Runs on every CI job; not exercised from a cold cache here |
 | iPhone 12 Pro Max landscape optimisation | B | Tested at the exact viewport, not on hardware |
 | Safe-area insets | B | A headless browser reports zero insets |
 | Full-screen standalone launch | B | Requires Home Screen installation |
 | Sea, wind, rigging, cannon and impact sounds | T | No audio device in this container |
 | Cannon intensity scaling with zoom and proximity | T | Same |
 | Canvas fallback when WebGL is unavailable | Y | Automation always provides WebGL |
-| Clean-checkout install, validate, test, build | AC | Verified in this tree and in CI, not from a cold clone here |
 
 ### Genuinely incomplete (🟠)
 

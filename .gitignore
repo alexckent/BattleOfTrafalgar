@@ -5,3 +5,8 @@ playwright-report/
 test-results/
 .DS_Store
 *.local
+
+# Guard against the compiled-config mistake: the TypeScript configs must never
+# be shadowed by emitted JavaScript siblings.
+vite.config.js
+playwright.config.js
