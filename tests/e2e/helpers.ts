@@ -6,10 +6,17 @@ export function battleMs(hhmm: string): number {
   return Date.parse(`${BATTLE_DATE}T${hhmm}:00Z`);
 }
 
-/** Dismiss the welcome screen without asking for any permission. */
+/**
+ * Enter the map with no position.
+ *
+ * There is one way in — GO — and it asks the browser for a position. Clearing
+ * the permission first makes the browser refuse, which is the no-fix path a
+ * user gets when they decline the prompt.
+ */
 export async function enterWithoutGps(page: Page): Promise<void> {
+  await page.context().clearPermissions();
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore without GPS/i }).click();
+  await page.getByRole('button', { name: 'GO' }).click();
   await page.locator('[data-testid="app-root"]').waitFor();
   await page.locator('canvas').waitFor();
 }
@@ -68,6 +75,19 @@ export async function revealControls(page: Page): Promise<void> {
     await page.locator('.hud').click();
     await page.waitForTimeout(200);
   }
+}
+
+/**
+ * A tap on open water, clear of the chart furniture.
+ *
+ * The top-left corner carries the compass rose and the scale bar, which
+ * intercept the pointer, so a tap meant for the sea is aimed at the middle of
+ * the canvas instead.
+ */
+export async function tapChart(page: Page): Promise<void> {
+  const box = await page.locator('canvas').boundingBox();
+  if (!box) throw new Error('canvas has no box');
+  await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.45);
 }
 
 export async function shownTime(page: Page): Promise<string> {

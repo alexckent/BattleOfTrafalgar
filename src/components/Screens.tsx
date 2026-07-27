@@ -259,6 +259,13 @@ export function CreditsScreen({
   return (
     <Screen title="Credits and sources" onClose={onClose}>
       <section>
+        <h2>Author</h2>
+        <p>
+          Written by <strong>Alex Kent</strong>. The historical research, the reconstruction model and the artwork are
+          original to this application; every external source it draws on is listed below.
+        </p>
+      </section>
+      <section>
         <h2>Disclaimer</h2>
         <p className="callout">
           This application is an <strong>evidence-based visual reconstruction</strong> of the Battle of Trafalgar. It
@@ -696,6 +703,11 @@ export function SettingsScreen({
           </select>
         </label>
         {toggle('controlsPinned', 'Pin the controls open')}
+        {toggle(
+          'loopAtEnd',
+          'Loop at the end of the battle',
+          'On by default: playback runs round from nightfall to first light again instead of stopping.',
+        )}
       </section>
       <section>
         <h2>Sound</h2>

@@ -23,7 +23,6 @@ interface Props {
   onScrubEnd: () => void;
   onZoom: (factor: number) => void;
   onViewMode: (mode: ViewMode) => void;
-  onOpenMenu: () => void;
   onInteraction: () => void;
 }
 
@@ -39,7 +38,7 @@ export function Controls(props: Props): JSX.Element {
   const {
     timeMs, startMs, endMs, playing, speed, markers, precisionLabel, visible, viewMode,
     onPlayPause, onReset, onSeek, onStep, onSpeed, onReverse,
-    onScrubStart, onScrubEnd, onZoom, onViewMode, onOpenMenu, onInteraction,
+    onScrubStart, onScrubEnd, onZoom, onViewMode, onInteraction,
   } = props;
 
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -253,9 +252,12 @@ export function Controls(props: Props): JSX.Element {
           </select>
         </label>
 
-        <span className={`controls__direction${reverse ? ' controls__direction--reverse' : ''}`} aria-live="polite">
-          {reverse ? `◀ REVERSE ${magnitude}×` : `${magnitude}× forward`}
-        </span>
+        {/* The speed itself is in the dropdown; only the direction needs saying. */}
+        {reverse ? (
+          <span className="controls__direction controls__direction--reverse" aria-live="polite">
+            ◀ REVERSE
+          </span>
+        ) : null}
       </div>
 
       <div className="controls__row controls__row--map">
@@ -281,10 +283,6 @@ export function Controls(props: Props): JSX.Element {
             ))}
           </select>
         </label>
-
-        <button type="button" className="btn" onClick={onOpenMenu} aria-label="Menu">
-          ☰ Menu
-        </button>
       </div>
     </div>
   );

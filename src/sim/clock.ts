@@ -17,6 +17,8 @@ export class PlaybackClock {
   private readonly bounds: { startMs: number; endMs: number };
   /** Set while the user is dragging the scrubber, to suppress auto-advance. */
   scrubbing = false;
+  /** When true, playback runs round from nightfall to first light again. */
+  loop = false;
 
   constructor(bounds: { startMs: number; endMs: number }) {
     this.bounds = bounds;
@@ -116,7 +118,7 @@ export class PlaybackClock {
       const delta = now - this.lastFrameMs;
       this.lastFrameMs = now;
       if (this.state.playing && !this.scrubbing) {
-        this.set(advanceClock(this.state, delta, this.bounds));
+        this.set(advanceClock(this.state, delta, this.bounds, this.loop));
       }
       this.frame = requestAnimationFrame(tick);
     };

@@ -68,14 +68,19 @@ export function useAutoHide(delayMs: number, pinned: boolean): {
     };
   }, [pinned, schedule]);
 
+  /*
+   * A keypress raises the bar; moving the pointer does not.
+   *
+   * Mouse movement used to count as activity, which meant simply moving the
+   * cursor across the sea popped the timeline up over the chart. The bar is
+   * shown deliberately — from the "tap to show controls" strip, or by using a
+   * keyboard shortcut, which is a deliberate act and needs the bar visible to
+   * show what it did.
+   */
   useEffect(() => {
-    const onActivity = (): void => reveal();
-    window.addEventListener('keydown', onActivity);
-    window.addEventListener('mousemove', onActivity, { passive: true });
-    return () => {
-      window.removeEventListener('keydown', onActivity);
-      window.removeEventListener('mousemove', onActivity);
-    };
+    const onKey = (): void => reveal();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [reveal]);
 
   return { visible, reveal, hide, hold };

@@ -185,6 +185,25 @@ describe('a ship on fire', () => {
     expect(b).toEqual(a);
   });
 
+  it('lays the flame bed along the hull, so it has to be rotated with her', () => {
+    /*
+     * The offsets are hull-local by contract: `offsetY` along the keel,
+     * `offsetX` across the beam. A renderer that adds them straight into world
+     * coordinates draws the fire athwart a ship that is not heading north,
+     * which is exactly what happened to Achille on a heading of 080°.
+     */
+    const fire = fireFor('fr-achille', t('16:30'), { ...opts, density: 3 });
+    const spread = (values: number[]): number => Math.max(...values) - Math.min(...values);
+    const along = spread(fire.flames.map((f) => f.offsetY));
+    const across = spread(fire.flames.map((f) => f.offsetX));
+    expect(along).toBeGreaterThan(across);
+    // And it stays inside the ship rather than floating alongside her.
+    for (const flame of fire.flames) {
+      expect(Math.abs(flame.offsetY)).toBeLessThan(opts.lengthM * 0.6);
+      expect(Math.abs(flame.offsetX)).toBeLessThan(opts.beamM * 0.8);
+    }
+  });
+
   it('shows nothing at all when the fire has not started', () => {
     const out = fireFor('fr-achille', t('16:20'), { ...opts, intensity: 0 });
     expect(out.flames).toEqual([]);

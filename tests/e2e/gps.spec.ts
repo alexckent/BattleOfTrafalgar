@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { enterWithoutGps, revealControls } from './helpers';
+import { enterWithoutGps, menuAction, openMenu, setOrientation } from './helpers';
 
 /**
  * Live position and orientation.
@@ -20,9 +20,10 @@ test.describe('permission handling', () => {
     await page.getByRole('button', { name: 'GO' }).click();
     await expect(page.locator('[data-testid="app-root"]')).toBeVisible();
     await expect(page.locator('canvas')).toBeVisible();
-    await revealControls(page);
     // Everything historical still works with no fix at all.
-    await expect(page.getByRole('button', { name: 'Find me' })).toBeDisabled();
+    await openMenu(page);
+    await expect(page.getByRole('dialog', { name: 'Menu' }).getByRole('button', { name: 'Find me' })).toBeDisabled();
+    await page.getByRole('button', { name: 'Close the menu' }).click();
     // Playback starts on entry, so the clock must be advancing. Poll rather
     // than asserting on a control that may have auto-hidden in the meantime.
     await expect
@@ -46,17 +47,23 @@ test.describe('permission handling', () => {
     expect(asked).toBe(false);
   });
 
-  test('remembers the explore-without-GPS choice', async ({ page }) => {
+  test('remembers that the welcome screen has been seen', async ({ page }) => {
     await enterWithoutGps(page);
     const stored = await page.evaluate(() => localStorage.getItem('trafalgar1805:v1'));
-    expect(stored).toContain('explore-without-gps');
+    expect(stored).toContain('"seenWelcome":true');
+  });
+
+  test('offers one way in, and no separate button for going without a position', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('button', { name: 'GO' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Explore without GPS/i })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Enable compass/i })).toHaveCount(0);
+    await expect(page.getByText(/Written by Alex Kent/i)).toBeVisible();
   });
 
   test('falls back to North Up when the compass is unavailable', async ({ page }) => {
     await enterWithoutGps(page);
-    await revealControls(page);
-    await page.locator('.controls__orientation > button').click();
-    await page.getByRole('menuitemradio', { name: 'Compass Up' }).click();
+    await setOrientation(page, 'Compass Up');
     await expect(page.locator('.compass')).toHaveAttribute('aria-label', /Chart rotated 0 degrees/);
     await expect(page.getByText(/deflected by the steel structure/i)).toBeVisible();
   });
@@ -96,9 +103,10 @@ test.describe('live position', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'GO' }).click();
     await page.waitForTimeout(1500);
-    await revealControls(page);
-    await expect(page.getByRole('button', { name: 'Find me' })).toBeEnabled({ timeout: 20_000 });
-    await page.getByRole('button', { name: 'Find me' }).click();
+    await openMenu(page);
+    const findMe = page.getByRole('dialog', { name: 'Menu' }).getByRole('button', { name: 'Find me' });
+    await expect(findMe).toBeEnabled({ timeout: 20_000 });
+    await findMe.click();
     await page.waitForTimeout(1200);
     await expect(page.getByRole('button', { name: /Resume following/ })).toHaveCount(0);
   });
@@ -107,8 +115,7 @@ test.describe('live position', () => {
 test.describe('simulated cruise route', () => {
   test('is available only from the labelled developer setting and is clearly marked', async ({ page }) => {
     await enterWithoutGps(page);
-    await revealControls(page);
-    await page.getByRole('button', { name: 'Settings' }).click();
+    await menuAction(page, 'Settings');
     await expect(page.getByText('Developer and demonstration')).toBeVisible();
     await page.getByLabel(/built-in simulated cruise route/i).check();
     await page.getByRole('button', { name: 'Close' }).click();
@@ -119,13 +126,10 @@ test.describe('simulated cruise route', () => {
 
   test('drives Course Up rotation as the simulated vessel moves', async ({ page }) => {
     await enterWithoutGps(page);
-    await revealControls(page);
-    await page.getByRole('button', { name: 'Settings' }).click();
+    await menuAction(page, 'Settings');
     await page.getByLabel(/built-in simulated cruise route/i).check();
     await page.getByRole('button', { name: 'Close' }).click();
-    await revealControls(page);
-    await page.locator('.controls__orientation > button').click();
-    await page.getByRole('menuitemradio', { name: 'Course Up' }).click();
+    await setOrientation(page, 'Course Up');
     // The simulated route runs southward, so the chart must rotate away from 0.
     await expect
       .poll(
@@ -141,24 +145,19 @@ test.describe('simulated cruise route', () => {
 
   test('reports the heading source and its quality', async ({ page }) => {
     await enterWithoutGps(page);
-    await revealControls(page);
-    await page.getByRole('button', { name: 'Settings' }).click();
+    await menuAction(page, 'Settings');
     await page.getByLabel(/built-in simulated cruise route/i).check();
     await page.getByRole('button', { name: 'Close' }).click();
-    await revealControls(page);
-    await page.locator('.controls__orientation > button').click();
-    await page.getByRole('menuitemradio', { name: 'Course Up' }).click();
+    await setOrientation(page, 'Course Up');
     await page.getByRole('tab', { name: 'Ship' }).click();
     await expect(page.getByText('Chart heading from')).toBeVisible({ timeout: 20_000 });
-    // The source is shown both in the control bar and in the position panel.
     await expect(page.locator('.position').getByText('GPS course')).toBeVisible();
     await expect(page.locator('.quality__fill')).toBeVisible();
   });
 
   test('can clear the movement track', async ({ page }) => {
     await enterWithoutGps(page);
-    await revealControls(page);
-    await page.getByRole('button', { name: 'Settings' }).click();
+    await menuAction(page, 'Settings');
     await page.getByLabel(/built-in simulated cruise route/i).check();
     await page.getByRole('button', { name: 'Close' }).click();
     await page.getByRole('tab', { name: 'Ship' }).click();

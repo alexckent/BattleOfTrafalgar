@@ -2,10 +2,6 @@ import { useState } from 'react';
 
 interface Props {
   onGo: (options: { requestLocation: boolean }) => void;
-  onExploreWithoutGps: () => void;
-  onRequestCompass: () => void;
-  compassNeedsPermission: boolean;
-  compassChoice: 'not-asked' | 'granted' | 'denied';
   locationChoice: 'not-asked' | 'granted' | 'denied' | 'explore-without-gps';
   onOpenHelp: () => void;
   onOpenOffline: () => void;
@@ -16,15 +12,17 @@ interface Props {
 /**
  * Opening screen.
  *
- * Permissions are only ever requested from a deliberate press here — never on
- * load — because iOS requires a user gesture for motion access and because
- * asking unprompted is bad manners.
+ * One button. Pressing it asks the browser for a position — that press is the
+ * deliberate gesture iOS requires, and nothing is ever requested on load. If
+ * the answer is yes the chart carries your vessel; if it is no, or the fix
+ * never arrives, the battle plays exactly as it does otherwise. There is no
+ * second button for that, because there is no second path.
+ *
+ * The compass is not asked for here either. It is only of use once Compass Up
+ * is chosen, so permission is requested at that moment instead.
  */
 export function Welcome(props: Props): JSX.Element {
-  const {
-    onGo, onExploreWithoutGps, onRequestCompass, compassNeedsPermission, compassChoice,
-    locationChoice, onOpenHelp, onOpenOffline, appVersion, dataVersion,
-  } = props;
+  const { onGo, locationChoice, onOpenHelp, onOpenOffline, appVersion, dataVersion } = props;
   const [showPrivacy, setShowPrivacy] = useState(false);
 
   return (
@@ -46,16 +44,11 @@ export function Welcome(props: Props): JSX.Element {
           <button type="button" className="btn btn--go" onClick={() => onGo({ requestLocation: true })} autoFocus>
             GO
           </button>
-          <button type="button" className="btn btn--ghost" onClick={onExploreWithoutGps}>
-            Explore without GPS
-          </button>
+          <p className="welcome__note">
+            Your browser will ask whether this page may use your location. Either answer is fine: with it, your vessel
+            appears on the chart; without it, the battle plays just the same.
+          </p>
         </div>
-
-        {compassNeedsPermission && compassChoice !== 'granted' ? (
-          <button type="button" className="btn btn--small" onClick={onRequestCompass}>
-            Enable compass (Motion &amp; Orientation)
-          </button>
-        ) : null}
 
         {locationChoice === 'denied' ? (
           <p className="welcome__note welcome__note--warn">
@@ -90,8 +83,8 @@ export function Welcome(props: Props): JSX.Element {
         ) : null}
 
         <p className="welcome__version">
-          App {appVersion} · Historical data {dataVersion} · An evidence-based reconstruction, not a recording of
-          every vessel's exact position.
+          App {appVersion} · Historical data {dataVersion} · Written by Alex Kent · An evidence-based reconstruction,
+          not a recording of every vessel's exact position.
         </p>
       </div>
     </div>

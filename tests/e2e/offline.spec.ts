@@ -51,7 +51,7 @@ test.describe('offline operation', () => {
     await context.setOffline(true);
     try {
       await page.goto('/');
-      await page.getByRole('button', { name: /Explore without GPS/i }).click();
+      await page.getByRole('button', { name: 'GO' }).click();
       await expect(page.locator('[data-testid="app-root"]')).toBeVisible({ timeout: 30_000 });
       await expect(page.locator('canvas')).toBeVisible();
       await expect(page.locator('.pill--offline')).toHaveText('Offline');
@@ -72,7 +72,7 @@ test.describe('offline operation', () => {
       const cold = await context.newPage();
       await cold.goto('/');
       await expect(cold.getByRole('button', { name: 'GO' })).toBeVisible({ timeout: 30_000 });
-      await cold.getByRole('button', { name: /Explore without GPS/i }).click();
+      await cold.getByRole('button', { name: 'GO' }).click();
       await expect(cold.locator('canvas')).toBeVisible();
       await expect(cold.locator('.pill--offline')).toHaveText('Offline');
       await cold.close();

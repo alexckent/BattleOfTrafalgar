@@ -25,10 +25,6 @@ describe('automated accessibility checks', () => {
     const { container } = render(
       <Welcome
         onGo={vi.fn()}
-        onExploreWithoutGps={vi.fn()}
-        onRequestCompass={vi.fn()}
-        compassNeedsPermission
-        compassChoice="not-asked"
         locationChoice="not-asked"
         onOpenHelp={vi.fn()}
         onOpenOffline={vi.fn()}
@@ -61,7 +57,6 @@ describe('automated accessibility checks', () => {
         onScrubEnd={vi.fn()}
         onZoom={vi.fn()}
         onViewMode={vi.fn()}
-        onOpenMenu={vi.fn()}
         onInteraction={vi.fn()}
       />,
     );
@@ -144,7 +139,6 @@ describe('accessible names and semantics', () => {
         onScrubEnd={vi.fn()}
         onZoom={vi.fn()}
         onViewMode={vi.fn()}
-        onOpenMenu={vi.fn()}
         onInteraction={vi.fn()}
       />,
     );

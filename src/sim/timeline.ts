@@ -128,13 +128,29 @@ export function advanceClock(
   clock: ClockState,
   realDeltaMs: number,
   bounds: { startMs: number; endMs: number },
+  loop = false,
 ): ClockState {
   if (!clock.playing) return clock;
   // Guard against a very long stall (tab suspended) producing a huge jump.
   const dt = Math.min(realDeltaMs, 250);
   const next = clock.timeMs + dt * clock.speed;
-  if (next <= bounds.startMs) return { ...clock, timeMs: bounds.startMs, playing: false };
-  if (next >= bounds.endMs) return { ...clock, timeMs: bounds.endMs, playing: false };
+  const span = Math.max(1, bounds.endMs - bounds.startMs);
+  /*
+   * Looping wraps by the *overshoot*, not to the boundary exactly, so the
+   * sequence of states does not depend on the frame rate any more than it does
+   * anywhere else in playback. Reverse playback wraps the other way, from first
+   * light back round to nightfall.
+   */
+  if (next <= bounds.startMs) {
+    if (!loop) return { ...clock, timeMs: bounds.startMs, playing: false };
+    const over = (bounds.startMs - next) % span;
+    return { ...clock, timeMs: bounds.endMs - over };
+  }
+  if (next >= bounds.endMs) {
+    if (!loop) return { ...clock, timeMs: bounds.endMs, playing: false };
+    const over = (next - bounds.endMs) % span;
+    return { ...clock, timeMs: bounds.startMs + over };
+  }
   return { ...clock, timeMs: next };
 }
 

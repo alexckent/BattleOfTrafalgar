@@ -40,7 +40,7 @@ interactive.
 | 2.5 | Force-quit, relaunch, press **GO**. | No second prompt; the position appears directly. |
 | 2.6 | Settings → Privacy & Security → Location Services → set this app to **Never**. Relaunch and press GO. | The app explains the refusal and tells you the exact path to re-enable it. The whole historical reconstruction still works. |
 | 2.7 | Re-enable, relaunch. | Position returns. |
-| 2.8 | Fresh install, press **Explore without GPS**. | No prompt is ever shown. The app is fully usable. |
+| 2.8 | Fresh install, press **GO** and refuse the location prompt. | The app is fully usable; the battle plays, and nothing asks again. |
 
 Record: whether any prompt appeared before a press, time to first fix on deck, typical
 accuracy in metres on deck and inside the ship.
@@ -52,7 +52,7 @@ accuracy in metres on deck and inside the ship.
 | # | Step | Expected |
 | --- | --- | --- |
 | 3.1 | Fresh install; observe. | **No** motion prompt on load. |
-| 3.2 | Tap **Enable compass** on the welcome screen, or select **Compass Up**. | iOS shows the Motion & Orientation prompt. |
+| 3.2 | Select **Compass Up** from the ☰ menu. | iOS shows the Motion & Orientation prompt at that moment, not before. |
 | 3.3 | Allow. Rotate the phone slowly through 360°. | The chart rotates smoothly with the phone. It must pass through north without spinning the long way round. |
 | 3.4 | Watch the compass rose. | The N arrow keeps pointing at true north on screen, whatever the rotation. |
 | 3.5 | Watch the place labels and ship names during rotation. | They stay upright and readable at every angle. |
@@ -119,7 +119,7 @@ Record: whether rotation was smooth under way, and whether it stayed stable at r
 | 7.3 | Turn on **Airplane Mode**. | — |
 | 7.4 | **Force-quit the app** — swipe up and flick it away in the app switcher. | The app is no longer in memory. This is what makes it a cold launch. |
 | 7.5 | Launch from the Home Screen. | It starts normally within a few seconds and shows the **OFFLINE** indicator. |
-| 7.6 | Press GO or Explore without GPS and play the battle through at 120×. | The whole battle animates. Ships, dispatches, labels and the coastline are all present. |
+| 7.6 | Press GO and play the battle through at 120×. | The whole battle animates. Ships, dispatches, labels and the coastline are all present. |
 | 7.7 | Open Ship, search for *Santísima Trinidad*, select her. | The full record appears, including sources and attribution text. |
 | 7.8 | Open Help, Credits and Offline readiness. | All three render fully with no missing content. |
 | 7.9 | Re-run the readiness check while offline. | It still verifies from the cache. |

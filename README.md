@@ -22,6 +22,8 @@ iPhone and no signal.
   theatre. Nothing leaves the device.
 - **Four orientation modes** — North Up, Course Up, Compass Up and Free Rotation — with the
   active heading source and its quality always on display.
+- **Three view modes** — Fit to battle, Fixed and Show action, the last following the ships
+  each new dispatch names.
 - **Works completely offline** after installation, with a SHA-256 integrity check you can
   run before you sail.
 - **A sourced record for every vessel**, distinguishing original nationality from current
@@ -170,7 +172,7 @@ standalone web app.
 Do this while you still have a connection.
 
 1. Launch the app from the Home Screen.
-2. Open **Offline readiness** (the ⇩ button, or the link on the welcome screen).
+2. Open **Offline readiness** (the ☰ menu, or the link on the welcome screen).
 3. Tap **Run the offline readiness check**. Every mandatory file is re-read from the cache
    and its SHA-256 digest compared with the digest recorded at build time. Wait for
    *"N of N files cached and verified"* and *"The offline package is complete"*.
@@ -365,6 +367,12 @@ public/          manifest, service worker, icons
 | [`CHANGELOG.md`](CHANGELOG.md) | Release history. |
 | [`IPHONE_ACCEPTANCE.md`](IPHONE_ACCEPTANCE.md) | Step-by-step physical-device test plan. |
 | [`INSTALL_IPHONE.md`](INSTALL_IPHONE.md) | How to deploy it and install it on an iPhone. |
+
+---
+
+## Author
+
+Written by Alex Kent.
 
 ---
 
