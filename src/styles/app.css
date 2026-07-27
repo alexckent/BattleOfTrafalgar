@@ -352,6 +352,11 @@ a {
   touch-action: none;
 }
 
+.mapview__surface {
+  position: absolute;
+  inset: 0;
+}
+
 .mapview__canvas {
   display: block;
   width: 100%;

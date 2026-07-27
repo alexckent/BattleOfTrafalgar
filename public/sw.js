@@ -20,12 +20,24 @@
 self.__BUILD_MANIFEST__ = self.__BUILD_MANIFEST__ || {
   version: 'dev',
   dataVersion: 'dev',
+  buildId: 'dev',
   builtAt: 'dev',
   files: [],
 };
 
 const MANIFEST = self.__BUILD_MANIFEST__;
-const CACHE_NAME = `trafalgar-${MANIFEST.version}`;
+/*
+ * The cache name carries the build fingerprint, not just the package version.
+ *
+ * Two deployments can legitimately share a version — a data correction, a
+ * typo fix, anything shipped without a version bump. If both used the same
+ * cache, the installing worker would overwrite the live package file by file,
+ * and a single failed download late in that pass would delete the cache the
+ * running app is being served from. The fingerprint is derived from the
+ * digests of the files themselves, so it changes exactly when the package
+ * does, and an installing worker always fills a cache nobody is reading.
+ */
+const CACHE_NAME = `trafalgar-${MANIFEST.version}-${MANIFEST.buildId}`;
 const MANIFEST_CACHE_KEY = './asset-manifest.json';
 
 function toHex(buffer) {

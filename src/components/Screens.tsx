@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { clearDiagnostics, collectDiagnostics, diagnosticEntries } from '@/app/diagnostics';
+import { clearDiagnostics, collectDiagnostics, diagnosticEntries, onDiagnostic } from '@/app/diagnostics';
 import { resetLocalSettings, type Settings } from '@/app/store';
 import {
   formatBytes,
@@ -570,12 +570,14 @@ export function SettingsScreen({
   onChange,
   wakeLockSupported,
   wakeLockHeld,
+  onOpenDiagnostics,
 }: {
   onClose: () => void;
   settings: Settings;
   onChange: (patch: Partial<Settings>) => void;
   wakeLockSupported: boolean;
   wakeLockHeld: boolean;
+  onOpenDiagnostics: () => void;
 }): JSX.Element {
   const toggle = (key: keyof Settings, label: string, help?: string): JSX.Element => (
     <label className="setting">
@@ -650,6 +652,17 @@ export function SettingsScreen({
         {toggle('muted', 'Muted')}
       </section>
       <section>
+        <h2>Diagnostics</h2>
+        <p className="setting__note">
+          A phone has no developer console. The diagnostics screen is this app’s stand-in for one: it holds the local
+          log of everything the app has recorded this session — renderer faults, permission refusals, cache
+          problems — and it can be copied to the clipboard. Nothing in it is sent anywhere.
+        </p>
+        <button type="button" className="btn" onClick={onOpenDiagnostics}>
+          Open the diagnostic log
+        </button>
+      </section>
+      <section>
         <h2>Developer and demonstration</h2>
         <p className="callout callout--warn">
           These are for testing only. A simulated position is drawn hollow and always labelled SIMULATED, so it can
@@ -687,7 +700,12 @@ export function DiagnosticsScreen({
   backend: 'webgl' | 'canvas' | null;
 }): JSX.Element {
   const [copied, setCopied] = useState(false);
+  // The log grows while this screen is open, so it subscribes rather than
+  // showing whatever happened to be recorded at the moment it was mounted.
+  const [tick, setTick] = useState(0);
+  useEffect(() => onDiagnostic(() => setTick((n) => n + 1)), []);
   const entries = diagnosticEntries();
+  void tick;
   return (
     <Screen title="Diagnostics" onClose={onClose}>
       <section>
@@ -736,7 +754,14 @@ export function DiagnosticsScreen({
           </button>
         </div>
         <pre className="log">
-          {entries.length === 0 ? '(empty)' : entries.map((e) => `[${e.level}] ${e.message}`).join('\n')}
+          {entries.length === 0
+            ? '(empty)'
+            : entries
+                .map(
+                  (e) =>
+                    `${e.at.slice(11, 19)} [${e.level}] ${e.message}${e.detail ? `\n    ${e.detail.split('\n').slice(0, 8).join('\n    ')}` : ''}`,
+                )
+                .join('\n')}
         </pre>
       </section>
     </Screen>

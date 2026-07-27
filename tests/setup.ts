@@ -47,3 +47,19 @@ if (!Element.prototype.setPointerCapture) {
     return false;
   };
 }
+
+/*
+ * jsdom does not always expose a Web Crypto global, and the version that ships
+ * with a given Node release varies. The offline integrity check digests files
+ * with SHA-256, so the tests install Node's own webcrypto when the environment
+ * lacks one — otherwise CI silently exercises the "no digest API" fallback
+ * instead of the real verification path.
+ */
+if (!globalThis.crypto?.subtle) {
+  const { webcrypto } = await import('node:crypto');
+  Object.defineProperty(globalThis, 'crypto', {
+    configurable: true,
+    writable: true,
+    value: webcrypto,
+  });
+}

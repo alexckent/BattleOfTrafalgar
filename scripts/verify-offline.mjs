@@ -100,6 +100,11 @@ const sw = fs.existsSync(swPath) ? fs.readFileSync(swPath, 'utf8') : '';
 check('the build manifest was injected into sw.js', !sw.includes("version: 'dev'") && sw.includes('__BUILD_MANIFEST__ = {'));
 check('the service worker verifies digests during install', sw.includes("crypto.subtle.digest('SHA-256'"));
 check('a failed install discards the partial cache', sw.includes('caches.delete(CACHE_NAME)'));
+check(
+  'each build gets its own cache, so an install never writes into the live one',
+  /const CACHE_NAME = `trafalgar-\$\{MANIFEST\.version\}-\$\{MANIFEST\.buildId\}`/.test(sw) &&
+    /"buildId":"[0-9a-f]{12}"/.test(sw),
+);
 check('obsolete caches are removed only on activate', sw.includes("addEventListener('activate'"));
 
 let injected = null;

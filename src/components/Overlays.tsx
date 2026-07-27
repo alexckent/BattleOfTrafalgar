@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { compassPoint, metresToNauticalMiles } from '@/geo/geodesy';
+import type { CameraState } from '@/render/camera';
 import { hex, statusLabel, type Palette } from '@/render/palette';
 import { formatBattleTime } from '@/sim/timeline';
 import type { GeoFeature } from '@/types/data';
@@ -82,6 +83,67 @@ export function PlaceLabels({
       })}
     </div>
   );
+}
+
+function sameCamera(a: CameraState | null, b: CameraState | null): boolean {
+  if (!a || !b) return a === b;
+  return (
+    a.centreX === b.centreX &&
+    a.centreY === b.centreY &&
+    a.scale === b.scale &&
+    a.rotationDeg === b.rotationDeg &&
+    a.widthPx === b.widthPx &&
+    a.heightPx === b.heightPx
+  );
+}
+
+/**
+ * The HTML overlays that sit on the chart and move with it.
+ *
+ * The camera lives in a ref inside `MapView` and is mutated by the pointer
+ * handlers and the animation loop, neither of which causes a React render. A
+ * parent that read it during its own render would leave these labels and the
+ * scale bar frozen at wherever they were when the parent last happened to
+ * re-render — during playback, potentially many historical minutes later.
+ * Watching the camera each frame keeps them attached to the chart, and because
+ * the state lives here, a camera change re-renders these few nodes rather than
+ * the whole application.
+ */
+export function useLiveCamera(getCamera: () => CameraState | null): CameraState | null {
+  const [camera, setCamera] = useState<CameraState | null>(getCamera);
+  useEffect(() => {
+    let frame = 0;
+    const watch = (): void => {
+      frame = requestAnimationFrame(watch);
+      const next = getCamera();
+      setCamera((prev) => (sameCamera(prev, next) ? prev : next));
+    };
+    frame = requestAnimationFrame(watch);
+    return () => cancelAnimationFrame(frame);
+  }, [getCamera]);
+  return camera;
+}
+
+/** Place labels that follow the chart. */
+export function LivePlaceLabels({
+  features,
+  getCamera,
+  project,
+}: {
+  features: GeoFeature[];
+  getCamera: () => CameraState | null;
+  project: (camera: CameraState, lon: number, lat: number) => { x: number; y: number } | null;
+}): JSX.Element | null {
+  const camera = useLiveCamera(getCamera);
+  if (!camera) return null;
+  return <PlaceLabels features={features} project={(lon, lat) => project(camera, lon, lat)} />;
+}
+
+/** Scale bar that follows the chart's zoom. */
+export function LiveScaleBar({ getCamera }: { getCamera: () => CameraState | null }): JSX.Element | null {
+  const camera = useLiveCamera(getCamera);
+  if (!camera) return null;
+  return <ScaleBar metresPerPixel={1 / Math.max(1e-6, camera.scale)} />;
 }
 
 export interface LegendProps {

@@ -64,6 +64,31 @@ function resolve(url: string): string {
   return new URL(url.replace(/^\.\//, ''), new URL(baseUrl(), location.href)).toString();
 }
 
+/** The offline package's caches, newest last, as one lookup. */
+async function openPackageCache(): Promise<{ match(url: string, options?: CacheQueryOptions): Promise<Response | undefined> } | null> {
+  if (typeof caches === 'undefined') return null;
+  let names: string[];
+  try {
+    names = (await caches.keys()).filter((n) => n.startsWith('trafalgar-'));
+  } catch {
+    return null;
+  }
+  if (names.length === 0) return null;
+  const opened = await Promise.all(names.map((n) => caches.open(n)));
+  return {
+    async match(url, options) {
+      // Normally there is exactly one: the worker deletes its predecessors on
+      // activation. During a changeover there can briefly be two, and a file
+      // present in either really is on the device.
+      for (const cache of opened) {
+        const hit = await cache.match(url, options);
+        if (hit) return hit;
+      }
+      return undefined;
+    },
+  };
+}
+
 export async function verifyOfflinePackage(
   onProgress?: (done: number, total: number) => void,
 ): Promise<VerificationResult> {
@@ -96,24 +121,50 @@ export async function verifyOfflinePackage(
   const total = entries.length;
   let done = 0;
 
+  /*
+   * Read the offline package out of Cache Storage itself, never off the
+   * network.
+   *
+   * A plain `fetch` — even with `cache: 'force-cache'` — falls through to the
+   * network when the service worker has no entry for a file. The digest of the
+   * downloaded copy then matches, and the check would report the package as
+   * complete while the file it just verified is not actually stored on the
+   * device. Only the cache can answer the question this screen asks: what will
+   * be here when there is no signal?
+   */
+  const cache = await openPackageCache();
+  if (!cache) {
+    result.error =
+      'This browser did not expose the offline cache, so what is stored on the device could not be inspected. Install the app to your Home Screen and try again.';
+    return result;
+  }
+
   for (const entry of entries) {
     done += 1;
     onProgress?.(done, total);
     result.checked += 1;
     try {
-      const res = await fetch(resolve(entry.url), { cache: 'force-cache' });
-      if (!res.ok) {
+      const res = await cache.match(resolve(entry.url), { ignoreVary: true });
+      if (!res?.ok) {
         (entry.optional ? result.optionalMissing : result.missing).push(entry.url);
         continue;
       }
       const buf = await res.arrayBuffer();
       result.totalBytes += buf.byteLength;
-      if (!crypto?.subtle) {
+      /*
+       * `globalThis.crypto`, not the bare `crypto` identifier: optional
+       * chaining does not protect against an *undeclared* global, so
+       * `crypto?.subtle` throws a ReferenceError wherever the global is absent
+       * — which would be reported here as a missing file rather than as an
+       * unavailable digest API.
+       */
+      const subtle = globalThis.crypto?.subtle;
+      if (!subtle) {
         // Digest verification needs a secure context. Presence is still checked.
         result.verified += 1;
         continue;
       }
-      const digest = toHex(await crypto.subtle.digest('SHA-256', buf));
+      const digest = toHex(await subtle.digest('SHA-256', buf));
       if (digest === entry.sha256) result.verified += 1;
       else result.mismatched.push(entry.url);
     } catch {

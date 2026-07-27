@@ -108,10 +108,19 @@ export function useDeviceOrientation(enabled: boolean): CompassApi {
     attach();
   }, [attach, supported]);
 
+  /*
+   * Stop only when the caller disables the compass — never as this effect's
+   * cleanup. On a browser that needs no permission prompt, `request()` attaches
+   * the listener synchronously inside the same tap that flips `enabled` to
+   * true; a cleanup that ran `stop` on the following re-render would tear that
+   * listener straight back off. The unmount case is handled on its own below,
+   * exactly as the geolocation hook does it.
+   */
   useEffect(() => {
     if (!enabled) stop();
-    return stop;
   }, [enabled, stop]);
+
+  useEffect(() => stop, [stop]);
 
   return { ...state, request, stop };
 }
