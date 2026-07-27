@@ -1,4 +1,4 @@
-import { rand01, randSigned } from '@/sim/rng';
+import { hashString, rand01, randSigned } from '@/sim/rng';
 import { firepowerFactor, type FleetState } from '@/sim/state';
 import type { Engagement } from '@/types/data';
 
@@ -191,3 +191,144 @@ export const EFFECT_DENSITY: Record<'low' | 'medium' | 'high', number> = {
 
 /** Hard cap on simultaneously drawn smoke puffs so the chart stays usable. */
 export const MAX_SMOKE_PUFFS = 900;
+
+/* ------------------------------------------------------------------ */
+/* Fire                                                                */
+/* ------------------------------------------------------------------ */
+
+export interface FlameParticle {
+  /** Offset from the vessel's position, in world metres. */
+  offsetX: number;
+  offsetY: number;
+  radiusM: number;
+  alpha: number;
+  /** 1 = white-hot core, 0 = the dull red edge of the flame. */
+  heat: number;
+}
+
+export interface FireEffect {
+  /** The burning hull itself: a flickering pool of flame. */
+  flames: FlameParticle[];
+  /** The column of smoke going up and away downwind. */
+  smoke: SmokePuff[];
+  /** Overall glow on the water around the hull, 0–1. */
+  glow: number;
+}
+
+/** How often the flame re-seeds. Slow enough to read, fast enough to look alive. */
+const FLICKER_MS = 110;
+/** How long a puff of the fire's own smoke lives. */
+const FIRE_SMOKE_LIFETIME_MS = 30_000;
+
+/**
+ * A burning ship.
+ *
+ * Like every other effect here this is a pure function of the historical
+ * timestamp: the flicker comes from hashing a quantised frame number rather
+ * than from any accumulated emitter state, so scrubbing back to 16:20 shows the
+ * same flames it showed on the way forward. Only one vessel in this
+ * reconstruction burns — Achille, from about four o'clock until she blew up —
+ * and the fire is drawn from her documented state, not invented.
+ *
+ * `intensity` runs 0→1 as the fire takes hold, so it can be faded up from the
+ * moment the fire is first recorded rather than appearing at full blaze.
+ */
+export function fireFor(
+  shipId: string,
+  nowMs: number,
+  options: {
+    lengthM: number;
+    beamM: number;
+    density: number;
+    windDirFromDeg: number;
+    windSpeedMs: number;
+    intensity?: number;
+    reducedMotion?: boolean;
+  },
+): FireEffect {
+  const { lengthM, beamM, density, windDirFromDeg, windSpeedMs } = options;
+  const intensity = Math.max(0, Math.min(1, options.intensity ?? 1));
+  const seed = hashString(shipId);
+  if (intensity <= 0) return { flames: [], smoke: [], glow: 0 };
+
+  // Reduced motion keeps the fire — it is historical information — but holds it
+  // still: a steady glow and a single plume rather than anything that flickers.
+  const still = options.reducedMotion === true;
+  const frame = still ? 0 : Math.floor(nowMs / FLICKER_MS);
+
+  const flameCount = Math.max(2, Math.round((still ? 3 : 9) * density * intensity));
+  const flames: FlameParticle[] = [];
+  for (let i = 0; i < flameCount; i += 1) {
+    // Each flame keeps its station along the hull and flickers in place.
+    const along = (rand01(seed, i, 11) - 0.5) * lengthM * 0.8;
+    const across = (rand01(seed, i, 12) - 0.5) * beamM * 0.9;
+    const flicker = still ? 0.5 : rand01(seed, frame, i);
+    const heat = 0.25 + 0.75 * rand01(seed, i, 13);
+    flames.push({
+      offsetX: across + (still ? 0 : randSigned(seed, frame, i + 40) * beamM * 0.2),
+      offsetY: along + (still ? 0 : randSigned(seed, frame, i + 80) * lengthM * 0.06),
+      radiusM: (beamM * 0.32 + flicker * beamM * 0.5) * (0.6 + intensity * 0.6),
+      alpha: (0.45 + flicker * 0.45) * intensity,
+      heat,
+    });
+  }
+
+  /*
+   * The smoke column. Each puff has a fixed phase offset, so as the timestamp
+   * advances they march downwind in a continuous stream instead of appearing
+   * and vanishing together.
+   */
+  const towards = ((windDirFromDeg + 180) * Math.PI) / 180;
+  const puffCount = Math.max(2, Math.round((still ? 3 : 10) * density * intensity));
+  const smoke: SmokePuff[] = [];
+  for (let i = 0; i < puffCount; i += 1) {
+    const phase = still
+      ? (i + 0.5) / puffCount
+      : ((nowMs / FIRE_SMOKE_LIFETIME_MS + rand01(seed, i, 21)) % 1 + 1) % 1;
+    const driftS = phase * (FIRE_SMOKE_LIFETIME_MS / 1000);
+    const wander = randSigned(seed, i, 22) * 30 * phase;
+    smoke.push({
+      offsetX: Math.sin(towards) * windSpeedMs * driftS + wander,
+      offsetY: Math.cos(towards) * windSpeedMs * driftS + randSigned(seed, i, 23) * 20 * phase,
+      radiusM: (beamM * 0.6 + phase * 240) * (0.7 + rand01(seed, i, 24) * 0.6),
+      alpha: (1 - phase) ** 1.3 * 0.5 * intensity,
+      age: phase,
+      dark: 0.8, // A ship on fire makes far blacker smoke than her guns do.
+    });
+  }
+
+  const pulse = still ? 0.7 : 0.7 + 0.3 * Math.sin((nowMs / 700) * Math.PI * 2);
+  return { flames, smoke, glow: intensity * pulse };
+}
+
+/**
+ * How far a fire has taken hold, 0→1 over four minutes from the moment it was
+ * recorded, so a ship catches fire rather than igniting all at once.
+ */
+export const FIRE_TAKE_HOLD_MS = 240_000;
+
+export function fireIntensity(state: { status: string; lastChangeMs: number | null }, nowMs: number): number {
+  if (state.status !== 'on-fire') return 0;
+  if (state.lastChangeMs === null) return 1;
+  return Math.max(0, Math.min(1, (nowMs - state.lastChangeMs) / FIRE_TAKE_HOLD_MS));
+}
+
+/**
+ * Point-blank range, and the outside edge of it.
+ *
+ * Trafalgar was fought at appallingly close quarters — Victory raked
+ * Bucentaure's stern from a few yards, and much of the action was inside a
+ * cable. A 32-pounder could throw a ball well over a mile at extreme
+ * elevation, but nothing aimed. `POINT_BLANK_M` is the range within which a
+ * broadside is drawn at full weight; beyond `GUNNERY_LIMIT_M` no gunfire is
+ * drawn at all.
+ */
+export const POINT_BLANK_M = 500;
+export const GUNNERY_LIMIT_M = 1200;
+
+/** 1 within point-blank range, tapering to 0 at the limit of aimed fire. */
+export function gunneryCarry(rangeM: number): number {
+  if (rangeM <= POINT_BLANK_M) return 1;
+  if (rangeM >= GUNNERY_LIMIT_M) return 0;
+  return 1 - (rangeM - POINT_BLANK_M) / (GUNNERY_LIMIT_M - POINT_BLANK_M);
+}

@@ -50,8 +50,7 @@ describe('automated accessibility checks', () => {
         markers={timeline.events.filter((e) => e.marker)}
         precisionLabel="approximate time"
         visible
-        orientationMode="north-up"
-        headingSourceLabel="North Up"
+        viewMode="fit"
         onPlayPause={vi.fn()}
         onReset={vi.fn()}
         onSeek={vi.fn()}
@@ -61,13 +60,8 @@ describe('automated accessibility checks', () => {
         onScrubStart={vi.fn()}
         onScrubEnd={vi.fn()}
         onZoom={vi.fn()}
-        onFitBattle={vi.fn()}
-        onFindMe={vi.fn()}
-        onOrientationMode={vi.fn()}
-        onOpenEvents={vi.fn()}
-        gpsAvailable={false}
-        pinned={false}
-        onTogglePin={vi.fn()}
+        onViewMode={vi.fn()}
+        onOpenMenu={vi.fn()}
         onInteraction={vi.fn()}
       />,
     );
@@ -139,8 +133,7 @@ describe('accessible names and semantics', () => {
         markers={[]}
         precisionLabel="approximate time"
         visible
-        orientationMode="course-up"
-        headingSourceLabel="GPS course"
+        viewMode="action"
         onPlayPause={vi.fn()}
         onReset={vi.fn()}
         onSeek={vi.fn()}
@@ -150,13 +143,8 @@ describe('accessible names and semantics', () => {
         onScrubStart={vi.fn()}
         onScrubEnd={vi.fn()}
         onZoom={vi.fn()}
-        onFitBattle={vi.fn()}
-        onFindMe={vi.fn()}
-        onOrientationMode={vi.fn()}
-        onOpenEvents={vi.fn()}
-        gpsAvailable
-        pinned={false}
-        onTogglePin={vi.fn()}
+        onViewMode={vi.fn()}
+        onOpenMenu={vi.fn()}
         onInteraction={vi.fn()}
       />,
     );

@@ -2,6 +2,13 @@ import type { Projection } from '@/geo/projection';
 import type { Dataset } from '@/data/load';
 import { worldToScreen, type CameraState } from './camera';
 import { controlColour, hex, statusSymbol } from './palette';
+import { fireFor, fireIntensity } from './effects';
+
+/** A palette colour at a given opacity, for the 2D context's string colours. */
+function withAlpha(colour: number, alpha: number): string {
+  const a = Math.max(0, Math.min(1, alpha));
+  return `rgba(${(colour >> 16) & 0xff}, ${(colour >> 8) & 0xff}, ${colour & 0xff}, ${a.toFixed(3)})`;
+}
 import { buildScene, labelledVessels, type SceneModel } from './sceneModel';
 import { hullShape } from './shipArt';
 import type { ChartRenderer, RenderFrame, RendererStats } from './types';
@@ -149,6 +156,46 @@ export class CanvasChartRenderer implements ChartRenderer {
       ctx.restore();
     }
 
+    /*
+     * Fire. The Canvas backend omits the gunnery particle systems on purpose —
+     * they are the expensive part — but a burning ship is historical
+     * information rather than decoration, so it is drawn here too, from the
+     * same shared model the WebGL backend uses.
+     */
+    const wind = this.dataset.timeline.battle.wind;
+    let particles = 0;
+    for (const v of scene.vessels) {
+      const intensity = fireIntensity(v.state, frame.timeMs);
+      if (intensity <= 0) continue;
+      const fire = fireFor(v.ship.id, frame.timeMs, {
+        lengthM: v.lengthM,
+        beamM: v.beamM,
+        density: options.lowPower ? 0.4 : 0.7,
+        windDirFromDeg: wind.directionFromDeg,
+        windSpeedMs: wind.speedKn * 0.514444,
+        intensity,
+        reducedMotion: options.reducedMotion,
+      });
+      for (const puff of fire.smoke) {
+        ctx.beginPath();
+        ctx.arc(v.x + puff.offsetX, -(v.y + puff.offsetY), puff.radiusM, 0, Math.PI * 2);
+        ctx.fillStyle = withAlpha(palette.smokeDark, puff.alpha);
+        ctx.fill();
+        particles += 1;
+      }
+      ctx.beginPath();
+      ctx.arc(v.x, -v.y, v.lengthM * 1.05, 0, Math.PI * 2);
+      ctx.fillStyle = withAlpha(palette.fire, fire.glow * 0.25);
+      ctx.fill();
+      for (const flame of fire.flames) {
+        ctx.beginPath();
+        ctx.arc(v.x + flame.offsetX, -(v.y + flame.offsetY), flame.radiusM, 0, Math.PI * 2);
+        ctx.fillStyle = withAlpha(flame.heat > 0.72 ? palette.flash : palette.fire, flame.alpha);
+        ctx.fill();
+        particles += 1;
+      }
+    }
+
     // User position.
     if (scene.userWorld) {
       ctx.save();
@@ -196,7 +243,7 @@ export class CanvasChartRenderer implements ChartRenderer {
     this.lastStats = {
       fps: Math.min(120, Math.round(1000 / Math.max(avg, 1000 / 120))),
       drawCalls: scene.vessels.length,
-      particles: 0,
+      particles,
       visibleVessels: scene.vessels.length,
       backend: 'canvas',
     };

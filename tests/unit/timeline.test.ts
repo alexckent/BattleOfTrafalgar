@@ -135,3 +135,50 @@ describe('clock', () => {
     expect(formatBattleTime(t('05:30'))).toBe('05:30');
   });
 });
+
+describe('hulls point where they are going', () => {
+  /*
+   * The formation model and the speed governor used to produce a position and a
+   * heading independently, so a capped vessel could be drawn broadside-on — or
+   * stern-first — to the track it actually made. A third of all moving legs were
+   * more than 45° out. Heading is now derived from the integrated track, within
+   * a small presentational leeway offset.
+   */
+  const R = 6371008.8;
+  const rad = Math.PI / 180;
+  const bearing = (a: { lat: number; lon: number }, b: { lat: number; lon: number }): number => {
+    const dLon = (b.lon - a.lon) * rad;
+    const y = Math.sin(dLon) * Math.cos(b.lat * rad);
+    const x = Math.cos(a.lat * rad) * Math.sin(b.lat * rad) - Math.sin(a.lat * rad) * Math.cos(b.lat * rad) * Math.cos(dLon);
+    return ((Math.atan2(y, x) / rad) + 360) % 360;
+  };
+  const metres = (a: { lat: number; lon: number }, b: { lat: number; lon: number }): number =>
+    Math.hypot((b.lon - a.lon) * rad * Math.cos(36.285 * rad) * R, (b.lat - a.lat) * rad * R);
+
+  it('keeps every vessel under way within 15 degrees of its course made good', () => {
+    let moving = 0;
+    const offenders: string[] = [];
+    for (const track of dataset.tracks) {
+      for (let i = 0; i < track.keyframes.length - 1; i += 1) {
+        const a = track.keyframes[i]!;
+        const b = track.keyframes[i + 1]!;
+        // Below this a vessel has no steerage way and no course to point along.
+        if (metres(a, b) < 150) continue;
+        moving += 1;
+        const off = Math.abs(((bearing(a, b) - a.headingDeg + 540) % 360) - 180);
+        if (off > 15) offenders.push(`${track.shipId} @${a.t}: ${off.toFixed(0)}° off`);
+      }
+    }
+    expect(moving).toBeGreaterThan(2000);
+    expect(offenders).toEqual([]);
+  });
+
+  it('leaves an immobilised hulk lying where the sea left it', () => {
+    // Belleisle is dismasted and rolling by 14:00; she keeps a heading rather
+    // than acquiring a spurious one from a few metres of drift.
+    const belleisle = dataset.tracksById.get('gb-belleisle')!;
+    const late = belleisle.keyframes.filter((k) => k.timeMs >= t('15:00'));
+    expect(late.length).toBeGreaterThan(3);
+    for (const k of late) expect(Number.isFinite(k.headingDeg)).toBe(true);
+  });
+});

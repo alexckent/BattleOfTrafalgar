@@ -12,6 +12,54 @@ Credits and Offline readiness screens.
 
 ## [Unreleased]
 
+Historical data version 1.1.0 — the position reconstruction changed materially.
+
+### Changed — the reconstruction
+
+- **Hulls point where they are going.** Heading was produced by the formation model
+  independently of the position the speed governor actually settled on, so a third of all
+  moving legs had the hull more than 45° off its own track and some ships sailed
+  stern-first. Heading is now derived from the leg the vessel actually makes; every moving
+  leg is within 7° of its course made good. A vessel moving less than 150 m between
+  keyframes — dismasted, immobilised or becalmed — keeps her heading, because a hulk really
+  does lie where the sea leaves it.
+- **The engagement list is now used as positional evidence.** Two ships recorded as engaged
+  at Trafalgar were a few hundred yards apart; the model ignored that, and could leave a
+  documented pair four or five kilometres apart, firing broadsides into open water. Desired
+  positions are relaxed toward each documented pairing before the speed governor runs,
+  starting forty minutes before the action. Documented opponents are now within 1.2 km of
+  each other for 78% of engagement-minutes, against 62% before.
+- **Gunfire is not drawn at a ship that is not there.** Where the reconstruction still
+  places a documented pair beyond the range of aimed fire, no broadside is drawn: full
+  weight within 500 m, tapering to nothing at 1 200 m. The engagement remains in the ship
+  record and the dispatches, which is where the evidence lives.
+
+### Added — interface
+
+- **Three view modes.** *Fit to battle* (the default) re-frames the whole action every few
+  seconds; *Fixed* never moves the chart; *Show action* closes in on the ships each new
+  dispatch names. A pan, pinch or zoom always takes precedence, and automatic movement
+  stands off for six seconds before resuming.
+- **A ☰ menu**, replacing the row of icon buttons: view mode, orientation, fit, find me,
+  events, pin, and every screen. Playback speed is now a dropdown rather than seven buttons.
+- **A fleet-strength overlay** counting both sides at the displayed moment — fighting,
+  crippled, struck or taken, sunk or blown up, and prizes held. Ships of the line only, each
+  counted under the flag she began the day under.
+- **A burning ship is now drawn as one**, from a shared, deterministic fire model: a
+  flickering pool of flame, a wind-borne column of black smoke, and a glow on the water,
+  fading up over four minutes as the fire takes hold. It is a pure function of the
+  timestamp, like every other effect here, and both rendering backends draw it. Under
+  reduced motion it burns without flickering.
+- **Trackpad pinch** zooms about the pointer, alongside the existing touch pinch, drag,
+  double-tap and wheel.
+
+### Changed — controls
+
+- **The timeline bar now appears only when it is asked for.** It starts out of the way;
+  tapping the *tap to show controls* strip brings it up, and touching the chart — pan,
+  pinch, or a tap on a ship or open water — puts it away again. *Pin controls open* still
+  overrides this.
+
 ### Fixed
 
 - **The chart drew nothing under the development server.** Every renderer instance now gets

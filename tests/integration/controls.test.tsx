@@ -30,13 +30,9 @@ function renderControls(overrides: Partial<Parameters<typeof Controls>[0]> = {})
     onScrubStart: vi.fn(),
     onScrubEnd: vi.fn(),
     onZoom: vi.fn(),
-    onFitBattle: vi.fn(),
-    onFindMe: vi.fn(),
-    onOrientationMode: vi.fn(),
-    onOpenEvents: vi.fn(),
-    gpsAvailable: false,
-    pinned: false,
-    onTogglePin: vi.fn(),
+    viewMode: 'fit' as const,
+    onViewMode: vi.fn(),
+    onOpenMenu: vi.fn(),
     onInteraction: vi.fn(),
     ...overrides,
   };
@@ -47,10 +43,17 @@ function renderControls(overrides: Partial<Parameters<typeof Controls>[0]> = {})
 describe('playback controls', () => {
   it('offers every required playback speed plus a faster overview speed', () => {
     renderControls();
-    for (const s of [1, 5, 10, 30, 60, 120]) {
-      expect(screen.getByRole('button', { name: `${s} times speed` })).toBeInTheDocument();
-    }
-    expect(screen.getByRole('button', { name: '300 times speed' })).toBeInTheDocument();
+    const speeds = screen.getByRole('combobox', { name: 'Playback speed' });
+    const offered = [...speeds.querySelectorAll('option')].map((o) => Number(o.value));
+    for (const s of [1, 5, 10, 30, 60, 120]) expect(offered).toContain(s);
+    expect(offered).toContain(300);
+  });
+
+  it('changes speed from the dropdown, keeping the direction of travel', async () => {
+    const user = userEvent.setup();
+    const props = renderControls({ speed: -30 });
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Playback speed' }), '120');
+    expect(props.onSpeed).toHaveBeenCalledWith(-120);
   });
 
   it('wires play, reset, step and reverse', async () => {
@@ -111,17 +114,20 @@ describe('playback controls', () => {
     expect(props.onSeek).toHaveBeenCalled();
   });
 
-  it('lets the orientation mode be chosen from a menu', async () => {
+  it('offers the three view modes and reports the choice', async () => {
     const user = userEvent.setup();
     const props = renderControls();
-    await user.click(screen.getByRole('button', { name: 'North Up' }));
-    await user.click(screen.getByRole('menuitemradio', { name: 'Course Up' }));
-    expect(props.onOrientationMode).toHaveBeenCalledWith('course-up');
+    const select = screen.getByRole('combobox', { name: 'Chart view mode' });
+    expect([...select.querySelectorAll('option')].map((o) => o.value)).toEqual(['fit', 'fixed', 'action']);
+    await user.selectOptions(select, 'action');
+    expect(props.onViewMode).toHaveBeenCalledWith('action');
   });
 
-  it('disables Find Me when there is no position', () => {
-    renderControls({ gpsAvailable: false });
-    expect(screen.getByRole('button', { name: 'Find me' })).toBeDisabled();
+  it('opens the menu for everything that is not a frequent chart control', async () => {
+    const user = userEvent.setup();
+    const props = renderControls();
+    await user.click(screen.getByRole('button', { name: 'Menu' }));
+    expect(props.onOpenMenu).toHaveBeenCalled();
   });
 
   it('is inert and non-interactive once hidden', () => {
@@ -133,22 +139,49 @@ describe('playback controls', () => {
 });
 
 describe('auto-hiding controls', () => {
-  it('hides after the configured delay and reveals again on interaction', () => {
+  it('starts out of the way and is shown only when it is asked for', () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useAutoHide(4000, false));
-    expect(result.current.visible).toBe(true);
-    act(() => {
-      vi.advanceTimersByTime(4100);
-    });
+    // The chart gets the whole screen until the user asks for the timeline.
     expect(result.current.visible).toBe(false);
     act(() => result.current.reveal());
     expect(result.current.visible).toBe(true);
     vi.useRealTimers();
   });
 
+  it('goes away again as soon as the chart is touched', () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useAutoHide(4000, false));
+    act(() => result.current.reveal());
+    act(() => result.current.hide());
+    expect(result.current.visible).toBe(false);
+    vi.useRealTimers();
+  });
+
+  it('stays put when the chart is touched while pinned', () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useAutoHide(4000, true));
+    act(() => result.current.reveal());
+    act(() => result.current.hide());
+    expect(result.current.visible).toBe(true);
+    vi.useRealTimers();
+  });
+
+  it('hides again after the configured delay once revealed', () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useAutoHide(4000, false));
+    act(() => result.current.reveal());
+    act(() => {
+      vi.advanceTimersByTime(4100);
+    });
+    expect(result.current.visible).toBe(false);
+    vi.useRealTimers();
+  });
+
   it('never hides while a hold is active, such as a timeline drag', () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useAutoHide(1000, false));
+    act(() => result.current.reveal());
     act(() => result.current.hold('scrub', true));
     act(() => {
       vi.advanceTimersByTime(5000);
@@ -165,6 +198,7 @@ describe('auto-hiding controls', () => {
   it('never hides while pinned', () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useAutoHide(500, true));
+    act(() => result.current.reveal());
     act(() => {
       vi.advanceTimersByTime(5000);
     });
@@ -175,6 +209,7 @@ describe('auto-hiding controls', () => {
   it('honours a custom delay', () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useAutoHide(20_000, false));
+    act(() => result.current.reveal());
     act(() => {
       vi.advanceTimersByTime(8000);
     });

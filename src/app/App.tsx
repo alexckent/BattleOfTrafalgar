@@ -2,8 +2,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { audioEngine } from '@/audio/engine';
 import { Controls } from '@/components/Controls';
 import { DispatchFeed } from '@/components/DispatchPanel';
+import { MainMenu } from '@/components/MainMenu';
 import { MapView, type MapViewHandle } from '@/components/MapView';
-import { CompassRose, Legend, LivePlaceLabels, LiveScaleBar, MinimalHud, PositionPanel } from '@/components/Overlays';
+import {
+  CompassRose,
+  FleetStrengthPanel,
+  Legend,
+  LivePlaceLabels,
+  LiveScaleBar,
+  MinimalHud,
+  PositionPanel,
+} from '@/components/Overlays';
 import {
   CreditsScreen,
   DiagnosticsScreen,
@@ -27,7 +36,7 @@ import type { RenderOptions, RendererStats } from '@/render/types';
 import { useDeviceOrientation } from '@/sensors/useDeviceOrientation';
 import type { OrientationMode } from '@/sensors/types';
 import { PlaybackClock } from '@/sim/clock';
-import { createFleetStateReconstructor, type FleetState } from '@/sim/state';
+import { createFleetStateReconstructor, fleetStrength, type FleetState } from '@/sim/state';
 import { formatBattleTime, interpolateTrack } from '@/sim/timeline';
 import { ErrorBoundary } from './ErrorBoundary';
 import { logInfo } from './diagnostics';
@@ -170,6 +179,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
   const panelWidth = useAppState((s) => s.panelWidth);
   const follow = useAppState((s) => s.follow);
   const previousFollow = useAppState((s) => s.previousFollow);
+  const viewMode = useAppState((s) => s.viewMode);
   const orientationMode = useAppState((s) => s.orientationMode);
   const manualRotationDeg = useAppState((s) => s.manualRotationDeg);
   const dispatchFilterShipId = useAppState((s) => s.dispatchFilterShipId);
@@ -179,7 +189,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
   const shipStatusFilter = useAppState((s) => s.shipStatusFilter);
   const toast = useAppState((s) => s.toast);
 
-  const [legendOpen, setLegendOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [eventsOpen, setEventsOpen] = useState(false);
   const [swStatus, setSwStatus] = useState<ServiceWorkerStatus>(serviceWorkerStatus());
   const [stats, setStats] = useState<RendererStats | null>(null);
@@ -273,13 +283,12 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
    * `hold` and `reveal` are stable callbacks; depending on the whole hook
    * object here would reset the hide timer on every clock tick and the controls
    * would never fade. */
-  const { visible: controlsVisible, reveal: revealControls, hold: holdControls } = useAutoHide(
-    settings.autoHideDelayMs,
-    settings.controlsPinned,
-  );
-  useEffect(() => {
-    holdControls('panel', panelOpen && panelTab === 'ship');
-  }, [holdControls, panelOpen, panelTab]);
+  const {
+    visible: controlsVisible,
+    reveal: revealControls,
+    hide: hideControls,
+    hold: holdControls,
+  } = useAutoHide(settings.autoHideDelayMs, settings.controlsPinned);
   useEffect(() => {
     holdControls('screen', screen !== 'map');
   }, [holdControls, screen]);
@@ -367,15 +376,18 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
   const getCamera = useCallback(() => mapRef.current?.camera() ?? null, []);
 
   /* --- actions --- */
+  /** Touching the app's own furniture keeps the bar up and resets its timer. */
   const onInteraction = useCallback(() => revealControls(), [revealControls]);
+  /*
+   * Touching the chart puts the bar away. The timeline is shown when it is
+   * asked for and dismissed by going back to the battle, rather than
+   * reappearing under the finger at every pan.
+   */
+  const onChartInteraction = useCallback(() => hideControls(), [hideControls]);
 
-  const selectShip = useCallback(
-    (id: string | null) => {
-      setAppState({ selectedShipId: id, ...(id ? { panelTab: 'ship' as const, panelOpen: true } : {}) });
-      onInteraction();
-    },
-    [onInteraction],
-  );
+  const selectShip = useCallback((id: string | null) => {
+    setAppState({ selectedShipId: id, ...(id ? { panelTab: 'ship' as const, panelOpen: true } : {}) });
+  }, []);
 
   const leaveFollow = useCallback(() => {
     const state = getAppState();
@@ -384,15 +396,105 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
     }
   }, []);
 
+  /*
+   * A pan, pinch or zoom always beats the automatic camera. Rather than drop
+   * out of the chosen view mode — which would mean the mode silently stopped
+   * working — the automatic moves stand off for a few seconds and then resume.
+   */
+  const AUTOMATIC_CAMERA_STANDOFF_MS = 6000;
+  const lastGestureRef = useRef(0);
+  const onUserPan = useCallback(() => {
+    lastGestureRef.current = Date.now();
+    leaveFollow();
+  }, [leaveFollow]);
+  const cameraIsMine = useCallback(
+    () => Date.now() - lastGestureRef.current < AUTOMATIC_CAMERA_STANDOFF_MS,
+    [],
+  );
+
+  /** The extent of the action around a given moment, in world coordinates. */
+  const battlePoints = useCallback(
+    (atMs: number) =>
+      dataset.tracks.flatMap((t) =>
+        t.keyframes
+          .filter((k) => Math.abs(k.timeMs - atMs) < 45 * 60_000)
+          .map((k) => projection.forward(k.lon, k.lat)),
+      ),
+    [dataset, projection],
+  );
+
   const fitBattle = useCallback(() => {
-    const points = dataset.tracks.flatMap((t) =>
-      t.keyframes
-        .filter((k) => Math.abs(k.timeMs - timeMs) < 45 * 60_000)
-        .map((k) => projection.forward(k.lon, k.lat)),
-    );
+    const points = battlePoints(timeMs);
     if (points.length > 0) mapRef.current?.fitTo(points);
     leaveFollow();
-  }, [dataset, projection, timeMs, leaveFollow]);
+  }, [battlePoints, timeMs, leaveFollow]);
+
+  /* --- automatic camera --------------------------------------------- */
+
+  /*
+   * Fit to battle: re-frame the whole action periodically. The fleets spread
+   * over some fifteen kilometres during the afternoon, so a view framed at
+   * noon has half the action off-screen by four o'clock unless it is refreshed.
+   */
+  useEffect(() => {
+    if (viewMode !== 'fit') return undefined;
+    const apply = (): void => {
+      if (cameraIsMine() || getAppState().follow.kind !== 'none') return;
+      const points = battlePoints(clock.get().timeMs);
+      if (points.length > 0) mapRef.current?.fitTo(points);
+    };
+    apply();
+    const id = setInterval(apply, 4000);
+    return () => clearInterval(id);
+  }, [viewMode, battlePoints, cameraIsMine, clock]);
+
+  /*
+   * Show action: close in on whatever the newest dispatch is about. Driven by
+   * the dispatch the timeline has most recently passed, so scrubbing — in
+   * either direction — re-frames exactly as playback does.
+   */
+  const focusedDispatchRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (viewMode !== 'action') {
+      focusedDispatchRef.current = null;
+      return undefined;
+    }
+    const apply = (): void => {
+      const now = clock.get().timeMs;
+      let current: (typeof dataset.dispatches)[number] | null = null;
+      for (const d of dataset.dispatches) {
+        if (d.timeMs <= now && (!current || d.timeMs >= current.timeMs)) current = d;
+      }
+      if (!current || current.id === focusedDispatchRef.current) return;
+      focusedDispatchRef.current = current.id;
+      if (cameraIsMine() || getAppState().follow.kind !== 'none') return;
+      const points = current.shipIds
+        .map((id) => dataset.tracksById.get(id))
+        .flatMap((track) => {
+          const pos = track ? interpolateTrack(track, now) : null;
+          return pos ? [projection.forward(pos.lon, pos.lat)] : [];
+        });
+      // Nothing to look at — a fleet-wide signal, say — is left as it is.
+      if (points.length > 0) mapRef.current?.fitTo(points);
+    };
+    apply();
+    const id = setInterval(apply, 500);
+    return () => clearInterval(id);
+  }, [viewMode, dataset, projection, cameraIsMine, clock]);
+
+  const setOrientation = useCallback(
+    (mode: OrientationMode) => {
+      setAppState({ orientationMode: mode });
+      if (mode === 'compass-up' && compass.permission !== 'granted') void compass.request();
+      if (mode === 'compass-up') {
+        showToast(
+          'A phone compass can be badly deflected by the steel structure of a large ship. If it looks wrong, use Course Up or North Up.',
+          'warn',
+        );
+      }
+    },
+    [compass],
+  );
 
   const findMe = useCallback(() => {
     if (!gps.fix) return;
@@ -523,12 +625,13 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
             rotationDeg={chartRotationDeg}
             followTarget={followTarget}
             onSelectShip={selectShip}
-            onUserPan={leaveFollow}
-            onInteraction={onInteraction}
+            onUserPan={onUserPan}
+            onInteraction={onChartInteraction}
             paused={!clockState.playing}
           />
         </ErrorBoundary>
 
+        {settings.showPlaceLabels ? (
         <LivePlaceLabels
           features={dataset.geography.features}
           getCamera={getCamera}
@@ -539,39 +642,73 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
             return s;
           }}
         />
+        ) : null}
 
         <div className="app__topleft">
-          <CompassRose
-            rotationDeg={chartRotationForCompass}
-            palette={palette}
-            onTapNorthUp={() => setAppState({ orientationMode: 'north-up', manualRotationDeg: 0 })}
-          />
-          <LiveScaleBar getCamera={getCamera} />
+          {settings.showCompass ? (
+            <CompassRose
+              rotationDeg={chartRotationForCompass}
+              palette={palette}
+              onTapNorthUp={() => setAppState({ orientationMode: 'north-up', manualRotationDeg: 0 })}
+            />
+          ) : null}
+          {settings.showScaleBar ? <LiveScaleBar getCamera={getCamera} /> : null}
         </div>
 
         <div className="app__topright">
           <span className={`pill pill--${online ? 'online' : 'offline'}`}>{online ? 'Online' : 'Offline'}</span>
           {gps.fix?.simulated ? <span className="pill pill--warn">SIMULATED GPS</span> : null}
-          <button type="button" className="btn btn--icon" onClick={() => setAppState({ screen: 'help', previousScreen: 'map' })} aria-label="Help">
-            ?
-          </button>
-          <button type="button" className="btn btn--icon" onClick={() => setAppState({ screen: 'settings', previousScreen: 'map' })} aria-label="Settings">
-            ⚙
-          </button>
-          <button type="button" className="btn btn--icon" onClick={() => setAppState({ screen: 'credits', previousScreen: 'map' })} aria-label="Credits and sources">
-            ©
-          </button>
-          <button type="button" className="btn btn--icon" onClick={() => setAppState({ screen: 'offline', previousScreen: 'map' })} aria-label="Offline readiness">
-            ⇩
+          <button
+            type="button"
+            className="btn btn--icon"
+            onClick={() => {
+              onInteraction();
+              setMenuOpen((v) => !v);
+            }}
+            aria-label="Menu"
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
+          >
+            ☰
           </button>
         </div>
 
-        <Legend
-          palette={palette}
-          open={legendOpen}
-          onToggle={() => setLegendOpen((v) => !v)}
-          decorativeNote={battle.decorativeChartMarkings.note}
+        <MainMenu
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+          viewMode={viewMode}
+          onViewMode={(mode) => setAppState({ viewMode: mode })}
+          orientationMode={orientationMode}
+          onOrientationMode={setOrientation}
+          headingSourceLabel={HEADING_SOURCE_LABEL[headingEstimate.source]}
+          gpsAvailable={Boolean(gps.fix)}
+          showLegend={settings.showLegend}
+          showFleetStrength={settings.showFleetStrength}
+          onToggleLegend={() => updateSettings({ showLegend: !settings.showLegend })}
+          onToggleFleetStrength={() => updateSettings({ showFleetStrength: !settings.showFleetStrength })}
+          pinned={settings.controlsPinned}
+          onTogglePin={() => updateSettings({ controlsPinned: !settings.controlsPinned })}
+          onFitBattle={fitBattle}
+          onFindMe={findMe}
+          onOpenEvents={() => setEventsOpen(true)}
+          onOpenScreen={(next) => setAppState({ screen: next, previousScreen: 'map' })}
         />
+
+        {settings.showFleetStrength ? (
+          <FleetStrengthPanel
+            british={fleetStrength(dataset.ships, fleet, 'British')}
+            allied={fleetStrength(dataset.ships, fleet, 'Allied')}
+            onClose={() => updateSettings({ showFleetStrength: false })}
+          />
+        ) : null}
+
+        {settings.showLegend ? (
+          <Legend
+            palette={palette}
+            onClose={() => updateSettings({ showLegend: false })}
+            decorativeNote={battle.decorativeChartMarkings.note}
+          />
+        ) : null}
 
         {follow.kind === 'none' && previousFollow.kind !== 'none' ? (
           <button
@@ -626,11 +763,6 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           speed={clockState.speed}
           markers={markers}
           precisionLabel={currentPrecision}
-          orientationMode={orientationMode}
-          headingSourceLabel={`${HEADING_SOURCE_LABEL[headingEstimate.source]}`}
-          gpsAvailable={Boolean(gps.fix)}
-          pinned={settings.controlsPinned}
-          onTogglePin={() => updateSettings({ controlsPinned: !settings.controlsPinned })}
           onPlayPause={() => clock.toggle()}
           onReset={() => {
             clock.reset();
@@ -649,21 +781,9 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
             holdControls('scrub', false);
           }}
           onZoom={(f) => mapRef.current?.zoomBy(f)}
-          onFitBattle={fitBattle}
-          onFindMe={findMe}
-          onOrientationMode={(mode: OrientationMode) => {
-            setAppState({ orientationMode: mode });
-            if (mode === 'compass-up' && compass.permission !== 'granted') {
-              void compass.request();
-            }
-            if (mode === 'compass-up') {
-              showToast(
-                'A phone compass can be badly deflected by the steel structure of a large ship. If it looks wrong, use Course Up or North Up.',
-                'warn',
-              );
-            }
-          }}
-          onOpenEvents={() => setEventsOpen(true)}
+          viewMode={viewMode}
+          onViewMode={(mode) => setAppState({ viewMode: mode })}
+          onOpenMenu={() => setMenuOpen(true)}
           onInteraction={onInteraction}
         />
       </main>

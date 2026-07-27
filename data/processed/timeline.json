@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "dataVersion": "1.0.0",
+    "dataVersion": "1.1.0",
     "date": "1805-10-21",
     "startMs": -5181561000000,
     "endMs": -5181516000000,
@@ -15,7 +15,7 @@
     "id": "trafalgar-1805",
     "title": "Battle of Trafalgar",
     "date": "1805-10-21",
-    "dataVersion": "1.0.0",
+    "dataVersion": "1.1.0",
     "belligerents": [
       {
         "nation": "British",

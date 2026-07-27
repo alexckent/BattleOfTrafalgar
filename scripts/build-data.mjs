@@ -653,14 +653,187 @@ function speedCapKn(ship, ms) {
   return MAX_KN.under_way;
 }
 
+/**
+ * Heading reconciliation.
+ *
+ * The formation model produces a *desired* position and a *modelled* heading
+ * independently, and the speed governor above then moves the ship somewhere
+ * short of where the model wanted it. Nothing tied the two together, so a
+ * capped or drifting vessel could be drawn broadside-on to its own track — a
+ * third of all moving legs were more than 45° out, and some were sailing
+ * stern-first. A ship under sail points, within a few degrees of leeway, where
+ * it is going; that is the constraint applied here.
+ *
+ * Heading is therefore taken from the leg the vessel actually makes: the leg
+ * ahead of each keyframe, or the leg behind it for the last one. A vessel that
+ * barely moves between keyframes — under 150 m, about a third of a knot over a
+ * quarter-hour, which in this reconstruction means dismasted, immobilised or
+ * becalmed — has no course worth the name to take a heading from, and keeps the
+ * heading it already had. Below that threshold the direction of the movement is
+ * model noise, and following it made ships pirouette. That is deliberate: a wrecked hulk lies where the sea
+ * leaves it and does drift sideways.
+ *
+ * A small deterministic leeway offset per vessel keeps the fleet from looking
+ * mechanically aligned. It is presentational: no tack or leeway angle is
+ * claimed for any individual ship, and none is recorded in the sources.
+ */
+const MIN_STEERAGE_M = 150;
+const MAX_LEEWAY_DEG = 7;
+
+function bearingOf(from, to) {
+  return ((Math.atan2(to.x - from.x, to.y - from.y) * 180) / Math.PI + 360) % 360;
+}
+
+function reconcileHeadings(ship, points) {
+  const leeway = jitter(ship.id, 12) * MAX_LEEWAY_DEG;
+  for (let i = 0; i < points.length; i += 1) {
+    const here = points[i];
+    let course = null;
+    for (let j = i + 1; j < points.length; j += 1) {
+      if (Math.hypot(points[j].x - here.x, points[j].y - here.y) >= MIN_STEERAGE_M) {
+        // The leg she is about to make: the bow points along her own track.
+        course = bearingOf(here, points[j]);
+        break;
+      }
+    }
+    if (course === null) {
+      // Nothing ahead: fall back to the leg just made, then to the model.
+      for (let j = i - 1; j >= 0; j -= 1) {
+        if (Math.hypot(here.x - points[j].x, here.y - points[j].y) >= MIN_STEERAGE_M) {
+          course = bearingOf(points[j], here);
+          break;
+        }
+      }
+    }
+    if (course !== null) here.heading = ((course + leeway) % 360 + 360) % 360;
+  }
+}
+
+/**
+ * Engagement geometry.
+ *
+ * The engagement list is positional evidence, and until now it was thrown away.
+ * Two ships of the line recorded as engaged at Trafalgar were firing at each
+ * other across a few hundred yards — often less; several actions were fought
+ * with the muzzles almost touching. The formation model, working only from the
+ * fleet-level narrative, could leave a documented pair four or five kilometres
+ * apart, which drew both of them firing broadsides into empty water.
+ *
+ * So the desired positions are relaxed toward each documented pairing before
+ * the speed governor runs. The closing begins `ENGAGEMENT_LEAD_MS` before the
+ * action does — ships closed to engage, they did not appear alongside — and the
+ * pull is capped per step, so a ship is never dragged anywhere it could not
+ * have sailed. Anything the relaxation asks for that exceeds three knots is
+ * clipped by the same governor as everything else.
+ */
+const ENGAGEMENT_RANGE_M = 260;
+const ENGAGEMENT_LEAD_MS = 40 * 60_000;
+const RELAXATION_PASSES = 3;
+const RELAXATION_RATE = 0.45;
+
+function engagementWeight(engagement, ms) {
+  if (ms > engagement.endMs) return 0;
+  if (ms >= engagement.startMs) return 1;
+  const lead = engagement.startMs - ms;
+  if (lead > ENGAGEMENT_LEAD_MS) return 0;
+  return 1 - lead / ENGAGEMENT_LEAD_MS;
+}
+
+/** Pull documented opponents into gun range of one another. */
+function closeWithOpponents(positions, ms) {
+  const active = engagements
+    .map((e) => ({ e, w: engagementWeight(e, ms) }))
+    .filter(({ e, w }) => w > 0 && positions.has(e.a) && positions.has(e.b));
+  if (active.length === 0) return;
+
+  for (let pass = 0; pass < RELAXATION_PASSES; pass += 1) {
+    const shift = new Map();
+    for (const { e, w } of active) {
+      const a = positions.get(e.a);
+      const b = positions.get(e.b);
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist <= ENGAGEMENT_RANGE_M || dist === 0) continue;
+      // Half the excess each, damped, weighted by how far the action has come.
+      const move = ((dist - ENGAGEMENT_RANGE_M) / 2) * RELAXATION_RATE * w;
+      const ux = dx / dist;
+      const uy = dy / dist;
+      const push = (id, sx, sy) => {
+        const acc = shift.get(id) ?? { x: 0, y: 0, n: 0 };
+        acc.x += sx;
+        acc.y += sy;
+        acc.n += 1;
+        shift.set(id, acc);
+      };
+      push(e.a, ux * move, uy * move);
+      push(e.b, -ux * move, -uy * move);
+    }
+    // A ship engaged on both sides answers to the average of her opponents.
+    for (const [id, acc] of shift) {
+      const p = positions.get(id);
+      p.x += acc.x / acc.n;
+      p.y += acc.y / acc.n;
+    }
+  }
+}
+
+/*
+ * Positions are now solved for the whole fleet at each keyframe time rather
+ * than ship by ship, because the engagement relaxation above is a constraint
+ * *between* ships and cannot be evaluated one track at a time.
+ */
+const desiredByTime = [];
+for (const hhmm of KEYFRAME_TIMES) {
+  const ms = t(hhmm);
+  const positions = new Map();
+  const formation = new Map();
+  for (const ship of ships) {
+    const desired = ship.isShipOfTheLine ? positionOf(ship, ms) : supportPosition(ship, ms);
+    if (!desired) continue;
+    positions.set(ship.id, { x: desired.x, y: desired.y, heading: desired.heading });
+    formation.set(ship.id, { x: desired.x, y: desired.y });
+  }
+  closeWithOpponents(positions, ms);
+  desiredByTime.push({ hhmm, ms, positions, formation });
+}
+
+/*
+ * Smooth the closing, in time.
+ *
+ * A ship engaged by several opponents in turn gets pulled a different way at
+ * every keyframe, and the raw relaxation made her yaw through ninety degrees
+ * each quarter-hour — a ship of the line under topsails in a two-knot breeze
+ * does no such thing. Only the *displacement* produced by the relaxation is
+ * smoothed, over one keyframe either side, so the formation model itself stays
+ * exactly as sharp as it was and the closing becomes a turn rather than a jerk.
+ */
+for (const ship of ships) {
+  const deltas = desiredByTime.map(({ positions, formation }) => {
+    const p = positions.get(ship.id);
+    const f = formation.get(ship.id);
+    return p && f ? { x: p.x - f.x, y: p.y - f.y } : null;
+  });
+  for (let i = 0; i < desiredByTime.length; i += 1) {
+    const here = deltas[i];
+    if (!here) continue;
+    const before = deltas[i - 1] ?? here;
+    const after = deltas[i + 1] ?? here;
+    const p = desiredByTime[i].positions.get(ship.id);
+    const f = desiredByTime[i].formation.get(ship.id);
+    p.x = f.x + before.x * 0.25 + here.x * 0.5 + after.x * 0.25;
+    p.y = f.y + before.y * 0.25 + here.y * 0.5 + after.y * 0.25;
+  }
+}
+
 const tracks = [];
 for (const ship of ships) {
   const keyframes = [];
+  const points = [];
   let current = null;
   let prevMs = null;
-  for (const hhmm of KEYFRAME_TIMES) {
-    const ms = t(hhmm);
-    const desired = ship.isShipOfTheLine ? positionOf(ship, ms) : supportPosition(ship, ms);
+  for (const { hhmm, ms, positions } of desiredByTime) {
+    const desired = positions.get(ship.id);
     if (!desired) continue;
     let p = desired;
     if (current && prevMs !== null) {
@@ -675,15 +848,22 @@ for (const ship of ships) {
     }
     current = { x: p.x, y: p.y };
     prevMs = ms;
+    points.push({ hhmm, ms, x: p.x, y: p.y, heading: p.heading });
+  }
+
+  // Headings are settled against the integrated track, not the desired one.
+  reconcileHeadings(ship, points);
+
+  for (const p of points) {
     const ll = proj.inverse(p.x, p.y);
     keyframes.push({
-      t: hhmm,
-      timeMs: ms,
+      t: p.hhmm,
+      timeMs: p.ms,
       lat: Math.round(ll.lat * 1e5) / 1e5,
       lon: Math.round(ll.lon * 1e5) / 1e5,
       headingDeg: Math.round((((p.heading % 360) + 360) % 360) * 10) / 10,
-      uncertaintyRadiusM: UNCERTAINTY_BY_PHASE(ms),
-      confidence: CONFIDENCE_BY_PHASE(ms),
+      uncertaintyRadiusM: UNCERTAINTY_BY_PHASE(p.ms),
+      confidence: CONFIDENCE_BY_PHASE(p.ms),
       sources: ['nelson-dispatch', 'adkin-2005', 'rmg-timeline'],
     });
   }

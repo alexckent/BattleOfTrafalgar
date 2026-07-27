@@ -6,6 +6,7 @@ import type { Ship } from '@/types/data';
 import {
   broadsidesInWindow,
   EFFECT_DENSITY,
+  gunneryCarry,
   MAX_SMOKE_PUFFS,
   SMOKE_LIFETIME_MS,
   withinFiringArc,
@@ -103,7 +104,22 @@ export function buildScene(dataset: Dataset, proj: Projection, frame: RenderFram
     const bearing = (Math.atan2(dx, dy) * 180) / Math.PI;
     const side = withinFiringArc(firer.headingDeg, bearing);
     if (!side) continue; // cannot fire through her own bow or stern
-    broadsides.push(b);
+    /*
+     * And she does not fire at a ship that is not there.
+     *
+     * The engagement list is documented; the positions are reconstructed, and
+     * the two do not always agree — a pairing recorded as fighting all
+     * afternoon can be several kilometres apart on this chart, usually where
+     * one of them was in fact drawing away. Drawing broadsides in that case
+     * would be a visual claim the reconstruction cannot support: a ship firing
+     * into empty water. Where the geometry disagrees with the engagement, the
+     * gunfire is simply not drawn; the engagement is still listed in the ship
+     * record and the dispatches, which is where the evidence actually lives.
+     */
+    const range = Math.hypot(dx, dy);
+    const carry = gunneryCarry(range);
+    if (carry <= 0) continue;
+    broadsides.push(carry === 1 ? b : { ...b, intensity: b.intensity * carry });
     if (timeMs - b.firedAtMs < 1200) firer.firingSide = side;
   }
 

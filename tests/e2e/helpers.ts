@@ -25,6 +25,44 @@ export async function seekTo(page: Page, hhmm: string): Promise<void> {
   await page.waitForTimeout(350);
 }
 
+/**
+ * The ☰ menu.
+ *
+ * Deliberately the one in the persistent top-right HUD rather than the copy on
+ * the control bar, so opening the menu never depends on the bar being up.
+ */
+export async function openMenu(page: Page): Promise<void> {
+  await page.locator('.app__topright button[aria-label="Menu"]').click();
+  await page.getByRole('dialog', { name: 'Menu' }).waitFor();
+}
+
+/** Open the menu and press one of its buttons. */
+export async function menuAction(page: Page, name: string | RegExp): Promise<void> {
+  await openMenu(page);
+  await page.getByRole('dialog', { name: 'Menu' }).getByRole('button', { name }).click();
+}
+
+/** Open the menu and choose an orientation mode. */
+export async function setOrientation(page: Page, label: string): Promise<void> {
+  await openMenu(page);
+  await page.getByRole('dialog', { name: 'Menu' }).getByRole('radio', { name: label }).check();
+  await page.getByRole('button', { name: 'Close the menu' }).click();
+}
+
+/** The orientation currently chosen in the menu. */
+export async function currentOrientation(page: Page): Promise<string> {
+  await openMenu(page);
+  const menu = page.getByRole('dialog', { name: 'Menu' });
+  const checked = menu.getByRole('radio', { checked: true });
+  const labels = await checked.evaluateAll((nodes) =>
+    nodes
+      .filter((n) => (n as HTMLInputElement).name === 'orientation-mode')
+      .map((n) => n.closest('label')?.textContent?.trim() ?? ''),
+  );
+  await page.getByRole('button', { name: 'Close the menu' }).click();
+  return labels[0] ?? '';
+}
+
 export async function revealControls(page: Page): Promise<void> {
   if (await page.locator('.controls--hidden').count()) {
     await page.locator('.hud').click();
@@ -82,6 +120,14 @@ export async function pinch(page: Page, scale: number): Promise<void> {
     { cx, cy, start, end },
   );
   await page.waitForTimeout(400);
+}
+
+/** The scale bar's distance in metres, for comparing how far the chart is zoomed. */
+export async function scaleBarMetres(page: Page): Promise<number> {
+  const label = await scaleBarLabel(page);
+  const m = /^([\d.]+)\s*(km|m)/.exec(label);
+  if (!m) throw new Error(`unreadable scale bar: ${label}`);
+  return Number(m[1]) * (m[2] === 'km' ? 1000 : 1);
 }
 
 export async function scaleBarLabel(page: Page): Promise<string> {

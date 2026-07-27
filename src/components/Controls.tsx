@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef } from 'react';
 import { formatBattleTime, PLAYBACK_SPEEDS } from '@/sim/timeline';
-import { ORIENTATION_MODE_LABELS, type OrientationMode } from '@/sensors/types';
+import { VIEW_MODE_LABELS, type ViewMode } from '@/app/store';
 import type { BattleEvent } from '@/types/data';
 
 interface Props {
@@ -12,8 +12,7 @@ interface Props {
   markers: BattleEvent[];
   precisionLabel: string;
   visible: boolean;
-  orientationMode: OrientationMode;
-  headingSourceLabel: string;
+  viewMode: ViewMode;
   onPlayPause: () => void;
   onReset: () => void;
   onSeek: (ms: number) => void;
@@ -23,13 +22,8 @@ interface Props {
   onScrubStart: () => void;
   onScrubEnd: () => void;
   onZoom: (factor: number) => void;
-  onFitBattle: () => void;
-  onFindMe: () => void;
-  onOrientationMode: (mode: OrientationMode) => void;
-  onOpenEvents: () => void;
-  gpsAvailable: boolean;
-  pinned: boolean;
-  onTogglePin: () => void;
+  onViewMode: (mode: ViewMode) => void;
+  onOpenMenu: () => void;
   onInteraction: () => void;
 }
 
@@ -43,13 +37,11 @@ const STEP_LARGE_MS = 600_000;
  */
 export function Controls(props: Props): JSX.Element {
   const {
-    timeMs, startMs, endMs, playing, speed, markers, precisionLabel, visible,
-    orientationMode, headingSourceLabel, onPlayPause, onReset, onSeek, onStep, onSpeed, onReverse,
-    onScrubStart, onScrubEnd, onZoom, onFitBattle, onFindMe, onOrientationMode, onOpenEvents,
-    gpsAvailable, pinned, onTogglePin, onInteraction,
+    timeMs, startMs, endMs, playing, speed, markers, precisionLabel, visible, viewMode,
+    onPlayPause, onReset, onSeek, onStep, onSpeed, onReverse,
+    onScrubStart, onScrubEnd, onZoom, onViewMode, onOpenMenu, onInteraction,
   } = props;
 
-  const [orientationMenu, setOrientationMenu] = useState(false);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const reverse = speed < 0;
   const magnitude = Math.abs(speed);
@@ -129,13 +121,6 @@ export function Controls(props: Props): JSX.Element {
     },
     [endMs, onSeek, onStep, startMs],
   );
-
-  useEffect(() => {
-    if (!orientationMenu) return undefined;
-    const close = (): void => setOrientationMenu(false);
-    window.addEventListener('pointerdown', close);
-    return () => window.removeEventListener('pointerdown', close);
-  }, [orientationMenu]);
 
   return (
     <div
@@ -252,28 +237,25 @@ export function Controls(props: Props): JSX.Element {
           ⇄
         </button>
 
-        <div className="controls__speeds" role="group" aria-label="Playback speed">
-          {PLAYBACK_SPEEDS.map((s) => (
-            <button
-              key={s}
-              type="button"
-              className={`btn btn--speed${magnitude === s ? ' btn--active' : ''}`}
-              onClick={() => onSpeed(reverse ? -s : s)}
-              aria-pressed={magnitude === s}
-              aria-label={`${s} times speed`}
-            >
-              {s}×
-            </button>
-          ))}
-        </div>
+        <label className="controls__select">
+          <span className="visually-hidden">Playback speed</span>
+          <select
+            className="select"
+            value={magnitude}
+            onChange={(e) => onSpeed(reverse ? -Number(e.target.value) : Number(e.target.value))}
+            aria-label="Playback speed"
+          >
+            {PLAYBACK_SPEEDS.map((s) => (
+              <option key={s} value={s}>
+                {s}× speed
+              </option>
+            ))}
+          </select>
+        </label>
 
         <span className={`controls__direction${reverse ? ' controls__direction--reverse' : ''}`} aria-live="polite">
           {reverse ? `◀ REVERSE ${magnitude}×` : `${magnitude}× forward`}
         </span>
-
-        <button type="button" className="btn" onClick={onOpenEvents} aria-label="List of major events">
-          Events
-        </button>
       </div>
 
       <div className="controls__row controls__row--map">
@@ -283,56 +265,25 @@ export function Controls(props: Props): JSX.Element {
         <button type="button" className="btn btn--icon" onClick={() => onZoom(1 / 1.6)} aria-label="Zoom out">
           −
         </button>
-        <button type="button" className="btn" onClick={onFitBattle}>
-          Fit battle
-        </button>
-        <button type="button" className="btn" onClick={onFindMe} disabled={!gpsAvailable}>
-          Find me
-        </button>
 
-        <div className="controls__orientation">
-          <button
-            type="button"
-            className="btn"
-            aria-haspopup="menu"
-            aria-expanded={orientationMenu}
-            onPointerDown={(e) => e.stopPropagation()}
-            onClick={() => setOrientationMenu((v) => !v)}
+        <label className="controls__select">
+          <span className="visually-hidden">Chart view mode</span>
+          <select
+            className="select"
+            value={viewMode}
+            onChange={(e) => onViewMode(e.target.value as ViewMode)}
+            aria-label="Chart view mode"
           >
-            {ORIENTATION_MODE_LABELS[orientationMode]}
-          </button>
-          {orientationMenu ? (
-            <ul className="menu" role="menu" onPointerDown={(e) => e.stopPropagation()}>
-              {(Object.keys(ORIENTATION_MODE_LABELS) as OrientationMode[]).map((mode) => (
-                <li key={mode} role="none">
-                  <button
-                    role="menuitemradio"
-                    aria-checked={orientationMode === mode}
-                    type="button"
-                    className="menu__item"
-                    onClick={() => {
-                      onOrientationMode(mode);
-                      setOrientationMenu(false);
-                    }}
-                  >
-                    {ORIENTATION_MODE_LABELS[mode]}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
+            {(Object.keys(VIEW_MODE_LABELS) as ViewMode[]).map((mode) => (
+              <option key={mode} value={mode}>
+                {VIEW_MODE_LABELS[mode]}
+              </option>
+            ))}
+          </select>
+        </label>
 
-        <span className="controls__heading-source">{headingSourceLabel}</span>
-
-        <button
-          type="button"
-          className={`btn btn--icon${pinned ? ' btn--active' : ''}`}
-          onClick={onTogglePin}
-          aria-pressed={pinned}
-          aria-label={pinned ? 'Unpin controls so they auto-hide' : 'Pin controls open'}
-        >
-          {pinned ? '📌' : '📍'}
+        <button type="button" className="btn" onClick={onOpenMenu} aria-label="Menu">
+          ☰ Menu
         </button>
       </div>
     </div>
