@@ -26,6 +26,8 @@ import { getPalette } from '@/render/palette';
 const created: { kind: string; canvas: HTMLCanvasElement }[] = [];
 const destroyed: HTMLCanvasElement[] = [];
 let pixiRenderThrows = false;
+/** What the renderer reports under a tap, for the selection-cycling test. */
+let stackedUnderTap: string[] = [];
 
 class StubRenderer {
   constructor(
@@ -42,6 +44,9 @@ class StubRenderer {
   resize(): void {}
   pick(): string | null {
     return null;
+  }
+  pickAll(): string[] {
+    return stackedUnderTap;
   }
   stats(): null {
     return null;
@@ -77,9 +82,10 @@ const options: RenderOptions = {
   effectsDensity: 'low',
   diagnostics: false,
   selectedShipId: null,
+  followedShipId: null,
 };
 
-function renderMap(strict: boolean) {
+function renderMap(strict: boolean, onSelectShip: (id: string | null) => void = vi.fn()) {
   const view = (
     <MapView
       dataset={fixtureDataset as unknown as Dataset}
@@ -92,8 +98,9 @@ function renderMap(strict: boolean) {
       userHeadingDeg={null}
       rotationDeg={0}
       followTarget={null}
-      onSelectShip={vi.fn()}
+      onSelectShip={onSelectShip}
       onUserPan={vi.fn()}
+      onUserZoom={vi.fn()}
       onInteraction={vi.fn()}
       paused={false}
     />
@@ -115,6 +122,7 @@ beforeEach(() => {
   created.length = 0;
   destroyed.length = 0;
   pixiRenderThrows = false;
+  stackedUnderTap = [];
   clearDiagnostics();
 });
 
@@ -178,5 +186,61 @@ describe('chart renderer lifecycle', () => {
     const error = diagnosticEntries().find((e) => e.level === 'error');
     expect(error?.detail).toContain('chart render');
     expect(error?.detail).toMatch(/at /);
+  });
+});
+
+
+describe('selecting a vessel in a crowded melee', () => {
+  /*
+   * A captured ship lies with her captor alongside, and a dismasted hulk drifts
+   * under the guns of the ship that dismasted her. Picking only the nearest
+   * hull left the one underneath unselectable however carefully it was tapped;
+   * tapping the same place again now works down through the stack.
+   */
+  const tap = async (at: { x: number; y: number }): Promise<void> => {
+    const surface = document.querySelector('.mapview') as HTMLElement;
+    const event = (type: string): PointerEvent =>
+      new PointerEvent(type, { pointerId: 1, clientX: at.x, clientY: at.y, bubbles: true, isPrimary: true });
+    await act(async () => {
+      surface.dispatchEvent(event('pointerdown'));
+      surface.dispatchEvent(event('pointerup'));
+      await Promise.resolve();
+    });
+  };
+
+  it('cycles through the ships stacked under a repeated tap', async () => {
+    const onSelectShip = vi.fn();
+    stackedUnderTap = ['gb-victory', 'fr-redoutable', 'gb-temeraire'];
+    renderMap(false, onSelectShip);
+    await settle(() => created.length > 0);
+
+    // Three taps in the same place walk down the stack, then wrap round.
+    for (let i = 0; i < 4; i += 1) {
+      await tap({ x: 200, y: 150 });
+      // Clear of the double-tap window, which means "zoom", not "next ship".
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 340));
+      });
+    }
+    expect(onSelectShip.mock.calls.map((c) => c[0])).toEqual([
+      'gb-victory',
+      'fr-redoutable',
+      'gb-temeraire',
+      'gb-victory',
+    ]);
+  });
+
+  it('starts again from the top when the tap moves elsewhere', async () => {
+    const onSelectShip = vi.fn();
+    stackedUnderTap = ['gb-victory', 'fr-redoutable'];
+    renderMap(false, onSelectShip);
+    await settle(() => created.length > 0);
+
+    await tap({ x: 200, y: 150 });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 340));
+    });
+    await tap({ x: 500, y: 300 });
+    expect(onSelectShip.mock.calls.map((c) => c[0])).toEqual(['gb-victory', 'gb-victory']);
   });
 });

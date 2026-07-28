@@ -7,7 +7,7 @@ import { MainMenu } from '@/components/MainMenu';
 import { MapView, type MapViewHandle } from '@/components/MapView';
 import {
   CompassRose,
-  FleetStrengthPanel,
+  FleetStrength,
   Legend,
   LivePlaceLabels,
   LiveScaleBar,
@@ -22,7 +22,8 @@ import {
   OfflineScreen,
   SettingsScreen,
 } from '@/components/Screens';
-import { ShipPanel } from '@/components/ShipPanel';
+import { DispatchFlash, PanelSection } from '@/components/PanelSection';
+import { ShipList, ShipRecord } from '@/components/ShipPanel';
 import { Welcome } from '@/components/Welcome';
 import { loadDataset, type Dataset } from '@/data/load';
 import { distanceM } from '@/geo/geodesy';
@@ -31,7 +32,7 @@ import { HeadingSmoother, selectHeading, type HeadingSource } from '@/geo/headin
 import { createProjection } from '@/geo/projection';
 import { useGeolocation } from '@/gps/useGeolocation';
 import { serviceWorkerStatus, subscribeServiceWorker, type ServiceWorkerStatus } from '@/offline/register';
-import { getPalette } from '@/render/palette';
+import { getPalette, statusLabel } from '@/render/palette';
 import { worldToScreen } from '@/render/camera';
 import type { RenderOptions, RendererStats } from '@/render/types';
 import { useDeviceOrientation } from '@/sensors/useDeviceOrientation';
@@ -50,6 +51,7 @@ import {
   updatePreferences,
   updateSettings,
   useAppState,
+  type PanelStage,
 } from './store';
 
 const APP_VERSION = '1.0.0';
@@ -194,8 +196,9 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
     null;
   const preferences = useAppState((s) => s.preferences);
   const selectedShipId = useAppState((s) => s.selectedShipId);
-  const panelOpen = useAppState((s) => s.panelOpen);
-  const panelTab = useAppState((s) => s.panelTab);
+  const panelStage = useAppState((s) => s.panelStage);
+  const panelSections = useAppState((s) => s.panelSections);
+  const panelOpen = panelStage !== 'closed';
   const panelWidth = useAppState((s) => s.panelWidth);
   const follow = useAppState((s) => s.follow);
   const previousFollow = useAppState((s) => s.previousFollow);
@@ -317,11 +320,43 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
   useEffect(() => {
     if (!settings.soundEnabled) {
       audioEngine.setOptions({ enabled: false, muted: true, intensity: 0 });
-      return;
+      return undefined;
     }
     void audioEngine.start().then(() => {
       audioEngine.setOptions({ enabled: true, muted: false, intensity: 0.8 });
     });
+
+    /*
+     * iOS will not let a page make a sound until the user has touched it, and
+     * it does not relent afterwards: an AudioContext created outside a gesture
+     * stays suspended for ever. Sound used to be off until you ticked a box in
+     * Settings — which was itself the gesture — so this never showed. Now that
+     * it is on by default, the engine is started here and *unlocked* on the
+     * first touch or keypress that follows, which is the only moment iOS will
+     * accept. The listener removes itself as soon as sound is actually running.
+     */
+    let cancelled = false;
+    const unlock = (): void => {
+      void audioEngine.start().then(() => {
+        audioEngine.setOptions({ enabled: true, muted: false, intensity: 0.8 });
+        if (audioEngine.isRunning) detach();
+      });
+    };
+    const detach = (): void => {
+      if (cancelled) return;
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('touchend', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('touchend', unlock);
+    window.addEventListener('keydown', unlock);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('touchend', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
   }, [settings.soundEnabled]);
   useEffect(() => {
     const onVis = (): void => audioEngine.setVisible(document.visibilityState === 'visible');
@@ -349,13 +384,15 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         return;
       }
       const camera = mapRef.current?.camera();
-      const halfSpanM = camera ? Math.min(camera.widthPx, camera.heightPx) / 2 / camera.scale : 4000;
       const proximityOf = (shipId: string): number => {
+        // No camera means no view, and nothing to be inside it.
+        if (!camera) return 0;
         const track = dataset.tracksById.get(shipId);
         const pos = track ? interpolateTrack(track, now) : null;
-        if (!pos || !camera) return 0.35;
+        if (!pos) return 0;
         const world = projection.forward(pos.lon, pos.lat);
-        return proximityFor(Math.hypot(world.x - camera.centreX, world.y - camera.centreY), halfSpanM);
+        const screen = worldToScreen(camera, world.x, world.y);
+        return proximityFor(screen.x, screen.y, camera.widthPx, camera.heightPx);
       };
       for (const gun of gunsBetween(dataset.timeline.engagements, reconstruct(now), last, now, proximityOf)) {
         audioEngine.cannon(gun.proximity);
@@ -385,9 +422,10 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
       lowPower: settings.lowPower,
       reducedMotion: settings.reducedMotion,
       selectedShipId,
+      followedShipId: follow.kind === 'ship' ? follow.shipId : null,
       diagnostics: settings.diagnostics,
     }),
-    [palette, settings, selectedShipId],
+    [palette, settings, selectedShipId, follow.kind, follow.shipId],
   );
 
   const markers = useMemo(() => dataset.timeline.events.filter((e) => e.marker), [dataset]);
@@ -443,8 +481,21 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
    */
   const onChartInteraction = useCallback(() => hideControls(), [hideControls]);
 
+  /*
+   * Choosing a ship follows her.
+   *
+   * On a chart at 300× a hull you have just picked out is somewhere else a
+   * second later, so selecting one and having the camera stay put made the
+   * selection useless. Selecting another moves the follow to her; clearing the
+   * selection lets the chart go back to whatever view mode is set.
+   */
   const selectShip = useCallback((id: string | null) => {
-    setAppState({ selectedShipId: id, ...(id ? { panelTab: 'ship' as const, panelOpen: true } : {}) });
+    setAppState({
+      selectedShipId: id,
+      follow: id ? { kind: 'ship', shipId: id } : { kind: 'none', shipId: null },
+      // Picking a hull opens the drawer if it was shut, so her record is there.
+      ...(id && getAppState().panelStage === 'closed' ? { panelStage: 'peek' as const } : {}),
+    });
   }, []);
 
   const leaveFollow = useCallback(() => {
@@ -576,6 +627,50 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
     return () => clearInterval(id);
   }, [viewMode, dataset, projection, battlePoints, cameraIsMine, clock]);
 
+  /**
+   * Go and look at a moment.
+   *
+   * Jumping to an event used to move the clock and nothing else, which on a
+   * chart showing fifteen kilometres of ocean meant the thing you had asked to
+   * see was a few pixels somewhere. This takes the timeline there, frames the
+   * ships the event names, and follows the principal one so she stays in view
+   * as the moment plays out.
+   */
+  const focusOn = useCallback(
+    (moment: { timeMs: number; ships: readonly string[]; primaryShip?: string; primaryShipId?: string | null }) => {
+      clock.seek(moment.timeMs);
+      const principal = moment.primaryShip ?? moment.primaryShipId ?? moment.ships[0] ?? null;
+      setAppState({
+        ...(principal
+          ? { selectedShipId: principal, follow: { kind: 'ship' as const, shipId: principal } }
+          : {}),
+      });
+      const points = [...moment.ships]
+        .map((id) => dataset.tracksById.get(id))
+        .flatMap((track) => {
+          const pos = track ? interpolateTrack(track, moment.timeMs) : null;
+          return pos ? [projection.forward(pos.lon, pos.lat)] : [];
+        });
+      if (points.length === 0) return;
+      // Padded, so the pair of ships is not pressed against the screen edges.
+      const MINIMUM_SPAN_M = 1600;
+      const xs = points.map((p) => p.x);
+      const ys = points.map((p) => p.y);
+      const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+      const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+      const half = Math.max(
+        MINIMUM_SPAN_M / 2,
+        (Math.max(...xs) - Math.min(...xs)) / 2,
+        (Math.max(...ys) - Math.min(...ys)) / 2,
+      );
+      mapRef.current?.fitTo([
+        { x: cx - half, y: cy - half },
+        { x: cx + half, y: cy + half },
+      ]);
+    },
+    [clock, dataset, projection],
+  );
+
   const setOrientation = useCallback(
     (mode: OrientationMode) => {
       setAppState({ orientationMode: mode });
@@ -598,6 +693,41 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
   }, [gps.fix, projection]);
 
   const shipName = useCallback((id: string) => dataset.shipsById.get(id)?.displayName ?? id, [dataset]);
+
+  /*
+   * The newest dispatch worth flashing over the chart.
+   *
+   * Only dispatches whose ships are actually on screen: the point is to say
+   * what is happening to the vessels being watched, not to narrate the whole
+   * battle over the top of them. Recomputed on the coarse clock tick, so it
+   * costs nothing between them.
+   */
+  const flashDispatch = useMemo(() => {
+    if (!settings.showDispatchFlash || panelOpen) return null;
+    const camera = mapRef.current?.camera();
+    if (!camera) return null;
+    let newest: (typeof dataset.dispatches)[number] | null = null;
+    for (const d of dataset.dispatches) {
+      if (d.timeMs > timeMs || timeMs - d.timeMs > 4 * 60_000) continue;
+      if (!newest || d.timeMs > newest.timeMs) newest = d;
+    }
+    if (!newest) return null;
+    const onScreen = newest.shipIds.some((id) => {
+      const track = dataset.tracksById.get(id);
+      const pos = track ? interpolateTrack(track, timeMs) : null;
+      if (!pos) return false;
+      const world = projection.forward(pos.lon, pos.lat);
+      const screen = worldToScreen(camera, world.x, world.y);
+      return screen.x >= 0 && screen.y >= 0 && screen.x <= camera.widthPx && screen.y <= camera.heightPx;
+    });
+    if (!onScreen) return null;
+    return {
+      id: newest.id,
+      ship: newest.primaryShipId ? shipName(newest.primaryShipId) : null,
+      // The first sentence is the news; the rest is the detail the panel has.
+      text: `${newest.text.split(/(?<=\.)\s/)[0] ?? newest.text}`,
+    };
+  }, [settings.showDispatchFlash, panelOpen, dataset, timeMs, projection, shipName]);
 
   const orderedShips = useMemo(() => [...dataset.ships].sort((a, b) => a.sortName.localeCompare(b.sortName)), [dataset]);
   const cycleShip = useCallback(
@@ -684,6 +814,9 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           updatePreferences({ locationChoice: 'granted', seenWelcome: true });
           setAppState({ screen: 'map' });
           gps.request();
+          // A definite user gesture, and iOS wants one before it will make a
+          // sound; taking it here means the battle is audible from the start.
+          if (getAppState().settings.soundEnabled) void audioEngine.start();
           clock.play();
         }}
       />
@@ -691,6 +824,31 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
   }
 
   const chartRotationForCompass = chartRotationDeg;
+  const british = fleetStrength(dataset.ships, fleet, 'British');
+  const allied = fleetStrength(dataset.ships, fleet, 'Allied');
+  /* Portrait's shallow drawer carries the tally only; everything else waits. */
+  const showFullPanel = panelStage === 'full' || landscape;
+  const togglePanelSection = (key: keyof typeof panelSections): void =>
+    setAppState((st) => ({ panelSections: { ...st.panelSections, [key]: !st.panelSections[key] } }));
+
+  const nextPanelStage: PanelStage = landscape
+    ? panelStage === 'closed'
+      ? 'full'
+      : 'closed'
+    : panelStage === 'closed'
+      ? 'peek'
+      : panelStage === 'peek'
+        ? 'full'
+        : 'closed';
+  const panelStageLabel = landscape
+    ? panelOpen
+      ? 'Collapse the dispatch panel'
+      : 'Open the dispatch panel'
+    : panelStage === 'closed'
+      ? 'Open the fleet strength drawer'
+      : panelStage === 'peek'
+        ? 'Expand the panel to the whole screen'
+        : 'Close the panel';
 
   return (
     <div
@@ -713,6 +871,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
             followTarget={followTarget}
             onSelectShip={selectShip}
             onUserPan={onUserPan}
+            onUserZoom={noteCameraGesture}
             onInteraction={onChartInteraction}
             paused={!clockState.playing}
           />
@@ -743,7 +902,6 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         </div>
 
         <div className="app__topright">
-          <span className={`pill pill--${online ? 'online' : 'offline'}`}>{online ? 'Online' : 'Offline'}</span>
           {gps.fix?.simulated ? <span className="pill pill--warn">SIMULATED GPS</span> : null}
           <button
             type="button"
@@ -760,25 +918,21 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           </button>
         </div>
 
-        <MainMenu
-          open={menuOpen}
-          onClose={() => setMenuOpen(false)}
-          viewMode={viewMode}
-          onViewMode={(mode) => setAppState({ viewMode: mode })}
-          orientationMode={orientationMode}
-          onOrientationMode={setOrientation}
-          headingSourceLabel={HEADING_SOURCE_LABEL[headingEstimate.source]}
-          gpsAvailable={Boolean(gps.fix)}
-          showLegend={settings.showLegend}
-          showFleetStrength={settings.showFleetStrength}
-          onToggleLegend={() => updateSettings({ showLegend: !settings.showLegend })}
-          onToggleFleetStrength={() => updateSettings({ showFleetStrength: !settings.showFleetStrength })}
-          pinned={settings.controlsPinned}
-          onTogglePin={() => updateSettings({ controlsPinned: !settings.controlsPinned })}
-          onFindMe={findMe}
-          onOpenEvents={() => setEventsOpen(true)}
-          onOpenScreen={(next) => setAppState({ screen: next, previousScreen: 'map' })}
-        />
+
+        {/*
+          * With the panel shut, things happen and nothing says what. One line in
+          * the corner, only for ships actually on screen, and only for a few
+          * seconds — meant to be read out of the corner of the eye.
+          */}
+        {settings.showDispatchFlash && !panelOpen ? (
+          <div className="app__flash">
+            <DispatchFlash
+              text={flashDispatch?.text ?? null}
+              ship={flashDispatch?.ship ?? null}
+              onOpen={() => setAppState({ panelStage: 'full' })}
+            />
+          </div>
+        ) : null}
 
         {settings.showLegend ? (
           <Legend
@@ -800,7 +954,12 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
 
         {!landscape ? (
           <p className="rotatehint" role="note">
-            Turn your phone sideways for the full chart and the dispatch panel.
+            {/* A phone quietly turning on its side says it faster than a sentence. */}
+            <svg className="rotatehint__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <rect x="8" y="2" width="8" height="20" rx="2" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              <line x1="10.6" y1="4.4" x2="13.4" y2="4.4" stroke="currentColor" strokeWidth="1.2" />
+            </svg>
+            More chart sideways
           </p>
         ) : null}
 
@@ -867,29 +1026,58 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           }}
           onZoom={(f) => {
             // A press of + or − is as much a camera gesture as a pinch: the
-            // automatic camera must stand off from it for the same six seconds.
+            // automatic camera must stand off from it for the same six seconds,
+            // and like a pinch it does not give up a followed ship.
             noteCameraGesture();
             mapRef.current?.zoomBy(f);
           }}
           viewMode={viewMode}
           onViewMode={(mode) => setAppState({ viewMode: mode })}
           onInteraction={onInteraction}
+          onHoverChange={(hovering) => holdControls('hover', hovering)}
         />
       </main>
 
+        <MainMenu
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+          viewMode={viewMode}
+          onViewMode={(mode) => setAppState({ viewMode: mode })}
+          orientationMode={orientationMode}
+          onOrientationMode={setOrientation}
+          headingSourceLabel={HEADING_SOURCE_LABEL[headingEstimate.source]}
+          gpsAvailable={Boolean(gps.fix)}
+          showLegend={settings.showLegend}
+          showFleetStrength={settings.showFleetStrength}
+          onToggleLegend={() => updateSettings({ showLegend: !settings.showLegend })}
+          onToggleFleetStrength={() => updateSettings({ showFleetStrength: !settings.showFleetStrength })}
+          pinned={settings.controlsPinned}
+          onTogglePin={() => updateSettings({ controlsPinned: !settings.controlsPinned })}
+          onFindMe={findMe}
+          onOpenEvents={() => setEventsOpen(true)}
+          onOpenScreen={(next) => setAppState({ screen: next, previousScreen: 'map' })}
+        />
+
       <aside
-        className={`app__panel${panelOpen ? '' : ' app__panel--closed'}`}
+        className={`app__panel${panelOpen ? '' : ' app__panel--closed'}${
+          panelStage === 'peek' ? ' app__panel--peek' : ''
+        }${panelStage === 'full' ? ' app__panel--full' : ''}`}
         style={landscape ? { width: `${panelWidth}px` } : undefined}
         aria-label="Battle Dispatches and ship information"
       >
+        {/*
+          * One handle, three states in portrait: shut, a shallow drawer with the
+          * tally in it, and the whole screen. In landscape there is room for the
+          * column at once, so it is simply open or shut.
+          */}
         <button
           type="button"
           className="app__panel-handle"
-          onClick={() => setAppState({ panelOpen: !panelOpen })}
+          onClick={() => setAppState({ panelStage: nextPanelStage })}
           aria-expanded={panelOpen}
-          aria-label={panelOpen ? 'Collapse the dispatch panel' : 'Open the dispatch panel'}
+          aria-label={panelStageLabel}
         >
-          {panelOpen ? '›' : '‹'}
+          {landscape ? (panelOpen ? '›' : '‹') : panelStage === 'full' ? '⌄' : '⌃'}
         </button>
         {panelOpen ? (
           <>
@@ -922,68 +1110,43 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
                 }}
               />
             ) : null}
+            <div className="app__panel-stack">
+            {/*
+              * One column of collapsible sections, all with the same chrome.
+              * Some of it used to close with an ✕ that could only be undone
+              * through the menu, and some with its own ▾: two conventions for
+              * the same idea, side by side.
+              *
+              * In portrait's shallow drawer only the tally is shown — that is
+              * what the drawer is for — and asking for the whole screen brings
+              * the rest with it.
+              */}
             {settings.showFleetStrength ? (
-              <FleetStrengthPanel
-                british={fleetStrength(dataset.ships, fleet, 'British')}
-                allied={fleetStrength(dataset.ships, fleet, 'Allied')}
-                onClose={() => updateSettings({ showFleetStrength: false })}
-              />
+              <PanelSection
+                title="Fleet strength"
+                summary={`${british.effective} v ${allied.effective} fighting`}
+                open={panelSections.strength}
+                onToggle={() => togglePanelSection('strength')}
+                onDismiss={() => updateSettings({ showFleetStrength: false })}
+              >
+                <FleetStrength british={british} allied={allied} />
+              </PanelSection>
             ) : null}
-            <div className="app__tabs" role="tablist" aria-label="Panel sections">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={panelTab === 'dispatches'}
-                className={`tab${panelTab === 'dispatches' ? ' tab--active' : ''}`}
-                onClick={() => setAppState({ panelTab: 'dispatches' })}
+
+            {showFullPanel && selectedShip && selectedState ? (
+              <PanelSection
+                title={selectedShip.displayName}
+                tone="ship"
+                summary={statusLabel(selectedState.status)}
+                open={panelSections.ship}
+                onToggle={() => togglePanelSection('ship')}
+                onDismiss={() => selectShip(null)}
               >
-                Battle Dispatches
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={panelTab === 'ship'}
-                className={`tab${panelTab === 'ship' ? ' tab--active' : ''}`}
-                onClick={() => setAppState({ panelTab: 'ship' })}
-              >
-                Ship
-              </button>
-            </div>
-            <div className="app__panel-body">
-              {panelTab === 'dispatches' ? (
-                <DispatchFeed
-                  dispatches={dataset.dispatches}
-                  visibleUpToMs={timeMs}
-                  selectedShipId={selectedShipId}
-                  filterShipId={dispatchFilterShipId}
-                  categoryFilter={dispatchCategoryFilter}
-                  sources={dataset.sources.sources}
-                  shipName={shipName}
-                  onSelectShip={selectShip}
-                  onSeek={(ms) => clock.seek(ms)}
-                  onFilterShip={(id) => setAppState({ dispatchFilterShipId: id })}
-                  onFilterCategory={(c) => setAppState({ dispatchCategoryFilter: c })}
-                  onInteraction={onInteraction}
-                />
-              ) : (
-                <ShipPanel
-                  ships={orderedShips}
-                  selected={selectedShip}
+                <ShipRecord
+                  ship={selectedShip}
                   state={selectedState}
                   sources={dataset.sources.sources}
-                  search={shipSearch}
-                  nationFilter={shipNationFilter}
-                  statusFilter={shipStatusFilter}
-                  fleetStates={fleet}
                   following={follow.kind === 'ship' && follow.shipId === selectedShipId}
-                  onSearch={(v) => setAppState({ shipSearch: v })}
-                  onToggleNation={(n) =>
-                    setAppState((s) => ({ shipNationFilter: { ...s.shipNationFilter, [n]: !s.shipNationFilter[n] } }))
-                  }
-                  onToggleStatus={(st) =>
-                    setAppState((s) => ({ shipStatusFilter: { ...s.shipStatusFilter, [st]: !s.shipStatusFilter[st] } }))
-                  }
-                  onSelect={selectShip}
                   onPrevious={() => cycleShip(-1)}
                   onNext={() => cycleShip(1)}
                   onFollow={() =>
@@ -994,28 +1157,84 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
                           : { kind: 'ship', shipId: selectedShipId },
                     })
                   }
-                  onFilterDispatches={() =>
-                    setAppState({ dispatchFilterShipId: selectedShipId, panelTab: 'dispatches' })
-                  }
+                  onFilterDispatches={() => setAppState({ dispatchFilterShipId: selectedShipId })}
+                />
+              </PanelSection>
+            ) : null}
+
+            {showFullPanel && gps.fix ? (
+              <PanelSection
+                title={gps.fix.simulated ? 'Simulated position' : 'Your position'}
+                summary={`${gps.fix.lat.toFixed(3)}°, ${gps.fix.lon.toFixed(3)}°`}
+                open={panelSections.position}
+                onToggle={() => togglePanelSection('position')}
+              >
+                <PositionPanel
+                  fix={gps.fix}
+                  speedKn={gps.speedKn}
+                  courseDeg={gps.fix?.headingDeg ?? gps.derivedCourseDeg}
+                  ageMs={gps.ageMs}
+                  stale={gps.stale}
+                  theatreLabel={theatreLabel}
+                  distanceToCapeM={distanceToCape}
+                  distanceToCentreM={distanceToCentre}
+                  onClearTrack={gps.clearTrack}
+                  headingSourceLabel={HEADING_SOURCE_LABEL[headingEstimate.source]}
+                  headingQuality={headingEstimate.quality}
+                />
+              </PanelSection>
+            ) : null}
+
+            {showFullPanel ? (
+              <PanelSection
+                title="Battle Dispatches"
+                open={panelSections.dispatches}
+                onToggle={() => togglePanelSection('dispatches')}
+                fill
+              >
+                <DispatchFeed
+                  dispatches={dataset.dispatches}
+                  visibleUpToMs={timeMs}
+                  selectedShipId={selectedShipId}
+                  filterShipId={dispatchFilterShipId}
+                  categoryFilter={dispatchCategoryFilter}
+                  sources={dataset.sources.sources}
+                  shipName={shipName}
+                  onSelectShip={selectShip}
+                  onSeek={focusOn}
+                  onFilterShip={(id) => setAppState({ dispatchFilterShipId: id })}
+                  onFilterCategory={(c) => setAppState({ dispatchCategoryFilter: c })}
                   onInteraction={onInteraction}
                 />
-              )}
-            </div>
-            {panelTab === 'ship' ? (
-              <PositionPanel
-                fix={gps.fix}
-                speedKn={gps.speedKn}
-                courseDeg={gps.fix?.headingDeg ?? gps.derivedCourseDeg}
-                ageMs={gps.ageMs}
-                stale={gps.stale}
-                theatreLabel={theatreLabel}
-                distanceToCapeM={distanceToCape}
-                distanceToCentreM={distanceToCentre}
-                onClearTrack={gps.clearTrack}
-                headingSourceLabel={HEADING_SOURCE_LABEL[headingEstimate.source]}
-                headingQuality={headingEstimate.quality}
-              />
+              </PanelSection>
             ) : null}
+
+            {showFullPanel ? (
+              <PanelSection
+                title="All vessels"
+                open={panelSections.ship && !selectedShip}
+                onToggle={() => togglePanelSection('ship')}
+              >
+                <ShipList
+                  ships={orderedShips}
+                  selected={selectedShip}
+                  search={shipSearch}
+                  nationFilter={shipNationFilter}
+                  statusFilter={shipStatusFilter}
+                  fleetStates={fleet}
+                  onSearch={(v) => setAppState({ shipSearch: v })}
+                  onToggleNation={(n) =>
+                    setAppState((st) => ({ shipNationFilter: { ...st.shipNationFilter, [n]: !st.shipNationFilter[n] } }))
+                  }
+                  onToggleStatus={(st2) =>
+                    setAppState((st) => ({ shipStatusFilter: { ...st.shipStatusFilter, [st2]: !st.shipStatusFilter[st2] } }))
+                  }
+                  onSelect={selectShip}
+                  onInteraction={onInteraction}
+                />
+              </PanelSection>
+            ) : null}
+            </div>
           </>
         ) : null}
       </aside>
@@ -1066,7 +1285,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         <EventListScreen
           onClose={() => setEventsOpen(false)}
           events={dataset.timeline.events.filter((e) => e.marker || e.type === 'strike' || e.type === 'capture')}
-          onJump={(ms) => clock.seek(ms)}
+          onJump={focusOn}
         />
       ) : null}
       {narrow && !landscape ? null : null}

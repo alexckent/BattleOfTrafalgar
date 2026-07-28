@@ -15,6 +15,8 @@ export interface RenderOptions {
   lowPower: boolean;
   reducedMotion: boolean;
   selectedShipId: string | null;
+  /** The vessel the camera is holding, drawn with a follow ring. */
+  followedShipId: string | null;
   diagnostics: boolean;
 }
 
@@ -42,6 +44,8 @@ export interface ChartRenderer {
   render(frame: RenderFrame): void;
   /** Ship id at a screen point, using an enlarged hit area. */
   pick(camera: CameraState, sx: number, sy: number): string | null;
+  /** Every vessel under the point, nearest first, so overlaps can be cycled. */
+  pickAll(camera: CameraState, sx: number, sy: number): string[];
   stats(): RendererStats;
   destroy(): void;
 }

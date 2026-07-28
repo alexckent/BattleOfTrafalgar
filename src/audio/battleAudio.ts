@@ -29,17 +29,25 @@ export interface SoundedGun {
 }
 
 /**
- * How loud a ship at `distanceM` from the centre of the view should be.
+ * How loud a ship should be, from where she is on the screen.
  *
- * A gun fired outside the visible chart is not silent — the whole action was
- * audible for miles — but it is faint, and one alongside the view centre is
- * not. The falloff is linear in the visible half-span so it tracks the zoom
- * without needing to know about it.
+ * Only what you can see is heard. A ship off the edge of the chart makes no
+ * sound at all: with the whole battle on screen that is nothing, and zoomed in
+ * on two ships it is the difference between their duel and the roar of five
+ * hours of fleet action happening off-frame. Inside the view it falls off with
+ * distance from the middle, so the guns you are looking at are the loudest.
+ *
+ * `x` and `y` are screen pixels, and the margin lets a ship just past the edge
+ * fade rather than cut off dead as the chart drifts.
  */
-export function proximityFor(distanceM: number, visibleHalfSpanM: number): number {
-  if (!Number.isFinite(distanceM) || visibleHalfSpanM <= 0) return 0.05;
-  const reach = visibleHalfSpanM * 2;
-  return Math.max(0.05, Math.min(1, 1 - distanceM / reach));
+export function proximityFor(x: number, y: number, widthPx: number, heightPx: number): number {
+  if (!Number.isFinite(x) || !Number.isFinite(y) || widthPx <= 0 || heightPx <= 0) return 0;
+  const margin = Math.min(widthPx, heightPx) * 0.1;
+  if (x < -margin || y < -margin || x > widthPx + margin || y > heightPx + margin) return 0;
+  const dx = (x - widthPx / 2) / (widthPx / 2 + margin);
+  const dy = (y - heightPx / 2) / (heightPx / 2 + margin);
+  const away = Math.min(1, Math.hypot(dx, dy));
+  return Math.max(0.12, 1 - away * 0.85);
 }
 
 /**
@@ -62,6 +70,8 @@ export function gunsBetween(
   const fired = broadsidesInWindow(engagements, fleet, fromMs, toMs);
   return fired
     .map((broadside) => ({ broadside, proximity: proximityOf(broadside.shipId) }))
+    // Nothing off the chart is sounded at all.
+    .filter((gun) => gun.proximity > 0)
     .sort((a, b) => b.proximity - a.proximity)
     .slice(0, MAX_GUNS_PER_STEP);
 }

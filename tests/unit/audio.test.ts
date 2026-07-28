@@ -92,11 +92,35 @@ describe('gunfire reaches the ear', () => {
     expect([...proximities].sort((a, b) => b - a)).toEqual(proximities);
   });
 
-  it('is loudest alongside the view centre and faint off the chart', () => {
-    expect(proximityFor(0, 2000)).toBe(1);
-    expect(proximityFor(2000, 2000)).toBeCloseTo(0.5, 5);
-    expect(proximityFor(50_000, 2000)).toBe(0.05);
+  it('sounds nothing for a ship that is off the chart', () => {
+    /*
+     * Only what you can see is heard. Zoomed in on one duel, the rest of a
+     * five-hour fleet action is happening off-frame, and sounding it drowns the
+     * two ships being watched.
+     */
+    const at = t('13:30');
+    const fleet = reconstruct(at);
+    const offScreen = () => 0;
+    expect(gunsBetween(engagements, fleet, at - 20_000, at, offScreen)).toEqual([]);
+    // With one ship in view, only that ship is heard.
+    let call = 0;
+    const oneInView = (): number => {
+      call += 1;
+      return call === 1 ? 0.8 : 0;
+    };
+    const guns = gunsBetween(engagements, fleet, at - 20_000, at, oneInView);
+    expect(guns).toHaveLength(1);
+    expect(guns[0]!.proximity).toBe(0.8);
+  });
+
+  it('is loudest alongside the view centre and silent off the chart', () => {
+    // Screen pixels now: loudest in the middle of the view, silent off it.
+    expect(proximityFor(400, 200, 800, 400)).toBe(1);
+    expect(proximityFor(700, 200, 800, 400)).toBeLessThan(1);
+    expect(proximityFor(700, 200, 800, 400)).toBeGreaterThan(0);
+    expect(proximityFor(-500, 200, 800, 400)).toBe(0);
+    expect(proximityFor(400, 900, 800, 400)).toBe(0);
     // Zooming out does not make a distant gun louder than a near one.
-    expect(proximityFor(3000, 8000)).toBeGreaterThan(proximityFor(9000, 8000));
+    expect(proximityFor(420, 210, 800, 400)).toBeGreaterThan(proximityFor(760, 380, 800, 400));
   });
 });

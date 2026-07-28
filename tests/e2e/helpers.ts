@@ -23,7 +23,7 @@ export async function enterWithoutGps(page: Page, options: { furniture?: boolean
   if (options.furniture) {
     await page.addInitScript(() => {
       localStorage.setItem(
-        'trafalgar1805:v1',
+        'trafalgar1805:v2',
         JSON.stringify({ settings: { showCompass: true, showScaleBar: true } }),
       );
     });
@@ -110,6 +110,32 @@ export async function tapChart(page: Page): Promise<void> {
   const box = await page.locator('canvas').boundingBox();
   if (!box) throw new Error('canvas has no box');
   await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.45);
+}
+
+/**
+ * Make sure the whole side panel is showing.
+ *
+ * There are no tabs any more: the panel is a column of collapsible sections,
+ * and in portrait it opens as a shallow drawer with the tally alone until it is
+ * asked for a second time.
+ */
+export async function openPanel(page: Page): Promise<void> {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    if (await page.getByRole('region', { name: 'Battle Dispatches' }).count()) return;
+    await page
+      .getByRole('button', { name: /Open the .*panel|Expand the panel|Open the fleet strength drawer/i })
+      .first()
+      .click();
+    await page.waitForTimeout(250);
+  }
+}
+
+/** Open the panel and expand one of its sections. */
+export async function openPanelSection(page: Page, name: string | RegExp): Promise<void> {
+  await openPanel(page);
+  const section = page.getByRole('region', { name });
+  const toggle = section.getByRole('button', { expanded: false });
+  if (await toggle.count()) await toggle.first().click();
 }
 
 export async function shownTime(page: Page): Promise<string> {

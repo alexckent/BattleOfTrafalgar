@@ -153,6 +153,14 @@ export class CanvasChartRenderer implements ChartRenderer {
         ctx.lineWidth = Math.max(1.6, v.beamM * 0.16);
         ctx.stroke();
       }
+      // The wider, fainter ring marks the vessel the camera is holding.
+      if (v.followed) {
+        ctx.beginPath();
+        ctx.arc(0, 0, v.lengthM * 1.25, 0, Math.PI * 2);
+        ctx.strokeStyle = withAlpha(palette.selection, 0.55);
+        ctx.lineWidth = Math.max(1.2, v.beamM * 0.1);
+        ctx.stroke();
+      }
       ctx.restore();
     }
 
@@ -255,17 +263,32 @@ export class CanvasChartRenderer implements ChartRenderer {
     };
   }
 
-  pick(camera: CameraState, sx: number, sy: number): string | null {
+  /**
+   * Every vessel under the tap, nearest first.
+   *
+   * A melee stacks hulls on top of one another — a captured ship lies with her
+   * captor alongside, a dismasted hulk drifts under the guns of the ship that
+   * dismasted her — and returning only the closest made the ones underneath
+   * unselectable however carefully they were tapped. The caller cycles through
+   * this list on repeated taps in the same place.
+   */
+  pickAll(camera: CameraState, sx: number, sy: number): string[] {
     const scene = this.scene;
-    if (!scene) return null;
-    let best: { id: string; d: number } | null = null;
+    if (!scene) return [];
+    // Hit radius is at least 22 CSS px so small vessels stay tappable without
+    // being drawn any larger.
+    const hits: { id: string; d: number }[] = [];
     for (const v of scene.vessels) {
       const s = worldToScreen(camera, v.x, v.y);
       const d = Math.hypot(s.x - sx, s.y - sy);
       const radius = Math.max(22, (v.lengthM * camera.scale) / 2);
-      if (d <= radius && (!best || d < best.d)) best = { id: v.ship.id, d };
+      if (d <= radius) hits.push({ id: v.ship.id, d });
     }
-    return best?.id ?? null;
+    return hits.sort((a, b) => a.d - b.d).map((h) => h.id);
+  }
+
+  pick(camera: CameraState, sx: number, sy: number): string | null {
+    return this.pickAll(camera, sx, sy)[0] ?? null;
   }
 
   stats(): RendererStats {

@@ -12,16 +12,17 @@ import {
   setOrientation,
   shownTime,
   tapChart,
+  openPanel,
 } from './helpers';
 
 test.describe('layout and orientation', () => {
   test('renders the chart, controls and dispatch panel', async ({ page }) => {
     await enterWithoutGps(page);
     await expect(page.locator('canvas')).toBeVisible();
-    await expect(page.getByRole('tab', { name: 'Battle Dispatches' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Fleet strength' })).toBeVisible();
     // The timeline bar starts out of the way and comes up when it is asked for.
     await expect(page.locator('.controls--hidden')).toHaveCount(1);
-    await expect(page.locator('.hud')).toContainText(/tap to show controls/i);
+    await expect(page.getByRole('button', { name: 'Show the controls' })).toBeVisible();
     await revealControls(page);
     await expect(page.locator('.controls')).toBeVisible();
     // The chart must actually be drawing: no renderer failure banner, and a
@@ -73,7 +74,7 @@ test.describe('layout and orientation', () => {
     if (testInfo.project.name.includes('portrait')) {
       await expect(page.getByText(/Turn your phone sideways/i)).toBeVisible();
       await expect(page.locator('canvas')).toBeVisible();
-      await expect(page.getByRole('tab', { name: 'Battle Dispatches' })).toBeVisible();
+      await expect(page.getByRole('region', { name: 'Battle Dispatches' })).toBeVisible();
     } else {
       await expect(page.getByText(/Turn your phone sideways/i)).toHaveCount(0);
     }
@@ -220,8 +221,12 @@ test.describe('map interaction', () => {
     await pause(page);
     await seekTo(page, '13:30');
     await pinch(page, 2);
-    await page.getByRole('tab', { name: 'Ship' }).click();
-    await expect(page.getByText(/Tap a vessel on the chart/i)).toBeVisible();
+    await openPanel(page);
+    // Nothing selected means no ship section in the column at all.
+    const sections = await page.evaluate(() =>
+      [...document.querySelectorAll('.panelsection')].map((s) => s.getAttribute('aria-label')),
+    );
+    expect(sections).toEqual(['Fleet strength', 'Battle Dispatches', 'All vessels']);
   });
 
   test('fits the battle and refuses to zoom out beyond the useful limit', async ({ page }) => {
@@ -270,7 +275,7 @@ test.describe('showing and hiding the timeline', () => {
     // A tap on the chart — sea or ship — puts it away again.
     await tapChart(page);
     await expect(page.locator('.controls--hidden')).toHaveCount(1);
-    await expect(page.locator('.hud')).toContainText(/tap to show controls/i);
+    await expect(page.getByRole('button', { name: 'Show the controls' })).toBeVisible();
   });
 
   test('hides again by itself after the configured delay', async ({ page }) => {
@@ -287,6 +292,31 @@ test.describe('showing and hiding the timeline', () => {
     await tapChart(page);
     await page.waitForTimeout(7000);
     await expect(page.locator('.controls--hidden')).toHaveCount(0);
+  });
+});
+
+test.describe('sharing the address', () => {
+  test('carries a link preview with an absolute image, as Facebook requires', async ({ page }) => {
+    await page.goto('/');
+    const meta = async (selector: string): Promise<string | null> =>
+      page.locator(selector).first().getAttribute('content');
+    expect(await meta('meta[property="og:title"]')).toContain('Trafalgar 1805');
+    expect(await meta('meta[property="og:type"]')).toBe('website');
+    // Relative image URLs are not resolved by the services that fetch this
+    // page from their own servers, so it has to be absolute.
+    const image = await meta('meta[property="og:image"]');
+    expect(image).toMatch(/^https:\/\/.+\/og-image\.png$/);
+    expect(await meta('meta[property="og:image:width"]')).toBe('1200');
+    expect(await meta('meta[property="og:image:height"]')).toBe('630');
+    expect(await meta('meta[property="og:image:alt"]')).toBeTruthy();
+    expect(await meta('meta[name="twitter:card"]')).toBe('summary_large_image');
+
+    // And the picture is really in the package, at the size it claims.
+    const response = await page.request.get('/og-image.png');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('image/png');
+    const bytes = (await response.body()).length;
+    expect(bytes).toBeGreaterThan(20_000);
   });
 });
 
@@ -324,19 +354,15 @@ test.describe('on-screen furniture', () => {
     await expect(page.locator('.mapview__fatal')).toHaveCount(0);
   });
 
-  test('the fleet strength panel is shown by default, above the dispatch tabs', async ({ page }) => {
+  test('the fleet strength panel is shown by default, at the head of the column', async ({ page }) => {
     await enterWithoutGps(page);
     const strength = page.getByRole('region', { name: 'Fleet strength' });
     await expect(strength).toBeVisible();
     // It belongs to the side panel, not to the chart, and sits above the tabs.
-    const order = await page.evaluate(() => {
-      const panel = document.querySelector('.app__panel');
-      const s = panel?.querySelector('.strength');
-      const tabs = panel?.querySelector('.app__tabs');
-      if (!s || !tabs) return 'missing';
-      return s.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING ? 'above' : 'below';
-    });
-    expect(order).toBe('above');
+    const order = await page.evaluate(() =>
+      [...document.querySelectorAll('.panelsection')].map((s) => s.getAttribute('aria-label')),
+    );
+    expect(order[0]).toBe('Fleet strength');
   });
 
   test('the legend and the fleet strength panel are controlled from the menu', async ({ page }) => {
@@ -472,7 +498,7 @@ test.describe('ships and dispatches', () => {
     await enterWithoutGps(page);
     await pause(page);
     await seekTo(page, '15:00');
-    await page.getByRole('tab', { name: 'Ship' }).click();
+    await openPanel(page);
     await page.getByPlaceholder('Search vessels…').fill('Victory');
     await page.getByRole('button', { name: /^Victory/ }).first().click();
     await expect(page.getByRole('heading', { name: 'Victory' })).toBeVisible();
@@ -482,7 +508,7 @@ test.describe('ships and dispatches', () => {
 
   test('every ship of the line can be selected from the list', async ({ page }) => {
     await enterWithoutGps(page);
-    await page.getByRole('tab', { name: 'Ship' }).click();
+    await openPanel(page);
     const count = await page.locator('.shippanel__item').count();
     expect(count).toBe(73);
   });
@@ -491,7 +517,7 @@ test.describe('ships and dispatches', () => {
     await enterWithoutGps(page);
     await pause(page);
     await seekTo(page, '15:00');
-    await page.getByRole('tab', { name: 'Ship' }).click();
+    await openPanel(page);
     await page.getByPlaceholder('Search vessels…').fill('Bucentaure');
     await page.getByRole('button', { name: /^Bucentaure/ }).first().click();
     await expect(page.locator('.shipcard')).toContainText('French');
@@ -506,15 +532,53 @@ test.describe('ships and dispatches', () => {
     await page.getByRole('button', { name: /Jump the timeline to 13:15/ }).first().click();
     expect(await shownTime(page)).toBe('13:15');
     await page.locator('.dispatch__ship').last().click();
-    await expect(page.getByRole('tab', { name: 'Ship' })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('region', { name: /Victory/ })).toBeVisible();
   });
 
-  test('the dispatch panel collapses and reopens', async ({ page }) => {
+  test('the side panel collapses and reopens', async ({ page }, testInfo) => {
     await enterWithoutGps(page);
-    await page.getByRole('button', { name: /Collapse the dispatch panel/i }).click();
+    const portrait = testInfo.project.name.includes('portrait');
+    /*
+     * Portrait has three states — shut, a shallow drawer with the tally, and
+     * the whole screen — so the handle is pressed until it is shut, and once
+     * more to bring it back.
+     */
+    for (let i = 0; i < 3; i += 1) {
+      if (await page.locator('.app__panel--closed').count()) break;
+      await page
+        .getByRole('button', { name: /Collapse the dispatch panel|Close the panel|Expand the panel/i })
+        .click();
+      await page.waitForTimeout(200);
+    }
     await expect(page.locator('.app__panel--closed')).toHaveCount(1);
-    await page.getByRole('button', { name: /Open the dispatch panel/i }).click();
+    await page.getByRole('button', { name: /Open the dispatch panel|Open the fleet strength drawer/i }).click();
     await expect(page.locator('.app__panel--closed')).toHaveCount(0);
+    if (portrait) {
+      // The first press gives the drawer: the tally, and nothing else.
+      await expect(page.getByRole('region', { name: 'Fleet strength' })).toBeVisible();
+      await expect(page.getByRole('region', { name: 'Battle Dispatches' })).toHaveCount(0);
+      await page.getByRole('button', { name: /Expand the panel to the whole screen/i }).click();
+      await expect(page.getByRole('region', { name: 'Battle Dispatches' })).toBeVisible();
+    }
+  });
+
+  test('the selected ship gets her own section below the fleet tally', async ({ page }) => {
+    await enterWithoutGps(page);
+    await pause(page);
+    await seekTo(page, '15:00');
+    await openPanel(page);
+    await page.getByPlaceholder('Search vessels…').fill('Victory');
+    await page.getByRole('button', { name: /^Victory/ }).first().click();
+
+    const order = await page.evaluate(() =>
+      [...document.querySelectorAll('.panelsection')].map((s) => s.getAttribute('aria-label')),
+    );
+    expect(order[0]).toBe('Fleet strength');
+    expect(order[1]).toBe('Victory');
+    // Same chrome as the rest of the column: a chevron that collapses it.
+    const ship = page.getByRole('region', { name: 'Victory' });
+    await ship.getByRole('button', { expanded: true }).first().click();
+    await expect(ship.getByRole('button', { expanded: false }).first()).toBeVisible();
   });
 });
 
@@ -526,7 +590,9 @@ test.describe('help, credits and offline', () => {
     await expect(page.getByRole('dialog', { name: 'Help' })).toBeVisible();
     await expect(page.getByText(/Course over ground is not the same as a compass heading/i)).toBeVisible();
     await expect(page.getByText(/very large steel structure/i)).toBeVisible();
-    await expect(page.getByText(/Add to Home Screen/i)).toBeVisible();
+    await expect(page.getByText(/Add to Home Screen/i).first()).toBeVisible();
+    // Android is supported too, and says so.
+    await expect(page.getByRole('heading', { name: 'Android' })).toBeVisible();
     await page.getByRole('button', { name: 'Close' }).click();
   });
 

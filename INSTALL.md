@@ -1,7 +1,8 @@
-# Installing on an iPhone
+# Installing on a phone
 
-Trafalgar 1805 is a Progressive Web App. It installs from a web page, not from the App
-Store, and needs no Apple developer account. Once installed it runs entirely from the
+Trafalgar 1805 is a Progressive Web App. It installs from a web page — no App Store, no Play
+Store, no Apple developer account. These instructions cover **iPhone** first and **Android**
+below. Once installed it runs entirely from the
 phone's own storage — no signal, no data, no roaming.
 
 **It must be served over HTTPS.** iOS only allows a site to install itself to the Home
@@ -103,6 +104,33 @@ the receiver is passive and needs no network.
 
 ---
 
+---
+
+## Android
+
+Android supports this properly — better than iOS, in fact, because Chrome offers the install
+itself rather than hiding it in a share sheet.
+
+1. Open the address in **Chrome** (Edge, Samsung Internet, Brave and Firefox also work).
+2. Chrome usually shows an **Install app** prompt at the bottom of the screen, or an install
+   icon in the address bar. Tap it.
+3. If no prompt appears, open the **⋮** menu and choose **Add to Home screen** → **Install**.
+4. Open it from the Home screen icon. It runs full screen, with no browser chrome.
+
+Everything else is the same: allow location when asked, leave it a few seconds on a good
+connection to download its package, and run the **Offline readiness check** before you sail.
+
+Two differences worth knowing:
+
+- **The install is a real one.** Android keeps a WebAPK, so the app appears in the app
+  drawer, in the app switcher by name, and in Settings → Apps like any other application.
+  Storage is far less likely to be evicted than on iOS.
+- **Location permission is per-app once installed**, under Settings → Apps → Trafalgar 1805
+  → Permissions → Location. Choose **Allow only while using the app**.
+
+Samsung Internet has its own **Add page to → Home screen**; Firefox for Android uses
+**⋮ → Install**. Both produce a standalone app that works offline.
+
 ## If something goes wrong
 
 The **Diagnostics** screen — Settings → **Open the diagnostic log** — is this app's stand-in
@@ -114,6 +142,7 @@ coordinates, no headings and no movement history, and nothing in it is ever tran
 | Symptom | Cause and remedy |
 | --- | --- |
 | No **Add to Home Screen** in the Share sheet | You are not in Safari, or the page is not HTTPS. |
+| No install prompt on Android | Open **⋮ → Add to Home screen**. If that is missing too, the page is not being served over HTTPS. |
 | Installed, but blank or broken offline | The package never finished downloading. Reconnect, open the app, and run the Offline readiness check. |
 | **Corrupt: n files** on the readiness screen | Tap **Delete the offline package and re-download** while connected. |
 | Location never appears | iOS Settings → Trafalgar 1805 → Location → **While Using the App**, then reopen. Safari's per-site permission is separate from the installed app's. |

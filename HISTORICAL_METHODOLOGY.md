@@ -355,6 +355,50 @@ a ship holding a documented engagement is placed alongside her opponent at 95 m.
 **Support vessels** stand off to windward of their own fleet and do not engage, which is
 what the frigates and smaller craft actually did.
 
+### Motion: how a hull moves between keyframes
+
+Keyframes are fifteen minutes apart. Joining them with straight lines and interpolating the
+heading separately produced a vessel that **sailed to a corner, turned on the spot, and set
+off again** — the corner was in the path, and the bow was not tied to it.
+
+The path is now a **centripetal Catmull-Rom spline** through the plotted keyframes. It passes
+through every one of them exactly — a curve that missed them would be inventing positions —
+and rounds the corners between.
+
+The heading is the **mean course made good over four minutes** of that curve, computed by
+walking it in eight equal steps and averaging the directions of those steps by length. Two
+opposite wobbles cancel; a real turn does not. It is still a pure function of the timestamp,
+so scrubbing backwards reproduces it exactly. Reading the instantaneous tangent instead swung
+the bow at up to **238° per minute** at a tight corner; the whole dataset is now under
+**60° per minute**, which `tests/unit/timeline.test.ts` enforces.
+
+Three things in the build support this:
+
+- **Movement legs ease in and out** over eight minutes rather than switching at the boundary,
+  so Dumanoir's van takes time to wear round instead of reversing in an instant.
+- **Integrated tracks are lightly smoothed** — a three-point average, three passes — which
+  removes kinks the formation model introduces when a vessel's engagement changes.
+- **The speed governor and the hull-separation pass run again afterwards**, because neither
+  smoothing nor posing is allowed to sail a ship faster than she could go or put two hulls in
+  the same water.
+
+### Engagement geometry: alongside, not merely near
+
+Ships of the line fought **broadside to broadside** — yardarm to yardarm, as the phrase has
+it — because that is where the guns point. Closing a documented pair to within gun range was
+not enough on its own: they could be bow to bow or end to end, neither of which is how the
+battle was fought.
+
+Documented opponents are therefore not only drawn together but **placed abeam**: the line
+between the two hulls is turned perpendicular to the mean of their courses, at about a ship's
+length — 110 m — apart. The pose is applied to the desired positions and again after
+integration, because the speed governor and the smoothing both move ships out of it.
+
+In the shipped dataset, of the engagement-minutes where a documented pair is within 400 m,
+**70% are on roughly parallel or opposed courses** and fewer than 30% lie end-on. It is not
+100%, and it should not be: some actions genuinely were raking, and where the fleet-level
+narrative and the engagement record disagree the model does not paper over it.
+
 ### Heading: where the bow points
 
 The formation model produces a *desired position* and a *modelled heading* independently,

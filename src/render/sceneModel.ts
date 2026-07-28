@@ -36,6 +36,8 @@ export interface VesselVisual {
   beamM: number;
   standingMasts: number;
   selected: boolean;
+  /** The camera is holding this vessel in view. */
+  followed: boolean;
   important: boolean;
   /** The engagement side currently bearing on a target, for the gun flashes. */
   firingSide: 'port' | 'starboard' | null;
@@ -82,6 +84,7 @@ export function buildScene(dataset: Dataset, proj: Projection, frame: RenderFram
       beamM: dims.beamM,
       standingMasts: Math.max(0, dims.masts - state.mastsLost),
       selected: options.selectedShipId === ship.id,
+      followed: options.followedShipId === ship.id,
       important: ship.importance <= 2,
       firingSide: null,
     };

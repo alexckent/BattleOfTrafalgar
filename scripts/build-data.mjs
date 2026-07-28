@@ -493,21 +493,55 @@ for (const legs of movements.values()) legs.sort((a, b) => a.fromMs - b.fromMs);
  * wears round ends up displaced along both bearings rather than teleporting on
  * to the second one.
  */
+/** How long a vessel takes to come round onto a new course. */
+const LEG_EASE_MS = 8 * 60_000;
+const MOVEMENT_STEP_MS = 30_000;
+
+function smoothstep(x) {
+  const t = Math.max(0, Math.min(1, x));
+  return t * t * (3 - 2 * t);
+}
+
 function movementOffset(shipId, ms) {
   const legs = movements.get(shipId);
   if (!legs) return null;
+  const firstStart = legs[0].fromMs;
+  if (ms <= firstStart) return null;
+
+  /*
+   * Integrated with the legs eased in and out, not switched between.
+   *
+   * A leg that begins the instant the last one ends reverses a vessel's course
+   * in no time at all, and the chart then shows a hull spinning on the spot —
+   * Dumanoir's van wearing round from north-east to south-west was the worst of
+   * them. Each leg's contribution now fades in over eight minutes while the
+   * previous one fades out, which is about what a ship of the line needs to
+   * come round in these airs, and the path bends instead of breaking.
+   */
   let x = 0;
   let y = 0;
   let heading = null;
-  for (let i = 0; i < legs.length; i += 1) {
-    const leg = legs[i];
-    if (ms <= leg.fromMs) break;
-    const until = Math.min(ms, legs[i + 1]?.fromMs ?? ms);
-    const dt = (until - leg.fromMs) / 1000;
-    const d = dirFromBearing(leg.bearing);
-    x += d.x * leg.speedKn * KN_TO_MS * dt;
-    y += d.y * leg.speedKn * KN_TO_MS * dt;
-    heading = leg.bearing;
+  for (let at = firstStart; at < ms; at += MOVEMENT_STEP_MS) {
+    const dt = Math.min(MOVEMENT_STEP_MS, ms - at) / 1000;
+    let vx = 0;
+    let vy = 0;
+    let weight = 0;
+    for (let i = 0; i < legs.length; i += 1) {
+      const leg = legs[i];
+      const next = legs[i + 1];
+      const rising = smoothstep((at - leg.fromMs) / LEG_EASE_MS);
+      const falling = next ? 1 - smoothstep((at - next.fromMs) / LEG_EASE_MS) : 1;
+      const w = rising * falling;
+      if (w <= 0) continue;
+      const d = dirFromBearing(leg.bearing);
+      vx += d.x * leg.speedKn * KN_TO_MS * w;
+      vy += d.y * leg.speedKn * KN_TO_MS * w;
+      weight += w;
+      heading = leg.bearing;
+    }
+    if (weight === 0) continue;
+    x += vx * dt;
+    y += vy * dt;
   }
   return heading === null ? null : { x, y, heading };
 }
@@ -746,26 +780,46 @@ function bearingOf(from, to) {
 
 function reconcileHeadings(ship, points) {
   const leeway = jitter(ship.id, 12) * MAX_LEEWAY_DEG;
-  for (let i = 0; i < points.length; i += 1) {
-    const here = points[i];
-    let course = null;
-    for (let j = i + 1; j < points.length; j += 1) {
-      if (Math.hypot(points[j].x - here.x, points[j].y - here.y) >= MIN_STEERAGE_M) {
-        // The leg she is about to make: the bow points along her own track.
-        course = bearingOf(here, points[j]);
+  /*
+   * The course made good across a window, not the next leg alone.
+   *
+   * Taking the next leg made the plotted heading disagree with the direction
+   * the vessel was actually travelling whenever a leg was short: Aigle was left
+   * pointing due north while drifting south, and the runtime — which reads the
+   * course over the surrounding three minutes — then had to swing between the
+   * two. The window here is the same idea as the runtime's, so the two agree
+   * and the hull sits still on its course.
+   */
+  const headings = points.map((here, i) => {
+    let from = null;
+    for (let j = i - 1; j >= 0; j -= 1) {
+      if (Math.hypot(here.x - points[j].x, here.y - points[j].y) >= MIN_STEERAGE_M) {
+        from = points[j];
         break;
       }
     }
-    if (course === null) {
-      // Nothing ahead: fall back to the leg just made, then to the model.
-      for (let j = i - 1; j >= 0; j -= 1) {
-        if (Math.hypot(here.x - points[j].x, here.y - points[j].y) >= MIN_STEERAGE_M) {
-          course = bearingOf(points[j], here);
-          break;
-        }
+    let to = null;
+    for (let j = i + 1; j < points.length; j += 1) {
+      if (Math.hypot(points[j].x - here.x, points[j].y - here.y) >= MIN_STEERAGE_M) {
+        to = points[j];
+        break;
       }
     }
-    if (course !== null) here.heading = ((course + leeway) % 360 + 360) % 360;
+    // Across the keyframe where possible; otherwise whichever side has way on.
+    if (from && to) return bearingOf(from, to);
+    if (to) return bearingOf(here, to);
+    if (from) return bearingOf(from, here);
+    return null;
+  });
+
+  // A vessel with no course of her own — becalmed, dismasted, a drifting hulk —
+  // keeps the last heading anyone could establish for her.
+  let carried = null;
+  for (let i = 0; i < points.length; i += 1) {
+    const course = headings[i] ?? carried;
+    if (course === null) continue;
+    carried = course;
+    points[i].heading = (((course + leeway) % 360) + 360) % 360;
   }
 }
 
@@ -787,6 +841,17 @@ function reconcileHeadings(ship, points) {
  * clipped by the same governor as everything else.
  */
 const ENGAGEMENT_RANGE_M = 260;
+/** Broadside to broadside: about a ship's length between the two hulls. */
+const ENGAGEMENT_ABEAM_M = 110;
+
+/** The average of two headings, the short way round. */
+function meanHeading(a, b) {
+  const rad = Math.PI / 180;
+  const x = Math.cos(a * rad) + Math.cos(b * rad);
+  const y = Math.sin(a * rad) + Math.sin(b * rad);
+  if (Math.abs(x) < 1e-9 && Math.abs(y) < 1e-9) return a;
+  return ((Math.atan2(y, x) / rad) + 360) % 360;
+}
 const ENGAGEMENT_LEAD_MS = 40 * 60_000;
 const RELAXATION_PASSES = 3;
 const RELAXATION_RATE = 0.45;
@@ -814,11 +879,7 @@ function closeWithOpponents(positions, ms) {
       const dx = b.x - a.x;
       const dy = b.y - a.y;
       const dist = Math.hypot(dx, dy);
-      if (dist <= ENGAGEMENT_RANGE_M || dist === 0) continue;
-      // Half the excess each, damped, weighted by how far the action has come.
-      const move = ((dist - ENGAGEMENT_RANGE_M) / 2) * RELAXATION_RATE * w;
-      const ux = dx / dist;
-      const uy = dy / dist;
+      if (dist === 0) continue;
       const push = (id, sx, sy) => {
         const acc = shift.get(id) ?? { x: 0, y: 0, n: 0 };
         acc.x += sx;
@@ -826,8 +887,48 @@ function closeWithOpponents(positions, ms) {
         acc.n += 1;
         shift.set(id, acc);
       };
-      push(e.a, ux * move, uy * move);
-      push(e.b, -ux * move, -uy * move);
+
+      /*
+       * Two ships in action lay *alongside* one another.
+       *
+       * Closing them to within gun range was not enough: they could be bow to
+       * bow, or end to end, neither of which is how the battle was fought.
+       * Ships of the line fought broadside to broadside — often, as the phrase
+       * has it, yardarm to yardarm — because that is where the guns point.
+       * So the pair is not merely pulled together but placed abeam: the line
+       * between them is turned perpendicular to the course they are on, at a
+       * separation of about a ship's length.
+       *
+       * Where the two are still far apart the pull is straight along the line
+       * between them, as before; the abeam placement only takes over as they
+       * come within reach of one another.
+       */
+      const mean = meanHeading(a.heading, b.heading);
+      const abeam = dirFromBearing(mean + 90);
+      const closing = Math.max(0, Math.min(1, (ENGAGEMENT_ABEAM_M * 4 - dist) / (ENGAGEMENT_ABEAM_M * 3)));
+      const half = ENGAGEMENT_ABEAM_M / 2;
+      const midX = (a.x + b.x) / 2;
+      const midY = (a.y + b.y) / 2;
+      // Whichever side each already lies on, so nobody is swapped across.
+      const side = (b.x - a.x) * abeam.x + (b.y - a.y) * abeam.y >= 0 ? 1 : -1;
+      const wantAx = midX - abeam.x * half * side;
+      const wantAy = midY - abeam.y * half * side;
+      const wantBx = midX + abeam.x * half * side;
+      const wantBy = midY + abeam.y * half * side;
+
+      const rate = RELAXATION_RATE * w;
+      if (dist > ENGAGEMENT_RANGE_M) {
+        const move = ((dist - ENGAGEMENT_RANGE_M) / 2) * rate * (1 - closing);
+        const ux = dx / dist;
+        const uy = dy / dist;
+        push(e.a, ux * move, uy * move);
+        push(e.b, -ux * move, -uy * move);
+      }
+      if (closing > 0) {
+        const pose = rate * closing;
+        push(e.a, (wantAx - a.x) * pose, (wantAy - a.y) * pose);
+        push(e.b, (wantBx - b.x) * pose, (wantBy - b.y) * pose);
+      }
     }
     // A ship engaged on both sides answers to the average of her opponents.
     for (const [id, acc] of shift) {
@@ -835,6 +936,29 @@ function closeWithOpponents(positions, ms) {
       p.x += acc.x / acc.n;
       p.y += acc.y / acc.n;
     }
+  }
+}
+
+/** Nudge documented opponents into a broadside-to-broadside pose. */
+function poseEngagements(positions, ms) {
+  for (const engagement of engagements) {
+    if (engagementWeight(engagement, ms) < 1) continue;
+    const a = positions.get(engagement.a);
+    const b = positions.get(engagement.b);
+    if (!a || !b) continue;
+    const dist = Math.hypot(b.x - a.x, b.y - a.y);
+    // Only once they are already in company: this poses, it does not close.
+    if (dist === 0 || dist > ENGAGEMENT_ABEAM_M * 4) continue;
+    const abeam = dirFromBearing(meanHeading(a.heading, b.heading) + 90);
+    const half = ENGAGEMENT_ABEAM_M / 2;
+    const midX = (a.x + b.x) / 2;
+    const midY = (a.y + b.y) / 2;
+    const side = (b.x - a.x) * abeam.x + (b.y - a.y) * abeam.y >= 0 ? 1 : -1;
+    const rate = 0.5;
+    a.x += (midX - abeam.x * half * side - a.x) * rate;
+    a.y += (midY - abeam.y * half * side - a.y) * rate;
+    b.x += (midX + abeam.x * half * side - b.x) * rate;
+    b.y += (midY + abeam.y * half * side - b.y) * rate;
   }
 }
 
@@ -1009,6 +1133,69 @@ for (const { hhmm, ms, positions } of desiredByTime) {
     integrated.get(id).push({ hhmm, ms, x: p.x, y: p.y, heading: p.heading });
   }
   prevMs = ms;
+}
+
+/*
+ * Take the kinks out, then part the hulls again.
+ *
+ * The formation model can reverse a vessel's course between one keyframe and
+ * the next — an engagement changing, a column wearing — and a reversal in the
+ * plotted positions is a hull spinning on the chart however carefully the
+ * heading is derived afterwards. A light three-point average removes the kink
+ * while leaving every position well inside the uncertainty the reconstruction
+ * claims; the separation pass then runs again, because smoothing two tracks
+ * towards each other can put their hulls together.
+ */
+for (let round = 0; round < 3; round += 1) {
+  for (const points of integrated.values()) {
+    if (points.length < 3) continue;
+    const smoothed = points.map((p, i) => {
+      const before = points[i - 1] ?? p;
+      const after = points[i + 1] ?? p;
+      return { x: before.x * 0.25 + p.x * 0.5 + after.x * 0.25, y: before.y * 0.25 + p.y * 0.5 + after.y * 0.25 };
+    });
+    // The ends are left where they were: they are the start and the finish.
+    for (let i = 1; i < points.length - 1; i += 1) {
+      points[i].x = smoothed[i].x;
+      points[i].y = smoothed[i].y;
+    }
+  }
+  for (let i = 0; i < desiredByTime.length; i += 1) {
+    const step = new Map();
+    for (const [id, points] of integrated) {
+      const p = points[i];
+      if (p) step.set(id, p);
+    }
+    /*
+     * The pose has to be applied here as well as to the desired positions,
+     * because the speed governor and the smoothing above both move ships out of
+     * it. This is the same abeam placement, nudging the integrated positions
+     * rather than the wanted ones, so that two ships in action are actually
+     * drawn broadside to broadside instead of merely near each other.
+     */
+    poseEngagements(step, desiredByTime[i].ms);
+    separateHulls(step);
+  }
+  /*
+   * And the governor has the last word, as it must: smoothing a corner can
+   * lengthen the leg either side of it, and no amount of tidying is allowed to
+   * sail a ship of the line faster than she could go.
+   */
+  for (const ship of ships) {
+    const points = integrated.get(ship.id) ?? [];
+    for (let i = 1; i < points.length; i += 1) {
+      const was = points[i - 1];
+      const here = points[i];
+      const capM = speedCapKn(ship, here.ms) * KN_TO_MS * ((here.ms - was.ms) / 1000);
+      const dx = here.x - was.x;
+      const dy = here.y - was.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > capM && dist > 0) {
+        here.x = was.x + (dx / dist) * capM;
+        here.y = was.y + (dy / dist) * capM;
+      }
+    }
+  }
 }
 
 const tracks = [];

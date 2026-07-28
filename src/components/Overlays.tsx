@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { compassPoint, metresToNauticalMiles } from '@/geo/geodesy';
 import type { CameraState } from '@/render/camera';
-import type { FleetStrength } from '@/sim/state';
+import type { FleetStrength as Strength } from '@/sim/state';
 import { hex, statusLabel, type Palette } from '@/render/palette';
 import { formatBattleTime } from '@/sim/timeline';
 import type { GeoFeature } from '@/types/data';
@@ -230,15 +230,35 @@ export function MinimalHud({ timeMs, playing, reverse, speed, gpsQuality, online
     stale: 'GPS stale',
     simulated: 'GPS simulated',
   };
+  /*
+   * One line, fixed width per field.
+   *
+   * The strip used to grow and shrink as the clock ticked and the speed
+   * changed, so it twitched its way through the battle. Every field now has a
+   * reserved width and tabular figures, and the hint is an icon rather than
+   * four words, so the whole thing is the same size from first light to dusk.
+   */
   return (
     <button type="button" className="hud" onClick={onReveal} aria-label="Show the controls">
       <span className="hud__time">{formatBattleTime(timeMs)}</span>
       <span className={`hud__state${reverse ? ' hud__state--reverse' : ''}`}>
-        {playing ? (reverse ? `◀ ${Math.abs(speed)}×` : `▶ ${Math.abs(speed)}×`) : '❚❚ PAUSED'}
+        {playing ? `${reverse ? '◀' : '▶'} ${Math.abs(speed)}×` : '❚❚'}
       </span>
-      <span className={`hud__gps hud__gps--${gpsQuality}`}>{gpsLabel[gpsQuality]}</span>
-      {!online ? <span className="hud__offline">OFFLINE</span> : null}
-      <span className="hud__hint">tap to show controls</span>
+      <span className={`hud__gps hud__gps--${gpsQuality}`} title={gpsLabel[gpsQuality]}>
+        {gpsQuality === 'none' ? '⌖' : '⌖'}
+      </span>
+      {!online ? (
+        <span className="hud__offline" title="Offline">
+          ⚡︎
+        </span>
+      ) : null}
+      <span className="hud__hint" aria-hidden="true">
+        ⌃
+      </span>
+      <span className="visually-hidden">
+        {gpsLabel[gpsQuality]}
+        {online ? '' : ', offline'}. Tap to show the controls.
+      </span>
     </button>
   );
 }
@@ -354,15 +374,14 @@ export function PositionPanel({
  * the flag she began the day with, so a prize is a loss to one side and a gain
  * to the other rather than being counted twice.
  */
-export function FleetStrengthPanel({
-  british,
-  allied,
-  onClose,
-}: {
-  british: FleetStrength;
-  allied: FleetStrength;
-  onClose: () => void;
-}): JSX.Element {
+/**
+ * Fleet strength, as a table.
+ *
+ * The chrome — the heading, the collapse, the ✕ — belongs to `PanelSection`
+ * now, so this reads the same as every other section of the side panel. These
+ * are only the figures.
+ */
+export function FleetStrength({ british, allied }: { british: Strength; allied: Strength }): JSX.Element {
   const row = (label: string, a: number, b: number, tone?: string): JSX.Element => (
     <tr className={tone ? `strength__row strength__row--${tone}` : 'strength__row'}>
       <th scope="row">{label}</th>
@@ -371,18 +390,7 @@ export function FleetStrengthPanel({
     </tr>
   );
   return (
-    <section className="strength" aria-label="Fleet strength">
-      <div className="strength__head">
-        <h2>Fleet strength</h2>
-        <button
-          type="button"
-          className="btn btn--icon btn--small"
-          onClick={onClose}
-          aria-label="Hide the fleet strength panel"
-        >
-          ✕
-        </button>
-      </div>
+    <div className="strength">
       <table className="strength__table">
         <caption className="visually-hidden">Ships of the line by state, at the moment shown on the timeline</caption>
         <thead>
@@ -406,6 +414,6 @@ export function FleetStrengthPanel({
         Prizes held {british.prizes}/{allied.prizes} · started {british.started}/{allied.started} · ships of the line
         only, each counted under the flag she began the day under.
       </p>
-    </section>
+    </div>
   );
 }

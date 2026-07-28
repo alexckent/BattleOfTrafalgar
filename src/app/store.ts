@@ -40,6 +40,8 @@ export interface Settings {
   showPlaceLabels: boolean;
   showLegend: boolean;
   showFleetStrength: boolean;
+  /** A one-line flash of a new dispatch over the chart when the panel is shut. */
+  showDispatchFlash: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -65,6 +67,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showPlaceLabels: true,
   showLegend: false,
   showFleetStrength: true,
+  showDispatchFlash: true,
 };
 
 export interface Preferences {
@@ -89,6 +92,25 @@ export const DEFAULT_PREFERENCES: Preferences = {
 };
 
 export type PanelTab = 'dispatches' | 'ship';
+
+/**
+ * How much of the side panel is showing.
+ *
+ * Portrait has three states rather than two. `peek` is a shallow drawer with
+ * the fleet-strength tally and nothing else, so the chart keeps most of a tall
+ * screen; asking again gives `full`, which takes the screen and brings the
+ * dispatches and the ship record with it. In landscape there is room for the
+ * whole column at once, so `peek` and `full` look the same.
+ */
+export type PanelStage = 'closed' | 'peek' | 'full';
+
+/** Which section of the side panel the reader has collapsed. */
+export interface PanelSections {
+  strength: boolean;
+  ship: boolean;
+  position: boolean;
+  dispatches: boolean;
+}
 export type Screen = 'welcome' | 'map' | 'help' | 'credits' | 'offline' | 'settings' | 'diagnostics';
 
 /**
@@ -124,7 +146,8 @@ export interface AppState {
   screen: Screen;
   previousScreen: Screen;
   selectedShipId: string | null;
-  panelOpen: boolean;
+  panelStage: PanelStage;
+  panelSections: PanelSections;
   panelTab: PanelTab;
   panelWidth: number;
   follow: FollowMode;
@@ -143,19 +166,8 @@ export interface AppState {
   toast: { id: string; text: string; tone: 'info' | 'warn' } | null;
 }
 
-const STORAGE_KEY = 'trafalgar1805:v1';
-
-function loadPersisted(): { settings: Partial<Settings>; preferences: Partial<Preferences> } {
-  if (typeof localStorage === 'undefined') return { settings: {}, preferences: {} };
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { settings: {}, preferences: {} };
-    const parsed = JSON.parse(raw) as { settings?: Partial<Settings>; preferences?: Partial<Preferences> };
-    return { settings: parsed.settings ?? {}, preferences: parsed.preferences ?? {} };
-  } catch {
-    return { settings: {}, preferences: {} };
-  }
-}
+const STORAGE_KEY = 'trafalgar1805:v2';
+const LEGACY_STORAGE_KEY = 'trafalgar1805:v1';
 
 function systemPreferences(): Partial<Settings> {
   if (typeof matchMedia !== 'function') return {};
@@ -165,13 +177,73 @@ function systemPreferences(): Partial<Settings> {
   };
 }
 
+/** What a setting is worth when the user has expressed no opinion about it. */
+function baselineSettings(): Settings {
+  return { ...DEFAULT_SETTINGS, ...systemPreferences() };
+}
+
+/**
+ * Only the settings the user has actually changed are stored.
+ *
+ * Version 1 wrote the whole settings object, so the defaults in force the first
+ * time anything was touched were frozen into that device's storage — and a
+ * later change of default never reached anyone who had used the app before.
+ * Fleet strength was the case that showed it up: shipped off, changed to on,
+ * and still off for everybody who had already been here.
+ *
+ * Storing the difference from the baseline instead means an untouched setting
+ * follows the default for ever, and a system preference like reduced motion
+ * keeps tracking the system rather than being frozen at whatever it was.
+ */
+function changedSettings(settings: Settings): Partial<Settings> {
+  const baseline = baselineSettings();
+  const out: Partial<Settings> = {};
+  for (const key of Object.keys(settings) as (keyof Settings)[]) {
+    if (settings[key] !== baseline[key]) (out[key] as Settings[keyof Settings]) = settings[key];
+  }
+  return out;
+}
+
+function loadPersisted(): { settings: Partial<Settings>; preferences: Partial<Preferences> } {
+  if (typeof localStorage === 'undefined') return { settings: {}, preferences: {} };
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as { settings?: Partial<Settings>; preferences?: Partial<Preferences> };
+      return { settings: parsed.settings ?? {}, preferences: parsed.preferences ?? {} };
+    }
+    /*
+     * Migrating from version 1: its preferences are carried over, because they
+     * record real decisions — whether location was allowed, whether the welcome
+     * screen has been seen — but its settings are not, because they are a
+     * snapshot of old defaults and cannot be told apart from deliberate
+     * choices. One-off cost, paid once, so that defaults work from here on.
+     */
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacy) {
+      const parsed = JSON.parse(legacy) as { preferences?: Partial<Preferences> };
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+      return { settings: {}, preferences: parsed.preferences ?? {} };
+    }
+    return { settings: {}, preferences: {} };
+  } catch {
+    return { settings: {}, preferences: {} };
+  }
+}
+
 const persisted = loadPersisted();
 
 export const initialAppState: AppState = {
   screen: 'welcome',
   previousScreen: 'welcome',
   selectedShipId: null,
-  panelOpen: true,
+  /*
+   * `peek` rather than `full`: in landscape the column has room for everything
+   * and shows it, and in portrait the app opens with the shallow drawer — the
+   * tally and nothing more — so a tall screen keeps its chart.
+   */
+  panelStage: 'peek',
+  panelSections: { strength: true, ship: true, position: false, dispatches: true },
   panelTab: 'dispatches',
   panelWidth: 340,
   follow: { kind: 'none', shipId: null },
@@ -179,7 +251,7 @@ export const initialAppState: AppState = {
   viewMode: 'fit',
   orientationMode: 'north-up',
   manualRotationDeg: 0,
-  settings: { ...DEFAULT_SETTINGS, ...systemPreferences(), ...persisted.settings },
+  settings: { ...baselineSettings(), ...persisted.settings },
   preferences: { ...DEFAULT_PREFERENCES, ...persisted.preferences },
   controlsVisible: true,
   dispatchFilterShipId: null,
@@ -230,7 +302,7 @@ appStore.subscribe(() => {
   persistTimer = setTimeout(() => {
     const { settings, preferences } = appStore.getState();
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings, preferences }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings: changedSettings(settings), preferences }));
     } catch {
       // Private browsing or a full quota: preferences simply are not remembered.
     }
@@ -265,8 +337,9 @@ export function clearToast(): void {
 export function resetLocalSettings(): void {
   try {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
   } catch {
     // ignore
   }
-  appStore.setState({ settings: { ...DEFAULT_SETTINGS }, preferences: { ...DEFAULT_PREFERENCES } });
+  appStore.setState({ settings: baselineSettings(), preferences: { ...DEFAULT_PREFERENCES } });
 }

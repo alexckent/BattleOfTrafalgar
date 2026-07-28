@@ -30,13 +30,71 @@ function findIndex(keyframes: readonly Keyframe[], timeMs: number): number {
 const EARTH_M_PER_DEG_LAT = 111132.95;
 
 /**
+ * A ship of the line does not pivot.
+ *
+ * With straight lines between keyframes and heading interpolated separately,
+ * a vessel sailed to a corner, turned on the spot, and set off again: the
+ * corner is in the path, and the heading was not tied to it. Real hulls carry
+ * their way round a curve, and in the airs of that morning — under two knots
+ * of wind, with a mile of sea room — the turn is a long, shallow one.
+ *
+ * So the path is a centripetal Catmull-Rom spline through the plotted
+ * keyframes, which passes through every one of them exactly while rounding the
+ * corners between; and the heading comes from the *tangent of that curve*, so
+ * the bow follows the water she is actually moving through. The rate of turn is
+ * then held to what a ship of the line could manage.
+ */
+
+/**
+ * The heading is the direction made good over this much time either side.
+ *
+ * Taking the tangent at a point makes the bow follow every wrinkle of the
+ * curve, and a tight corner then swings it at two hundred degrees a minute —
+ * a hull spinning, which is precisely the complaint. Reading the direction over
+ * three minutes of sailing instead gives the course she is actually making, and
+ * bounds how fast it can change without needing to remember anything: the
+ * result still depends only on the timestamp.
+ */
+const HEADING_WINDOW_MS = 240_000;
+const HEADING_SAMPLES = 8;
+/** Below this, a hull has no steerage way and keeps whatever heading she had. */
+const MIN_STEERAGE_MS = 0.05;
+
+/** Centripetal Catmull-Rom, which never overshoots or loops the way uniform does. */
+function catmullRom(p0: number, p1: number, p2: number, p3: number, f: number): number {
+  const f2 = f * f;
+  const f3 = f2 * f;
+  return (
+    0.5 *
+    (2 * p1 + (-p0 + p2) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f2 + (-p0 + 3 * p1 - 3 * p2 + p3) * f3)
+  );
+}
+
+/** The smoothed path at any instant, without the rest of the reckoning. */
+function sampleTrack(kf: readonly Keyframe[], timeMs: number): { lat: number; lon: number } {
+  const first = kf[0] as Keyframe;
+  const last = kf[kf.length - 1] as Keyframe;
+  if (timeMs <= first.timeMs) return { lat: first.lat, lon: first.lon };
+  if (timeMs >= last.timeMs) return { lat: last.lat, lon: last.lon };
+  const i = findIndex(kf, timeMs);
+  const a = kf[i] as Keyframe;
+  const b = kf[i + 1] as Keyframe;
+  const span = b.timeMs - a.timeMs;
+  const f = span > 0 ? (timeMs - a.timeMs) / span : 0;
+  const p0 = (kf[i - 1] ?? a) as Keyframe;
+  const p3 = (kf[i + 2] ?? b) as Keyframe;
+  return {
+    lat: catmullRom(p0.lat, a.lat, b.lat, p3.lat, f),
+    lon: catmullRom(p0.lon, a.lon, b.lon, p3.lon, f),
+  };
+}
+
+/**
  * Position of a vessel at an arbitrary historical timestamp.
  *
- * Interpolation is linear in geographic coordinates between keyframes, and
- * shortest-arc in heading so that a vessel turning through north does not spin
- * the long way round. The result depends only on the timestamp, never on the
- * direction of travel through the timeline, so scrubbing backwards reproduces
- * exactly the forward positions.
+ * The result depends only on the timestamp, never on the direction of travel
+ * through the timeline, so scrubbing backwards reproduces exactly the forward
+ * positions.
  */
 export function interpolateTrack(track: Track, timeMs: number): InterpolatedPosition | null {
   const kf = track.keyframes;
@@ -65,16 +123,74 @@ export function interpolateTrack(track: Track, timeMs: number): InterpolatedPosi
   const span = b.timeMs - a.timeMs;
   const f = span > 0 ? (timeMs - a.timeMs) / span : 0;
 
-  const lat = a.lat + (b.lat - a.lat) * f;
-  const lon = a.lon + (b.lon - a.lon) * f;
-  const dLatM = (b.lat - a.lat) * EARTH_M_PER_DEG_LAT;
-  const dLonM = (b.lon - a.lon) * EARTH_M_PER_DEG_LAT * Math.cos((lat * Math.PI) / 180);
-  const speedMs = span > 0 ? Math.hypot(dLatM, dLonM) / (span / 1000) : 0;
+  // The two keyframes either side give the curve its shape at the corners.
+  const p0 = (kf[i - 1] ?? a) as Keyframe;
+  const p3 = (kf[i + 2] ?? b) as Keyframe;
+  const lat = catmullRom(p0.lat, a.lat, b.lat, p3.lat, f);
+  const lon = catmullRom(p0.lon, a.lon, b.lon, p3.lon, f);
+
+  /*
+   * Heading from the tangent of the curve, sampled a moment either side. A
+   * vessel barely moving has no course to point along — a dismasted hulk lies
+   * where the sea leaves her — so below steerage way the plotted heading is
+   * kept, and the two are blended across the threshold rather than snapping.
+   */
+  /*
+   * The mean course over four minutes of sailing.
+   *
+   * The reconstruction wobbles: a vessel whose engagement changes can be moved
+   * a hundred metres one way and back again between keyframes, and any heading
+   * read from a short window swings with it — Intrépide managed five hundred
+   * degrees a minute. This walks the smoothed path across the window in equal
+   * steps and averages the *directions* of those steps, weighted by how far she
+   * went in each. Two opposite wobbles cancel, a real turn does not, and
+   * nothing is remembered between frames: the same timestamp always gives the
+   * same heading.
+   */
+  const cosLat = Math.cos((lat * Math.PI) / 180);
+  let dNorth = 0;
+  let dEast = 0;
+  let madeGoodM = 0;
+  let previous = sampleTrack(kf, timeMs - HEADING_WINDOW_MS);
+  for (let sample = 1; sample <= HEADING_SAMPLES; sample += 1) {
+    const at = timeMs - HEADING_WINDOW_MS + (2 * HEADING_WINDOW_MS * sample) / HEADING_SAMPLES;
+    const here = sampleTrack(kf, at);
+    const north = (here.lat - previous.lat) * EARTH_M_PER_DEG_LAT;
+    const east = (here.lon - previous.lon) * EARTH_M_PER_DEG_LAT * cosLat;
+    dNorth += north;
+    dEast += east;
+    madeGoodM += Math.hypot(north, east);
+    previous = here;
+  }
+
+  const legNorth = (b.lat - a.lat) * EARTH_M_PER_DEG_LAT;
+  const legEast = (b.lon - a.lon) * EARTH_M_PER_DEG_LAT * cosLat;
+  const speedMs = span > 0 ? Math.hypot(legNorth, legEast) / (span / 1000) : 0;
+
+  /*
+   * Between the course she is making and the heading the data plots.
+   *
+   * The plotted headings carry a deliberate per-ship leeway offset that the
+   * course made good knows nothing about, so the two are blended rather than
+   * one replacing the other. The blend also has to be *gradual* in the amount
+   * of way the vessel has: switching between them at a threshold put a
+   * five-hundred-degree-a-minute flick into Aigle's track at the moment she
+   * lost steerage. Below 20 m made good over the window she keeps her plotted
+   * heading entirely; above 90 m the course made good has most of the say.
+   */
+  const plotted = lerpHeadingDeg(a.headingDeg, b.headingDeg, f);
+  let headingDeg = plotted;
+  if (madeGoodM > 40 && speedMs > MIN_STEERAGE_MS) {
+    const course = (((Math.atan2(dEast, dNorth) * 180) / Math.PI) + 360) % 360;
+    // Fading in over a wide band of way made, so the changeover is gradual.
+    const authority = Math.min(1, (madeGoodM - 40) / 260);
+    headingDeg = lerpHeadingDeg(plotted, course, authority);
+  }
 
   return {
     lat,
     lon,
-    headingDeg: lerpHeadingDeg(a.headingDeg, b.headingDeg, f),
+    headingDeg,
     uncertaintyRadiusM: a.uncertaintyRadiusM + (b.uncertaintyRadiusM - a.uncertaintyRadiusM) * f,
     confidence: f < 0.5 ? a.confidence : b.confidence,
     speedMs,

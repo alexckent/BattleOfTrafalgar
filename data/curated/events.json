@@ -122,11 +122,16 @@
       "marker": true,
       "markerLabel": "Royal Sovereign breaks the line",
       "title": "Royal Sovereign breaks the Combined Fleet's line astern of Santa Ana",
-      "dispatch": "Royal Sovereign cuts the Combined Fleet's line, passing under the stern of the Spanish three-decker Santa Ana and raking her the length of her deck. She is the first British ship through — Victory is still a good half-hour astern.",
-      "detail": "Collingwood in Royal Sovereign was the first British ship to break the enemy line, passing under Santa Ana's stern and firing a raking broadside into her. Victory did not break the line until roughly half an hour later.",
+      "dispatch": "Royal Sovereign cuts the Combined Fleet's line, passing under the stern of the Spanish three-decker Santa Ana and raking her the length of her deck. She is the first British ship through, alone and well ahead of her column — Victory is still a good half-hour astern.",
+      "quotation": {
+        "text": "See how that noble fellow Collingwood carries his ship into action!",
+        "attributedTo": "Nelson, watching Royal Sovereign cut the line, 21 October 1805",
+        "sources": ["clayton-craig-2004", "adkin-2005"]
+      },
+      "detail": "Royal Sovereign had been re-coppered shortly before she joined the fleet off Cádiz and was a markedly better sailer in the very light airs of that morning. She drew well ahead of her own column and cut the line alone, about half an hour before Victory. Nelson pointed to her and said \"See how that noble fellow Collingwood carries his ship into action!\"; at almost the same moment Collingwood remarked to his flag captain, Edward Rotheram, \"What would Nelson give to be here?\" No order to shorten sail is recorded: the accounts describe admiration rather than a rebuke, and Nelson had himself refused his officers' entreaties to let another ship lead the weather column.",
       "ships": ["gb-royal-sovereign", "es-santa-ana"],
       "primaryShip": "gb-royal-sovereign",
-      "sources": ["nelson-dispatch", "rmg-timeline"],
+      "sources": ["nelson-dispatch", "rmg-timeline", "clayton-craig-2004", "adkin-2005"],
       "confidence": "documented",
       "effects": [
         { "shipId": "es-santa-ana", "status": "engaged" },

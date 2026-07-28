@@ -37,6 +37,7 @@ function renderControls(overrides: Partial<Parameters<typeof Controls>[0]> = {})
     viewMode: 'fit' as const,
     onViewMode: vi.fn(),
     onInteraction: vi.fn(),
+    onHoverChange: vi.fn(),
     ...overrides,
   };
   render(<Controls {...props} />);

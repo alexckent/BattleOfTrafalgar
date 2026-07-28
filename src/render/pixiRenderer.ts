@@ -272,6 +272,7 @@ export class PixiChartRenderer implements ChartRenderer {
       v.state.flagState,
       v.standingMasts,
       v.selected ? 's' : '-',
+      v.followed ? 'f' : '-',
       palette.nations.British,
       palette.nations.Spanish,
     ].join('|');
@@ -340,6 +341,19 @@ export class PixiChartRenderer implements ChartRenderer {
     if (v.selected) {
       g.circle(0, 0, v.lengthM * 0.85);
       g.stroke({ color: palette.selection as ColorSource, width: Math.max(1.6, v.beamM * 0.16), alpha: 0.95 });
+    }
+    /*
+     * A second, wider ring for the vessel the camera is holding. Following was
+     * invisible: with the chart moving under a ship there was no way to tell
+     * which one it was moving for.
+     */
+    if (v.followed) {
+      g.circle(0, 0, v.lengthM * 1.25);
+      g.stroke({
+        color: palette.selection as ColorSource,
+        width: Math.max(1.2, v.beamM * 0.1),
+        alpha: 0.55,
+      });
     }
 
     // Ensign.
@@ -704,19 +718,32 @@ export class PixiChartRenderer implements ChartRenderer {
     for (let i = used; i < this.labelPool.length; i += 1) (this.labelPool[i] as Text).visible = false;
   }
 
-  pick(camera: CameraState, sx: number, sy: number): string | null {
+  /**
+   * Every vessel under the tap, nearest first.
+   *
+   * A melee stacks hulls on top of one another — a captured ship lies with her
+   * captor alongside, a dismasted hulk drifts under the guns of the ship that
+   * dismasted her — and returning only the closest made the ones underneath
+   * unselectable however carefully they were tapped. The caller cycles through
+   * this list on repeated taps in the same place.
+   */
+  pickAll(camera: CameraState, sx: number, sy: number): string[] {
     const scene = this.scene;
-    if (!scene) return null;
+    if (!scene) return [];
     // Hit radius is at least 22 CSS px so small vessels stay tappable without
     // being drawn any larger.
-    let best: { id: string; d: number } | null = null;
+    const hits: { id: string; d: number }[] = [];
     for (const v of scene.vessels) {
       const s = worldToScreen(camera, v.x, v.y);
       const d = Math.hypot(s.x - sx, s.y - sy);
       const radius = Math.max(22, (v.lengthM * camera.scale) / 2);
-      if (d <= radius && (!best || d < best.d)) best = { id: v.ship.id, d };
+      if (d <= radius) hits.push({ id: v.ship.id, d });
     }
-    return best?.id ?? null;
+    return hits.sort((a, b) => a.d - b.d).map((h) => h.id);
+  }
+
+  pick(camera: CameraState, sx: number, sy: number): string | null {
+    return this.pickAll(camera, sx, sy)[0] ?? null;
   }
 
   stats(): RendererStats {

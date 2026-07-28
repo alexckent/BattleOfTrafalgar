@@ -36,7 +36,10 @@ interface Props {
   rotationDeg: number;
   followTarget: { x: number; y: number } | null;
   onSelectShip: (id: string | null) => void;
+  /** A deliberate move of the chart: it stops following whatever it followed. */
   onUserPan: () => void;
+  /** A zoom: the automatic camera stands off, but a followed ship is kept. */
+  onUserZoom: () => void;
   onInteraction: () => void;
   paused: boolean;
 }
@@ -53,7 +56,7 @@ const DOUBLE_TAP_MS = 300;
 export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, ref) {
   // Only the values used directly by React are destructured; the render loop
   // reads the live props through `propsRef` so it never closes over stale ones.
-  const { dataset, projection, options, onSelectShip, onUserPan, onInteraction, paused } = props;
+  const { dataset, projection, options, onSelectShip, onUserPan, onUserZoom, onInteraction, paused } = props;
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const surfaceRef = useRef<HTMLDivElement | null>(null);
@@ -79,6 +82,7 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
     moved: 0,
   });
   const lastTap = useRef(0);
+  const lastPick = useRef<{ x: number; y: number; at: number; index: number; candidates: string[] } | null>(null);
   const [fatal, setFatal] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const propsRef = useRef(props);
@@ -293,6 +297,44 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
 
   /* ---------- gestures ---------- */
 
+  /*
+   * Finger bookkeeping has to survive a touch that never reports its release.
+   *
+   * A touch that ends outside the chart — over the control bar, over the panel —
+   * or one cut short by a system gesture, a swipe from the Home indicator, or
+   * the app being backgrounded, may deliver no `pointerup` to this element at
+   * all. Such a finger used to stay in the book for ever, and the next single
+   * finger was then counted as the *second* one: a one-finger drag that zoomed.
+   * It took a few sessions to accumulate, which is exactly how it was reported.
+   *
+   * These listeners are on the window, so a release anywhere clears the finger,
+   * and the whole book is emptied whenever the page is hidden or loses focus —
+   * after which no finger that was down can still be down.
+   */
+  useEffect(() => {
+    const release = (e: PointerEvent): void => {
+      pointers.current.delete(e.pointerId);
+      if (pointers.current.size === 0) gesture.current.mode = 'none';
+    };
+    const forget = (): void => {
+      pointers.current.clear();
+      gesture.current.mode = 'none';
+    };
+    const onVisibility = (): void => {
+      if (document.visibilityState !== 'visible') forget();
+    };
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    window.addEventListener('blur', forget);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pointerup', release);
+      window.removeEventListener('pointercancel', release);
+      window.removeEventListener('blur', forget);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
   const pointerPos = useCallback((e: React.PointerEvent): { x: number; y: number } => {
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
     return { x: e.clientX - rect.left, y: e.clientY - rect.top };
@@ -307,6 +349,12 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
         // Synthetic pointers (tests, some assistive tools) cannot be captured;
         // the gesture still works without capture.
       }
+      // A repeat of an id we already hold can only mean the last one was never
+      // released, so the stale entry goes rather than being counted twice.
+      pointers.current.delete(e.pointerId);
+      // Two fingers are all this chart understands. A third is ignored rather
+      // than being left in the book to be miscounted later.
+      if (pointers.current.size >= 2) return;
       pointers.current.set(e.pointerId, pointerPos(e));
       if (pointers.current.size === 2) {
         const [a, b] = [...pointers.current.values()];
@@ -354,7 +402,13 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
           };
           targetRef.current = {};
           gesture.current.moved += Math.abs(dist - gesture.current.startDist);
-          onUserPan();
+          /*
+           * Zooming in on the ship you are following is the most natural thing
+           * to do, and it used to throw the follow away. A pinch changes the
+           * scale and nothing else; only dragging the chart says "look
+           * somewhere else".
+           */
+          onUserZoom();
         }
         return;
       }
@@ -374,7 +428,7 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
         if (gesture.current.moved > 8) onUserPan();
       }
     },
-    [onInteraction, onUserPan, pointerPos],
+    [onInteraction, onUserPan, onUserZoom, pointerPos],
   );
 
   const onPointerUp = useCallback(
@@ -384,6 +438,10 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
       const moved = gesture.current.moved;
       pointers.current.delete(e.pointerId);
       if (pointers.current.size === 0) gesture.current.mode = 'none';
+      // One finger left over from a pinch goes back to panning from where it is.
+      else if (pointers.current.size === 1 && wasPinch) {
+        gesture.current = { mode: 'pan', startDist: 0, startScale: cameraRef.current.scale, moved: 0 };
+      }
 
       // A tap only counts when the pointer barely moved and no pinch occurred.
       if (!wasPinch && moved < 8 && pointers.current.size === 0) {
@@ -400,15 +458,28 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
             centreY: cam.centreY + (before.y - after.y),
             scale: nextScale,
           };
-          onUserPan();
+          onUserZoom();
           return;
         }
         lastTap.current = now;
-        const hit = rendererRef.current?.pick(cameraRef.current, pos.x, pos.y) ?? null;
-        onSelectShip(hit);
+        /*
+         * Tapping the same place again works down through whatever is stacked
+         * there. In the melee a hulk often lies under her captor, and picking
+         * only the nearest hull left the one underneath unselectable.
+         */
+        const candidates = rendererRef.current?.pickAll(cameraRef.current, pos.x, pos.y) ?? [];
+        const previous = lastPick.current;
+        const sameSpot =
+          previous &&
+          now - previous.at < 2500 &&
+          Math.hypot(pos.x - previous.x, pos.y - previous.y) < 30 &&
+          previous.candidates.join() === candidates.join();
+        const index = sameSpot ? (previous.index + 1) % Math.max(1, candidates.length) : 0;
+        lastPick.current = candidates.length > 0 ? { x: pos.x, y: pos.y, at: now, index, candidates } : null;
+        onSelectShip(candidates[index] ?? null);
       }
     },
-    [onSelectShip, onUserPan, pointerPos],
+    [onSelectShip, onUserZoom, pointerPos],
   );
 
   const onWheel = useCallback(
@@ -436,9 +507,9 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
         centreY: cam.centreY + (before.y - after.y),
       };
       targetRef.current = {};
-      onUserPan();
+      onUserZoom();
     },
-    [onInteraction, onUserPan],
+    [onInteraction, onUserZoom],
   );
 
   useImperativeHandle(

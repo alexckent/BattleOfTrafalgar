@@ -29,6 +29,8 @@ interface Props {
   soundEnabled: boolean;
   onToggleSound: () => void;
   onInteraction: () => void;
+  /** True while a mouse is over the bar, which suspends the hide timer. */
+  onHoverChange: (hovering: boolean) => void;
 }
 
 const STEP_SMALL_MS = 60_000;
@@ -43,7 +45,7 @@ export function Controls(props: Props): JSX.Element {
   const {
     timeMs, startMs, endMs, playing, speed, markers, precisionLabel, visible, viewMode,
     dynamicSpeed, onPlayPause, onReset, onSeek, onStep, onSpeed, onDynamicSpeed, onReverse,
-    onScrubStart, onScrubEnd, onZoom, onViewMode, soundEnabled, onToggleSound, onInteraction,
+    onScrubStart, onScrubEnd, onZoom, onViewMode, soundEnabled, onToggleSound, onInteraction, onHoverChange,
   } = props;
 
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -133,6 +135,17 @@ export function Controls(props: Props): JSX.Element {
       // Hidden controls must not keep intercepting touches.
       {...(visible ? {} : { inert: '' as unknown as boolean })}
       onPointerDown={onInteraction}
+      /*
+       * With a mouse over the bar, the reader is plainly using it: the timer
+       * that puts it away should not run. Touch never fires these, so this
+       * changes nothing on a phone.
+       */
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') onHoverChange(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse') onHoverChange(false);
+      }}
     >
       <div className="controls__row controls__row--timeline">
         <div

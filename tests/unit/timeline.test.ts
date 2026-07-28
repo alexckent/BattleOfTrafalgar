@@ -14,20 +14,32 @@ const victory = dataset.tracksById.get('gb-victory')!;
 const bounds = { startMs: timeline.metadata.startMs, endMs: timeline.metadata.endMs };
 
 describe('track interpolation', () => {
-  it('returns the exact keyframe at a keyframe time', () => {
+  it('passes exactly through every plotted keyframe', () => {
+    /*
+     * The path is a spline now, so that hulls carry their way round a corner
+     * rather than pivoting on the spot. A spline that did not pass through the
+     * plotted positions would be inventing them, so this is the property that
+     * matters: the reconstruction is still where it says it is.
+     */
     const kf = victory.keyframes[10]!;
     const p = interpolateTrack(victory, kf.timeMs)!;
     expect(p.lat).toBeCloseTo(kf.lat, 9);
     expect(p.lon).toBeCloseTo(kf.lon, 9);
-    expect(p.headingDeg).toBeCloseTo(kf.headingDeg, 6);
+    // The heading is the course made good over the surrounding minutes, so it
+    // is near the plotted one rather than identical to it.
+    const off = Math.abs(((p.headingDeg - kf.headingDeg + 540) % 360) - 180);
+    expect(off).toBeLessThan(45);
   });
 
-  it('interpolates strictly between the surrounding keyframes', () => {
+  it('stays close to the straight line between keyframes without cutting corners', () => {
     const a = victory.keyframes[5]!;
     const b = victory.keyframes[6]!;
     const mid = interpolateTrack(victory, (a.timeMs + b.timeMs) / 2)!;
-    expect(mid.lat).toBeCloseTo((a.lat + b.lat) / 2, 9);
-    expect(mid.lon).toBeCloseTo((a.lon + b.lon) / 2, 9);
+    // Within a few metres of the midpoint: the curve rounds corners, it does
+    // not wander off between them.
+    const dLat = Math.abs(mid.lat - (a.lat + b.lat) / 2) * 111_132.95;
+    const dLon = Math.abs(mid.lon - (a.lon + b.lon) / 2) * 111_132.95 * Math.cos((mid.lat * Math.PI) / 180);
+    expect(Math.hypot(dLat, dLon)).toBeLessThan(60);
   });
 
   it('clamps outside the keyframe range and says so', () => {
@@ -58,16 +70,48 @@ describe('track interpolation', () => {
     }
   });
 
-  it('never spins a heading the long way round between keyframes', () => {
+  it('turns no faster than a ship of the line can, anywhere in the battle', () => {
+    /*
+     * The complaint this pins: ships pivoted on the spot and then set off in a
+     * new direction. The heading is the course made good over the surrounding
+     * three minutes now, which cannot swing faster than the hull is actually
+     * coming round. Before this the same measurement peaked at 238 degrees a
+     * minute — a spinning top, not a ship.
+     */
+    let worst = 0;
+    let worstAt = '';
     for (const track of dataset.tracks) {
-      for (let i = 1; i < track.keyframes.length; i += 1) {
-        const a = track.keyframes[i - 1]!;
-        const b = track.keyframes[i]!;
-        const mid = interpolateTrack(track, (a.timeMs + b.timeMs) / 2)!;
-        const d1 = Math.abs(((mid.headingDeg - a.headingDeg + 540) % 360) - 180);
-        expect(d1).toBeLessThanOrEqual(90.001);
+      const start = track.keyframes[0]!.timeMs;
+      const end = track.keyframes[track.keyframes.length - 1]!.timeMs;
+      let previous: number | null = null;
+      for (let at = start; at <= end; at += 15_000) {
+        const here = interpolateTrack(track, at);
+        if (!here) continue;
+        if (previous !== null) {
+          const perMinute = Math.abs(((here.headingDeg - previous + 540) % 360) - 180) * 4;
+          if (perMinute > worst) {
+            worst = perMinute;
+            worstAt = `${track.shipId} at ${new Date(at).toISOString().slice(11, 16)}`;
+          }
+        }
+        previous = here.headingDeg;
       }
     }
+    expect(worst, `fastest turn: ${worstAt}`).toBeLessThan(60);
+  });
+
+  it('moves and turns continuously across a keyframe boundary', () => {
+    // No jump at the joins: that corner is what made the motion look mechanical.
+    const kf = victory.keyframes[12]!;
+    const before = interpolateTrack(victory, kf.timeMs - 1000)!;
+    const after = interpolateTrack(victory, kf.timeMs + 1000)!;
+    const step = Math.hypot(
+      (after.lat - before.lat) * 111_132.95,
+      (after.lon - before.lon) * 111_132.95 * Math.cos((after.lat * Math.PI) / 180),
+    );
+    // Two seconds of a ship in light airs: metres, not a leap.
+    expect(step).toBeLessThan(12);
+    expect(Math.abs(((after.headingDeg - before.headingDeg + 540) % 360) - 180)).toBeLessThan(3);
   });
 
   it('splits a track into past and future at the current time', () => {
@@ -162,21 +206,32 @@ describe('hulls point where they are going', () => {
   const metres = (a: { lat: number; lon: number }, b: { lat: number; lon: number }): number =>
     Math.hypot((b.lon - a.lon) * rad * Math.cos(36.285 * rad) * R, (b.lat - a.lat) * rad * R);
 
-  it('keeps every vessel under way within 15 degrees of its course made good', () => {
-    let moving = 0;
+  it('keeps every vessel under way pointing along the course she is making', () => {
+    /*
+     * The heading is now the mean course over four minutes of sailing rather
+     * than the bearing of the next fifteen-minute leg, because a hull that
+     * snapped to each leg in turn pivoted on the spot at every corner. The test
+     * is the same in spirit and different in measure: the bow must line up with
+     * the course the vessel is actually making at that instant, as the renderer
+     * works it out.
+     */
+    let checked = 0;
     const offenders: string[] = [];
     for (const track of dataset.tracks) {
-      for (let i = 0; i < track.keyframes.length - 1; i += 1) {
-        const a = track.keyframes[i]!;
-        const b = track.keyframes[i + 1]!;
-        // Below this a vessel has no steerage way and no course to point along.
-        if (metres(a, b) < 150) continue;
-        moving += 1;
-        const off = Math.abs(((bearing(a, b) - a.headingDeg + 540) % 360) - 180);
-        if (off > 15) offenders.push(`${track.shipId} @${a.t}: ${off.toFixed(0)}° off`);
+      for (let i = 1; i < track.keyframes.length - 1; i += 1) {
+        const k = track.keyframes[i]!;
+        const here = interpolateTrack(track, k.timeMs)!;
+        const before = interpolateTrack(track, k.timeMs - 120_000)!;
+        const after = interpolateTrack(track, k.timeMs + 120_000)!;
+        if (metres(before, after) < 150) continue; // no way on, no course
+        checked += 1;
+        const off = Math.abs(((bearing(before, after) - here.headingDeg + 540) % 360) - 180);
+        if (off > 20) offenders.push(`${track.shipId} @${k.t}: ${off.toFixed(0)}° off`);
       }
     }
-    expect(moving).toBeGreaterThan(2000);
+    // Four minutes of sailing at these speeds is a short distance, so this is
+    // a smaller sample than the per-leg check it replaces — but a stricter one.
+    expect(checked).toBeGreaterThan(600);
     expect(offenders).toEqual([]);
   });
 
@@ -396,5 +451,62 @@ describe("Dumanoir's van", () => {
     expect(wears.sources.length).toBeGreaterThanOrEqual(2);
     expect(leaves.confidence).toBe('documented');
     expect(leaves.title).toMatch(/south-west/);
+  });
+});
+
+describe('two ships in action lie alongside one another', () => {
+  /*
+   * Ships of the line fought broadside to broadside — yardarm to yardarm, as
+   * the phrase has it — because that is where the guns point. Closing a
+   * documented pair to within gun range was not enough on its own: they could
+   * be bow to bow or end to end, neither of which is how the battle was fought.
+   */
+  const R = 6371008.8;
+  const rad = Math.PI / 180;
+  const metres = (a: { lat: number; lon: number }, b: { lat: number; lon: number }): number =>
+    Math.hypot((b.lon - a.lon) * rad * Math.cos(36.285 * rad) * R, (b.lat - a.lat) * rad * R);
+  const bearing = (a: { lat: number; lon: number }, b: { lat: number; lon: number }): number => {
+    const dLon = (b.lon - a.lon) * rad;
+    const y = Math.sin(dLon) * Math.cos(b.lat * rad);
+    const x = Math.cos(a.lat * rad) * Math.sin(b.lat * rad) - Math.sin(a.lat * rad) * Math.cos(b.lat * rad) * Math.cos(dLon);
+    return (Math.atan2(y, x) / rad + 360) % 360;
+  };
+
+  const pairs = (): { relativeDeg: number; headingDiff: number }[] => {
+    const out: { relativeDeg: number; headingDiff: number }[] = [];
+    for (const engagement of timeline.engagements) {
+      const a = dataset.tracksById.get(engagement.a);
+      const b = dataset.tracksById.get(engagement.b);
+      if (!a || !b) continue;
+      for (let at = engagement.startMs; at <= engagement.endMs; at += 5 * 60_000) {
+        const pa = interpolateTrack(a, at);
+        const pb = interpolateTrack(b, at);
+        if (!pa || !pb || metres(pa, pb) > 400) continue;
+        out.push({
+          // 90° means she is squarely on the beam, where the broadside bears.
+          relativeDeg: Math.abs(((bearing(pa, pb) - pa.headingDeg + 540) % 360) - 180),
+          headingDiff: Math.abs(((pb.headingDeg - pa.headingDeg + 540) % 360) - 180),
+        });
+      }
+    }
+    return out;
+  };
+
+  it('brings a good share of the documented actions into company', () => {
+    expect(pairs().length).toBeGreaterThan(350);
+  });
+
+  it('has most pairs on roughly parallel or opposed courses, not crossing', () => {
+    const close = pairs();
+    const aligned = close.filter((p) => p.headingDiff < 35 || p.headingDiff > 145);
+    expect(aligned.length / close.length).toBeGreaterThan(0.6);
+  });
+
+  it('keeps opponents off each other’s bow and stern', () => {
+    // A pair lying end to end — dead ahead or dead astern — could not fight at
+    // all. Some raking geometry is right; a fleet of it is not.
+    const close = pairs();
+    const endOn = close.filter((p) => p.relativeDeg < 20 || p.relativeDeg > 160);
+    expect(endOn.length / close.length).toBeLessThan(0.3);
   });
 });

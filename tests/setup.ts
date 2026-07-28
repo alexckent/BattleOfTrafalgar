@@ -63,3 +63,23 @@ if (!globalThis.crypto?.subtle) {
     value: webcrypto,
   });
 }
+
+/*
+ * jsdom implements MouseEvent but not PointerEvent, and the chart's gestures are
+ * written directly against pointer events. This is the smallest stand-in that
+ * carries the fields those handlers read.
+ */
+if (typeof globalThis.PointerEvent === 'undefined') {
+  class TestPointerEvent extends MouseEvent {
+    readonly pointerId: number;
+    readonly pointerType: string;
+    readonly isPrimary: boolean;
+    constructor(type: string, init: PointerEventInit = {}) {
+      super(type, init);
+      this.pointerId = init.pointerId ?? 1;
+      this.pointerType = init.pointerType ?? 'touch';
+      this.isPrimary = init.isPrimary ?? true;
+    }
+  }
+  globalThis.PointerEvent = TestPointerEvent as unknown as typeof PointerEvent;
+}
