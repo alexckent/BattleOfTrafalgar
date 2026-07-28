@@ -721,11 +721,27 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
       return screen.x >= 0 && screen.y >= 0 && screen.x <= camera.widthPx && screen.y <= camera.heightPx;
     });
     if (!onScreen) return null;
+    /*
+     * A glance's worth: whole sentences while they fit, then a clean break.
+     * The first sentence alone was sometimes too little — "First shots." on its
+     * own does not say whose — and the whole dispatch is far too much to read
+     * out of the corner of an eye.
+     */
+    const GLANCE = 120;
+    let sentence = '';
+    for (const part of newest.text.split(/(?<=\.)\s+/)) {
+      if (sentence && (sentence + ' ' + part).length > GLANCE) break;
+      sentence = sentence ? `${sentence} ${part}` : part;
+    }
+    if (sentence.length > GLANCE) {
+      sentence = `${sentence.slice(0, sentence.lastIndexOf(' ', GLANCE)).replace(/[,;:]$/, '')}…`;
+    }
+    const name = newest.primaryShipId ? shipName(newest.primaryShipId) : null;
     return {
       id: newest.id,
-      ship: newest.primaryShipId ? shipName(newest.primaryShipId) : null,
-      // The first sentence is the news; the rest is the detail the panel has.
-      text: `${newest.text.split(/(?<=\.)\s/)[0] ?? newest.text}`,
+      // No point naming her twice: many dispatches open with the ship's name.
+      ship: name && !sentence.startsWith(name) ? name : null,
+      text: sentence,
     };
   }, [settings.showDispatchFlash, panelOpen, dataset, timeMs, projection, shipName]);
 
@@ -899,6 +915,20 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
             />
           ) : null}
           {settings.showScaleBar ? <LiveScaleBar getCamera={getCamera} /> : null}
+          {/*
+            * With the panel shut, things happen and nothing says what. One line
+            * at the top left — clear of the ☰ button, which it used to sit
+            * under — for ships actually on screen, and only for a few seconds.
+            * It lives in this column so it stacks below the compass and the
+            * scale bar when those are showing, and moves up when they are not.
+            */}
+          {settings.showDispatchFlash && !panelOpen ? (
+            <DispatchFlash
+              text={flashDispatch?.text ?? null}
+              ship={flashDispatch?.ship ?? null}
+              onOpen={() => setAppState({ panelStage: 'full' })}
+            />
+          ) : null}
         </div>
 
         <div className="app__topright">
@@ -919,20 +949,6 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         </div>
 
 
-        {/*
-          * With the panel shut, things happen and nothing says what. One line in
-          * the corner, only for ships actually on screen, and only for a few
-          * seconds — meant to be read out of the corner of the eye.
-          */}
-        {settings.showDispatchFlash && !panelOpen ? (
-          <div className="app__flash">
-            <DispatchFlash
-              text={flashDispatch?.text ?? null}
-              ship={flashDispatch?.ship ?? null}
-              onOpen={() => setAppState({ panelStage: 'full' })}
-            />
-          </div>
-        ) : null}
 
         {settings.showLegend ? (
           <Legend
