@@ -29,7 +29,7 @@ It is **not** complete, because:
 
 Those items are listed in full in the "Outstanding items" summary at the end of this file.
 
-Verified figures at the time of writing: **358 unit and integration tests pass**,
+Verified figures at the time of writing: **365 unit and integration tests pass**,
 **126 end-to-end tests pass** across the iPhone 12 Pro Max landscape and portrait profiles,
 **2 677 data-validation checks pass**, lint and strict type-checking are clean, the
 production build succeeds, the offline verification passes 39 of 39 checks, and the package

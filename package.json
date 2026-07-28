@@ -1,7 +1,7 @@
 {
   "name": "trafalgar-1805-live-battle-map",
   "private": true,
-  "version": "1.1.1",
+  "version": "1.1.2",
   "type": "module",
   "description": "Trafalgar 1805: Live Battle Map — an offline-first PWA reconstruction of the Battle of Trafalgar",
   "license": "MIT",

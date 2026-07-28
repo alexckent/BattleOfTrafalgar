@@ -86,31 +86,65 @@ export function PanelSection({
  * read out of the corner of the eye while watching the ships, and it can be
  * turned off entirely in Settings.
  */
+/** What the flash is showing: one dispatch, identified. */
+export interface FlashedDispatch {
+  id: string;
+  text: string;
+  ship: string | null;
+}
+
+/**
+ * The line over the chart when the panel is shut.
+ *
+ * It reports the dispatch it is *showing*, by id, rather than firing a bare
+ * callback the caller then has to resolve against whatever it currently
+ * thinks is newest. Two faults made that necessary:
+ *
+ *  - The removal timer was armed in the same effect that watched `text`, and
+ *    cancelled by that effect's cleanup. When the backing dispatch aged out —
+ *    under a second of real time at 300× — the cleanup cancelled the timer and
+ *    the re-run returned early without clearing `shown`, so the flash stayed
+ *    on screen indefinitely. The timer now belongs to what is displayed, so
+ *    whatever is displayed always goes away seven seconds later.
+ *  - Tapping it asked the caller to act on "the current dispatch", which by
+ *    then could be a different one, or none at all — in which case the tap did
+ *    nothing at all, silently. The id travels with the text, so the tap can
+ *    only ever act on the line the reader actually tapped.
+ */
 export function DispatchFlash({
-  text,
-  ship,
+  flash,
   onOpen,
 }: {
-  text: string | null;
-  ship: string | null;
-  onOpen: () => void;
+  flash: FlashedDispatch | null;
+  onOpen: (id: string) => void;
 }): JSX.Element | null {
-  const [shown, setShown] = useState<{ text: string; ship: string | null } | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [shown, setShown] = useState<FlashedDispatch | null>(null);
 
+  // A new dispatch replaces whatever is up. Keyed on the id, so the same
+  // dispatch re-reported on a later clock tick does not restart its own life.
+  const id = flash?.id ?? null;
+  const latest = useRef(flash);
+  latest.current = flash;
   useEffect(() => {
-    if (!text) return undefined;
-    setShown({ text, ship });
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setShown(null), 7000);
-    return () => {
-      if (timer.current) clearTimeout(timer.current);
-    };
-  }, [text, ship]);
+    if (id === null) return;
+    setShown(latest.current);
+  }, [id]);
+
+  // The life of what is displayed, independent of what the caller is doing.
+  useEffect(() => {
+    if (!shown) return undefined;
+    const timer = setTimeout(() => setShown(null), 7000);
+    return () => clearTimeout(timer);
+  }, [shown]);
 
   if (!shown) return null;
   return (
-    <button type="button" className="dispatchflash" onClick={onOpen} aria-live="polite">
+    <button
+      type="button"
+      className="dispatchflash"
+      onClick={() => onOpen(shown.id)}
+      aria-live="polite"
+    >
       {shown.ship ? <span className="dispatchflash__ship">{shown.ship}:</span> : null}
       <span className="dispatchflash__text">{shown.text}</span>
     </button>

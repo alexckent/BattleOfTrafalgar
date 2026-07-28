@@ -449,10 +449,20 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         /*
          * The shot arriving is a quieter, drier sound a moment later — and the
          * moment is the one the splashes and the splinters use, so what is
-         * heard striking is what is seen striking. It was 260 ms against a
-         * visual flight time of 700.
+         * heard striking is what is seen striking.
+         *
+         * `SHOT_FLIGHT_MS` is *historical* time and `setTimeout` counts real
+         * time, so it has to be converted: at 300× the chart draws the strike
+         * about two milliseconds after the flash, and waiting the full seven
+         * hundred would put the sound most of a second after the splinters had
+         * come and gone. At 1× the two are the same number, which is the case
+         * the constant was written for.
          */
-        window.setTimeout(() => audioEngine.impact(gun.proximity * 0.6), SHOT_FLIGHT_MS);
+        const speed = Math.max(1, Math.abs(clock.get().speed));
+        window.setTimeout(() => {
+          // Do not land a strike into a chart that has since been stopped.
+          if (clock.get().playing) audioEngine.impact(gun.proximity * 0.6);
+        }, SHOT_FLIGHT_MS / speed);
       }
       last = now;
     }, 140);
@@ -802,17 +812,6 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
       // No point naming her twice: many dispatches open with the ship's name.
       ship: name && !sentence.startsWith(name) ? name : null,
       text: sentence,
-      /*
-       * Enough to take the chart to what the line is describing when it is
-       * tapped. The flash used to answer a tap by opening the panel over the
-       * top of the battle, which is the opposite of what somebody reading
-       * "Victory passes under Bucentaure's stern" wants to happen next.
-       */
-      moment: {
-        timeMs: newest.timeMs,
-        ships: newest.shipIds,
-        primaryShipId: newest.primaryShipId,
-      },
     };
   }, [settings.showDispatchFlash, panelOpen, dataset, timeMs, projection, shipName]);
 
@@ -996,19 +995,24 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
             */}
           {settings.showDispatchFlash && !panelOpen ? (
             <DispatchFlash
-              text={flashDispatch?.text ?? null}
-              ship={flashDispatch?.ship ?? null}
-              onOpen={() => {
+              flash={flashDispatch}
+              onOpen={(id) => {
                 /*
                  * Take the chart to it: back to the moment the dispatch
                  * describes, framed on the ships it names, with the principal
                  * one selected and followed. The panel is deliberately left
                  * shut — the whole point of the tap is to watch the action,
                  * and in portrait the panel would cover it.
+                 *
+                 * The dispatch is found by the id the flash was showing, not
+                 * by asking what is newest now: at 300× the newest has moved
+                 * on within a second of it being drawn, and a tap that
+                 * resolved against that could act on the wrong dispatch or,
+                 * worse, silently on none.
                  */
-                const moment = flashDispatch?.moment;
-                if (!moment) return;
-                focusOn(moment);
+                const d = dataset.dispatches.find((x) => x.id === id);
+                if (!d) return;
+                focusOn({ timeMs: d.timeMs, ships: d.shipIds, primaryShipId: d.primaryShipId });
                 /*
                  * And slow down enough to watch it. The flash carries
                  * dispatches up to four historical minutes old, which at 300×

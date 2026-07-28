@@ -10,6 +10,32 @@ Credits and Offline readiness screens.
 
 ---
 
+## [1.1.2] — 2026-07-28
+
+Application version 1.1.2. Historical data version 1.1.0, unchanged.
+
+Two findings from the automated review on the merged pull request. Both are real, both are
+in the dispatch-flash work from 1.1.0, and both only appear at speed — which is the default.
+
+### Fixed
+
+- **The flash could stick on the chart for ever, and then do nothing when tapped.** Its
+  removal timer was armed by the effect that watched the incoming text and cancelled by that
+  effect's cleanup. When the backing dispatch aged out of the caller's four-minute window —
+  under a second of real time at 300× — the cleanup cancelled the timer and the re-run
+  returned early without clearing what was displayed, so the line stayed up until another
+  dispatch happened along. Tapping it then asked the caller to act on whatever it currently
+  thought was newest, which was nothing, so the tap did nothing at all and said nothing about
+  it. The flash now reports the dispatch it is *showing*, by id, and the removal timer belongs
+  to what is displayed rather than to what the caller last sent. Seven regression tests.
+- **The impact sound waited real milliseconds for a historical delay.** `SHOT_FLIGHT_MS` is
+  simulation time and `setTimeout` counts wall-clock time, so at 300× the chart drew the
+  strike about two milliseconds after the flash while the sound waited the full seven hundred
+  — most of a second after the splinters had come and gone. The delay is now divided by the
+  playback speed, and a strike is not landed into a chart that has since been paused.
+
+---
+
 ## [1.1.1] — 2026-07-28
 
 Application version 1.1.1. Historical data version 1.1.0, unchanged.
