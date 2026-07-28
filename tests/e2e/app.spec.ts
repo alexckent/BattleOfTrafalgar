@@ -282,8 +282,26 @@ test.describe('showing and hiding the timeline', () => {
     await enterWithoutGps(page);
     await page.locator('.hud').click();
     await expect(page.locator('.controls--hidden')).toHaveCount(0);
+    /*
+     * The pointer has to be taken off the bar first. A mouse resting on it
+     * means the reader is using it, and the hide timer is deliberately
+     * suspended for as long as that is true — the click above leaves the
+     * virtual mouse exactly there.
+     */
+    await page.mouse.move(80, 60);
     await expect(page.locator('.controls--hidden')).toHaveCount(1, { timeout: 12_000 });
-    await expect(page.locator('.hud')).toContainText(/GPS off/);
+    await expect(page.getByRole('button', { name: 'Show the controls' })).toBeVisible();
+  });
+
+  test('stays up while the mouse is resting on it', async ({ page }) => {
+    await enterWithoutGps(page);
+    await page.locator('.hud').click();
+    await expect(page.locator('.controls--hidden')).toHaveCount(0);
+    // Parked over the bar: it must still be there well after the delay.
+    const bar = await page.locator('.controls').boundingBox();
+    await page.mouse.move(bar!.x + bar!.width / 2, bar!.y + bar!.height / 2);
+    await page.waitForTimeout(9000);
+    await expect(page.locator('.controls--hidden')).toHaveCount(0);
   });
 
   test('stays put while the controls are pinned, chart taps included', async ({ page }) => {
