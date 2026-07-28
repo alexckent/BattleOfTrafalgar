@@ -16,6 +16,20 @@ Historical data version 1.1.0 — the position reconstruction changed materially
 
 ### Changed — the reconstruction
 
+- **Hulls carry their way round a corner.** Straight lines between keyframes with the heading
+  interpolated separately produced a ship that sailed to a corner, pivoted on the spot, and
+  set off again. The path is a centripetal Catmull-Rom spline through the plotted keyframes —
+  passing through every one of them exactly — and the heading is the mean course made good
+  over four minutes of it. The instantaneous tangent swung the bow at up to 238° per minute;
+  the whole dataset is now under 60, and a test says so.
+- **Wearing round takes time.** A movement leg used to begin the instant the last one ended,
+  reversing a vessel's course in no time at all. Legs now ease in and out over eight minutes,
+  which is about what a ship of the line needs in these airs.
+- **Two ships in action lie alongside one another**, not merely near. The line between a
+  documented pair is turned perpendicular to their mean course at about a ship's length, so
+  they fight broadside to broadside instead of bow to bow. Seventy per cent of close
+  engagement-minutes are now on roughly parallel or opposed courses.
+
 - **Hulls point where they are going.** Heading was produced by the formation model
   independently of the position the speed governor actually settled on, so a third of all
   moving legs had the hull more than 45° off its own track and some ships sailed
@@ -85,7 +99,21 @@ Historical data version 1.1.0 — the position reconstruction changed materially
 - **Trackpad pinch** zooms about the pointer, alongside the existing touch pinch, drag,
   double-tap and wheel.
 
-### Changed — the reconstruction, again
+### Changed — the reconstruction
+
+- **Hulls carry their way round a corner.** Straight lines between keyframes with the heading
+  interpolated separately produced a ship that sailed to a corner, pivoted on the spot, and
+  set off again. The path is a centripetal Catmull-Rom spline through the plotted keyframes —
+  passing through every one of them exactly — and the heading is the mean course made good
+  over four minutes of it. The instantaneous tangent swung the bow at up to 238° per minute;
+  the whole dataset is now under 60, and a test says so.
+- **Wearing round takes time.** A movement leg used to begin the instant the last one ended,
+  reversing a vessel's course in no time at all. Legs now ease in and out over eight minutes,
+  which is about what a ship of the line needs in these airs.
+- **Two ships in action lie alongside one another**, not merely near. The line between a
+  documented pair is turned perpendicular to their mean course at about a ship's length, so
+  they fight broadside to broadside instead of bow to bow. Seventy per cent of close
+  engagement-minutes are now on roughly parallel or opposed courses., again
 
 - **The British columns exist from first light.** Every ship interpolated from one shared
   column-start point, so at 05:30 the whole fleet stood on a single mark — 286 overlapping
