@@ -51,6 +51,11 @@ export class AudioEngine {
     return this.started && this.ctx?.state === 'running';
   }
 
+  /** True once a context exists but the browser is holding it suspended. */
+  get needsGesture(): boolean {
+    return this.started && this.ctx?.state === 'suspended';
+  }
+
   /** Must be called from a user gesture; browsers block audio otherwise. */
   async start(): Promise<void> {
     if (this.started) {

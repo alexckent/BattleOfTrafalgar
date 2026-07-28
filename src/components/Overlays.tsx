@@ -230,15 +230,35 @@ export function MinimalHud({ timeMs, playing, reverse, speed, gpsQuality, online
     stale: 'GPS stale',
     simulated: 'GPS simulated',
   };
+  /*
+   * One line, fixed width per field.
+   *
+   * The strip used to grow and shrink as the clock ticked and the speed
+   * changed, so it twitched its way through the battle. Every field now has a
+   * reserved width and tabular figures, and the hint is an icon rather than
+   * four words, so the whole thing is the same size from first light to dusk.
+   */
   return (
     <button type="button" className="hud" onClick={onReveal} aria-label="Show the controls">
       <span className="hud__time">{formatBattleTime(timeMs)}</span>
       <span className={`hud__state${reverse ? ' hud__state--reverse' : ''}`}>
-        {playing ? (reverse ? `◀ ${Math.abs(speed)}×` : `▶ ${Math.abs(speed)}×`) : '❚❚ PAUSED'}
+        {playing ? `${reverse ? '◀' : '▶'} ${Math.abs(speed)}×` : '❚❚'}
       </span>
-      <span className={`hud__gps hud__gps--${gpsQuality}`}>{gpsLabel[gpsQuality]}</span>
-      {!online ? <span className="hud__offline">OFFLINE</span> : null}
-      <span className="hud__hint">tap to show controls</span>
+      <span className={`hud__gps hud__gps--${gpsQuality}`} title={gpsLabel[gpsQuality]}>
+        {gpsQuality === 'none' ? '⌖' : '⌖'}
+      </span>
+      {!online ? (
+        <span className="hud__offline" title="Offline">
+          ⚡︎
+        </span>
+      ) : null}
+      <span className="hud__hint" aria-hidden="true">
+        ⌃
+      </span>
+      <span className="visually-hidden">
+        {gpsLabel[gpsQuality]}
+        {online ? '' : ', offline'}. Tap to show the controls.
+      </span>
     </button>
   );
 }

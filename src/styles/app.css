@@ -509,11 +509,27 @@ a {
   min-height: 200px;
   border-left: 0;
   border-top: 1px solid var(--brass-dim);
+  /*
+   * The safe-area padding belongs at the foot in portrait, where the panel is,
+   * not at the head, where the chart is.
+   */
+  padding-top: 0;
+  padding-bottom: var(--safe-b);
 }
 
+/*
+ * A closed panel takes no room at all.
+ *
+ * `height: 0` was not enough: the panel still carried the top safe-area inset
+ * as padding, and with `box-sizing: border-box` that padding is a floor. On a
+ * notched phone it left a strip of panel the height of the status bar along the
+ * bottom of the screen, so the chart stopped short of the edge while an open
+ * panel reached it.
+ */
 .app--portrait .app__panel--closed {
   height: 0;
   min-height: 0;
+  padding: 0;
   border-top-width: 0;
 }
 
@@ -548,6 +564,7 @@ a {
 
 .app__topright {
   position: absolute;
+  z-index: 20;
   top: calc(10px + var(--safe-t));
   right: calc(10px + var(--safe-r));
   display: flex;
@@ -644,12 +661,18 @@ a {
   z-index: 8;
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
-  padding: 8px 14px;
+  padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(7, 22, 28, 0.88);
-  border: 1px solid var(--brass-dim);
-  font-size: 12px;
+  background: rgba(7, 22, 28, 0.5);
+  border: 1px solid rgba(138, 111, 49, 0.45);
+  color: var(--ink-dim);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
 }
 
 .btn--resume {
@@ -772,8 +795,10 @@ a {
   bottom: calc(12px + var(--safe-b));
   transform: translateX(-50%);
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
+  /* One line, one size: the strip must not twitch as the clock ticks. */
+  white-space: nowrap;
   min-height: var(--tap);
   padding: 6px 16px;
   border-radius: 999px;
@@ -795,6 +820,10 @@ a {
 .hud__state {
   font-size: 12px;
   letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  /* Reserved so "▶ 300×" and "❚❚" occupy the same width. */
+  min-width: 4.5em;
+  text-align: center;
 }
 
 .hud__state--reverse {
@@ -802,7 +831,8 @@ a {
 }
 
 .hud__gps {
-  font-size: 11px;
+  font-size: 15px;
+  line-height: 1;
   color: var(--ink-dim);
 }
 
@@ -825,9 +855,50 @@ a {
 }
 
 .hud__hint {
-  font-size: 10px;
-  color: var(--ink-dim);
-  opacity: 0.7;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--brass);
+  opacity: 0.85;
+  /* A chevron pointing at the bar it raises, nudging gently. */
+  animation: hud-nudge 2.6s ease-in-out infinite;
+}
+
+@keyframes hud-nudge {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  82% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+/* --- rotate hint ---------------------------------------------------- */
+
+@keyframes rotate-hint-turn {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0deg);
+  }
+  78% {
+    transform: rotate(-90deg);
+  }
+}
+
+.rotatehint__icon {
+  display: block;
+  animation: rotate-hint-turn 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud__hint,
+  .rotatehint__icon {
+    animation: none;
+  }
 }
 
 /* ---------------------------------------------------------------- controls */
@@ -1960,16 +2031,23 @@ a {
 
 /* --- Main menu ---------------------------------------------------- */
 
+/*
+ * The menu is fixed to the window, not to the chart.
+ *
+ * It used to live inside the chart pane, which clips its contents, so in
+ * portrait — where the chart is only the top half of the screen — the menu was
+ * cut off at the panel and looked as though it were behind it.
+ */
 .mainmenu__scrim {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 24;
+  z-index: 60;
   background: rgba(4, 14, 19, 0.55);
 }
 
 .mainmenu {
-  position: absolute;
-  z-index: 25;
+  position: fixed;
+  z-index: 61;
   top: calc(8px + var(--safe-t));
   right: calc(8px + var(--safe-r));
   width: min(360px, calc(100vw - 24px));

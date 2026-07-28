@@ -36,6 +36,16 @@ Historical data version 1.1.0 — the position reconstruction changed materially
 
 ### Added — interface
 
+- **Choosing a ship follows her**, and the vessel the camera is holding is drawn with a
+  second, wider ring, so it is clear which one the chart is moving for.
+- **Your position is shown only when there is one.** With location refused the panel had
+  nothing to say and took the ship record's space to say it.
+- The strip at the foot of the chart is one fixed-width line — it used to grow and shrink
+  as the clock ticked — and the hint is a nudging chevron rather than four words. The
+  duplicate Offline pill beside the ☰ button is gone; the strip already says it.
+- The rotate suggestion is quieter: a small phone icon that turns on its side, and three
+  words.
+
 - **Three view modes.** *Fit to battle* (the default) re-frames the whole action every few
   seconds; *Fixed* never moves the chart; *Show action* closes in on the ships each new
   dispatch names. A pan, pinch or zoom always takes precedence, and automatic movement
@@ -137,6 +147,31 @@ Historical data version 1.1.0 — the position reconstruction changed materially
 
 ### Fixed
 
+- **One finger stopped zooming the chart.** A touch that ended outside the chart — over the
+  control bar or the panel — or that was cut short by a system gesture or the app being
+  backgrounded delivered no `pointerup` to the chart, and that finger stayed in the book for
+  ever. The next single finger was then counted as the *second* one, so a one-finger drag
+  zoomed. Releases are now caught at the window, and the book is emptied whenever the page is
+  hidden or loses focus.
+- **Sound works in the installed iOS app.** iOS will not let a page make a sound until the
+  user has touched it, and never relents afterwards: a context created outside a gesture
+  stays suspended for good. Sound used to be off until you ticked a box, which was itself the
+  gesture; now that it is on by default the engine is unlocked on the first touch or keypress,
+  and on the GO button.
+- **Gunfire is limited to what you can see.** A ship off the edge of the chart is silent
+  rather than faint — zoomed in on one duel, the rest of a five-hour fleet action was
+  drowning it.
+- **The ☰ menu opens over the panel in portrait.** It was rendered inside the chart pane,
+  which clips its contents, so on a tall screen it was cut off at the panel and looked as
+  though it were behind it. It is now fixed to the window.
+- **The chart reaches the bottom of the screen in portrait.** A closed panel still carried
+  the top safe-area inset as padding, and with `box-sizing: border-box` that padding is a
+  floor: a notched phone kept a strip of panel the height of the status bar along the bottom.
+- **Ships stacked on top of one another can all be selected.** Tapping the same place again
+  works down through the stack, so a hulk lying under her captor is reachable.
+- **A zoom no longer stops the chart following a ship.** Pinching in on the vessel you are
+  following is the obvious thing to do, and it used to throw the follow away; only dragging
+  the chart says "look somewhere else" now.
 - **A changed default now reaches people who have used the app before.** Settings were
   persisted whole, so the defaults in force the first time anything was touched were frozen
   into that device's storage and no later change of default could ever reach it. Fleet

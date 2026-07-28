@@ -317,11 +317,43 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
   useEffect(() => {
     if (!settings.soundEnabled) {
       audioEngine.setOptions({ enabled: false, muted: true, intensity: 0 });
-      return;
+      return undefined;
     }
     void audioEngine.start().then(() => {
       audioEngine.setOptions({ enabled: true, muted: false, intensity: 0.8 });
     });
+
+    /*
+     * iOS will not let a page make a sound until the user has touched it, and
+     * it does not relent afterwards: an AudioContext created outside a gesture
+     * stays suspended for ever. Sound used to be off until you ticked a box in
+     * Settings — which was itself the gesture — so this never showed. Now that
+     * it is on by default, the engine is started here and *unlocked* on the
+     * first touch or keypress that follows, which is the only moment iOS will
+     * accept. The listener removes itself as soon as sound is actually running.
+     */
+    let cancelled = false;
+    const unlock = (): void => {
+      void audioEngine.start().then(() => {
+        audioEngine.setOptions({ enabled: true, muted: false, intensity: 0.8 });
+        if (audioEngine.isRunning) detach();
+      });
+    };
+    const detach = (): void => {
+      if (cancelled) return;
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('touchend', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('touchend', unlock);
+    window.addEventListener('keydown', unlock);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('touchend', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
   }, [settings.soundEnabled]);
   useEffect(() => {
     const onVis = (): void => audioEngine.setVisible(document.visibilityState === 'visible');
@@ -349,13 +381,15 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         return;
       }
       const camera = mapRef.current?.camera();
-      const halfSpanM = camera ? Math.min(camera.widthPx, camera.heightPx) / 2 / camera.scale : 4000;
       const proximityOf = (shipId: string): number => {
+        // No camera means no view, and nothing to be inside it.
+        if (!camera) return 0;
         const track = dataset.tracksById.get(shipId);
         const pos = track ? interpolateTrack(track, now) : null;
-        if (!pos || !camera) return 0.35;
+        if (!pos) return 0;
         const world = projection.forward(pos.lon, pos.lat);
-        return proximityFor(Math.hypot(world.x - camera.centreX, world.y - camera.centreY), halfSpanM);
+        const screen = worldToScreen(camera, world.x, world.y);
+        return proximityFor(screen.x, screen.y, camera.widthPx, camera.heightPx);
       };
       for (const gun of gunsBetween(dataset.timeline.engagements, reconstruct(now), last, now, proximityOf)) {
         audioEngine.cannon(gun.proximity);
@@ -385,9 +419,10 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
       lowPower: settings.lowPower,
       reducedMotion: settings.reducedMotion,
       selectedShipId,
+      followedShipId: follow.kind === 'ship' ? follow.shipId : null,
       diagnostics: settings.diagnostics,
     }),
-    [palette, settings, selectedShipId],
+    [palette, settings, selectedShipId, follow.kind, follow.shipId],
   );
 
   const markers = useMemo(() => dataset.timeline.events.filter((e) => e.marker), [dataset]);
@@ -443,8 +478,20 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
    */
   const onChartInteraction = useCallback(() => hideControls(), [hideControls]);
 
+  /*
+   * Choosing a ship follows her.
+   *
+   * On a chart at 300× a hull you have just picked out is somewhere else a
+   * second later, so selecting one and having the camera stay put made the
+   * selection useless. Selecting another moves the follow to her; clearing the
+   * selection lets the chart go back to whatever view mode is set.
+   */
   const selectShip = useCallback((id: string | null) => {
-    setAppState({ selectedShipId: id, ...(id ? { panelTab: 'ship' as const, panelOpen: true } : {}) });
+    setAppState({
+      selectedShipId: id,
+      follow: id ? { kind: 'ship', shipId: id } : { kind: 'none', shipId: null },
+      ...(id ? { panelTab: 'ship' as const, panelOpen: true } : {}),
+    });
   }, []);
 
   const leaveFollow = useCallback(() => {
@@ -684,6 +731,9 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           updatePreferences({ locationChoice: 'granted', seenWelcome: true });
           setAppState({ screen: 'map' });
           gps.request();
+          // A definite user gesture, and iOS wants one before it will make a
+          // sound; taking it here means the battle is audible from the start.
+          if (getAppState().settings.soundEnabled) void audioEngine.start();
           clock.play();
         }}
       />
@@ -713,6 +763,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
             followTarget={followTarget}
             onSelectShip={selectShip}
             onUserPan={onUserPan}
+            onUserZoom={noteCameraGesture}
             onInteraction={onChartInteraction}
             paused={!clockState.playing}
           />
@@ -743,7 +794,6 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         </div>
 
         <div className="app__topright">
-          <span className={`pill pill--${online ? 'online' : 'offline'}`}>{online ? 'Online' : 'Offline'}</span>
           {gps.fix?.simulated ? <span className="pill pill--warn">SIMULATED GPS</span> : null}
           <button
             type="button"
@@ -760,25 +810,6 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           </button>
         </div>
 
-        <MainMenu
-          open={menuOpen}
-          onClose={() => setMenuOpen(false)}
-          viewMode={viewMode}
-          onViewMode={(mode) => setAppState({ viewMode: mode })}
-          orientationMode={orientationMode}
-          onOrientationMode={setOrientation}
-          headingSourceLabel={HEADING_SOURCE_LABEL[headingEstimate.source]}
-          gpsAvailable={Boolean(gps.fix)}
-          showLegend={settings.showLegend}
-          showFleetStrength={settings.showFleetStrength}
-          onToggleLegend={() => updateSettings({ showLegend: !settings.showLegend })}
-          onToggleFleetStrength={() => updateSettings({ showFleetStrength: !settings.showFleetStrength })}
-          pinned={settings.controlsPinned}
-          onTogglePin={() => updateSettings({ controlsPinned: !settings.controlsPinned })}
-          onFindMe={findMe}
-          onOpenEvents={() => setEventsOpen(true)}
-          onOpenScreen={(next) => setAppState({ screen: next, previousScreen: 'map' })}
-        />
 
         {settings.showLegend ? (
           <Legend
@@ -800,7 +831,12 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
 
         {!landscape ? (
           <p className="rotatehint" role="note">
-            Turn your phone sideways for the full chart and the dispatch panel.
+            {/* A phone quietly turning on its side says it faster than a sentence. */}
+            <svg className="rotatehint__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <rect x="8" y="2" width="8" height="20" rx="2" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              <line x1="10.6" y1="4.4" x2="13.4" y2="4.4" stroke="currentColor" strokeWidth="1.2" />
+            </svg>
+            More chart sideways
           </p>
         ) : null}
 
@@ -867,7 +903,8 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           }}
           onZoom={(f) => {
             // A press of + or − is as much a camera gesture as a pinch: the
-            // automatic camera must stand off from it for the same six seconds.
+            // automatic camera must stand off from it for the same six seconds,
+            // and like a pinch it does not give up a followed ship.
             noteCameraGesture();
             mapRef.current?.zoomBy(f);
           }}
@@ -876,6 +913,26 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           onInteraction={onInteraction}
         />
       </main>
+
+        <MainMenu
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+          viewMode={viewMode}
+          onViewMode={(mode) => setAppState({ viewMode: mode })}
+          orientationMode={orientationMode}
+          onOrientationMode={setOrientation}
+          headingSourceLabel={HEADING_SOURCE_LABEL[headingEstimate.source]}
+          gpsAvailable={Boolean(gps.fix)}
+          showLegend={settings.showLegend}
+          showFleetStrength={settings.showFleetStrength}
+          onToggleLegend={() => updateSettings({ showLegend: !settings.showLegend })}
+          onToggleFleetStrength={() => updateSettings({ showFleetStrength: !settings.showFleetStrength })}
+          pinned={settings.controlsPinned}
+          onTogglePin={() => updateSettings({ controlsPinned: !settings.controlsPinned })}
+          onFindMe={findMe}
+          onOpenEvents={() => setEventsOpen(true)}
+          onOpenScreen={(next) => setAppState({ screen: next, previousScreen: 'map' })}
+        />
 
       <aside
         className={`app__panel${panelOpen ? '' : ' app__panel--closed'}`}
@@ -1001,7 +1058,12 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
                 />
               )}
             </div>
-            {panelTab === 'ship' ? (
+            {/*
+              * Your own position is only shown when there is one. With location
+              * refused or unavailable the panel had nothing to say and said it
+              * at length, in the space the ship record needed.
+              */}
+            {panelTab === 'ship' && gps.fix ? (
               <PositionPanel
                 fix={gps.fix}
                 speedKn={gps.speedKn}
