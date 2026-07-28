@@ -42,18 +42,16 @@ if errorlevel 1 (
   goto :failed
 )
 
-for /f "delims=" %%v in ('node --version') do set NODE_VERSION=%%v
-echo  Node.js %NODE_VERSION%
-
-rem Node 22.22.2 or later: that is what the test environment requires. The app
-rem itself builds on older versions, so this is a warning rather than a stop.
-for /f "tokens=1 delims=." %%m in ("%NODE_VERSION:v=%") do set NODE_MAJOR=%%m
-if %NODE_MAJOR% LSS 22 (
-  echo.
-  echo  Warning: this project expects Node.js 22.22.2 or later. The build will
-  echo  probably still work, but npm may print warnings about it. The LTS
-  echo  installer at https://nodejs.org/ is the easy fix.
-)
+rem Is it new enough? scripts\check-node.mjs compares the running version against
+rem engines.node in package.json and says exactly what to install if not. It is a
+rem stop rather than a warning: npm refuses to install cleanly below the floor,
+rem and a plain sentence here beats a screenful of npm warnings later.
+rem
+rem This must not be a batch comparison. It once was, and because it looked at
+rem the major number alone it passed v22.22.0 against a v22.22.2 requirement and
+rem left npm to complain instead.
+call node "%~dp0scripts\check-node.mjs"
+if errorlevel 1 goto :failed
 echo.
 
 rem --- Step 1 of 2: dependencies ---------------------------------------------

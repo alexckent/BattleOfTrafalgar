@@ -6,8 +6,7 @@
   "description": "Trafalgar 1805: Live Battle Map — an offline-first PWA reconstruction of the Battle of Trafalgar",
   "license": "MIT",
   "engines": {
-    "_comment": "jsdom 30, which the tests run in, requires this. The app itself builds on Node 20.",
-    "node": ">=22.22.2"
+    "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
   },
   "scripts": {
     "dev": "vite",
@@ -48,7 +47,7 @@
     "eslint-plugin-react-hooks": "5.1.0",
     "eslint-plugin-react-refresh": "0.4.16",
     "globals": "15.14.0",
-    "jsdom": "^30.0.0",
+    "jsdom": "29.1.1",
     "typescript": "5.7.2",
     "typescript-eslint": "8.18.2",
     "vite": "6.0.7",
