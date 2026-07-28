@@ -778,6 +778,17 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
       // No point naming her twice: many dispatches open with the ship's name.
       ship: name && !sentence.startsWith(name) ? name : null,
       text: sentence,
+      /*
+       * Enough to take the chart to what the line is describing when it is
+       * tapped. The flash used to answer a tap by opening the panel over the
+       * top of the battle, which is the opposite of what somebody reading
+       * "Victory passes under Bucentaure's stern" wants to happen next.
+       */
+      moment: {
+        timeMs: newest.timeMs,
+        ships: newest.shipIds,
+        primaryShipId: newest.primaryShipId,
+      },
     };
   }, [settings.showDispatchFlash, panelOpen, dataset, timeMs, projection, shipName]);
 
@@ -963,7 +974,32 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
             <DispatchFlash
               text={flashDispatch?.text ?? null}
               ship={flashDispatch?.ship ?? null}
-              onOpen={() => setAppState({ panelStage: 'full' })}
+              onOpen={() => {
+                /*
+                 * Take the chart to it: back to the moment the dispatch
+                 * describes, framed on the ships it names, with the principal
+                 * one selected and followed. The panel is deliberately left
+                 * shut — the whole point of the tap is to watch the action,
+                 * and in portrait the panel would cover it.
+                 */
+                const moment = flashDispatch?.moment;
+                if (!moment) return;
+                focusOn(moment);
+                /*
+                 * And slow down enough to watch it. The flash carries
+                 * dispatches up to four historical minutes old, which at 300×
+                 * is under a second of playback: framing the ships and then
+                 * running straight past them answers the tap with nothing.
+                 * Tapping is a request to look at something, so it takes
+                 * manual control of the speed the same way choosing one from
+                 * the dropdown does.
+                 */
+                const WATCHABLE = 30;
+                if (Math.abs(clock.get().speed) > WATCHABLE) {
+                  setDynamicSpeed(false);
+                  clock.setSpeed(clock.get().speed < 0 ? -WATCHABLE : WATCHABLE);
+                }
+              }}
             />
           ) : null}
         </div>
@@ -1181,7 +1217,17 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
                 summary={`${british.effective} v ${allied.effective} fighting`}
                 open={panelSections.strength}
                 onToggle={() => togglePanelSection('strength')}
-                onDismiss={() => updateSettings({ showFleetStrength: false })}
+                /*
+                 * Dismissing it is a real preference and is kept, but it used
+                 * to be kept silently: the × wrote the setting away and there
+                 * was nothing on screen to say the tally had been switched off
+                 * rather than lost, or where to switch it back on. It is shown
+                 * by default; this is the note for anyone who turns it off.
+                 */
+                onDismiss={() => {
+                  updateSettings({ showFleetStrength: false });
+                  showToast('Fleet strength hidden. Turn it back on from the ☰ menu.');
+                }}
               >
                 <FleetStrength british={british} allied={allied} />
               </PanelSection>

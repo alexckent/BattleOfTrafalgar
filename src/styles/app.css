@@ -2376,23 +2376,29 @@ a {
 .dispatchflash {
   /* The column it sits in ignores the pointer; this one must not. */
   pointer-events: auto;
-  max-width: min(300px, 58vw);
+  max-width: min(360px, 66vw);
   border: 1px solid rgba(138, 111, 49, 0.5);
   border-radius: 8px;
-  background: rgba(7, 22, 28, 0.82);
+  background: rgba(7, 22, 28, 0.86);
   color: var(--ink);
   font: inherit;
-  font-size: 11.5px;
+  /*
+   * Big enough to read out of the corner of an eye, which is the only way it
+   * is ever read. At 11.5px it was a caption on a line nobody had time to
+   * stop for; the box grew with it so the same sentence still fits.
+   */
+  font-size: 15px;
   line-height: 1.35;
   text-align: left;
-  padding: 6px 9px;
+  padding: 9px 12px;
   cursor: pointer;
   animation: flash-in 320ms ease-out;
 }
 
 .dispatchflash__ship {
   color: var(--brass);
-  margin-right: 4px;
+  font-weight: 600;
+  margin-right: 5px;
 }
 
 @keyframes flash-in {

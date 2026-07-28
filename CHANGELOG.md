@@ -87,6 +87,23 @@ what has been built since.
   explosion and the wreck, from the same shared functions. Only the particle *count* is
   reduced, and the reduction is now described accurately.
 
+### Changed — reported from the phone
+
+- **The dispatch flash is readable.** It was set at 11.5px, which is a caption on a line that
+  is only ever read out of the corner of an eye. It is now 15px, in a box that grew with it
+  so the same sentence still fits.
+- **Tapping the dispatch flash takes you to the action.** It used to answer the tap by opening
+  the side panel over the top of the battle, which is the opposite of what somebody reading
+  *"Victory passes under Bucentaure's stern"* wants to happen next. It now seeks back to the
+  moment the dispatch describes, frames the chart on the ships it names, selects and follows
+  the principal one, and leaves the panel shut. It also drops the playback to 30×: the flash
+  carries dispatches up to four historical minutes old, which at 300× is under a second, so
+  framing the ships and then running straight past them would have answered the tap with
+  nothing.
+- **Hiding the fleet-strength tally now says so.** It is shown by default and always has been,
+  but the × wrote the preference away in silence, with nothing on screen to say the tally had
+  been switched off rather than lost, or where to switch it back on.
+
 ### Added — evidence
 
 - **Engagements carry their own evidence.** All 81 pairings used to inherit one confidence
