@@ -75,11 +75,29 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
   const targetRef = useRef<Partial<CameraState>>({});
   const rafRef = useRef<number | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const gesture = useRef<{ mode: 'none' | 'pan' | 'pinch'; startDist: number; startScale: number; moved: number }>({
+  const gesture = useRef<{
+    mode: 'none' | 'pan' | 'pinch';
+    startDist: number;
+    startScale: number;
+    moved: number;
+    /**
+     * Has more than one finger been down at any point in this touch sequence?
+     *
+     * `mode` alone cannot answer that. When the first of two fingers lifts, the
+     * one still down goes back to panning — which is right, the chart should
+     * keep following it — but that overwrites the pinch and zeroes the distance
+     * travelled. The second finger lifting then looked exactly like a fresh tap
+     * on open water and selected whatever hull happened to be under it, so
+     * every pinch ended in a phantom tap. This stays true until the last finger
+     * is up, and taps are only recognised when it is false.
+     */
+    multi: boolean;
+  }>({
     mode: 'none',
     startDist: 0,
     startScale: 1,
     moved: 0,
+    multi: false,
   });
   const lastTap = useRef(0);
   const lastPick = useRef<{ x: number; y: number; at: number; index: number; candidates: string[] } | null>(null);
@@ -314,11 +332,17 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
   useEffect(() => {
     const release = (e: PointerEvent): void => {
       pointers.current.delete(e.pointerId);
-      if (pointers.current.size === 0) gesture.current.mode = 'none';
+      // Once the last finger is gone the sequence is over, multi-touch included:
+      // an interrupted pinch must not go on suppressing taps for ever.
+      if (pointers.current.size === 0) {
+        gesture.current.mode = 'none';
+        gesture.current.multi = false;
+      }
     };
     const forget = (): void => {
       pointers.current.clear();
       gesture.current.mode = 'none';
+      gesture.current.multi = false;
     };
     const onVisibility = (): void => {
       if (document.visibilityState !== 'visible') forget();
@@ -364,10 +388,12 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
             startDist: Math.hypot(a.x - b.x, a.y - b.y),
             startScale: cameraRef.current.scale,
             moved: 0,
+            multi: true,
           };
         }
       } else if (pointers.current.size === 1) {
-        gesture.current = { mode: 'pan', startDist: 0, startScale: cameraRef.current.scale, moved: 0 };
+        // The book was empty, so this is the start of a new sequence.
+        gesture.current = { mode: 'pan', startDist: 0, startScale: cameraRef.current.scale, moved: 0, multi: false };
       }
     },
     [onInteraction, pointerPos],
@@ -435,16 +461,21 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
     (e: React.PointerEvent) => {
       const pos = pointerPos(e);
       const wasPinch = gesture.current.mode === 'pinch';
+      const wasMulti = gesture.current.multi;
       const moved = gesture.current.moved;
       pointers.current.delete(e.pointerId);
-      if (pointers.current.size === 0) gesture.current.mode = 'none';
-      // One finger left over from a pinch goes back to panning from where it is.
+      if (pointers.current.size === 0) {
+        gesture.current.mode = 'none';
+        gesture.current.multi = false;
+      }
+      // One finger left over from a pinch goes back to panning from where it is,
+      // carrying the multi-touch flag with it so the last lift is not a tap.
       else if (pointers.current.size === 1 && wasPinch) {
-        gesture.current = { mode: 'pan', startDist: 0, startScale: cameraRef.current.scale, moved: 0 };
+        gesture.current = { mode: 'pan', startDist: 0, startScale: cameraRef.current.scale, moved: 0, multi: true };
       }
 
-      // A tap only counts when the pointer barely moved and no pinch occurred.
-      if (!wasPinch && moved < 8 && pointers.current.size === 0) {
+      // A tap only counts when one finger barely moved and nothing else was down.
+      if (!wasMulti && moved < 8 && pointers.current.size === 0) {
         const now = performance.now();
         if (now - lastTap.current < DOUBLE_TAP_MS) {
           lastTap.current = 0;

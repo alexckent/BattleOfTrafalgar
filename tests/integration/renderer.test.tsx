@@ -244,3 +244,82 @@ describe('selecting a vessel in a crowded melee', () => {
     expect(onSelectShip.mock.calls.map((c) => c[0])).toEqual(['gb-victory', 'gb-victory']);
   });
 });
+
+describe('a pinch is not a tap', () => {
+  /*
+   * Lifting the second finger of a pinch used to select a ship.
+   *
+   * `mode` was the only record of what the gesture had been, and when the first
+   * finger came up the one still down was put back to panning — correctly, so
+   * the chart keeps following it — which overwrote the pinch and zeroed the
+   * distance travelled. The final release then satisfied every condition for a
+   * tap: no pinch in progress, nothing moved, no fingers left. So each pinch
+   * ended by selecting whatever hull lay under the last finger.
+   *
+   * It surfaced as an intermittent end-to-end failure rather than an obvious
+   * one, because the phantom tap only selected when a ship happened to be under
+   * that finger once the pinch had moved the camera. These tests use a stubbed
+   * renderer that always reports a ship there, which makes it deterministic.
+   */
+  const pinch = async (opts: { spread: number; end: number } = { spread: 60, end: 140 }): Promise<void> => {
+    const surface = document.querySelector('.mapview') as HTMLElement;
+    const centre = { x: 300, y: 200 };
+    const send = (type: string, id: number, x: number): void => {
+      surface.dispatchEvent(
+        new PointerEvent(type, {
+          pointerId: id,
+          clientX: x,
+          clientY: centre.y,
+          bubbles: true,
+          isPrimary: id === 1,
+          pointerType: 'touch',
+        }),
+      );
+    };
+    await act(async () => {
+      send('pointerdown', 1, centre.x - opts.spread);
+      send('pointerdown', 2, centre.x + opts.spread);
+      for (let i = 1; i <= 6; i += 1) {
+        const d = opts.spread + ((opts.end - opts.spread) * i) / 6;
+        send('pointermove', 1, centre.x - d);
+        send('pointermove', 2, centre.x + d);
+      }
+      send('pointerup', 1, centre.x - opts.end);
+      send('pointerup', 2, centre.x + opts.end);
+      await Promise.resolve();
+    });
+  };
+
+  it('selects nothing when a two-finger pinch ends over a ship', async () => {
+    const onSelectShip = vi.fn();
+    stackedUnderTap = ['gb-victory'];
+    renderMap(false, onSelectShip);
+    await settle(() => created.length > 0);
+
+    await pinch();
+    expect(onSelectShip).not.toHaveBeenCalled();
+  });
+
+  it('still takes an ordinary tap straight after a pinch', async () => {
+    const onSelectShip = vi.fn();
+    stackedUnderTap = ['gb-victory'];
+    renderMap(false, onSelectShip);
+    await settle(() => created.length > 0);
+
+    await pinch();
+    // The suppression must last exactly as long as the fingers do: a deliberate
+    // tap a moment later is a selection, not more of the pinch.
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 340));
+    });
+    const surface = document.querySelector('.mapview') as HTMLElement;
+    const event = (type: string): PointerEvent =>
+      new PointerEvent(type, { pointerId: 7, clientX: 200, clientY: 150, bubbles: true, isPrimary: true });
+    await act(async () => {
+      surface.dispatchEvent(event('pointerdown'));
+      surface.dispatchEvent(event('pointerup'));
+      await Promise.resolve();
+    });
+    expect(onSelectShip.mock.calls.map((c) => c[0])).toEqual(['gb-victory']);
+  });
+});
