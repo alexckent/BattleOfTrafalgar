@@ -32,6 +32,23 @@ async function installOfflinePackage(page: Page): Promise<number> {
   return (await cached.jsonValue()) as number;
 }
 
+/**
+ * The app's own statement that it is offline.
+ *
+ * There used to be an "Offline" pill in the corner as well as the menu's
+ * Offline entry, which said the same word twice about two different things —
+ * one a status, one a readiness screen. The status is now a mark in the
+ * compact heads-up strip, so this waits for the control bar to settle down to
+ * that strip and reads it there. The pointer is moved off the bar first,
+ * because hovering it deliberately keeps it up.
+ */
+async function expectOfflineIndicator(page: Page): Promise<void> {
+  await page.mouse.move(2, 2);
+  await expect(page.locator('.hud__offline')).toBeVisible({ timeout: 20_000 });
+  // And it must be legible to a screen reader, not only as a glyph.
+  await expect(page.locator('.hud')).toContainText(/offline/i);
+}
+
 test.describe('offline operation', () => {
   test('precaches the whole package and reports it as verified', async ({ page }) => {
     const count = await installOfflinePackage(page);
@@ -53,10 +70,11 @@ test.describe('offline operation', () => {
       await page.getByRole('button', { name: 'GO' }).click();
       await expect(page.locator('[data-testid="app-root"]')).toBeVisible({ timeout: 30_000 });
       await expect(page.locator('canvas')).toBeVisible();
-      await expect(page.locator('.pill--offline')).toHaveText('Offline');
+      await expectOfflineIndicator(page);
       // The historical data must have come from the cache, not the network.
-      await expect(page.getByRole('region', { name: 'Battle Dispatches' })).toBeVisible();
+      // Portrait opens the panel as a shallow drawer, so ask for it first.
       await openPanel(page);
+      await expect(page.getByRole('region', { name: 'Battle Dispatches' })).toBeVisible();
       await expect(page.locator('.shippanel__item')).toHaveCount(73);
     } finally {
       await context.setOffline(false);
@@ -73,7 +91,7 @@ test.describe('offline operation', () => {
       await expect(cold.getByRole('button', { name: 'GO' })).toBeVisible({ timeout: 30_000 });
       await cold.getByRole('button', { name: 'GO' }).click();
       await expect(cold.locator('canvas')).toBeVisible();
-      await expect(cold.locator('.pill--offline')).toHaveText('Offline');
+      await expectOfflineIndicator(cold);
       await cold.close();
     } finally {
       await context.setOffline(false);

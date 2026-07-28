@@ -289,7 +289,12 @@ export function PositionPanel({
   headingSourceLabel: string;
   headingQuality: number;
 }): JSX.Element {
-  const [open, setOpen] = useState(true);
+  /*
+   * No heading and no toggle of its own: this is the body of a `PanelSection`
+   * now, and that carries the title and the collapse. It used to have both,
+   * which is how the column ended up with two conventions for the same idea —
+   * and, latterly, two headings saying the same thing one above the other.
+   */
   if (!fix) {
     return (
       <section className="position position--empty" aria-label="Your position">
@@ -298,12 +303,8 @@ export function PositionPanel({
     );
   }
   return (
-    <section className={`position${stale ? ' position--stale' : ''}`} aria-label="Your position">
-      <button type="button" className="position__toggle" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
-        {fix.simulated ? 'SIMULATED position' : 'Your position'} {open ? '▾' : '▸'}
-      </button>
-      {open ? (
-        <dl className="position__grid">
+    <section className={`position${stale ? ' position--stale' : ''}`}>
+      <dl className="position__grid">
           <div>
             <dt>Latitude</dt>
             <dd>{fix.lat.toFixed(5)}°</dd>
@@ -354,13 +355,12 @@ export function PositionPanel({
               </span>
             </dd>
           </div>
-          <div className="position__wide">
-            <button type="button" className="btn btn--small" onClick={onClearTrack}>
-              Clear movement track
-            </button>
-          </div>
-        </dl>
-      ) : null}
+        <div className="position__wide">
+          <button type="button" className="btn btn--small" onClick={onClearTrack}>
+            Clear movement track
+          </button>
+        </div>
+      </dl>
     </section>
   );
 }
