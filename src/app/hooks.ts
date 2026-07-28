@@ -203,3 +203,96 @@ export function useMediaQuery(query: string): boolean {
   }, [query]);
   return matches;
 }
+
+/**
+ * Swipe the side panel away.
+ *
+ * Reaching a 26-pixel handle is a poor way to shut a sheet that covers the
+ * whole screen, and on a tall phone in portrait the handle at the head of a
+ * full-height panel sits under the status bar, where it cannot be hit at all.
+ * The whole panel is now a target: swipe it down in portrait, or to the right
+ * in landscape, where it is docked against the right-hand edge.
+ *
+ * The one thing this must not do is fight the dispatch list. A downward drag
+ * inside a list that is scrolled part-way down is a scroll, and is left alone;
+ * the gesture is only allowed to start when the content under the finger is
+ * already at its top, which is how every sheet on the platform behaves. In
+ * landscape the swipe is across the scroll axis, so there is nothing to
+ * compete with.
+ */
+export interface SwipeHandlers {
+  onPointerDown: (e: React.PointerEvent) => void;
+  onPointerMove: (e: React.PointerEvent) => void;
+  onPointerUp: (e: React.PointerEvent) => void;
+  onPointerCancel: (e: React.PointerEvent) => void;
+}
+
+/** How far the finger must travel before the swipe is taken as a dismissal. */
+export const SWIPE_DISMISS_PX = 64;
+/** And how far before it is taken as a swipe at all rather than a tap. */
+const SWIPE_DECIDE_PX = 12;
+
+/** True when nothing between `from` and the panel is scrolled away from its top. */
+function scrolledToTop(from: EventTarget | null, root: Element | null): boolean {
+  let node = from instanceof Element ? from : null;
+  while (node && node !== root) {
+    if (node.scrollHeight > node.clientHeight + 1 && node.scrollTop > 0) return false;
+    node = node.parentElement;
+  }
+  return true;
+}
+
+export function useSwipeToDismiss(
+  direction: 'down' | 'right',
+  onDismiss: () => void,
+  enabled: boolean,
+): SwipeHandlers {
+  const start = useRef<{ id: number; x: number; y: number; decided: boolean | null } | null>(null);
+
+  const onPointerDown = useCallback(
+    (e: React.PointerEvent) => {
+      // A mouse drag across a panel is a text selection, not a dismissal.
+      if (!enabled || e.pointerType === 'mouse' || start.current) return;
+      start.current = { id: e.pointerId, x: e.clientX, y: e.clientY, decided: null };
+    },
+    [enabled],
+  );
+
+  const onPointerMove = useCallback(
+    (e: React.PointerEvent) => {
+      const s = start.current;
+      if (!s || s.id !== e.pointerId || s.decided === false) return;
+      const dx = e.clientX - s.x;
+      const dy = e.clientY - s.y;
+      if (s.decided === null) {
+        const travelled = Math.hypot(dx, dy);
+        if (travelled < SWIPE_DECIDE_PX) return;
+        const along = direction === 'down' ? dy : dx;
+        const across = direction === 'down' ? Math.abs(dx) : Math.abs(dy);
+        const wanted = along > 0 && along > across * 1.4;
+        // Downwards inside a list that is already scrolled is a scroll.
+        s.decided =
+          wanted && (direction === 'right' || scrolledToTop(e.target, e.currentTarget as Element));
+      }
+    },
+    [direction],
+  );
+
+  const finish = useCallback(
+    (e: React.PointerEvent, dismiss: boolean) => {
+      const s = start.current;
+      if (!s || s.id !== e.pointerId) return;
+      const along = direction === 'down' ? e.clientY - s.y : e.clientX - s.x;
+      start.current = null;
+      if (dismiss && s.decided === true && along >= SWIPE_DISMISS_PX) onDismiss();
+    },
+    [direction, onDismiss],
+  );
+
+  return {
+    onPointerDown,
+    onPointerMove,
+    onPointerUp: useCallback((e: React.PointerEvent) => finish(e, true), [finish]),
+    onPointerCancel: useCallback((e: React.PointerEvent) => finish(e, false), [finish]),
+  };
+}

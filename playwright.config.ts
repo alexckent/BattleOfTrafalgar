@@ -31,6 +31,14 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     permissions: [],
+    /*
+     * Playwright's own download is used when it is there. A machine that
+     * already has a Chromium — a CI image, or a sandbox that ships one — can
+     * point at it with CHROMIUM_PATH rather than fetching a second copy, which
+     * is also the only way to run this suite where the pinned browser build is
+     * not the one installed.
+     */
+    launchOptions: process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
   },
   projects: [
     {

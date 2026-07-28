@@ -527,6 +527,60 @@ Turning on **Uncertainty overlays** in Settings draws these as translucent halos
 can see at a glance that a 1.6 km halo around a 55 m ship means "somewhere in here", not
 "exactly there".
 
+### Evidence, engagement by engagement
+
+Until recently every one of the 81 pairings inherited a single confidence rating and a single
+source list from the head of `data/curated/engagements.json`. That is a claim about the set,
+not about any pairing in it, and the set is not uniform: *Royal Sovereign* and *Santa Ana* are
+named together in Collingwood's own despatch, while others are carried only by the general
+narrative histories. Written that way, both made exactly the same claim.
+
+Each pairing now carries:
+
+| Field | What it says |
+| --- | --- |
+| `pairingConfidence` | How well attested this pairing is |
+| `pairingSources` | The sources for **this** pairing |
+| `pairingBasis` | `event` where a documented event names both ships, `curated` where a citation was written by hand, `inherited` where it falls back to the file's narrative sources |
+| `attestedBy` | The events naming both ships, where there are any |
+| `timingConfidence` | Always `approximate`. The minute a pair opened and ceased fire is a reconstruction bounded by the documented events, never evidence |
+| `intensityBasis` | Always `model`. The rate of fire is a model of a well-drilled crew of the period, never evidence |
+
+Rather than write 81 citations by hand — which would have meant inventing most of them — the
+separately attested pairings are **derived from the event record**: where an event names both
+ships, that event's sources and confidence are carried on to the pairing. 23 of the 81 are
+attested this way; the other 58 state plainly that they inherit. `npm run validate:data`
+enforces all six fields, and the ship record in the application shows them.
+
+None of the 20 source records carries a page, section or archival folio. That is a real gap
+and it is recorded here as one. It has not been filled because the locators were not to hand,
+and inventing plausible-looking page numbers for real books would be a considerably worse
+fault than not citing them.
+
+### Where the records disagree
+
+Some of the best-attested moments of the day are attested twice, differently. An event may
+carry the readings it is **not** playing, and the dispatch shows them under *"Where the
+records disagree"* rather than presenting a contested minute as a settled one. Validation
+requires that any event marked `disputed` records the reading it is not playing.
+
+| Event | Played | Also recorded |
+| --- | --- | --- |
+| Nelson's death | ~16:30, from Beatty, who was in the cockpit, and the RMG chronology | The National Archives' description of *Victory*'s log notes a record shortly after 15:40 |
+| Prepare for battle | ~06:40, from the RMG chronology | Signal records place it immediately after the two-column signal at 06:10. These were one dispatch until now, which compressed two signals into one moment |
+| *Monarca* strikes | ~14:45 | Accounts have her striking, rehoisting and striking again |
+| *Santísima Trinidad* strikes | ~15:10 | Sources range from about 14:30 to 16:00 |
+
+### The explosion and the sinking are not the same instant
+
+The French *Achille* was the only vessel of either fleet destroyed on 21 October. The record
+used to apply `exploded` and `sunk` at the same timestamp, and the renderer drew nothing that
+was not afloat, so the reconstruction showed a ship disappearing between two frames. They are
+now two records: the magazine at 17:30, `documented`; the hull going at 17:37, marked
+`high-confidence-reconstruction` because **the interval between them is not recorded**. The
+few minutes used are a reconstruction chosen to be consistent with the boats' work taking off
+survivors, and the event says so in its own detail text.
+
 ### Determinism
 
 The reconstruction contains no randomness in the ordinary sense. Every "random" value —
@@ -534,8 +588,9 @@ per-ship straggle, crescent offset, the side a British ship takes alongside her 
 comes from a hash of the ship's identity and a documented seed, `18051021`. The same seed
 produces byte-identical output every time the data is rebuilt.
 
-The same principle governs the *visual* effects at runtime. Smoke, splashes and muzzle
-flashes are a pure function of the historical timestamp: given a time, the renderer computes
+The same principle governs the *visual* effects at runtime. Smoke, splashes, the ripple of
+gunport flashes along a firing ship's deck, the splinters a strike throws, the swell, and the
+whole of *Achille*'s destruction are a pure function of the historical timestamp: given a time, the renderer computes
 which broadsides have been fired recently, and each puff's shape and placement is derived
 from a hash of (engagement, broadside number, particle number). Nothing accumulates; there
 is no emitter state. That is why scrubbing backwards reproduces exactly the same scene, and

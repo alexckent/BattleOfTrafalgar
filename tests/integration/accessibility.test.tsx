@@ -96,6 +96,8 @@ describe('automated accessibility checks', () => {
         selected={dataset.shipsById.get('gb-victory') ?? null}
         state={fleet.get('gb-victory') ?? null}
         sources={dataset.sources.sources}
+        engagements={dataset.timeline.engagements}
+        shipName={(id) => dataset.shipsById.get(id)?.displayName ?? id}
         search=""
         nationFilter={{ British: true, French: true, Spanish: true }}
         statusFilter={{ active: true, damaged: true, disabled: true, captured: true, sunk: true, escaped: true }}
@@ -165,6 +167,8 @@ describe('accessible names and semantics', () => {
         selected={dataset.shipsById.get('gb-victory') ?? null}
         state={fleet.get('gb-victory') ?? null}
         sources={dataset.sources.sources}
+        engagements={dataset.timeline.engagements}
+        shipName={(id) => dataset.shipsById.get(id)?.displayName ?? id}
         search=""
         nationFilter={{ British: true, French: true, Spanish: true }}
         statusFilter={{ active: true, damaged: true, disabled: true, captured: true, sunk: true, escaped: true }}
@@ -193,6 +197,8 @@ describe('accessible names and semantics', () => {
         selected={dataset.shipsById.get('fr-bucentaure') ?? null}
         state={fleet.get('fr-bucentaure') ?? null}
         sources={dataset.sources.sources}
+        engagements={dataset.timeline.engagements}
+        shipName={(id) => dataset.shipsById.get(id)?.displayName ?? id}
         search=""
         nationFilter={{ British: true, French: true, Spanish: true }}
         statusFilter={{ active: true, damaged: true, disabled: true, captured: true, sunk: true, escaped: true }}

@@ -86,6 +86,18 @@
       ]
     },
     {
+      "id": "tna-nelson",
+      "tier": 1,
+      "type": "archive",
+      "title": "The life and career of Horatio Nelson: description of Victory's log for 21 October 1805",
+      "publisher": "The National Archives (UK)",
+      "url": "https://www.portals.livewp.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/georgians/the-life-and-career-of-horatio-nelson/",
+      "retrievedAt": "2026-07-28",
+      "usedFor": [
+        "The reading of Victory's log that records Nelson's death shortly after 15:40, against Beatty's 16:30"
+      ]
+    },
+    {
       "id": "beatty-1807",
       "tier": 1,
       "type": "contemporary-record",

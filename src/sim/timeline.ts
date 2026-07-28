@@ -246,11 +246,26 @@ export const PLAYBACK_SPEEDS = [1, 5, 10, 30, 60, 120, 300] as const;
  * happening at once. One speed cannot serve both. Dynamic runs the approach at
  * 300×, so the whole forenoon passes in about a minute, and drops to 120× the
  * moment the first shots are fired, which is where there is something to watch.
+ *
+ * It drops further still, to 15×, around a moment the battle turns on. There is
+ * only one on 21 October: the French Achille's magazine. At 120× the single
+ * ship destroyed on the day — the magazine going up, the spars coming down, the
+ * wreck burning and settling while the boats pull for survivors — is over in
+ * about four seconds, which is not enough time to see that anything happened at
+ * all. `climaxes` are read from the timeline in the same way `firstFireMs` is,
+ * so correcting the event corrects the pacing.
  */
-export const DYNAMIC_SPEEDS = { beforeFirstFire: 300, afterFirstFire: 120 } as const;
+export const DYNAMIC_SPEEDS = { beforeFirstFire: 300, afterFirstFire: 120, atClimax: 15 } as const;
+
+/** How long before and after a climax the slow rate is held. */
+export const CLIMAX_LEAD_MS = 90_000;
+export const CLIMAX_TAIL_MS = 480_000;
 
 /** The magnitude Dynamic playback uses at a given historical time. */
-export function dynamicSpeedAt(timeMs: number, firstFireMs: number): number {
+export function dynamicSpeedAt(timeMs: number, firstFireMs: number, climaxes: readonly number[] = []): number {
+  for (const at of climaxes) {
+    if (timeMs >= at - CLIMAX_LEAD_MS && timeMs <= at + CLIMAX_TAIL_MS) return DYNAMIC_SPEEDS.atClimax;
+  }
   return timeMs < firstFireMs ? DYNAMIC_SPEEDS.beforeFirstFire : DYNAMIC_SPEEDS.afterFirstFire;
 }
 export type PlaybackSpeed = (typeof PLAYBACK_SPEEDS)[number];

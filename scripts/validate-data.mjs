@@ -483,6 +483,83 @@ check(
 /* 6. Sources                                                          */
 /* ------------------------------------------------------------------ */
 
+/*
+ * Evidence, engagement by engagement.
+ *
+ * All 81 pairings used to inherit one confidence and one source list from the
+ * head of the file, so a pair named in Collingwood's despatch made exactly the
+ * same claim as a pair carried only by a general narrative. Each pairing now
+ * states its own, states where it got it, and states separately that the
+ * minutes and the rate of fire are not evidence at all.
+ */
+console.log('\nEngagement evidence');
+const CONFIDENCE_LEVELS = ['documented', 'high-confidence-reconstruction', 'approximate', 'disputed'];
+check(
+  'every engagement carries its own confidence in the pairing',
+  timeline.engagements.every((e) => CONFIDENCE_LEVELS.includes(e.pairingConfidence)),
+);
+check(
+  'every engagement cites at least one source for the pairing',
+  timeline.engagements.every((e) => Array.isArray(e.pairingSources) && e.pairingSources.length > 0),
+);
+check(
+  'every engagement says where its evidence came from',
+  timeline.engagements.every((e) => ['curated', 'event', 'inherited'].includes(e.pairingBasis)),
+);
+check(
+  'no engagement claims its start and end minutes as evidence',
+  timeline.engagements.every((e) => e.timingConfidence === 'approximate'),
+);
+check(
+  'no engagement claims its rate of fire as evidence',
+  timeline.engagements.every((e) => e.intensityBasis === 'model'),
+);
+check(
+  'a pairing attested by an event cites that event and not the file default',
+  timeline.engagements
+    .filter((e) => e.pairingBasis === 'event')
+    .every((e) => Array.isArray(e.attestedBy) && e.attestedBy.length > 0),
+);
+const separatelyAttested = timeline.engagements.filter((e) => e.pairingBasis !== 'inherited').length;
+console.log(
+  `  ${separatelyAttested} of ${timeline.engagements.length} pairings are separately attested; ` +
+    `the rest state that they inherit the file's narrative sources`,
+);
+
+/*
+ * And where the records disagree.
+ *
+ * An event that plays one reading of a contested moment must carry the others,
+ * or the reconstruction is presenting a disputed minute as a settled one.
+ */
+const disputed = events.filter((e) => e.confidence === 'disputed');
+check(
+  'every disputed event records the reading it is not playing',
+  disputed.every((e) => Array.isArray(e.alternatives) && e.alternatives.length > 0),
+  disputed
+    .filter((e) => !e.alternatives?.length)
+    .map((e) => e.id)
+    .join(', '),
+);
+check(
+  'every alternative reading cites a source and says what it claims',
+  events
+    .flatMap((e) => e.alternatives ?? [])
+    .every((a) => a.sources?.length > 0 && typeof a.claim === 'string' && a.claim.length > 10),
+);
+check(
+  'a destroyed vessel is not exploded and sunk in the same instant',
+  events
+    .flatMap((e) => e.effects.map((f) => ({ e, f })))
+    .filter(({ f }) => f.status === 'exploded')
+    .every(({ e, f }) => {
+      const sinking = events.find((other) =>
+        other.effects.some((g) => g.shipId === f.shipId && g.status === 'sunk'),
+      );
+      return !sinking || sinking.timeMs > e.timeMs;
+    }),
+);
+
 console.log('\nSources');
 const sourceIds = new Set(sources.sources.map((s) => s.id));
 const allRefs = new Set();
@@ -491,6 +568,9 @@ for (const s of ships.ships) for (const id of s.casualties.sources) allRefs.add(
 for (const e of events) for (const id of e.sources) allRefs.add(id);
 for (const d of dispatches.dispatches) for (const id of d.sources) allRefs.add(id);
 for (const t of tracks.tracks) for (const k of t.keyframes) for (const id of k.sources) allRefs.add(id);
+for (const e of timeline.engagements) for (const id of e.pairingSources ?? []) allRefs.add(id);
+for (const e of events) for (const a of e.alternatives ?? []) for (const id of a.sources) allRefs.add(id);
+for (const d of dispatches.dispatches) for (const a of d.alternatives ?? []) for (const id of a.sources) allRefs.add(id);
 const unknownRefs = [...allRefs].filter((id) => !sourceIds.has(id));
 check('every source reference resolves to a source record', unknownRefs.length === 0, unknownRefs.join(', '));
 check('every source record declares a tier', sources.sources.every((s) => [1, 2, 3].includes(s.tier)));

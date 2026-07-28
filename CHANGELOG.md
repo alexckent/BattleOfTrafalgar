@@ -10,7 +10,146 @@ Credits and Offline readiness screens.
 
 ---
 
-## [Unreleased]
+## [1.1.0] — 2026-07-28
+
+Application version 1.1.0. Historical data version 1.1.0.
+
+This release answers an external code review. The review was complimentary about the
+reconstruction and then found, correctly, that several things this project said it had done
+were not done — so the first thing to record is which claims were wrong, and the second is
+what has been built since.
+
+### Fixed — claims that were not true
+
+- **Achille did not blow up; she disappeared.** The record applied `exploded` and `sunk` at
+  the same timestamp and the renderer struck any vessel that was not afloat from the chart
+  on the instant, so the one ship destroyed on 21 October left the battle between two
+  frames. The explosion and the sinking are now separate records at separate times, a
+  destroyed hull carries the moment it was destroyed separately from its last state change,
+  and the wreck stays on the chart for as long as the sequence lasts.
+- **There was no hull-impact effect**, though the checklist claimed one. There was smoke, a
+  muzzle flash, a near-miss splash and fire, and nothing at all for a shot that hit.
+- **There were no sails**, though the checklist claimed subtle sail movement. Vessels were
+  hulls, deck lines and mast dots.
+- **The Canvas fallback omitted the gunnery entirely**, which was described as a documented
+  reduction but amounted to a battle with no gunfire in it.
+- **The verification figures were stale** — the checklist reported 38 offline checks and
+  1.99 MB when the build the reviewer measured passed 39 and came to 2.33 MB. It is 39 checks
+  and 2.45 MB now, this release having added artwork. *"Avoid giant components"* was also
+  marked complete beside a 1 300-line `App.tsx`. The checklist now says what is true, records
+  that these figures are a snapshot, and points at the commands that produce them.
+- **The icons on a home screen were not the icon in the repository.** The PNGs had been made
+  by hand and had lost the `N` and the `1805` the SVG carried. They are now generated from
+  the SVG by `npm run build:icons`, so they cannot drift again.
+- **The version was typed out twice** — in `package.json` and again in `src/app/App.tsx` —
+  so the number on the Diagnostics screen could disagree with the number in the offline
+  package manifest, which is the one thing that number exists to tell you. It is now taken
+  from `package.json` at build time.
+
+### Fixed — reported from the phone
+
+- **A full-height panel could not be closed in portrait.** At full height the panel reaches
+  the top of the screen and its handle was placed at `top: 0`, which on a notched iPhone is
+  underneath the status bar. The only way out was to turn the phone to landscape, where the
+  handle moves to the side. The handle now sits below the safe-area inset, and is larger.
+
+### Added — the battle as it looked
+
+- **The destruction of Achille.** Magazine flash, an expanding fireball, a ring of disturbed
+  water running out from the hull, spars and wreckage thrown clear on their own parabolas,
+  and then a burning wreck that heels, settles and goes down over several historical
+  minutes. Like every other effect here it is a pure function of the historical timestamp,
+  so scrubbing back to 17:31 reproduces it exactly.
+- **Dynamic playback slows to 15× for it.** At 120× the whole sequence is over in about four
+  seconds. The instants it slows for are read from the timeline — any event of type
+  `explosion` — in the same way the first-fire gear change already was.
+- **The rolling broadside.** A broadside was not one bang: the guns went off in succession
+  along the deck, and what an observer saw was a ripple of flame running the length of the
+  ship over a few seconds. It replaces a single rectangle of light down the ship's side,
+  which was the one place in this renderer where a thing was drawn as it never looked.
+- **What the shot did when it arrived.** A strike shows on the side of the target that was
+  bearing, throwing splinters out of her own timbers — which is what killed most of the men
+  who died that day, and what the survivors wrote about. Still nothing is drawn in flight: a
+  round shot was not visible, and there are no tracers here.
+- **Sails and rigging.** Yards and canvas, generated parametrically from each vessel's own
+  rate and rig, bellying to leeward of the documented wind. A ship under fighting sail shows
+  her course yards bare, because the courses were commonly hauled up out of the way of the
+  guns. Canvas is taken in as she is knocked about and comes off a wreck entirely.
+- **The sea.** The heavy westerly swell every account of the day mentions now runs across
+  the chart when it is zoomed in far enough for it to mean anything, each hull rolls on her
+  own phase, and there is foam under the bow of a ship with way on her.
+- **Powder smoke is lit by its own flash** for the moment the charge burns, instead of
+  appearing as a grey ball.
+- **Swipe the panel away** — down in portrait, right in landscape, where it is docked
+  against the right-hand edge. A downward drag inside a list that is scrolled part-way is
+  still a scroll, as it should be.
+- **The Canvas fallback draws all of it**: sails, the rolling broadside, splinters, the
+  explosion and the wreck, from the same shared functions. Only the particle *count* is
+  reduced, and the reduction is now described accurately.
+
+### Added — evidence
+
+- **Engagements carry their own evidence.** All 81 pairings used to inherit one confidence
+  and one source list from the head of the file, so a pair named in Collingwood's despatch
+  made exactly the same claim as a pair carried only by a general narrative. Each pairing now
+  states its own confidence and sources, states where they came from, and states separately
+  that its start and end minutes are reconstruction and its rate of fire is a model. 23 of
+  the 81 are separately attested by a documented event; the other 58 say plainly that they
+  inherit. The ship record shows this.
+- **Where the records disagree is now shown rather than resolved silently.** An event can
+  carry the readings it is not playing, and the dispatch shows them under *"Where the records
+  disagree"*. Three do:
+  - **Nelson's death.** Beatty and the Royal Museums Greenwich chronology give about half
+    past four; The National Archives' description of *Victory*'s log notes a record shortly
+    after twenty to four. Beatty was in the cockpit, so his time is played and the other is
+    shown beside it.
+  - **The 06:10 signal has been split in two.** *Form the order of sailing in two columns*
+    and *prepare for battle* were one dispatch, which compressed two signals made at
+    different times. RMG puts the second at about twenty to seven; signal records put it
+    immediately after the first.
+  - **Monarca and Santísima Trinidad**, whose surrenders were already marked disputed but
+    carried the disagreement only in prose.
+- **Validation now enforces all of this**: every engagement must carry its own evidence and
+  must not claim its timings as evidence; every disputed event must record the reading it is
+  not playing; and no vessel may be exploded and sunk in the same instant.
+
+### Changed
+
+- `ShipPanel` was a 340-line second copy of the ship record that the application never
+  rendered, kept alive only by the tests pointed at it. It is now the composition of
+  `ShipList` and `ShipRecord` it always described itself as.
+- The app icon is a three-decker under her yards standing on into the allied line, drawn from
+  the same hull geometry the chart uses. The rasters are larger than the ones they replace —
+  54 kB against 23 kB at 512 px — because there is more drawing in them; the sea behind it is
+  flat rather than a gradient, which is what keeps that figure from being three times higher
+  again, since a smooth ramp is the one thing PNG cannot compress.
+- `playwright.config.ts` and `scripts/build-icons.mjs` both take `CHROMIUM_PATH`, so a
+  machine that already has a Chromium need not fetch a second one.
+
+### Verified
+
+344 unit and integration tests, 126 end-to-end tests across the iPhone 12 Pro Max landscape
+and portrait profiles, 2 674 data-validation checks, lint, strict type-checking, the
+production build, and 39 of 39 offline package checks. The package is 2.45 MB against a
+30 MB budget.
+
+### Not done, and why
+
+- **No playable aftermath sequence.** The separation of the storm losses from the battle is
+  done and is the part that matters; a playable aftermath is not, because no reconstruction
+  of where any vessel was during the gale exists and building one would mean inventing the
+  positions it drew.
+- **`BattleApp` has not been broken up.** The duplicate is gone; the 1 300-line component
+  is not, and the checklist no longer claims otherwise.
+- **No claim-level source locators.** The review asked for a page, section or folio against
+  each of the 20 source records. Those locators were not to hand, and inventing plausible
+  page numbers for real books would be a far worse fault than not citing them at all.
+
+---
+
+## [1.1.0] — earlier in this cycle
+
+Work finished before the review, released together with the section above.
 
 Historical data version 1.1.0 — the position reconstruction changed materially.
 
