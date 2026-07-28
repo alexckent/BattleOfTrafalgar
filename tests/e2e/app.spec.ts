@@ -72,11 +72,20 @@ test.describe('layout and orientation', () => {
   test('shows a rotate suggestion in portrait but stays usable', async ({ page }, testInfo) => {
     await enterWithoutGps(page);
     if (testInfo.project.name.includes('portrait')) {
-      await expect(page.getByText(/Turn your phone sideways/i)).toBeVisible();
+      /*
+       * The suggestion is now a turning-phone glyph and three words rather than
+       * a sentence: it is a nudge, not an instruction, so it must not read like
+       * the app is refusing to work until it is obeyed.
+       */
+      await expect(page.locator('.rotatehint')).toBeVisible();
+      await expect(page.locator('.rotatehint')).toContainText(/sideways/i);
       await expect(page.locator('canvas')).toBeVisible();
+      // Usable means the dispatches are reachable, not that they are already up:
+      // portrait opens as a shallow drawer and gives the chart the screen.
+      await openPanel(page);
       await expect(page.getByRole('region', { name: 'Battle Dispatches' })).toBeVisible();
     } else {
-      await expect(page.getByText(/Turn your phone sideways/i)).toHaveCount(0);
+      await expect(page.locator('.rotatehint')).toHaveCount(0);
     }
   });
 });
@@ -136,8 +145,11 @@ test.describe('playback', () => {
   test('scrubs forwards and backwards deterministically', async ({ page }) => {
     await enterWithoutGps(page);
     await pause(page);
+    // The feed has to be on screen to be counted; portrait does not open it by default.
+    await openPanel(page);
     await seekTo(page, '14:00');
     const dispatchesAt1400 = await page.locator('.dispatch').count();
+    expect(dispatchesAt1400).toBeGreaterThan(0);
     await seekTo(page, '17:00');
     expect(await page.locator('.dispatch').count()).toBeGreaterThan(dispatchesAt1400);
     await seekTo(page, '09:00');
@@ -546,6 +558,7 @@ test.describe('ships and dispatches', () => {
   test('tapping a dispatch jumps to its time and selects its ship', async ({ page }) => {
     await enterWithoutGps(page);
     await pause(page);
+    await openPanel(page);
     await seekTo(page, '17:00');
     await page.getByRole('button', { name: /Jump the timeline to 13:15/ }).first().click();
     expect(await shownTime(page)).toBe('13:15');
