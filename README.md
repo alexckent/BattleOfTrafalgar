@@ -38,7 +38,8 @@ Everything is honest about its own limits: see
 
 ## Prerequisites
 
-- **Node.js 20 or later** and npm 10 or later. (Built and tested on Node 22.)
+- **Node.js 22.22.2 or later** and npm 10 or later. (Built and tested on Node 22.22.2.)
+  The application itself builds on Node 20; the test environment, jsdom 30, is what needs 22.
 - A **modern browser** for development. The production target is Safari on iOS 16.4+.
 - **Network access** is needed only for `npm install`, `npm run sync:data` and the first
   install of the app on a device. Everything else, including the full test suite, runs
@@ -112,6 +113,17 @@ duplicated into `public/`.
 ---
 
 ## Production build and deployment
+
+### On Windows
+
+Double-click **`build.cmd`** in the project root. It installs the dependencies and writes the
+finished site to `dist\`, and says what it is doing at each step. **`preview.cmd`** then
+serves that folder on this machine so you can look at it before uploading.
+
+You do not need `npm run dev` to build: that starts a development server for working on the
+code and writes nothing to `dist\`.
+
+### On macOS and Linux
 
 ```bash
 npm run build     # -> dist/

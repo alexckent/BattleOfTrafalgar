@@ -243,7 +243,7 @@ export const initialAppState: AppState = {
    * tally and nothing more — so a tall screen keeps its chart.
    */
   panelStage: 'peek',
-  panelSections: { strength: true, ship: true, position: false, dispatches: true },
+  panelSections: { strength: true, ship: true, position: true, dispatches: true },
   panelTab: 'dispatches',
   panelWidth: 340,
   follow: { kind: 'none', shipId: null },

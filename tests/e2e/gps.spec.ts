@@ -121,7 +121,8 @@ test.describe('simulated cruise route', () => {
     await page.getByRole('button', { name: 'Close' }).click();
     await expect(page.locator('.pill--warn')).toHaveText('SIMULATED GPS', { timeout: 20_000 });
     await openPanel(page);
-    await expect(page.getByText('SIMULATED position')).toBeVisible();
+    // The panel's own heading says so, as does the pill above the chart.
+    await expect(page.getByRole('region', { name: 'Simulated position' })).toBeVisible();
   });
 
   test('drives Course Up rotation as the simulated vessel moves', async ({ page }) => {
