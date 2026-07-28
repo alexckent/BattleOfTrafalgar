@@ -27,6 +27,11 @@ export class PlaybackClock {
   dynamic = false;
   /** When the first shots are fired; the moment Dynamic changes gear. */
   firstFireMs: number | null = null;
+  /**
+   * Historical instants Dynamic playback slows right down for. Read from the
+   * timeline by the caller, so correcting the event corrects the pacing.
+   */
+  climaxMs: readonly number[] = [];
 
   constructor(bounds: { startMs: number; endMs: number }) {
     this.bounds = bounds;
@@ -106,7 +111,7 @@ export class PlaybackClock {
   /** Set the speed Dynamic playback calls for, keeping the direction. */
   private applyDynamicSpeed(): void {
     if (!this.dynamic || this.firstFireMs === null) return;
-    const magnitude = dynamicSpeedAt(this.state.timeMs, this.firstFireMs);
+    const magnitude = dynamicSpeedAt(this.state.timeMs, this.firstFireMs, this.climaxMs);
     const wanted = this.state.speed < 0 ? -magnitude : magnitude;
     if (wanted !== this.state.speed) this.set({ ...this.state, speed: wanted });
   }

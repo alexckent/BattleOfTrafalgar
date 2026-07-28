@@ -11,7 +11,10 @@
       "id": "ev-first-light",
       "time": "05:45",
       "precision": "approximate",
-      "range": ["05:30", "06:00"],
+      "range": [
+        "05:30",
+        "06:00"
+      ],
       "category": "sighting",
       "type": "sighting",
       "marker": true,
@@ -20,7 +23,10 @@
       "dispatch": "First light off Cape Trafalgar. The Combined Fleet is in sight to the east, standing south in a long straggling line. Twenty-seven British ships of the line stand towards them from the west in very light airs.",
       "detail": "The two fleets came in sight of one another at first light, roughly 20 nautical miles west-north-west of Cape Trafalgar. The wind was very light from the west-north-west, with a heavy swell running from the west.",
       "ships": [],
-      "sources": ["rmg-timeline", "victory-log"],
+      "sources": [
+        "rmg-timeline",
+        "victory-log"
+      ],
       "confidence": "documented",
       "effects": []
     },
@@ -28,25 +34,73 @@
       "id": "ev-two-columns",
       "time": "06:10",
       "precision": "approximate",
-      "range": ["06:00", "06:30"],
+      "range": [
+        "06:00",
+        "06:30"
+      ],
       "category": "order",
       "type": "signal",
       "marker": true,
       "markerLabel": "Two-column signal",
       "title": "Nelson signals the fleet to form the order of sailing in two columns",
-      "dispatch": "Signal from Victory: form the order of sailing in two columns, and prepare for battle. Nelson will lead the weather column in Victory; Vice-Admiral Collingwood the lee column in Royal Sovereign.",
-      "detail": "Nelson made the signal to form the order of sailing in two columns, immediately followed by the signal to prepare for battle and to bear up. The two columns would attack the Combined Fleet's line at right angles rather than form a conventional parallel line of battle.",
-      "ships": ["gb-victory", "gb-royal-sovereign"],
+      "dispatch": "Signal from Victory: form the order of sailing in two columns. Nelson will lead the weather column in Victory; Vice-Admiral Collingwood the lee column in Royal Sovereign.",
+      "detail": "The two columns would attack the Combined Fleet's line at right angles rather than form a conventional parallel line of battle. This dispatch used to carry the order to prepare for battle as well, which compressed two signals made at different times into one; they are now separate records, because the interval between them is itself contested.",
+      "ships": [
+        "gb-victory",
+        "gb-royal-sovereign"
+      ],
       "primaryShip": "gb-victory",
-      "sources": ["rmg-timeline", "victory-log"],
+      "sources": [
+        "rmg-timeline",
+        "victory-log"
+      ],
       "confidence": "documented",
+      "effects": []
+    },
+    {
+      "id": "ev-prepare-for-battle",
+      "time": "06:40",
+      "precision": "approximate",
+      "range": [
+        "06:10",
+        "06:50"
+      ],
+      "category": "order",
+      "type": "signal",
+      "marker": true,
+      "markerLabel": "Prepare for battle",
+      "title": "Nelson signals the fleet to prepare for battle and bear up",
+      "dispatch": "Signal from Victory: prepare for battle, and bear up. The fleet clears for action and the two columns stand down towards the Combined Fleet.",
+      "detail": "The Royal Museums Greenwich chronology places the signal to prepare for battle at about twenty to seven, some half an hour after the order of sailing in two columns. Records of the signals made from Victory place it shortly after the two-column signal at ten past six. The reconstruction plays the later time and records the earlier one beside it; nothing in the reconstruction depends on which is right, because no vessel moves differently either way.",
+      "ships": [
+        "gb-victory",
+        "gb-royal-sovereign"
+      ],
+      "primaryShip": "gb-victory",
+      "sources": [
+        "rmg-timeline",
+        "victory-log"
+      ],
+      "confidence": "disputed",
+      "alternatives": [
+        {
+          "time": "06:10",
+          "claim": "Signal records place the order to prepare for battle immediately after the two-column signal, rather than half an hour later.",
+          "sources": [
+            "victory-log"
+          ]
+        }
+      ],
       "effects": []
     },
     {
       "id": "ev-villeneuve-wears",
       "time": "08:00",
       "precision": "approximate",
-      "range": ["07:45", "08:30"],
+      "range": [
+        "07:45",
+        "08:30"
+      ],
       "category": "manoeuvre",
       "type": "manoeuvre",
       "marker": true,
@@ -55,7 +109,10 @@
       "dispatch": "Villeneuve orders the whole Combined Fleet to wear together. The line reverses: the former rear becomes the van and the fleet stands north for Cádiz, putting the port under its lee.",
       "detail": "With the British bearing down and no prospect of reaching the Strait before action, Villeneuve ordered the fleet to wear together and head north towards Cádiz. In very light airs the manoeuvre took nearly two hours and left the line ragged, doubled in places and bowed to leeward.",
       "ships": [],
-      "sources": ["rmg-timeline", "wikipedia-oob"],
+      "sources": [
+        "rmg-timeline",
+        "wikipedia-oob"
+      ],
       "confidence": "documented",
       "effects": []
     },
@@ -63,14 +120,20 @@
       "id": "ev-line-straggling",
       "time": "10:00",
       "precision": "approximate",
-      "range": ["09:30", "10:30"],
+      "range": [
+        "09:30",
+        "10:30"
+      ],
       "category": "manoeuvre",
       "type": "manoeuvre",
       "title": "The Combined Fleet's line is formed but irregular",
       "dispatch": "The Combined Fleet has completed the wear. The line is nowhere near regular — a shallow crescent, doubled in places, with gaps of half a mile and several ships to leeward of their stations.",
       "detail": "Contemporary British accounts describe the Combined Fleet after wearing as a straggling crescent rather than a formed line of battle, with ships overlapping and considerable gaps.",
       "ships": [],
-      "sources": ["nelson-dispatch", "rmg-timeline"],
+      "sources": [
+        "nelson-dispatch",
+        "rmg-timeline"
+      ],
       "confidence": "documented",
       "effects": []
     },
@@ -78,16 +141,31 @@
       "id": "ev-england-expects",
       "time": "11:45",
       "precision": "approximate",
-      "range": ["11:30", "11:50"],
+      "range": [
+        "11:30",
+        "11:50"
+      ],
       "category": "order",
       "type": "signal",
       "title": "\"England expects that every man will do his duty\"",
       "dispatch": "Signal hoisted in Victory: \"England expects that every man will do his duty.\" It is repeated through the fleet as the columns close the last mile.",
-      "quotation": { "text": "England expects that every man will do his duty", "attributedTo": "Signal made by HMS Victory, 21 October 1805", "sources": ["victory-log", "rmg-timeline"] },
+      "quotation": {
+        "text": "England expects that every man will do his duty",
+        "attributedTo": "Signal made by HMS Victory, 21 October 1805",
+        "sources": [
+          "victory-log",
+          "rmg-timeline"
+        ]
+      },
       "detail": "Nelson's celebrated signal was made shortly before the first shots, followed by the signal to engage the enemy more closely, which remained flying for the rest of the action.",
-      "ships": ["gb-victory"],
+      "ships": [
+        "gb-victory"
+      ],
       "primaryShip": "gb-victory",
-      "sources": ["victory-log", "rmg-timeline"],
+      "sources": [
+        "victory-log",
+        "rmg-timeline"
+      ],
       "confidence": "documented",
       "effects": []
     },
@@ -95,7 +173,10 @@
       "id": "ev-first-fire",
       "time": "11:50",
       "precision": "approximate",
-      "range": ["11:45", "12:00"],
+      "range": [
+        "11:45",
+        "12:00"
+      ],
       "category": "combat",
       "type": "first-fire",
       "marker": true,
@@ -103,20 +184,36 @@
       "title": "Fougueux opens fire on Royal Sovereign",
       "dispatch": "First shots. Fougueux opens on Royal Sovereign as the lee column's leader comes within range. Royal Sovereign holds her fire and stands on alone, a full cable ahead of her nearest support.",
       "detail": "Accounts place the first firing between about 11:45 and noon. Royal Sovereign, newly coppered and much the fastest sailer that morning, had drawn well ahead of the rest of the lee column and took the opening fire of several ships alone.",
-      "ships": ["fr-fougueux", "gb-royal-sovereign"],
+      "ships": [
+        "fr-fougueux",
+        "gb-royal-sovereign"
+      ],
       "primaryShip": "fr-fougueux",
-      "sources": ["rmg-timeline", "nelson-dispatch", "victory-log"],
+      "sources": [
+        "rmg-timeline",
+        "nelson-dispatch",
+        "victory-log"
+      ],
       "confidence": "documented",
       "effects": [
-        { "shipId": "gb-royal-sovereign", "status": "engaged" },
-        { "shipId": "fr-fougueux", "status": "engaged" }
+        {
+          "shipId": "gb-royal-sovereign",
+          "status": "engaged"
+        },
+        {
+          "shipId": "fr-fougueux",
+          "status": "engaged"
+        }
       ]
     },
     {
       "id": "ev-rs-breaks-line",
       "time": "12:10",
       "precision": "approximate",
-      "range": ["12:00", "12:20"],
+      "range": [
+        "12:00",
+        "12:20"
+      ],
       "category": "line-break",
       "type": "line-break",
       "marker": true,
@@ -126,23 +223,44 @@
       "quotation": {
         "text": "See how that noble fellow Collingwood carries his ship into action!",
         "attributedTo": "Nelson, watching Royal Sovereign cut the line, 21 October 1805",
-        "sources": ["clayton-craig-2004", "adkin-2005"]
+        "sources": [
+          "clayton-craig-2004",
+          "adkin-2005"
+        ]
       },
       "detail": "Royal Sovereign had been re-coppered shortly before she joined the fleet off Cádiz and was a markedly better sailer in the very light airs of that morning. She drew well ahead of her own column and cut the line alone, about half an hour before Victory. Nelson pointed to her and said \"See how that noble fellow Collingwood carries his ship into action!\"; at almost the same moment Collingwood remarked to his flag captain, Edward Rotheram, \"What would Nelson give to be here?\" No order to shorten sail is recorded: the accounts describe admiration rather than a rebuke, and Nelson had himself refused his officers' entreaties to let another ship lead the weather column.",
-      "ships": ["gb-royal-sovereign", "es-santa-ana"],
+      "ships": [
+        "gb-royal-sovereign",
+        "es-santa-ana"
+      ],
       "primaryShip": "gb-royal-sovereign",
-      "sources": ["nelson-dispatch", "rmg-timeline", "clayton-craig-2004", "adkin-2005"],
+      "sources": [
+        "nelson-dispatch",
+        "rmg-timeline",
+        "clayton-craig-2004",
+        "adkin-2005"
+      ],
       "confidence": "documented",
       "effects": [
-        { "shipId": "es-santa-ana", "status": "engaged" },
-        { "shipId": "es-santa-ana", "damage": "heavy", "note": "Raked from astern by Royal Sovereign" }
+        {
+          "shipId": "es-santa-ana",
+          "status": "engaged"
+        },
+        {
+          "shipId": "es-santa-ana",
+          "damage": "heavy",
+          "note": "Raked from astern by Royal Sovereign"
+        }
       ]
     },
     {
       "id": "ev-victory-breaks-line",
       "time": "12:45",
       "precision": "approximate",
-      "range": ["12:30", "13:00"],
+      "range": [
+        "12:30",
+        "13:00"
+      ],
       "category": "line-break",
       "type": "line-break",
       "marker": true,
@@ -150,56 +268,107 @@
       "title": "Victory breaks the line astern of Bucentaure",
       "dispatch": "Victory passes under Bucentaure's stern and fires a treble-shotted raking broadside into her cabin windows. The French flagship is wrecked below decks in a single pass. Victory then falls aboard Redoutable.",
       "detail": "Victory could find no gap and cut through close under the stern of Villeneuve's flagship Bucentaure, raking her with a broadside that is said to have dismounted much of her port battery. Immediately afterwards Victory ran aboard Redoutable and the two ships fought locked together.",
-      "ships": ["gb-victory", "fr-bucentaure", "fr-redoutable"],
+      "ships": [
+        "gb-victory",
+        "fr-bucentaure",
+        "fr-redoutable"
+      ],
       "primaryShip": "gb-victory",
-      "sources": ["victory-log", "rmg-timeline", "nelson-dispatch"],
+      "sources": [
+        "victory-log",
+        "rmg-timeline",
+        "nelson-dispatch"
+      ],
       "confidence": "documented",
       "effects": [
-        { "shipId": "fr-bucentaure", "status": "engaged" },
-        { "shipId": "fr-bucentaure", "damage": "heavy", "note": "Raked from astern by Victory" },
-        { "shipId": "gb-victory", "status": "engaged" }
+        {
+          "shipId": "fr-bucentaure",
+          "status": "engaged"
+        },
+        {
+          "shipId": "fr-bucentaure",
+          "damage": "heavy",
+          "note": "Raked from astern by Victory"
+        },
+        {
+          "shipId": "gb-victory",
+          "status": "engaged"
+        }
       ]
     },
     {
       "id": "ev-victory-redoutable",
       "time": "12:55",
       "precision": "approximate",
-      "range": ["12:45", "13:10"],
+      "range": [
+        "12:45",
+        "13:10"
+      ],
       "category": "combat",
       "type": "engagement",
       "title": "Victory and Redoutable lock together",
       "dispatch": "Victory and Redoutable are locked side by side, yards entangled. Lucas has closed his lower ports and packed his tops with musketry; the French are trying to board.",
       "detail": "Captain Lucas of Redoutable had trained his crew for boarding and small-arms fire. Redoutable's tops swept Victory's upper deck with musketry.",
-      "ships": ["gb-victory", "fr-redoutable"],
+      "ships": [
+        "gb-victory",
+        "fr-redoutable"
+      ],
       "primaryShip": "fr-redoutable",
-      "sources": ["beatty-1807", "rmg-timeline"],
+      "sources": [
+        "beatty-1807",
+        "rmg-timeline"
+      ],
       "confidence": "documented",
-      "effects": [{ "shipId": "fr-redoutable", "status": "engaged" }]
+      "effects": [
+        {
+          "shipId": "fr-redoutable",
+          "status": "engaged"
+        }
+      ]
     },
     {
       "id": "ev-temeraire-joins",
       "time": "13:05",
       "precision": "approximate",
-      "range": ["12:55", "13:20"],
+      "range": [
+        "12:55",
+        "13:20"
+      ],
       "category": "combat",
       "type": "engagement",
       "title": "Téméraire comes up on Redoutable's disengaged side",
       "dispatch": "Téméraire ranges up on Redoutable's far side and fires into her at point-blank range, breaking the boarding attempt on Victory. Fougueux then runs aboard Téméraire and is taken in her turn.",
       "detail": "Téméraire's intervention ended Redoutable's attempt to board Victory. Fougueux, drifting down, fell aboard Téméraire and was boarded and captured.",
-      "ships": ["gb-temeraire", "fr-redoutable", "fr-fougueux"],
+      "ships": [
+        "gb-temeraire",
+        "fr-redoutable",
+        "fr-fougueux"
+      ],
       "primaryShip": "gb-temeraire",
-      "sources": ["rmg-timeline", "clayton-craig-2004"],
+      "sources": [
+        "rmg-timeline",
+        "clayton-craig-2004"
+      ],
       "confidence": "high-confidence-reconstruction",
       "effects": [
-        { "shipId": "gb-temeraire", "status": "engaged" },
-        { "shipId": "fr-redoutable", "damage": "heavy" }
+        {
+          "shipId": "gb-temeraire",
+          "status": "engaged"
+        },
+        {
+          "shipId": "fr-redoutable",
+          "damage": "heavy"
+        }
       ]
     },
     {
       "id": "ev-nelson-shot",
       "time": "13:15",
       "precision": "approximate",
-      "range": ["13:10", "13:25"],
+      "range": [
+        "13:10",
+        "13:25"
+      ],
       "category": "casualty",
       "type": "casualty",
       "marker": true,
@@ -207,9 +376,16 @@
       "title": "Nelson is shot on Victory's quarterdeck",
       "dispatch": "Nelson is struck down on Victory's quarterdeck by a musket ball fired from Redoutable's mizzen top. The ball enters his left shoulder and lodges in his spine. He is carried below to the cockpit.",
       "detail": "Victory's surgeon William Beatty records the wound as occurring at about a quarter past one, the ball entering the left shoulder and passing through the spine.",
-      "ships": ["gb-victory", "fr-redoutable"],
+      "ships": [
+        "gb-victory",
+        "fr-redoutable"
+      ],
       "primaryShip": "gb-victory",
-      "sources": ["beatty-1807", "victory-log", "rmg-timeline"],
+      "sources": [
+        "beatty-1807",
+        "victory-log",
+        "rmg-timeline"
+      ],
       "confidence": "documented",
       "effects": []
     },
@@ -217,62 +393,113 @@
       "id": "ev-churruca-killed",
       "time": "13:30",
       "precision": "approximate",
-      "range": ["13:15", "14:00"],
+      "range": [
+        "13:15",
+        "14:00"
+      ],
       "category": "casualty",
       "type": "casualty",
       "title": "Commodore Churruca is mortally wounded in San Juan Nepomuceno",
       "dispatch": "Commodore Cosme Damián Churruca is struck down by a round shot aboard San Juan Nepomuceno. His crew fight the ship on, engaged on both sides at once.",
       "detail": "Churruca, one of the ablest officers of the Spanish navy, was mortally wounded while directing his ship's fire. San Juan Nepomuceno was eventually engaged by several British ships at once.",
-      "ships": ["es-san-juan-nepomuceno"],
+      "ships": [
+        "es-san-juan-nepomuceno"
+      ],
       "primaryShip": "es-san-juan-nepomuceno",
-      "sources": ["adkin-2005", "wikipedia-oob"],
+      "sources": [
+        "adkin-2005",
+        "wikipedia-oob"
+      ],
       "confidence": "approximate",
-      "effects": [{ "shipId": "es-san-juan-nepomuceno", "damage": "heavy" }]
+      "effects": [
+        {
+          "shipId": "es-san-juan-nepomuceno",
+          "damage": "heavy"
+        }
+      ]
     },
     {
       "id": "ev-belleisle-dismasted",
       "time": "13:40",
       "precision": "approximate",
-      "range": ["13:20", "14:15"],
+      "range": [
+        "13:20",
+        "14:15"
+      ],
       "category": "damage",
       "type": "dismasted",
       "title": "Belleisle is completely dismasted",
       "dispatch": "Belleisle has lost every mast and is a rolling hulk, unable to steer or manoeuvre — but her colours are still flying, nailed to the stump of her mizzen.",
       "detail": "Belleisle was the only British ship entirely dismasted at Trafalgar. She was engaged on both sides for a long period and never struck.",
-      "ships": ["gb-belleisle"],
+      "ships": [
+        "gb-belleisle"
+      ],
       "primaryShip": "gb-belleisle",
-      "sources": ["adkin-2005", "clayton-craig-2004"],
+      "sources": [
+        "adkin-2005",
+        "clayton-craig-2004"
+      ],
       "confidence": "high-confidence-reconstruction",
       "effects": [
-        { "shipId": "gb-belleisle", "status": "dismasted" },
-        { "shipId": "gb-belleisle", "damage": "critical" },
-        { "shipId": "gb-belleisle", "mastsLost": 3 }
+        {
+          "shipId": "gb-belleisle",
+          "status": "dismasted"
+        },
+        {
+          "shipId": "gb-belleisle",
+          "damage": "critical"
+        },
+        {
+          "shipId": "gb-belleisle",
+          "mastsLost": 3
+        }
       ]
     },
     {
       "id": "ev-fougueux-taken",
       "time": "14:00",
       "precision": "approximate",
-      "range": ["13:45", "14:30"],
+      "range": [
+        "13:45",
+        "14:30"
+      ],
       "category": "capture",
       "type": "capture",
       "title": "Fougueux is boarded and taken by Téméraire",
       "dispatch": "Fougueux, dismasted and beaten, is boarded from Téméraire and taken. Her captain, Baudoin, is dead.",
-      "ships": ["fr-fougueux", "gb-temeraire"],
+      "ships": [
+        "fr-fougueux",
+        "gb-temeraire"
+      ],
       "primaryShip": "fr-fougueux",
       "captor": "gb-temeraire",
-      "sources": ["wikipedia-oob", "adkin-2005"],
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
       "confidence": "approximate",
       "effects": [
-        { "shipId": "fr-fougueux", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "fr-fougueux", "status": "captured", "controlledBy": "British", "captorShipId": "gb-temeraire" }
+        {
+          "shipId": "fr-fougueux",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "fr-fougueux",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-temeraire"
+        }
       ]
     },
     {
       "id": "ev-bucentaure-strikes",
       "time": "14:15",
       "precision": "approximate",
-      "range": ["14:05", "14:30"],
+      "range": [
+        "14:05",
+        "14:30"
+      ],
       "category": "surrender",
       "type": "strike",
       "marker": true,
@@ -280,182 +507,391 @@
       "title": "Bucentaure strikes her colours; Villeneuve surrenders",
       "dispatch": "Bucentaure strikes. Villeneuve, the Combined Fleet's commander-in-chief, gives himself up to a marine officer sent across from Conqueror. This is the surrender of ONE ship and of one admiral — the battle has three hours still to run.",
       "detail": "Villeneuve surrendered his ship to Conqueror, whose captain sent Captain James Atcherley of the Royal Marines to take possession. Conqueror had already stood on to engage other ships, so no British ship formally took charge of the prize for some time. Bucentaure's surrender is often misread as a fleet-wide capitulation; it was not.",
-      "ships": ["fr-bucentaure", "gb-conqueror"],
+      "ships": [
+        "fr-bucentaure",
+        "gb-conqueror"
+      ],
       "primaryShip": "fr-bucentaure",
       "captor": "gb-conqueror",
-      "sources": ["rmg-timeline", "nelson-dispatch", "wikipedia-oob"],
+      "sources": [
+        "rmg-timeline",
+        "nelson-dispatch",
+        "wikipedia-oob"
+      ],
       "confidence": "documented",
       "effects": [
-        { "shipId": "fr-bucentaure", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "fr-bucentaure", "status": "captured", "controlledBy": "British", "captorShipId": "gb-conqueror", "damage": "critical" }
+        {
+          "shipId": "fr-bucentaure",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "fr-bucentaure",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-conqueror",
+          "damage": "critical"
+        }
       ]
     },
     {
       "id": "ev-redoutable-strikes",
       "time": "14:20",
       "precision": "approximate",
-      "range": ["14:00", "14:45"],
+      "range": [
+        "14:00",
+        "14:45"
+      ],
       "category": "surrender",
       "type": "strike",
       "title": "Redoutable strikes",
       "dispatch": "Redoutable strikes. Of some 643 aboard, more than 500 are dead or wounded — the heaviest proportional loss of any ship in either fleet. Captain Lucas is among the wounded.",
-      "ships": ["fr-redoutable", "gb-temeraire"],
+      "ships": [
+        "fr-redoutable",
+        "gb-temeraire"
+      ],
       "primaryShip": "fr-redoutable",
       "captor": "gb-temeraire",
-      "sources": ["wikipedia-oob", "adkin-2005"],
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
       "confidence": "approximate",
       "effects": [
-        { "shipId": "fr-redoutable", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "fr-redoutable", "status": "captured", "controlledBy": "British", "captorShipId": "gb-temeraire", "damage": "critical" }
+        {
+          "shipId": "fr-redoutable",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "fr-redoutable",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-temeraire",
+          "damage": "critical"
+        }
       ]
     },
     {
       "id": "ev-magon-killed",
       "time": "14:25",
       "precision": "approximate",
-      "range": ["14:00", "14:45"],
+      "range": [
+        "14:00",
+        "14:45"
+      ],
       "category": "casualty",
       "type": "casualty",
       "title": "Rear-Admiral Magon is killed aboard Algésiras",
       "dispatch": "Rear-Admiral Charles-René Magon is killed on Algésiras's quarterdeck while leading a boarding attempt against Tonnant.",
-      "ships": ["fr-algesiras"],
+      "ships": [
+        "fr-algesiras"
+      ],
       "primaryShip": "fr-algesiras",
-      "sources": ["wikipedia-oob", "adkin-2005"],
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
       "confidence": "approximate",
-      "effects": [{ "shipId": "fr-algesiras", "damage": "heavy" }]
+      "effects": [
+        {
+          "shipId": "fr-algesiras",
+          "damage": "heavy"
+        }
+      ]
     },
     {
       "id": "ev-algesiras-taken",
       "time": "14:30",
       "precision": "approximate",
-      "range": ["14:15", "15:00"],
+      "range": [
+        "14:15",
+        "15:00"
+      ],
       "category": "capture",
       "type": "capture",
       "title": "Algésiras is boarded and taken by Tonnant",
       "dispatch": "Algésiras is boarded from Tonnant and taken, her admiral dead and her masts gone.",
-      "ships": ["fr-algesiras", "gb-tonnant"],
+      "ships": [
+        "fr-algesiras",
+        "gb-tonnant"
+      ],
       "primaryShip": "fr-algesiras",
       "captor": "gb-tonnant",
-      "sources": ["wikipedia-oob", "adkin-2005"],
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
       "confidence": "approximate",
       "effects": [
-        { "shipId": "fr-algesiras", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "fr-algesiras", "status": "captured", "controlledBy": "British", "captorShipId": "gb-tonnant", "damage": "critical" }
+        {
+          "shipId": "fr-algesiras",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "fr-algesiras",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-tonnant",
+          "damage": "critical"
+        }
       ]
     },
     {
       "id": "ev-bahama-strikes",
       "time": "14:35",
       "precision": "approximate",
-      "range": ["14:15", "15:00"],
+      "range": [
+        "14:15",
+        "15:00"
+      ],
       "category": "surrender",
       "type": "strike",
       "title": "Bahama strikes; Commodore Alcalá Galiano is dead",
       "dispatch": "Bahama strikes to Colossus. Commodore Dionisio Alcalá Galiano, who refused to allow his colours to be lowered while he lived, has been killed.",
-      "ships": ["es-bahama", "gb-colossus"],
+      "ships": [
+        "es-bahama",
+        "gb-colossus"
+      ],
       "primaryShip": "es-bahama",
       "captor": "gb-colossus",
-      "sources": ["wikipedia-oob", "adkin-2005"],
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
       "confidence": "approximate",
       "effects": [
-        { "shipId": "es-bahama", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "es-bahama", "status": "captured", "controlledBy": "British", "captorShipId": "gb-colossus", "damage": "critical" }
+        {
+          "shipId": "es-bahama",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "es-bahama",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-colossus",
+          "damage": "critical"
+        }
       ]
     },
     {
       "id": "ev-monarca-strikes",
       "time": "14:45",
       "precision": "approximate",
-      "range": ["14:00", "15:30"],
+      "range": [
+        "14:00",
+        "15:30"
+      ],
       "category": "surrender",
       "type": "strike",
       "title": "Monarca strikes",
       "dispatch": "Monarca strikes after a long fight with Bellerophon. Her colours will go up and come down more than once before the day is out.",
       "detail": "Accounts of Monarca's surrender differ; she is variously described as striking early, rehoisting her colours and striking again later in the afternoon.",
-      "ships": ["es-monarca", "gb-bellerophon"],
+      "ships": [
+        "es-monarca",
+        "gb-bellerophon"
+      ],
       "primaryShip": "es-monarca",
       "captor": "gb-bellerophon",
-      "sources": ["wikipedia-oob", "adkin-2005"],
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
       "confidence": "disputed",
+      "alternatives": [
+        {
+          "time": null,
+          "claim": "Some accounts have Monarca striking earlier in the afternoon, rehoisting her colours, and striking a second time later; the reconstruction plays a single surrender at about a quarter to three.",
+          "sources": [
+            "adkin-2005",
+            "wikipedia-oob"
+          ]
+        }
+      ],
       "effects": [
-        { "shipId": "es-monarca", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "es-monarca", "status": "captured", "controlledBy": "British", "captorShipId": "gb-bellerophon", "damage": "critical" }
+        {
+          "shipId": "es-monarca",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "es-monarca",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-bellerophon",
+          "damage": "critical"
+        }
       ]
     },
     {
       "id": "ev-santa-ana-strikes",
       "time": "15:00",
       "precision": "approximate",
-      "range": ["14:20", "15:20"],
+      "range": [
+        "14:20",
+        "15:20"
+      ],
       "category": "surrender",
       "type": "strike",
       "marker": false,
       "title": "Santa Ana strikes to Royal Sovereign",
       "dispatch": "Santa Ana strikes after more than two hours alongside Royal Sovereign. Both three-deckers are dismasted wrecks; Vice-Admiral Álava is severely wounded.",
-      "ships": ["es-santa-ana", "gb-royal-sovereign"],
+      "ships": [
+        "es-santa-ana",
+        "gb-royal-sovereign"
+      ],
       "primaryShip": "es-santa-ana",
       "captor": "gb-royal-sovereign",
-      "sources": ["nelson-dispatch", "wikipedia-oob"],
+      "sources": [
+        "nelson-dispatch",
+        "wikipedia-oob"
+      ],
       "confidence": "high-confidence-reconstruction",
       "effects": [
-        { "shipId": "es-santa-ana", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "es-santa-ana", "status": "captured", "controlledBy": "British", "captorShipId": "gb-royal-sovereign", "damage": "critical" },
-        { "shipId": "gb-royal-sovereign", "status": "dismasted", "damage": "critical", "mastsLost": 3 }
+        {
+          "shipId": "es-santa-ana",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "es-santa-ana",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-royal-sovereign",
+          "damage": "critical"
+        },
+        {
+          "shipId": "gb-royal-sovereign",
+          "status": "dismasted",
+          "damage": "critical",
+          "mastsLost": 3
+        }
       ]
     },
     {
       "id": "ev-san-agustin-taken",
       "time": "15:00",
       "precision": "approximate",
-      "range": ["14:30", "15:30"],
+      "range": [
+        "14:30",
+        "15:30"
+      ],
       "category": "capture",
       "type": "capture",
       "title": "San Agustín is boarded and taken by Leviathan",
       "dispatch": "San Agustín is boarded from Leviathan and taken. She has lost more than 380 of her people — among the heaviest losses in the Spanish squadron.",
-      "ships": ["es-san-agustin", "gb-leviathan"],
+      "ships": [
+        "es-san-agustin",
+        "gb-leviathan"
+      ],
       "primaryShip": "es-san-agustin",
       "captor": "gb-leviathan",
-      "sources": ["wikipedia-oob", "adkin-2005"],
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
       "confidence": "approximate",
       "effects": [
-        { "shipId": "es-san-agustin", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "es-san-agustin", "status": "captured", "controlledBy": "British", "captorShipId": "gb-leviathan", "damage": "critical" }
+        {
+          "shipId": "es-san-agustin",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "es-san-agustin",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-leviathan",
+          "damage": "critical"
+        }
       ]
     },
     {
       "id": "ev-trinidad-strikes",
       "time": "15:10",
       "precision": "approximate",
-      "range": ["14:30", "16:00"],
+      "range": [
+        "14:30",
+        "16:00"
+      ],
       "category": "surrender",
       "type": "strike",
       "title": "Santísima Trinidad strikes",
       "dispatch": "Santísima Trinidad — four decks, 136 guns, the largest warship afloat — strikes at last. She is dismasted, unmanageable and has lost over 300 of her people.",
       "detail": "The great Spanish four-decker was engaged in turn by Neptune, Conqueror, Leviathan, Africa, Britannia and Prince. Sources place her surrender anywhere between about half past two and four o'clock.",
-      "ships": ["es-santisima-trinidad", "gb-neptune", "gb-prince"],
+      "ships": [
+        "es-santisima-trinidad",
+        "gb-neptune",
+        "gb-prince"
+      ],
       "primaryShip": "es-santisima-trinidad",
       "captor": "gb-neptune",
-      "sources": ["wikipedia-oob", "adkin-2005", "clayton-craig-2004"],
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005",
+        "clayton-craig-2004"
+      ],
       "confidence": "disputed",
+      "alternatives": [
+        {
+          "time": "14:30",
+          "claim": "Sources place Santísima Trinidad's surrender anywhere between about half past two and four o'clock; the reconstruction plays the middle of that range.",
+          "sources": [
+            "adkin-2005",
+            "clayton-craig-2004",
+            "wikipedia-oob"
+          ]
+        },
+        {
+          "time": "16:00",
+          "claim": "The latest reading of her surrender, about four o'clock.",
+          "sources": [
+            "wikipedia-oob"
+          ]
+        }
+      ],
       "effects": [
-        { "shipId": "es-santisima-trinidad", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "es-santisima-trinidad", "status": "captured", "controlledBy": "British", "captorShipId": "gb-neptune", "damage": "critical", "mastsLost": 4 }
+        {
+          "shipId": "es-santisima-trinidad",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "es-santisima-trinidad",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-neptune",
+          "damage": "critical",
+          "mastsLost": 4
+        }
       ]
     },
     {
       "id": "ev-spratt-swims-to-aigle",
       "time": "15:05",
       "precision": "approximate",
-      "range": ["14:30", "15:30"],
+      "range": [
+        "14:30",
+        "15:30"
+      ],
       "category": "combat",
       "type": "engagement",
       "marker": false,
       "title": "Spratt of Defiance swims to Aigle with his cutlass in his teeth",
       "dispatch": "Defiance cannot get a boat across to Aigle, so Master's Mate James Spratt — \"Jack Spratt\" to the lower deck — goes over the side and swims to her with his cutlass between his teeth, climbing in through a stern port ahead of the boarding party.",
       "detail": "Defiance had run down on the already-battered Aigle and could not lay her aboard at once. Spratt led the boarders by swimming across with a cutlass in his teeth and a tomahawk in his belt, entered through a stern port, and held on until the rest of the party came over. He was afterwards very badly wounded in the leg and refused amputation, and kept the leg. The boarding and capture of Aigle by Defiance are documented; the manner of Spratt's crossing rests largely on his own later account and on the standard secondary histories that repeat it, which is why this is recorded as a high-confidence reconstruction rather than as documented fact.",
-      "ships": ["gb-defiance", "fr-aigle"],
+      "ships": [
+        "gb-defiance",
+        "fr-aigle"
+      ],
       "primaryShip": "gb-defiance",
-      "sources": ["adkin-2005", "clayton-craig-2004", "james-naval-history"],
+      "sources": [
+        "adkin-2005",
+        "clayton-craig-2004",
+        "james-naval-history"
+      ],
       "confidence": "high-confidence-reconstruction",
       "effects": []
     },
@@ -463,83 +899,160 @@
       "id": "ev-aigle-taken",
       "time": "15:30",
       "precision": "approximate",
-      "range": ["15:00", "16:00"],
+      "range": [
+        "15:00",
+        "16:00"
+      ],
       "category": "capture",
       "type": "capture",
       "title": "Aigle is boarded and taken by Defiance",
       "dispatch": "Defiance boards Aigle and hauls down her colours after a bitter fight on her decks.",
-      "ships": ["fr-aigle", "gb-defiance"],
+      "ships": [
+        "fr-aigle",
+        "gb-defiance"
+      ],
       "primaryShip": "fr-aigle",
       "captor": "gb-defiance",
-      "sources": ["wikipedia-oob", "adkin-2005"],
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
       "confidence": "approximate",
       "effects": [
-        { "shipId": "fr-aigle", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "fr-aigle", "status": "captured", "controlledBy": "British", "captorShipId": "gb-defiance", "damage": "critical" }
+        {
+          "shipId": "fr-aigle",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "fr-aigle",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-defiance",
+          "damage": "critical"
+        }
       ]
     },
     {
       "id": "ev-san-ildefonso-strikes",
       "time": "15:35",
       "precision": "approximate",
-      "range": ["15:00", "16:15"],
+      "range": [
+        "15:00",
+        "16:15"
+      ],
       "category": "surrender",
       "type": "strike",
       "title": "San Ildefonso strikes to Defence",
       "dispatch": "San Ildefonso strikes to Defence. She is one of the few prizes that will survive the coming gale and reach Gibraltar.",
-      "ships": ["es-san-ildefonso", "gb-defence"],
+      "ships": [
+        "es-san-ildefonso",
+        "gb-defence"
+      ],
       "primaryShip": "es-san-ildefonso",
       "captor": "gb-defence",
-      "sources": ["wikipedia-oob"],
+      "sources": [
+        "wikipedia-oob"
+      ],
       "confidence": "approximate",
       "effects": [
-        { "shipId": "es-san-ildefonso", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "es-san-ildefonso", "status": "captured", "controlledBy": "British", "captorShipId": "gb-defence", "damage": "heavy" }
+        {
+          "shipId": "es-san-ildefonso",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "es-san-ildefonso",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-defence",
+          "damage": "heavy"
+        }
       ]
     },
     {
       "id": "ev-swiftsure-fr-strikes",
       "time": "15:50",
       "precision": "approximate",
-      "range": ["15:15", "16:30"],
+      "range": [
+        "15:15",
+        "16:30"
+      ],
       "category": "surrender",
       "type": "strike",
       "title": "The French Swiftsure strikes to Colossus",
       "dispatch": "The French Swiftsure — herself a British 74 taken in 1801 — strikes to Colossus and returns to the Royal Navy after four years under the tricolour.",
-      "ships": ["fr-swiftsure", "gb-colossus"],
+      "ships": [
+        "fr-swiftsure",
+        "gb-colossus"
+      ],
       "primaryShip": "fr-swiftsure",
       "captor": "gb-colossus",
-      "sources": ["wikipedia-oob"],
+      "sources": [
+        "wikipedia-oob"
+      ],
       "confidence": "approximate",
       "effects": [
-        { "shipId": "fr-swiftsure", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "fr-swiftsure", "status": "captured", "controlledBy": "British", "captorShipId": "gb-colossus", "damage": "critical" }
+        {
+          "shipId": "fr-swiftsure",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "fr-swiftsure",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-colossus",
+          "damage": "critical"
+        }
       ]
     },
     {
       "id": "ev-argonauta-strikes",
       "time": "15:25",
       "precision": "approximate",
-      "range": ["14:45", "16:00"],
+      "range": [
+        "14:45",
+        "16:00"
+      ],
       "category": "surrender",
       "type": "strike",
       "title": "Argonauta strikes",
       "dispatch": "Argonauta strikes after a long fight with Belleisle and Achille. More than 300 of her people are killed or wounded.",
-      "ships": ["es-argonauta", "gb-achille"],
+      "ships": [
+        "es-argonauta",
+        "gb-achille"
+      ],
       "primaryShip": "es-argonauta",
       "captor": "gb-achille",
-      "sources": ["wikipedia-oob", "adkin-2005"],
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
       "confidence": "approximate",
       "effects": [
-        { "shipId": "es-argonauta", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "es-argonauta", "status": "captured", "controlledBy": "British", "captorShipId": "gb-achille", "damage": "critical" }
+        {
+          "shipId": "es-argonauta",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "es-argonauta",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-achille",
+          "damage": "critical"
+        }
       ]
     },
     {
       "id": "ev-dumanoir-wears",
       "time": "14:00",
       "precision": "approximate",
-      "range": ["13:30", "14:45"],
+      "range": [
+        "13:30",
+        "14:45"
+      ],
       "category": "manoeuvre",
       "type": "manoeuvre",
       "marker": true,
@@ -547,9 +1060,18 @@
       "title": "Dumanoir's van wears round and stands south towards the action",
       "dispatch": "Dumanoir's van, which has stood on to the north-east all afternoon, wears at last and comes down towards the fighting on the disengaged side.",
       "detail": "Villeneuve had signalled the van to come to the assistance of the centre well over an hour earlier. In the very light airs the four ships took a long time to come round, and by the time they were standing south the centre and rear were already broken. This is the manoeuvre Dumanoir was afterwards court-martialled over — and acquitted of.",
-      "ships": ["fr-formidable", "fr-duguay-trouin", "fr-mont-blanc", "fr-scipion"],
+      "ships": [
+        "fr-formidable",
+        "fr-duguay-trouin",
+        "fr-mont-blanc",
+        "fr-scipion"
+      ],
       "primaryShip": "fr-formidable",
-      "sources": ["adkin-2005", "james-naval-history", "wikipedia-trafalgar"],
+      "sources": [
+        "adkin-2005",
+        "james-naval-history",
+        "wikipedia-trafalgar"
+      ],
       "confidence": "high-confidence-reconstruction",
       "movement": {
         "bearingDeg": 196,
@@ -562,7 +1084,10 @@
       "id": "ev-dumanoir-withdraws",
       "time": "15:45",
       "precision": "approximate",
-      "range": ["15:15", "16:30"],
+      "range": [
+        "15:15",
+        "16:30"
+      ],
       "category": "manoeuvre",
       "type": "withdrawal",
       "marker": true,
@@ -570,9 +1095,18 @@
       "title": "Dumanoir's van passes to leeward and stands away to the south-west",
       "dispatch": "Dumanoir's van, which has spent the battle trying to work back down to the fighting, passes along the disengaged side firing as it goes — then hauls off to the south-west. Formidable, Duguay-Trouin, Mont Blanc and Scipion are standing out of the battle.",
       "detail": "The Combined Fleet's van under Dumanoir was slow to come about in the light airs and reached the action too late to affect it. Four ships stood away to the south-west and escaped the field; they were taken a fortnight later at the Battle of Cape Ortegal on 4 November 1805. Others of the van made for Cádiz.",
-      "ships": ["fr-formidable", "fr-duguay-trouin", "fr-mont-blanc", "fr-scipion"],
+      "ships": [
+        "fr-formidable",
+        "fr-duguay-trouin",
+        "fr-mont-blanc",
+        "fr-scipion"
+      ],
       "primaryShip": "fr-formidable",
-      "sources": ["rmg-timeline", "nelson-dispatch", "wikipedia-oob"],
+      "sources": [
+        "rmg-timeline",
+        "nelson-dispatch",
+        "wikipedia-oob"
+      ],
       "confidence": "documented",
       "movement": {
         "bearingDeg": 225,
@@ -580,17 +1114,32 @@
         "note": "South-west, away from the field. Formidable, Duguay-Trouin, Mont Blanc and Scipion escaped Trafalgar together and were taken a fortnight later at Cape Ortegal on 4 November; the ships that ran north-east for Cádiz were Gravina's, not Dumanoir's."
       },
       "effects": [
-        { "shipId": "fr-formidable", "status": "withdrawing" },
-        { "shipId": "fr-duguay-trouin", "status": "withdrawing" },
-        { "shipId": "fr-mont-blanc", "status": "withdrawing" },
-        { "shipId": "fr-scipion", "status": "withdrawing" }
+        {
+          "shipId": "fr-formidable",
+          "status": "withdrawing"
+        },
+        {
+          "shipId": "fr-duguay-trouin",
+          "status": "withdrawing"
+        },
+        {
+          "shipId": "fr-mont-blanc",
+          "status": "withdrawing"
+        },
+        {
+          "shipId": "fr-scipion",
+          "status": "withdrawing"
+        }
       ]
     },
     {
       "id": "ev-achille-fire",
       "time": "16:00",
       "precision": "approximate",
-      "range": ["15:30", "16:30"],
+      "range": [
+        "15:30",
+        "16:30"
+      ],
       "category": "fire",
       "type": "fire",
       "marker": true,
@@ -598,115 +1147,232 @@
       "title": "The French Achille catches fire",
       "dispatch": "Fire has taken hold in the French Achille's foretop and is running down her rigging. Boats from the British ships and the frigates are pulling towards her.",
       "detail": "Achille caught fire during her action with Prince and other British ships. The fire spread from the tops down into the ship and could not be mastered.",
-      "ships": ["fr-achille", "gb-prince"],
+      "ships": [
+        "fr-achille",
+        "gb-prince"
+      ],
       "primaryShip": "fr-achille",
-      "sources": ["rmg-timeline", "clayton-craig-2004", "wikipedia-oob"],
+      "sources": [
+        "rmg-timeline",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
       "confidence": "documented",
       "effects": [
-        { "shipId": "fr-achille", "status": "on-fire" },
-        { "shipId": "fr-achille", "damage": "critical" }
+        {
+          "shipId": "fr-achille",
+          "status": "on-fire"
+        },
+        {
+          "shipId": "fr-achille",
+          "damage": "critical"
+        }
       ]
     },
     {
       "id": "ev-san-juan-strikes",
       "time": "16:15",
       "precision": "approximate",
-      "range": ["15:30", "17:00"],
+      "range": [
+        "15:30",
+        "17:00"
+      ],
       "category": "surrender",
       "type": "strike",
       "title": "San Juan Nepomuceno strikes",
       "dispatch": "San Juan Nepomuceno strikes, her commodore dead and the ship engaged from three sides at once. She will be one of the few prizes to survive the gale.",
-      "ships": ["es-san-juan-nepomuceno", "gb-dreadnought"],
+      "ships": [
+        "es-san-juan-nepomuceno",
+        "gb-dreadnought"
+      ],
       "primaryShip": "es-san-juan-nepomuceno",
       "captor": "gb-dreadnought",
-      "sources": ["wikipedia-oob", "adkin-2005"],
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
       "confidence": "approximate",
       "effects": [
-        { "shipId": "es-san-juan-nepomuceno", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "es-san-juan-nepomuceno", "status": "captured", "controlledBy": "British", "captorShipId": "gb-dreadnought", "damage": "critical" }
+        {
+          "shipId": "es-san-juan-nepomuceno",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "es-san-juan-nepomuceno",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-dreadnought",
+          "damage": "critical"
+        }
       ]
     },
     {
       "id": "ev-nelson-dies",
       "time": "16:30",
       "precision": "approximate",
-      "range": ["16:15", "16:45"],
+      "range": [
+        "16:15",
+        "16:45"
+      ],
       "category": "casualty",
       "type": "death",
       "marker": true,
       "markerLabel": "Nelson dies",
       "title": "Nelson dies in Victory's cockpit",
       "dispatch": "Nelson dies in the cockpit of Victory, about three hours after being struck down, having been told that the day is won. Vice-Admiral Collingwood now commands the fleet.",
-      "detail": "Beatty records the death at about half past four in the afternoon. Collingwood, already in command in effect, shifted his flag to the frigate Euryalus, Royal Sovereign being dismasted.",
-      "ships": ["gb-victory", "gb-royal-sovereign", "gb-euryalus"],
+      "detail": "Beatty, Victory's surgeon, records the death at about half past four in the afternoon, and the Royal Museums Greenwich chronology follows him. The National Archives' description of Victory's log notes a record shortly after twenty to four — nearly an hour earlier. Beatty was in the cockpit and is the closer witness, which is why his time is the one played here, but the disagreement is real and is shown rather than hidden. Collingwood, already in command in effect, shifted his flag to the frigate Euryalus, Royal Sovereign being dismasted.",
+      "ships": [
+        "gb-victory",
+        "gb-royal-sovereign",
+        "gb-euryalus"
+      ],
       "primaryShip": "gb-victory",
-      "sources": ["beatty-1807", "victory-log", "rmg-timeline"],
-      "confidence": "documented",
+      "sources": [
+        "beatty-1807",
+        "victory-log",
+        "rmg-timeline"
+      ],
+      "confidence": "disputed",
+      "alternatives": [
+        {
+          "time": "15:40",
+          "claim": "The National Archives' description of Victory's log notes a record of Nelson's death shortly after twenty to four, about fifty minutes before the time Beatty gives.",
+          "sources": [
+            "victory-log",
+            "tna-nelson"
+          ]
+        }
+      ],
       "effects": []
     },
     {
       "id": "ev-intrepide-strikes",
       "time": "16:45",
       "precision": "approximate",
-      "range": ["16:15", "17:15"],
+      "range": [
+        "16:15",
+        "17:15"
+      ],
       "category": "surrender",
       "type": "strike",
       "title": "Intrépide strikes to Orion",
       "dispatch": "Intrépide strikes at last. Captain Infernet, who turned back into the battle alone rather than follow the van away, has fought her until barely a mast is standing.",
-      "ships": ["fr-intrepide", "gb-orion"],
+      "ships": [
+        "fr-intrepide",
+        "gb-orion"
+      ],
       "primaryShip": "fr-intrepide",
       "captor": "gb-orion",
-      "sources": ["wikipedia-oob", "adkin-2005"],
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
       "confidence": "approximate",
       "effects": [
-        { "shipId": "fr-intrepide", "status": "dismasted", "mastsLost": 3 },
-        { "shipId": "fr-intrepide", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "fr-intrepide", "status": "captured", "controlledBy": "British", "captorShipId": "gb-orion", "damage": "critical" }
+        {
+          "shipId": "fr-intrepide",
+          "status": "dismasted",
+          "mastsLost": 3
+        },
+        {
+          "shipId": "fr-intrepide",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "fr-intrepide",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-orion",
+          "damage": "critical"
+        }
       ]
     },
     {
       "id": "ev-neptuno-strikes",
       "time": "17:00",
       "precision": "approximate",
-      "range": ["16:30", "17:30"],
+      "range": [
+        "16:30",
+        "17:30"
+      ],
       "category": "surrender",
       "type": "strike",
       "title": "Neptuno strikes to Minotaur and Spartiate",
       "dispatch": "Neptuno, the leading ship of the Combined Fleet's van, strikes to Minotaur and Spartiate at the very end of the action.",
-      "ships": ["es-neptuno", "gb-minotaur", "gb-spartiate"],
+      "ships": [
+        "es-neptuno",
+        "gb-minotaur",
+        "gb-spartiate"
+      ],
       "primaryShip": "es-neptuno",
       "captor": "gb-minotaur",
-      "sources": ["wikipedia-oob", "adkin-2005"],
+      "sources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
       "confidence": "approximate",
       "effects": [
-        { "shipId": "es-neptuno", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "es-neptuno", "status": "captured", "controlledBy": "British", "captorShipId": "gb-minotaur", "damage": "critical" }
+        {
+          "shipId": "es-neptuno",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "es-neptuno",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-minotaur",
+          "damage": "critical"
+        }
       ]
     },
     {
       "id": "ev-berwick-strikes",
       "time": "17:10",
       "precision": "approximate",
-      "range": ["16:30", "17:40"],
+      "range": [
+        "16:30",
+        "17:40"
+      ],
       "category": "surrender",
       "type": "strike",
       "title": "Berwick strikes to Achille",
       "dispatch": "The French Berwick — another former British 74 — strikes to the British Achille, her captain killed.",
-      "ships": ["fr-berwick", "gb-achille"],
+      "ships": [
+        "fr-berwick",
+        "gb-achille"
+      ],
       "primaryShip": "fr-berwick",
       "captor": "gb-achille",
-      "sources": ["wikipedia-oob"],
+      "sources": [
+        "wikipedia-oob"
+      ],
       "confidence": "approximate",
       "effects": [
-        { "shipId": "fr-berwick", "status": "colours-struck", "flagState": "struck" },
-        { "shipId": "fr-berwick", "status": "captured", "controlledBy": "British", "captorShipId": "gb-achille", "damage": "critical" }
+        {
+          "shipId": "fr-berwick",
+          "status": "colours-struck",
+          "flagState": "struck"
+        },
+        {
+          "shipId": "fr-berwick",
+          "status": "captured",
+          "controlledBy": "British",
+          "captorShipId": "gb-achille",
+          "damage": "critical"
+        }
       ]
     },
     {
       "id": "ev-achille-explodes",
       "time": "17:30",
       "precision": "approximate",
-      "range": ["17:15", "17:45"],
+      "range": [
+        "17:15",
+        "17:45"
+      ],
       "category": "fire",
       "type": "explosion",
       "marker": true,
@@ -714,20 +1380,61 @@
       "title": "The French Achille blows up",
       "dispatch": "The French Achille blows up. The fire reached her magazine after more than an hour; British and frigate boats saved perhaps a quarter of her people from the water. She is the only ship destroyed outright today.",
       "detail": "Achille burned for over an hour before her magazine exploded. British boats rescued a substantial number of survivors. No other vessel of either fleet was destroyed on 21 October; the remaining losses came in the gale that followed.",
-      "ships": ["fr-achille"],
+      "ships": [
+        "fr-achille"
+      ],
       "primaryShip": "fr-achille",
-      "sources": ["rmg-timeline", "clayton-craig-2004", "wikipedia-oob"],
+      "sources": [
+        "rmg-timeline",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
       "confidence": "documented",
       "effects": [
-        { "shipId": "fr-achille", "status": "exploded", "flagState": "struck" },
-        { "shipId": "fr-achille", "status": "sunk" }
+        {
+          "shipId": "fr-achille",
+          "status": "exploded",
+          "flagState": "struck"
+        }
+      ]
+    },
+    {
+      "id": "ev-achille-sinks",
+      "time": "17:37",
+      "precision": "approximate",
+      "range": [
+        "17:30",
+        "18:00"
+      ],
+      "category": "fire",
+      "type": "sinking",
+      "title": "What is left of Achille goes down",
+      "dispatch": "The burning wreck of Achille has gone down. The boats are still picking men out of the water in the last of the light.",
+      "detail": "The explosion and the sinking were not the same instant. Accounts describe the burning wreck settling after the magazine went, with British and frigate boats working around it to take off survivors; something of the order of a quarter of her people were saved. The exact interval between the explosion and the hull disappearing is not recorded, and the few minutes used here are a reconstruction chosen to be consistent with the boats' work, not a documented time. It is separated from the explosion so that the reconstruction shows a ship being destroyed rather than a ship vanishing.",
+      "ships": [
+        "fr-achille"
+      ],
+      "primaryShip": "fr-achille",
+      "sources": [
+        "rmg-timeline",
+        "clayton-craig-2004"
+      ],
+      "confidence": "high-confidence-reconstruction",
+      "effects": [
+        {
+          "shipId": "fr-achille",
+          "status": "sunk"
+        }
       ]
     },
     {
       "id": "ev-action-ends",
       "time": "17:30",
       "precision": "interval",
-      "range": ["17:00", "17:45"],
+      "range": [
+        "17:00",
+        "17:45"
+      ],
       "category": "order",
       "type": "end",
       "marker": true,
@@ -735,9 +1442,14 @@
       "title": "Organised fighting ends; the survivors make for Cádiz",
       "dispatch": "Firing has substantially ceased. Gravina, mortally wounded, signals the surviving ships to make for Cádiz. Eleven of the Combined Fleet get in; seventeen are prizes and one has blown up. Not one British ship is lost.",
       "detail": "Fighting and organised movement had substantially ended between about five and half past five. The wind was rising from the west and Collingwood's immediate concern became the safety of his own damaged ships and of the prizes.",
-      "ships": ["es-principe-de-asturias"],
+      "ships": [
+        "es-principe-de-asturias"
+      ],
       "primaryShip": "es-principe-de-asturias",
-      "sources": ["rmg-timeline", "nelson-dispatch"],
+      "sources": [
+        "rmg-timeline",
+        "nelson-dispatch"
+      ],
       "confidence": "documented",
       "movement": {
         "bearingDeg": 22,
@@ -745,35 +1457,73 @@
         "note": "North-north-east for Cádiz, some 25 nautical miles away. This is Gravina's group: the survivors of the centre and rear, not Dumanoir's four, who had gone off to the south-west two hours earlier."
       },
       "effects": [
-        { "shipId": "es-principe-de-asturias", "status": "withdrawing" },
-        { "shipId": "fr-pluton", "status": "withdrawing" },
-        { "shipId": "fr-neptune", "status": "withdrawing" },
-        { "shipId": "fr-heros", "status": "withdrawing" },
-        { "shipId": "fr-argonaute", "status": "withdrawing" },
-        { "shipId": "fr-indomptable", "status": "withdrawing" },
-        { "shipId": "es-san-justo", "status": "withdrawing" },
-        { "shipId": "es-san-leandro", "status": "withdrawing" },
-        { "shipId": "es-montanes", "status": "withdrawing" },
-        { "shipId": "es-rayo", "status": "withdrawing" },
-        { "shipId": "es-san-francisco-de-asis", "status": "withdrawing" }
+        {
+          "shipId": "es-principe-de-asturias",
+          "status": "withdrawing"
+        },
+        {
+          "shipId": "fr-pluton",
+          "status": "withdrawing"
+        },
+        {
+          "shipId": "fr-neptune",
+          "status": "withdrawing"
+        },
+        {
+          "shipId": "fr-heros",
+          "status": "withdrawing"
+        },
+        {
+          "shipId": "fr-argonaute",
+          "status": "withdrawing"
+        },
+        {
+          "shipId": "fr-indomptable",
+          "status": "withdrawing"
+        },
+        {
+          "shipId": "es-san-justo",
+          "status": "withdrawing"
+        },
+        {
+          "shipId": "es-san-leandro",
+          "status": "withdrawing"
+        },
+        {
+          "shipId": "es-montanes",
+          "status": "withdrawing"
+        },
+        {
+          "shipId": "es-rayo",
+          "status": "withdrawing"
+        },
+        {
+          "shipId": "es-san-francisco-de-asis",
+          "status": "withdrawing"
+        }
       ]
     },
     {
       "id": "ev-firing-ceases",
       "time": "18:00",
       "precision": "approximate",
-      "range": ["17:45", "18:30"],
+      "range": [
+        "17:45",
+        "18:30"
+      ],
       "category": "order",
       "type": "end",
       "title": "The last guns fall silent",
       "dispatch": "The last guns are silent. The wind is freshening from the west and the swell is getting up. Collingwood orders the prizes taken in tow.",
       "ships": [],
-      "sources": ["nelson-dispatch", "rmg-timeline"],
+      "sources": [
+        "nelson-dispatch",
+        "rmg-timeline"
+      ],
       "confidence": "documented",
       "effects": []
     }
   ],
-
   "aftermathEvents": [
     {
       "id": "af-gale-begins",
@@ -785,7 +1535,10 @@
       "title": "The gale sets in",
       "dispatch": "The westerly gale that the swell had promised sets in hard, driving the dismasted prizes and their prize crews towards the shoals off Cape Trafalgar.",
       "ships": [],
-      "sources": ["clayton-craig-2004", "nelson-dispatch"],
+      "sources": [
+        "clayton-craig-2004",
+        "nelson-dispatch"
+      ],
       "confidence": "documented"
     },
     {
@@ -797,8 +1550,17 @@
       "type": "recapture",
       "title": "Cosmao's sortie from Cádiz retakes Santa Ana and Neptuno",
       "dispatch": "Commodore Cosmao takes five ships out of Cádiz into the gale and retakes Santa Ana and Neptuno. Neptuno founders the same day; Rayo and San Francisco de Asís are lost in the attempt.",
-      "ships": ["es-santa-ana", "es-neptuno", "es-rayo", "es-san-francisco-de-asis", "fr-pluton"],
-      "sources": ["wikipedia-oob", "clayton-craig-2004"],
+      "ships": [
+        "es-santa-ana",
+        "es-neptuno",
+        "es-rayo",
+        "es-san-francisco-de-asis",
+        "fr-pluton"
+      ],
+      "sources": [
+        "wikipedia-oob",
+        "clayton-craig-2004"
+      ],
       "confidence": "documented"
     },
     {
@@ -810,7 +1572,10 @@
       "title": "Most of the prizes are wrecked, scuttled or foundered",
       "dispatch": "Of seventeen prizes taken on the 21st, only four reach Gibraltar. The rest are wrecked on the Spanish shore, foundered under tow, or deliberately destroyed by their prize crews.",
       "ships": [],
-      "sources": ["wikipedia-oob", "clayton-craig-2004"],
+      "sources": [
+        "wikipedia-oob",
+        "clayton-craig-2004"
+      ],
       "confidence": "documented"
     },
     {
@@ -821,8 +1586,15 @@
       "type": "later-action",
       "title": "Dumanoir's four ships are taken at Cape Ortegal",
       "dispatch": "Formidable, Duguay-Trouin, Mont Blanc and Scipion, which escaped the battle, are brought to action by Sir Richard Strachan off Cape Ortegal and all four are taken.",
-      "ships": ["fr-formidable", "fr-duguay-trouin", "fr-mont-blanc", "fr-scipion"],
-      "sources": ["wikipedia-oob"],
+      "ships": [
+        "fr-formidable",
+        "fr-duguay-trouin",
+        "fr-mont-blanc",
+        "fr-scipion"
+      ],
+      "sources": [
+        "wikipedia-oob"
+      ],
       "confidence": "documented"
     },
     {
@@ -833,8 +1605,12 @@
       "type": "death",
       "title": "Admiral Gravina dies of his wounds",
       "dispatch": "Admiral Federico Gravina, who brought the surviving Combined Fleet ships into Cádiz, dies at Cádiz on 9 March 1806 of the wound he received on 21 October.",
-      "ships": ["es-principe-de-asturias"],
-      "sources": ["wikipedia-oob"],
+      "ships": [
+        "es-principe-de-asturias"
+      ],
+      "sources": [
+        "wikipedia-oob"
+      ],
       "confidence": "documented"
     }
   ]

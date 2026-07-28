@@ -306,8 +306,8 @@
       "marker": true,
       "markerLabel": "Two-column signal",
       "title": "Nelson signals the fleet to form the order of sailing in two columns",
-      "dispatch": "Signal from Victory: form the order of sailing in two columns, and prepare for battle. Nelson will lead the weather column in Victory; Vice-Admiral Collingwood the lee column in Royal Sovereign.",
-      "detail": "Nelson made the signal to form the order of sailing in two columns, immediately followed by the signal to prepare for battle and to bear up. The two columns would attack the Combined Fleet's line at right angles rather than form a conventional parallel line of battle.",
+      "dispatch": "Signal from Victory: form the order of sailing in two columns. Nelson will lead the weather column in Victory; Vice-Admiral Collingwood the lee column in Royal Sovereign.",
+      "detail": "The two columns would attack the Combined Fleet's line at right angles rather than form a conventional parallel line of battle. This dispatch used to carry the order to prepare for battle as well, which compressed two signals made at different times into one; they are now separate records, because the interval between them is itself contested.",
       "ships": [
         "gb-victory",
         "gb-royal-sovereign"
@@ -324,6 +324,48 @@
       "rangeMs": [
         -5181559200000,
         -5181557400000
+      ]
+    },
+    {
+      "id": "ev-prepare-for-battle",
+      "time": "06:40",
+      "precision": "approximate",
+      "range": [
+        "06:10",
+        "06:50"
+      ],
+      "category": "order",
+      "type": "signal",
+      "marker": true,
+      "markerLabel": "Prepare for battle",
+      "title": "Nelson signals the fleet to prepare for battle and bear up",
+      "dispatch": "Signal from Victory: prepare for battle, and bear up. The fleet clears for action and the two columns stand down towards the Combined Fleet.",
+      "detail": "The Royal Museums Greenwich chronology places the signal to prepare for battle at about twenty to seven, some half an hour after the order of sailing in two columns. Records of the signals made from Victory place it shortly after the two-column signal at ten past six. The reconstruction plays the later time and records the earlier one beside it; nothing in the reconstruction depends on which is right, because no vessel moves differently either way.",
+      "ships": [
+        "gb-victory",
+        "gb-royal-sovereign"
+      ],
+      "primaryShip": "gb-victory",
+      "sources": [
+        "rmg-timeline",
+        "victory-log"
+      ],
+      "confidence": "disputed",
+      "alternatives": [
+        {
+          "time": "06:10",
+          "claim": "Signal records place the order to prepare for battle immediately after the two-column signal, rather than half an hour later.",
+          "sources": [
+            "victory-log"
+          ]
+        }
+      ],
+      "effects": [],
+      "timeMs": -5181556800000,
+      "timeIso": "1805-10-21T06:40:00Z",
+      "rangeMs": [
+        -5181558600000,
+        -5181556200000
       ]
     },
     {
@@ -1101,6 +1143,16 @@
         "adkin-2005"
       ],
       "confidence": "disputed",
+      "alternatives": [
+        {
+          "time": null,
+          "claim": "Some accounts have Monarca striking earlier in the afternoon, rehoisting her colours, and striking a second time later; the reconstruction plays a single surrender at about a quarter to three.",
+          "sources": [
+            "adkin-2005",
+            "wikipedia-oob"
+          ]
+        }
+      ],
       "effects": [
         {
           "shipId": "es-monarca",
@@ -1283,6 +1335,24 @@
         "clayton-craig-2004"
       ],
       "confidence": "disputed",
+      "alternatives": [
+        {
+          "time": "14:30",
+          "claim": "Sources place Santísima Trinidad's surrender anywhere between about half past two and four o'clock; the reconstruction plays the middle of that range.",
+          "sources": [
+            "adkin-2005",
+            "clayton-craig-2004",
+            "wikipedia-oob"
+          ]
+        },
+        {
+          "time": "16:00",
+          "claim": "The latest reading of her surrender, about four o'clock.",
+          "sources": [
+            "wikipedia-oob"
+          ]
+        }
+      ],
       "effects": [
         {
           "shipId": "es-santisima-trinidad",
@@ -1656,7 +1726,7 @@
       "markerLabel": "Nelson dies",
       "title": "Nelson dies in Victory's cockpit",
       "dispatch": "Nelson dies in the cockpit of Victory, about three hours after being struck down, having been told that the day is won. Vice-Admiral Collingwood now commands the fleet.",
-      "detail": "Beatty records the death at about half past four in the afternoon. Collingwood, already in command in effect, shifted his flag to the frigate Euryalus, Royal Sovereign being dismasted.",
+      "detail": "Beatty, Victory's surgeon, records the death at about half past four in the afternoon, and the Royal Museums Greenwich chronology follows him. The National Archives' description of Victory's log notes a record shortly after twenty to four — nearly an hour earlier. Beatty was in the cockpit and is the closer witness, which is why his time is the one played here, but the disagreement is real and is shown rather than hidden. Collingwood, already in command in effect, shifted his flag to the frigate Euryalus, Royal Sovereign being dismasted.",
       "ships": [
         "gb-victory",
         "gb-royal-sovereign",
@@ -1668,7 +1738,17 @@
         "victory-log",
         "rmg-timeline"
       ],
-      "confidence": "documented",
+      "confidence": "disputed",
+      "alternatives": [
+        {
+          "time": "15:40",
+          "claim": "The National Archives' description of Victory's log notes a record of Nelson's death shortly after twenty to four, about fifty minutes before the time Beatty gives.",
+          "sources": [
+            "victory-log",
+            "tna-nelson"
+          ]
+        }
+      ],
       "effects": [],
       "timeMs": -5181521400000,
       "timeIso": "1805-10-21T16:30:00Z",
@@ -1852,11 +1932,6 @@
           "status": "exploded",
           "flagState": "struck",
           "seq": 0
-        },
-        {
-          "shipId": "fr-achille",
-          "status": "sunk",
-          "seq": 1
         }
       ],
       "timeMs": -5181517800000,
@@ -1957,6 +2032,42 @@
       "rangeMs": [
         -5181519600000,
         -5181516900000
+      ]
+    },
+    {
+      "id": "ev-achille-sinks",
+      "time": "17:37",
+      "precision": "approximate",
+      "range": [
+        "17:30",
+        "18:00"
+      ],
+      "category": "fire",
+      "type": "sinking",
+      "title": "What is left of Achille goes down",
+      "dispatch": "The burning wreck of Achille has gone down. The boats are still picking men out of the water in the last of the light.",
+      "detail": "The explosion and the sinking were not the same instant. Accounts describe the burning wreck settling after the magazine went, with British and frigate boats working around it to take off survivors; something of the order of a quarter of her people were saved. The exact interval between the explosion and the hull disappearing is not recorded, and the few minutes used here are a reconstruction chosen to be consistent with the boats' work, not a documented time. It is separated from the explosion so that the reconstruction shows a ship being destroyed rather than a ship vanishing.",
+      "ships": [
+        "fr-achille"
+      ],
+      "primaryShip": "fr-achille",
+      "sources": [
+        "rmg-timeline",
+        "clayton-craig-2004"
+      ],
+      "confidence": "high-confidence-reconstruction",
+      "effects": [
+        {
+          "shipId": "fr-achille",
+          "status": "sunk",
+          "seq": 0
+        }
+      ],
+      "timeMs": -5181517380000,
+      "timeIso": "1805-10-21T17:37:00Z",
+      "rangeMs": [
+        -5181517800000,
+        -5181516000000
       ]
     },
     {
@@ -2084,7 +2195,19 @@
       "end": "12:20",
       "intensity": 0.8,
       "startMs": -5181538200000,
-      "endMs": -5181536400000
+      "endMs": -5181536400000,
+      "pairingConfidence": "documented",
+      "pairingSources": [
+        "rmg-timeline",
+        "nelson-dispatch",
+        "victory-log"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-first-fire"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-royal-sovereign",
@@ -2094,7 +2217,22 @@
       "intensity": 1,
       "primary": true,
       "startMs": -5181537000000,
-      "endMs": -5181526800000
+      "endMs": -5181526800000,
+      "pairingConfidence": "documented",
+      "pairingSources": [
+        "nelson-dispatch",
+        "rmg-timeline",
+        "clayton-craig-2004",
+        "adkin-2005",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-rs-breaks-line",
+        "ev-santa-ana-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-royal-sovereign",
@@ -2103,7 +2241,19 @@
       "end": "13:10",
       "intensity": 0.5,
       "startMs": -5181536100000,
-      "endMs": -5181533400000
+      "endMs": -5181533400000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-royal-sovereign",
@@ -2112,7 +2262,19 @@
       "end": "12:55",
       "intensity": 0.4,
       "startMs": -5181536400000,
-      "endMs": -5181534300000
+      "endMs": -5181534300000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-royal-sovereign",
@@ -2121,7 +2283,19 @@
       "end": "12:50",
       "intensity": 0.4,
       "startMs": -5181536400000,
-      "endMs": -5181534600000
+      "endMs": -5181534600000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-belleisle",
@@ -2131,7 +2305,19 @@
       "intensity": 0.9,
       "primary": true,
       "startMs": -5181536400000,
-      "endMs": -5181533400000
+      "endMs": -5181533400000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-belleisle",
@@ -2140,7 +2326,19 @@
       "end": "14:10",
       "intensity": 0.8,
       "startMs": -5181534000000,
-      "endMs": -5181529800000
+      "endMs": -5181529800000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-belleisle",
@@ -2149,7 +2347,19 @@
       "end": "15:25",
       "intensity": 0.7,
       "startMs": -5181532200000,
-      "endMs": -5181525300000
+      "endMs": -5181525300000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-belleisle",
@@ -2158,7 +2368,19 @@
       "end": "13:55",
       "intensity": 0.6,
       "startMs": -5181532800000,
-      "endMs": -5181530700000
+      "endMs": -5181530700000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-belleisle",
@@ -2167,7 +2389,19 @@
       "end": "13:30",
       "intensity": 0.4,
       "startMs": -5181534000000,
-      "endMs": -5181532200000
+      "endMs": -5181532200000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-mars",
@@ -2177,7 +2411,19 @@
       "intensity": 0.9,
       "primary": true,
       "startMs": -5181536100000,
-      "endMs": -5181530400000
+      "endMs": -5181530400000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-mars",
@@ -2186,7 +2432,19 @@
       "end": "13:00",
       "intensity": 0.6,
       "startMs": -5181536400000,
-      "endMs": -5181534000000
+      "endMs": -5181534000000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-mars",
@@ -2195,7 +2453,19 @@
       "end": "13:05",
       "intensity": 0.5,
       "startMs": -5181535500000,
-      "endMs": -5181533700000
+      "endMs": -5181533700000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-mars",
@@ -2204,7 +2474,19 @@
       "end": "13:45",
       "intensity": 0.5,
       "startMs": -5181533700000,
-      "endMs": -5181531300000
+      "endMs": -5181531300000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-tonnant",
@@ -2216,7 +2498,18 @@
       "locked": true,
       "lockedNote": "Algésiras ran her bowsprit into Tonnant's mizzen rigging and the two lay locked together while her boarders were repelled.",
       "startMs": -5181535200000,
-      "endMs": -5181528600000
+      "endMs": -5181528600000,
+      "pairingConfidence": "approximate",
+      "pairingSources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-algesiras-taken"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-tonnant",
@@ -2225,7 +2518,19 @@
       "end": "13:20",
       "intensity": 0.5,
       "startMs": -5181534900000,
-      "endMs": -5181532800000
+      "endMs": -5181532800000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-tonnant",
@@ -2234,7 +2539,19 @@
       "end": "14:20",
       "intensity": 0.5,
       "startMs": -5181532200000,
-      "endMs": -5181529200000
+      "endMs": -5181529200000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-bellerophon",
@@ -2246,7 +2563,19 @@
       "locked": true,
       "lockedNote": "Aigle fell aboard Bellerophon and the two ships fought muzzle to muzzle, grenades from Aigle's tops setting Bellerophon's deck alight.",
       "startMs": -5181535500000,
-      "endMs": -5181531600000
+      "endMs": -5181531600000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-bellerophon",
@@ -2255,7 +2584,18 @@
       "end": "14:45",
       "intensity": 0.8,
       "startMs": -5181535800000,
-      "endMs": -5181527700000
+      "endMs": -5181527700000,
+      "pairingConfidence": "approximate",
+      "pairingSources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-monarca-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-bellerophon",
@@ -2264,7 +2604,19 @@
       "end": "13:30",
       "intensity": 0.5,
       "startMs": -5181534600000,
-      "endMs": -5181532200000
+      "endMs": -5181532200000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-bellerophon",
@@ -2273,7 +2625,19 @@
       "end": "13:35",
       "intensity": 0.5,
       "startMs": -5181534000000,
-      "endMs": -5181531900000
+      "endMs": -5181531900000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-colossus",
@@ -2283,7 +2647,17 @@
       "intensity": 0.9,
       "primary": true,
       "startMs": -5181534600000,
-      "endMs": -5181523800000
+      "endMs": -5181523800000,
+      "pairingConfidence": "approximate",
+      "pairingSources": [
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-swiftsure-fr-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-colossus",
@@ -2292,7 +2666,19 @@
       "end": "13:40",
       "intensity": 0.8,
       "startMs": -5181534300000,
-      "endMs": -5181531600000
+      "endMs": -5181531600000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-colossus",
@@ -2301,7 +2687,18 @@
       "end": "14:35",
       "intensity": 0.9,
       "startMs": -5181532800000,
-      "endMs": -5181528300000
+      "endMs": -5181528300000,
+      "pairingConfidence": "approximate",
+      "pairingSources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-bahama-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-achille",
@@ -2310,7 +2707,19 @@
       "end": "13:40",
       "intensity": 0.7,
       "startMs": -5181534000000,
-      "endMs": -5181531600000
+      "endMs": -5181531600000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-achille",
@@ -2320,7 +2729,18 @@
       "intensity": 0.9,
       "primary": true,
       "startMs": -5181531300000,
-      "endMs": -5181525300000
+      "endMs": -5181525300000,
+      "pairingConfidence": "approximate",
+      "pairingSources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-argonauta-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-achille",
@@ -2329,7 +2749,17 @@
       "end": "17:10",
       "intensity": 0.8,
       "startMs": -5181524400000,
-      "endMs": -5181519000000
+      "endMs": -5181519000000,
+      "pairingConfidence": "approximate",
+      "pairingSources": [
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-berwick-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-revenge",
@@ -2338,7 +2768,19 @@
       "end": "13:35",
       "intensity": 0.6,
       "startMs": -5181534300000,
-      "endMs": -5181531900000
+      "endMs": -5181531900000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-revenge",
@@ -2347,7 +2789,19 @@
       "end": "14:00",
       "intensity": 0.6,
       "startMs": -5181533400000,
-      "endMs": -5181530400000
+      "endMs": -5181530400000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-revenge",
@@ -2356,7 +2810,19 @@
       "end": "14:20",
       "intensity": 0.7,
       "startMs": -5181532800000,
-      "endMs": -5181529200000
+      "endMs": -5181529200000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-revenge",
@@ -2366,7 +2832,19 @@
       "intensity": 0.8,
       "primary": true,
       "startMs": -5181532200000,
-      "endMs": -5181528000000
+      "endMs": -5181528000000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-defiance",
@@ -2378,7 +2856,21 @@
       "locked": true,
       "lockedNote": "Defiance lashed herself to Aigle to carry her by boarding.",
       "startMs": -5181529800000,
-      "endMs": -5181525000000
+      "endMs": -5181525000000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "adkin-2005",
+        "clayton-craig-2004",
+        "james-naval-history",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-spratt-swims-to-aigle",
+        "ev-aigle-taken"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-defiance",
@@ -2387,7 +2879,19 @@
       "end": "16:15",
       "intensity": 0.6,
       "startMs": -5181524400000,
-      "endMs": -5181522300000
+      "endMs": -5181522300000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-defiance",
@@ -2396,7 +2900,19 @@
       "end": "15:35",
       "intensity": 0.5,
       "startMs": -5181526800000,
-      "endMs": -5181524700000
+      "endMs": -5181524700000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-dreadnought",
@@ -2406,7 +2922,18 @@
       "intensity": 0.9,
       "primary": true,
       "startMs": -5181526200000,
-      "endMs": -5181522300000
+      "endMs": -5181522300000,
+      "pairingConfidence": "approximate",
+      "pairingSources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-san-juan-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-dreadnought",
@@ -2415,7 +2942,19 @@
       "end": "17:10",
       "intensity": 0.7,
       "startMs": -5181522000000,
-      "endMs": -5181519000000
+      "endMs": -5181519000000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-swiftsure",
@@ -2425,7 +2964,19 @@
       "intensity": 0.8,
       "primary": true,
       "startMs": -5181528600000,
-      "endMs": -5181523200000
+      "endMs": -5181523200000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-swiftsure",
@@ -2434,7 +2985,19 @@
       "end": "17:10",
       "intensity": 0.7,
       "startMs": -5181522600000,
-      "endMs": -5181519000000
+      "endMs": -5181519000000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-polyphemus",
@@ -2444,7 +3007,19 @@
       "intensity": 0.7,
       "primary": true,
       "startMs": -5181528000000,
-      "endMs": -5181524400000
+      "endMs": -5181524400000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-polyphemus",
@@ -2453,7 +3028,19 @@
       "end": "17:00",
       "intensity": 0.5,
       "startMs": -5181522000000,
-      "endMs": -5181519600000
+      "endMs": -5181519600000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-thunderer",
@@ -2463,7 +3050,19 @@
       "intensity": 0.7,
       "primary": true,
       "startMs": -5181529200000,
-      "endMs": -5181525600000
+      "endMs": -5181525600000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-thunderer",
@@ -2472,7 +3071,19 @@
       "end": "15:35",
       "intensity": 0.5,
       "startMs": -5181525600000,
-      "endMs": -5181524700000
+      "endMs": -5181524700000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-thunderer",
@@ -2481,7 +3092,19 @@
       "end": "17:00",
       "intensity": 0.6,
       "startMs": -5181522300000,
-      "endMs": -5181519600000
+      "endMs": -5181519600000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-defence",
@@ -2490,7 +3113,19 @@
       "end": "15:00",
       "intensity": 0.7,
       "startMs": -5181530400000,
-      "endMs": -5181526800000
+      "endMs": -5181526800000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-defence",
@@ -2500,7 +3135,17 @@
       "intensity": 0.9,
       "primary": true,
       "startMs": -5181528000000,
-      "endMs": -5181524700000
+      "endMs": -5181524700000,
+      "pairingConfidence": "approximate",
+      "pairingSources": [
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-san-ildefonso-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-prince",
@@ -2510,7 +3155,19 @@
       "intensity": 0.9,
       "primary": true,
       "startMs": -5181525600000,
-      "endMs": -5181517800000
+      "endMs": -5181517800000,
+      "pairingConfidence": "documented",
+      "pairingSources": [
+        "rmg-timeline",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-achille-fire"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-prince",
@@ -2519,7 +3176,19 @@
       "end": "15:10",
       "intensity": 0.7,
       "startMs": -5181529200000,
-      "endMs": -5181526200000
+      "endMs": -5181526200000,
+      "pairingConfidence": "approximate",
+      "pairingSources": [
+        "wikipedia-oob",
+        "adkin-2005",
+        "clayton-craig-2004"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-trinidad-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-victory",
@@ -2528,7 +3197,19 @@
       "end": "13:05",
       "intensity": 1,
       "startMs": -5181534900000,
-      "endMs": -5181533700000
+      "endMs": -5181533700000,
+      "pairingConfidence": "documented",
+      "pairingSources": [
+        "victory-log",
+        "rmg-timeline",
+        "nelson-dispatch"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-victory-breaks-line"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-victory",
@@ -2540,7 +3221,22 @@
       "locked": true,
       "lockedNote": "Redoutable fell aboard Victory and the two remained foul of one another for the rest of the action.",
       "startMs": -5181534300000,
-      "endMs": -5181529200000
+      "endMs": -5181529200000,
+      "pairingConfidence": "documented",
+      "pairingSources": [
+        "victory-log",
+        "rmg-timeline",
+        "nelson-dispatch",
+        "beatty-1807"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-victory-breaks-line",
+        "ev-victory-redoutable",
+        "ev-nelson-shot"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-victory",
@@ -2549,7 +3245,19 @@
       "end": "13:15",
       "intensity": 0.6,
       "startMs": -5181535200000,
-      "endMs": -5181533100000
+      "endMs": -5181533100000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-temeraire",
@@ -2561,7 +3269,21 @@
       "locked": true,
       "lockedNote": "Téméraire ran aboard Redoutable on the side away from Victory, making three ships fast together.",
       "startMs": -5181533700000,
-      "endMs": -5181529200000
+      "endMs": -5181529200000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "rmg-timeline",
+        "clayton-craig-2004",
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-temeraire-joins",
+        "ev-redoutable-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-temeraire",
@@ -2572,7 +3294,21 @@
       "locked": true,
       "lockedNote": "Fougueux ran into Téméraire's starboard side and was lashed there and boarded, completing the four ships locked together.",
       "startMs": -5181532800000,
-      "endMs": -5181530400000
+      "endMs": -5181530400000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "rmg-timeline",
+        "clayton-craig-2004",
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-temeraire-joins",
+        "ev-fougueux-taken"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-neptune",
@@ -2581,7 +3317,19 @@
       "end": "14:15",
       "intensity": 0.9,
       "startMs": -5181534000000,
-      "endMs": -5181529500000
+      "endMs": -5181529500000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-neptune",
@@ -2591,7 +3339,19 @@
       "intensity": 1,
       "primary": true,
       "startMs": -5181533400000,
-      "endMs": -5181526200000
+      "endMs": -5181526200000,
+      "pairingConfidence": "approximate",
+      "pairingSources": [
+        "wikipedia-oob",
+        "adkin-2005",
+        "clayton-craig-2004"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-trinidad-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-neptune",
@@ -2600,7 +3360,19 @@
       "end": "13:25",
       "intensity": 0.4,
       "startMs": -5181534000000,
-      "endMs": -5181532500000
+      "endMs": -5181532500000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-conqueror",
@@ -2610,7 +3382,19 @@
       "intensity": 1,
       "primary": true,
       "startMs": -5181532500000,
-      "endMs": -5181529500000
+      "endMs": -5181529500000,
+      "pairingConfidence": "documented",
+      "pairingSources": [
+        "rmg-timeline",
+        "nelson-dispatch",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-bucentaure-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-conqueror",
@@ -2619,7 +3403,19 @@
       "end": "14:50",
       "intensity": 0.7,
       "startMs": -5181531600000,
-      "endMs": -5181527400000
+      "endMs": -5181527400000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-conqueror",
@@ -2628,7 +3424,19 @@
       "end": "15:00",
       "intensity": 0.5,
       "startMs": -5181528600000,
-      "endMs": -5181526800000
+      "endMs": -5181526800000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-leviathan",
@@ -2638,7 +3446,18 @@
       "intensity": 1,
       "primary": true,
       "startMs": -5181531600000,
-      "endMs": -5181526800000
+      "endMs": -5181526800000,
+      "pairingConfidence": "approximate",
+      "pairingSources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-san-agustin-taken"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-leviathan",
@@ -2647,7 +3466,19 @@
       "end": "13:40",
       "intensity": 0.6,
       "startMs": -5181532800000,
-      "endMs": -5181531600000
+      "endMs": -5181531600000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-leviathan",
@@ -2656,7 +3487,19 @@
       "end": "16:00",
       "intensity": 0.5,
       "startMs": -5181525600000,
-      "endMs": -5181523200000
+      "endMs": -5181523200000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-britannia",
@@ -2666,7 +3509,19 @@
       "intensity": 0.8,
       "primary": true,
       "startMs": -5181531300000,
-      "endMs": -5181526200000
+      "endMs": -5181526200000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-britannia",
@@ -2675,7 +3530,19 @@
       "end": "14:15",
       "intensity": 0.5,
       "startMs": -5181531600000,
-      "endMs": -5181529500000
+      "endMs": -5181529500000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-britannia",
@@ -2684,7 +3551,19 @@
       "end": "16:20",
       "intensity": 0.4,
       "startMs": -5181525000000,
-      "endMs": -5181522000000
+      "endMs": -5181522000000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-agamemnon",
@@ -2694,7 +3573,19 @@
       "intensity": 0.7,
       "primary": true,
       "startMs": -5181530400000,
-      "endMs": -5181526200000
+      "endMs": -5181526200000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-agamemnon",
@@ -2703,7 +3594,19 @@
       "end": "16:20",
       "intensity": 0.7,
       "startMs": -5181525600000,
-      "endMs": -5181522000000
+      "endMs": -5181522000000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-ajax",
@@ -2713,7 +3616,19 @@
       "intensity": 0.7,
       "primary": true,
       "startMs": -5181526800000,
-      "endMs": -5181520500000
+      "endMs": -5181520500000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-ajax",
@@ -2722,7 +3637,19 @@
       "end": "14:50",
       "intensity": 0.4,
       "startMs": -5181529800000,
-      "endMs": -5181527400000
+      "endMs": -5181527400000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-orion",
@@ -2731,7 +3658,19 @@
       "end": "14:40",
       "intensity": 0.6,
       "startMs": -5181530400000,
-      "endMs": -5181528000000
+      "endMs": -5181528000000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-orion",
@@ -2741,7 +3680,18 @@
       "intensity": 1,
       "primary": true,
       "startMs": -5181525000000,
-      "endMs": -5181520500000
+      "endMs": -5181520500000,
+      "pairingConfidence": "approximate",
+      "pairingSources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-intrepide-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-orion",
@@ -2750,7 +3700,19 @@
       "end": "14:35",
       "intensity": 0.5,
       "startMs": -5181531000000,
-      "endMs": -5181528300000
+      "endMs": -5181528300000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-minotaur",
@@ -2760,7 +3722,18 @@
       "intensity": 1,
       "primary": true,
       "startMs": -5181524400000,
-      "endMs": -5181519600000
+      "endMs": -5181519600000,
+      "pairingConfidence": "approximate",
+      "pairingSources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-neptuno-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-minotaur",
@@ -2769,7 +3742,19 @@
       "end": "16:15",
       "intensity": 0.6,
       "startMs": -5181524100000,
-      "endMs": -5181522300000
+      "endMs": -5181522300000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-spartiate",
@@ -2779,7 +3764,18 @@
       "intensity": 0.9,
       "primary": true,
       "startMs": -5181524100000,
-      "endMs": -5181519600000
+      "endMs": -5181519600000,
+      "pairingConfidence": "approximate",
+      "pairingSources": [
+        "wikipedia-oob",
+        "adkin-2005"
+      ],
+      "pairingBasis": "event",
+      "attestedBy": [
+        "ev-neptuno-strikes"
+      ],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-spartiate",
@@ -2788,7 +3784,19 @@
       "end": "16:15",
       "intensity": 0.6,
       "startMs": -5181524100000,
-      "endMs": -5181522300000
+      "endMs": -5181522300000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-africa",
@@ -2797,7 +3805,19 @@
       "end": "13:20",
       "intensity": 0.6,
       "startMs": -5181535800000,
-      "endMs": -5181532800000
+      "endMs": -5181532800000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-africa",
@@ -2807,7 +3827,19 @@
       "intensity": 0.8,
       "primary": true,
       "startMs": -5181528000000,
-      "endMs": -5181523200000
+      "endMs": -5181523200000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-africa",
@@ -2816,7 +3848,19 @@
       "end": "12:40",
       "intensity": 0.4,
       "startMs": -5181537000000,
-      "endMs": -5181535200000
+      "endMs": -5181535200000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-victory",
@@ -2825,7 +3869,19 @@
       "end": "12:50",
       "intensity": 0.4,
       "startMs": -5181535500000,
-      "endMs": -5181534600000
+      "endMs": -5181534600000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-mars",
@@ -2834,7 +3890,19 @@
       "end": "12:40",
       "intensity": 0.4,
       "startMs": -5181536700000,
-      "endMs": -5181535200000
+      "endMs": -5181535200000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     },
     {
       "a": "gb-revenge",
@@ -2843,7 +3911,19 @@
       "end": "13:20",
       "intensity": 0.4,
       "startMs": -5181534600000,
-      "endMs": -5181532800000
+      "endMs": -5181532800000,
+      "pairingConfidence": "high-confidence-reconstruction",
+      "pairingSources": [
+        "nelson-dispatch",
+        "adkin-2005",
+        "goodwin-2005",
+        "clayton-craig-2004",
+        "wikipedia-oob"
+      ],
+      "pairingBasis": "inherited",
+      "attestedBy": [],
+      "timingConfidence": "approximate",
+      "intensityBasis": "model"
     }
   ]
 }

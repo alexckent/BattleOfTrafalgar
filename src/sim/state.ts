@@ -36,6 +36,17 @@ export interface ShipRuntimeState {
   mastsLost: number;
   /** Historical timestamp at which the vessel last changed state. */
   lastChangeMs: number | null;
+  /**
+   * When the vessel was destroyed, and how.
+   *
+   * Kept separately from `lastChangeMs` because a destruction is not one event:
+   * the French Achille blew up and then took several minutes to go, which is
+   * two records at two times. The renderer needs the first of them to know how
+   * far through the sequence she is, and `lastChangeMs` would be moved on by
+   * the second.
+   */
+  destroyedAtMs: number | null;
+  destroyedBy: 'explosion' | 'foundering' | null;
   notes: string[];
 }
 
@@ -76,6 +87,8 @@ export function initialShipState(ship: Ship): ShipRuntimeState {
     flagStateReconstructed: false,
     mastsLost: 0,
     lastChangeMs: null,
+    destroyedAtMs: null,
+    destroyedBy: null,
     notes: [],
   };
 }
@@ -119,6 +132,12 @@ export function reconstructFleetState(
         if (effect.status === 'exploded' || effect.status === 'sunk') {
           s.flagState = 'destroyed';
           s.flagStateReconstructed = false;
+          // The first record of her destruction is the one that counts: a ship
+          // that blew up and then sank was destroyed when she blew up.
+          if (s.destroyedAtMs === null) {
+            s.destroyedAtMs = event.timeMs;
+            s.destroyedBy = effect.status === 'exploded' ? 'explosion' : 'foundering';
+          }
         }
       }
       if (effect.flagState) {

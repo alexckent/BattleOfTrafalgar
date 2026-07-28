@@ -106,6 +106,109 @@ export function hullShape(ship: Ship): HullShape {
   return shape;
 }
 
+/* ------------------------------------------------------------------ */
+/* Sails and rigging                                                   */
+/* ------------------------------------------------------------------ */
+
+/**
+ * What a ship of 1805 looked like from above.
+ *
+ * The vessels here were hulls, deck lines and mast dots, which is a plan of a
+ * ship rather than a picture of one: the whole of what made these vessels
+ * recognisable — the courses and topsails spread on their yards — was missing.
+ *
+ * A square sail seen from directly overhead is its yard, drawn athwartships,
+ * and the belly of the canvas bulging away to leeward. That is what these
+ * shapes describe. The geometry is parametric, from the vessel's own recorded
+ * rate and number of masts, in the same way the hull is: nothing is imported.
+ *
+ * Fighting sail is not full sail. Ships went into action under topsails, with
+ * the courses commonly hauled up out of the way of the guns and the risk of
+ * fire, so the topsails here are the larger of the two.
+ */
+export interface Yard {
+  /** Position along the keel in vessel-local metres, stern negative. */
+  alongM: number;
+  /** Half the yard's length, athwartships. */
+  halfSpanM: number;
+  /** How deep the sail hangs, along the keel. */
+  dropM: number;
+  kind: 'course' | 'topsail';
+}
+
+/**
+ * The yards on each standing mast, from stern to bow, matching `HullShape.masts`.
+ */
+export function sailPlan(ship: Ship): Yard[][] {
+  const { lengthM, beamM, masts } = hullDimensions(ship);
+  const shape = hullShape(ship);
+  const square = ship.vesselCategory === 'schooner' || ship.vesselCategory === 'cutter' ? false : true;
+  if (!square) return shape.masts.map(() => []);
+
+  return shape.masts.map((at, i) => {
+    // The main mast crosses the longest yards, the mizzen the shortest.
+    // Victory's main yard was about twice her beam, which is the proportion
+    // used here.
+    const scale = (masts === 3 ? ([0.72, 1, 0.86][i] ?? 0.8) : 0.9) as number;
+    const courseYard = beamM * 2 * scale;
+    return [
+      {
+        // The course is the lower sail, and its yard is the longer.
+        alongM: at - lengthM * 0.02,
+        halfSpanM: courseYard / 2,
+        dropM: lengthM * 0.085 * scale,
+        kind: 'course',
+      },
+      {
+        // The topsail is set above it on a shorter yard, and is the sail these
+        // ships actually fought under.
+        alongM: at + lengthM * 0.035,
+        halfSpanM: (courseYard * 0.78) / 2,
+        dropM: lengthM * 0.105 * scale,
+        kind: 'topsail',
+      },
+    ];
+  });
+}
+
+/**
+ * Which way the canvas bellies, as a vessel-local unit vector.
+ *
+ * The sail is pushed away from the wind, so the belly lies down-wind. This is
+ * given in hull coordinates — `y` along the keel towards the bow, `x` across
+ * to starboard — so a renderer that has already rotated into the hull's frame
+ * can use it directly.
+ */
+export function sailBelly(headingDeg: number, windDirFromDeg: number): { x: number; y: number } {
+  // Wind *from* WNW blows *towards* ESE; then into the hull's frame.
+  const towards = ((windDirFromDeg + 180 - headingDeg) * Math.PI) / 180;
+  return { x: Math.sin(towards), y: Math.cos(towards) };
+}
+
+/**
+ * How much canvas a vessel is showing, 0–1.
+ *
+ * A ship that has been badly knocked about has her sails shot through, and a
+ * ship that has struck or been taken has them clewed up or hanging in rags. As
+ * everywhere else, this follows the documented state and never decides it.
+ */
+export function sailSet(status: OperationalStatus, damage: string, standingMasts: number): number {
+  if (standingMasts <= 0) return 0;
+  if (status === 'sunk' || status === 'exploded') return 0;
+  if (status === 'captured' || status === 'colours-struck') return 0.25;
+  if (status === 'disabled' || status === 'sinking') return 0.3;
+  switch (damage) {
+    case 'critical':
+      return 0.35;
+    case 'heavy':
+      return 0.55;
+    case 'moderate':
+      return 0.8;
+    default:
+      return 1;
+  }
+}
+
 /**
  * How many masts a vessel still has standing. Mast loss is driven entirely by
  * documented damage events, never by the renderer.

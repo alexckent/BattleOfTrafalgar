@@ -436,10 +436,72 @@ const START_MS = t('05:30');
 
 /* --- Engagements ---------------------------------------------------- */
 
+/**
+ * Evidence, engagement by engagement.
+ *
+ * Every one of these pairings used to inherit one file-level confidence and
+ * one file-level source list, which is a claim about the whole set rather than
+ * about any pairing in it — and the set is not uniform. Some of these pairs are
+ * named together in a documented event with its own citations; most are
+ * attested only by the general narrative sources listed at the head of the
+ * file; the start and end minutes are a reconstruction in every case, and the
+ * intensity is a modelling choice in every case.
+ *
+ * Rather than write 81 citations by hand — which would mean inventing most of
+ * them — the pairings that ARE separately attested are derived here from the
+ * event record: where an event names both ships, that event's sources are
+ * carried on to the pairing and it is marked as separately attested. Everything
+ * else says plainly that it inherits, and says what it inherits.
+ */
+function attestationFor(a, b) {
+  const naming = eventsFile.events.filter(
+    (ev) => Array.isArray(ev.ships) && ev.ships.includes(a) && ev.ships.includes(b),
+  );
+  if (naming.length === 0) {
+    return {
+      pairingConfidence: engagementsFile.confidence,
+      pairingSources: engagementsFile.sources,
+      pairingBasis: 'inherited',
+      attestedBy: [],
+    };
+  }
+  const sources = [...new Set(naming.flatMap((ev) => ev.sources ?? []))];
+  const best = naming.some((ev) => ev.confidence === 'documented')
+    ? 'documented'
+    : naming.some((ev) => ev.confidence === 'high-confidence-reconstruction')
+      ? 'high-confidence-reconstruction'
+      : 'approximate';
+  return {
+    pairingConfidence: best,
+    pairingSources: sources,
+    pairingBasis: 'event',
+    attestedBy: naming.map((ev) => ev.id),
+  };
+}
+
 const engagements = engagementsFile.engagements.map((e, i) => {
   if (!byId.has(e.a)) throw new Error(`Engagement ${i}: unknown ship ${e.a}`);
   if (!byId.has(e.b)) throw new Error(`Engagement ${i}: unknown ship ${e.b}`);
-  return { ...e, startMs: t(e.start), endMs: t(e.end), index: i };
+  const derived = attestationFor(e.a, e.b);
+  return {
+    ...e,
+    startMs: t(e.start),
+    endMs: t(e.end),
+    index: i,
+    /* What is claimed about the pairing itself. */
+    pairingConfidence: e.confidence ?? derived.pairingConfidence,
+    pairingSources: e.sources ?? derived.pairingSources,
+    pairingBasis: e.sources ? 'curated' : derived.pairingBasis,
+    attestedBy: derived.attestedBy,
+    /*
+     * And what is NOT claimed. The minute a pair opened and ceased fire is a
+     * reconstruction bounded by the documented events, and the rate of fire is
+     * a model of a well-drilled crew of the period. Neither is evidence, and
+     * neither should be read as evidence because it sits beside some.
+     */
+    timingConfidence: 'approximate',
+    intensityBasis: 'model',
+  };
 });
 
 /** first moment a ship is under fire */
@@ -1241,6 +1303,9 @@ const dispatches = events
     text: e.dispatch,
     detail: e.detail ?? null,
     quotation: e.quotation ?? null,
+    // Readings the sources disagree on, carried through so the dispatch can
+    // show the disagreement rather than presenting one reading as settled.
+    alternatives: e.alternatives ?? null,
     shipIds: e.ships ?? [],
     primaryShipId: e.primaryShip ?? null,
     primaryShipNation: e.primaryShip ? NATION_OF(e.primaryShip) : null,

@@ -189,6 +189,18 @@ export function DispatchFeed(props: Props): JSX.Element {
               {isOpen ? (
                 <div className="dispatch__details">
                   {d.detail ? <p>{d.detail}</p> : null}
+                  {d.alternatives && d.alternatives.length > 0 ? (
+                    <div className="dispatch__dispute">
+                      <h4>Where the records disagree</h4>
+                      <ul>
+                        {d.alternatives.map((alt, i) => (
+                          <li key={`${d.id}-alt-${i}`}>
+                            {alt.time ? <strong>{alt.time}</strong> : null} {alt.claim}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
                   <ul>
                     {d.sources.map((id) => {
                       const s = sourceById.get(id);

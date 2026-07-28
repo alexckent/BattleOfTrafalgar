@@ -64,9 +64,22 @@ function siteUrl(): Plugin {
   };
 }
 
+/*
+ * The version the running application reports.
+ *
+ * It used to be typed out a second time in `src/app/App.tsx`, which meant the
+ * number on the Diagnostics screen could disagree with the number in the
+ * offline package manifest — and the whole point of showing it is to tell a
+ * viewer which build their phone is actually holding. There is now one source
+ * for it, and this is it.
+ */
+const PKG_VERSION = (JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as { version: string })
+  .version;
+
 export default defineConfig(({ command }) => ({
   // GitHub Pages serves the site from /<repo>/, so asset URLs must be relative.
   base: command === 'build' ? './' : '/',
+  define: { __APP_VERSION__: JSON.stringify(PKG_VERSION) },
   plugins: [react(), processedData(), siteUrl()],
   resolve: { alias: { '@': path.join(ROOT, 'src') } },
   build: {

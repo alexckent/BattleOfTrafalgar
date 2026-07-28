@@ -1,7 +1,7 @@
 {
   "name": "trafalgar-1805-live-battle-map",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "Trafalgar 1805: Live Battle Map — an offline-first PWA reconstruction of the Battle of Trafalgar",
   "license": "MIT",
@@ -21,7 +21,8 @@
     "test:e2e": "playwright test",
     "verify:offline": "node scripts/verify-offline.mjs",
     "size": "node scripts/report-size.mjs",
-    "build:og": "node scripts/build-og-image.mjs"
+    "build:og": "node scripts/build-og-image.mjs",
+    "build:icons": "node scripts/build-icons.mjs"
   },
   "dependencies": {
     "pixi.js": "8.6.6",

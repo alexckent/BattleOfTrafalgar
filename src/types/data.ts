@@ -229,6 +229,25 @@ export interface EventEffect {
   seq: number;
 }
 
+/**
+ * A reading of an event that the sources do not agree on.
+ *
+ * Some of the best-recorded moments of the day are recorded twice, differently.
+ * Beatty and the Royal Museums Greenwich chronology put Nelson's death at about
+ * half past four; a record of Victory's log has it shortly after twenty to
+ * four. Choosing one and saying nothing would present a contested minute as a
+ * settled one, which is exactly the kind of invented precision this
+ * reconstruction is supposed to avoid. The event keeps the reading it plays on,
+ * and carries the others here to be shown beside it.
+ */
+export interface EventAlternative {
+  /** The time this reading gives, as HH:MM, or null where it gives none. */
+  time: string | null;
+  /** What this reading says. */
+  claim: string;
+  sources: string[];
+}
+
 export interface BattleEvent {
   id: string;
   time: string;
@@ -245,6 +264,8 @@ export interface BattleEvent {
   dispatch?: string;
   detail?: string;
   quotation?: { text: string; attributedTo: string; sources: string[] };
+  /** Readings the sources disagree on. Shown beside the one that is played. */
+  alternatives?: EventAlternative[];
   ships: string[];
   primaryShip?: string;
   captor?: string;
@@ -262,6 +283,26 @@ export interface Engagement {
   endMs: number;
   intensity: number;
   primary?: boolean;
+  /** Recorded as physically in contact: fallen aboard, lashed, or foul. */
+  locked?: boolean;
+  /*
+   * Evidence for this pairing in particular.
+   *
+   * These used to be one claim about all 81 pairings — a single confidence and
+   * a single source list at the head of the file — which said the same thing
+   * about a pair named in Collingwood's despatch as about a pair carried only
+   * by a general narrative. Each pairing now carries its own.
+   */
+  pairingConfidence: Confidence;
+  pairingSources: string[];
+  /** Where that came from: a curated citation, an event, or the file default. */
+  pairingBasis: 'curated' | 'event' | 'inherited';
+  /** Events naming both ships together, where there are any. */
+  attestedBy: string[];
+  /** The minute a pair opened and ceased fire is always a reconstruction. */
+  timingConfidence: Confidence;
+  /** And the rate of fire is always a model of a period crew, never evidence. */
+  intensityBasis: 'model';
 }
 
 export interface Keyframe {
@@ -303,6 +344,7 @@ export interface Dispatch {
   text: string;
   detail: string | null;
   quotation: { text: string; attributedTo: string; sources: string[] } | null;
+  alternatives: EventAlternative[] | null;
   shipIds: string[];
   primaryShipId: string | null;
   primaryShipNation: Nation | null;

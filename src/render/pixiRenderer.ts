@@ -10,10 +10,22 @@ import {
 import type { Projection } from '@/geo/projection';
 import type { Dataset } from '@/data/load';
 import { detailLevel, worldToScreen, type CameraState } from './camera';
-import { fireFor, fireIntensity, flashFor, smokeFor, splashesFor } from './effects';
+import {
+  broadsideGlow,
+  explosionFor,
+  fireFor,
+  fireIntensity,
+  gunportFlashesFor,
+  impactsFor,
+  smokeFor,
+  splashesFor,
+  swellPhaseM,
+  SWELL_SPACING_M,
+  wreckFor,
+} from './effects';
 import { controlColour, damageAlpha, daylightTint, statusSymbol, type Palette } from './palette';
 import { buildScene, labelledVessels, type SceneModel, type VesselVisual } from './sceneModel';
-import { ensignFor, hullShape } from './shipArt';
+import { ensignFor, hullShape, sailBelly, sailPlan } from './shipArt';
 import type { ChartRenderer, RenderFrame, RendererStats } from './types';
 
 /**
@@ -55,10 +67,15 @@ function radialTexture(size: number, soft: number): Texture {
 interface VesselNode {
   container: Container;
   hull: Graphics;
+  /** Yards and canvas. Redrawn when the wind's bearing on her changes. */
+  sails: Graphics;
   ensign: Graphics;
   flash: Graphics;
+  /** Strikes on this hull: the splinters her own timbers threw. */
+  hits: Graphics;
   wake: Graphics;
   appearanceKey: string;
+  sailKey: string;
 }
 
 export class PixiChartRenderer implements ChartRenderer {
@@ -77,6 +94,10 @@ export class PixiChartRenderer implements ChartRenderer {
 
   private chartGraphics = new Graphics();
   private gridGraphics = new Graphics();
+  /** The swell, redrawn each frame; only visible when zoomed in far enough. */
+  private swellGraphics = new Graphics();
+  /** Shock ring and debris: geometry that does not fit the sprite pools. */
+  private effectGraphics = new Graphics();
   private trackGraphics = new Graphics();
   private uncertaintyGraphics = new Graphics();
   private userGraphics = new Graphics();
@@ -117,7 +138,9 @@ export class PixiChartRenderer implements ChartRenderer {
       this.effectLayer,
       this.userLayer,
     );
-    this.chartLayer.addChild(this.chartGraphics, this.gridGraphics);
+    // The swell goes down first, so the coast is drawn over the open water.
+    this.chartLayer.addChild(this.swellGraphics, this.chartGraphics, this.gridGraphics);
+    this.effectLayer.addChild(this.effectGraphics);
     this.trackLayer.addChild(this.trackGraphics);
     this.uncertaintyLayer.addChild(this.uncertaintyGraphics);
     this.userLayer.addChild(this.userGraphics);
@@ -284,13 +307,75 @@ export class PixiChartRenderer implements ChartRenderer {
     const container = new Container();
     const wake = new Graphics();
     const hull = new Graphics();
+    const sails = new Graphics();
     const ensign = new Graphics();
     const flash = new Graphics();
-    container.addChild(wake, hull, ensign, flash);
+    const hits = new Graphics();
+    container.addChild(wake, hull, sails, ensign, flash, hits);
     this.vesselLayer.addChild(container);
-    node = { container, hull, ensign, flash, wake, appearanceKey: '' };
+    node = { container, hull, sails, ensign, flash, hits, wake, appearanceKey: '', sailKey: '' };
     this.vesselNodes.set(v.ship.id, node);
     return node;
+  }
+
+  /**
+   * The yards and what is set on them.
+   *
+   * Drawn into their own display object because, unlike the hull, they depend
+   * on where the wind is: the canvas bellies to leeward, so it has to be
+   * redrawn when the vessel's heading relative to the wind changes. The bearing
+   * is quantised into sixteen buckets so that a slow turn redraws the sails a
+   * handful of times rather than on every frame.
+   */
+  private drawSails(node: VesselNode, v: VesselVisual, palette: Palette, windDirFromDeg: number): void {
+    const g = node.sails;
+    g.clear();
+    if (v.sailSet <= 0 || v.standingMasts <= 0) return;
+
+    const plan = sailPlan(v.ship);
+    const belly = sailBelly(v.headingDeg, windDirFromDeg);
+    const canvasColour = v.state.controlledBy === 'British' ? 0xf2e9d6 : 0xefe4cd;
+
+    for (let m = 0; m < Math.min(v.standingMasts, plan.length); m += 1) {
+      const yards = plan[m];
+      if (!yards) continue;
+      for (const yard of yards) {
+        const half = yard.halfSpanM;
+        /*
+         * Fighting sail. Ships went into action under topsails, with the
+         * courses commonly hauled up out of the way of the guns and the risk
+         * of fire, so a ship in action shows her course yards bare. The yard
+         * is crossed either way — it is part of the ship, not of the sail.
+         */
+        const set = yard.kind === 'course' ? v.sailSet > 0.75 : v.sailSet > 0.2;
+        if (set) {
+          const drop = yard.dropM * v.sailSet;
+          // The sail: a shallow bag of canvas hanging from the yard and pushed
+          // to leeward. Three points are enough to read at chart scale.
+          g.moveTo(-half, -yard.alongM);
+          g.quadraticCurveTo(belly.x * drop, -(yard.alongM + belly.y * drop), half, -yard.alongM);
+          g.lineTo(-half, -yard.alongM);
+          g.fill({ color: canvasColour as ColorSource, alpha: 0.34 + 0.28 * v.sailSet });
+        }
+
+        // The yard itself.
+        g.moveTo(-half, -yard.alongM);
+        g.lineTo(half, -yard.alongM);
+      }
+    }
+    g.stroke({ color: palette.ink as ColorSource, width: Math.max(0.35, v.beamM * 0.045), alpha: 0.75 });
+
+    // Fore-and-aft stays running the length of her, which is what makes a
+    // ship-rigged vessel read as rigged at all when she is small on screen.
+    const shape = hullShape(v.ship);
+    const standing = shape.masts.slice(0, v.standingMasts);
+    if (standing.length > 1) {
+      for (let i = 0; i < standing.length - 1; i += 1) {
+        g.moveTo(0, -(standing[i] as number));
+        g.lineTo(0, -(standing[i + 1] as number));
+      }
+      g.stroke({ color: palette.ink as ColorSource, width: Math.max(0.25, v.beamM * 0.03), alpha: 0.45 });
+    }
   }
 
   private drawVessel(node: VesselNode, v: VesselVisual, palette: Palette): void {
@@ -401,6 +486,58 @@ export class PixiChartRenderer implements ChartRenderer {
     }
   }
 
+  /**
+   * The swell.
+   *
+   * Every account of the day mentions two things about the sea: that there was
+   * almost no wind, and that a heavy westerly swell was already running — the
+   * front of the gale that wrecked most of the prizes in the following week.
+   * The chart used to be a flat sheet of colour. These are the crests of that
+   * swell, running before it.
+   *
+   * They are drawn only when the chart is close enough in for them to mean
+   * anything; with the whole battle on screen they would be a moiré pattern and
+   * nothing else.
+   */
+  private drawSwell(
+    scene: SceneModel,
+    camera: CameraState,
+    palette: Palette,
+    timeMs: number,
+    reducedMotion: boolean,
+  ): void {
+    const g = this.swellGraphics;
+    g.clear();
+    if (scene.detail === 'overview' || scene.detail === 'fleet') return;
+
+    // The swell at Trafalgar came in from the west, ahead of the gale.
+    const fromDeg = 270;
+    const dir = (fromDeg * Math.PI) / 180;
+    // Unit vector the crests travel along, and the one they lie along.
+    const tx = Math.sin(dir + Math.PI);
+    const ty = Math.cos(dir + Math.PI);
+    const phase = reducedMotion ? 0 : swellPhaseM(timeMs);
+
+    const half = (Math.max(camera.widthPx, camera.heightPx) / camera.scale) * 0.75;
+    const cx = camera.centreX;
+    const cy = camera.centreY;
+    const count = Math.min(90, Math.ceil((half * 2) / SWELL_SPACING_M));
+    const start = -Math.floor(count / 2);
+    for (let i = 0; i < count; i += 1) {
+      const along = (start + i) * SWELL_SPACING_M + phase;
+      const ox = cx + tx * along;
+      const oy = cy + ty * along;
+      // A crest lies across the direction of travel.
+      g.moveTo(ox - ty * half, -(oy + tx * half));
+      g.lineTo(ox + ty * half, -(oy - tx * half));
+    }
+    g.stroke({
+      color: palette.gridStrong as ColorSource,
+      width: Math.max(1.2 / camera.scale, 6),
+      alpha: 0.1,
+    });
+  }
+
   /* ---------------- main render ---------------- */
 
   render(frame: RenderFrame): void {
@@ -439,6 +576,8 @@ export class PixiChartRenderer implements ChartRenderer {
     this.app.renderer.background.color = palette.sea;
     this.chartLayer.alpha = 0.55 + 0.45 * light.brightness;
 
+    this.effectGraphics.clear();
+
     /* tracks */
     const tg = this.trackGraphics;
     tg.clear();
@@ -466,9 +605,13 @@ export class PixiChartRenderer implements ChartRenderer {
       ug.fill({ color: palette.uncertainty as ColorSource, alpha: 0.045 });
     }
 
+    /* the swell */
+    this.drawSwell(scene, camera, palette, timeMs, options.reducedMotion);
+
     /* vessels */
     const seen = new Set<string>();
     const minPx = 9; // a vessel never shrinks below this on screen
+    const windFrom = this.dataset.timeline.battle.wind.directionFromDeg;
     for (const v of scene.vessels) {
       seen.add(v.ship.id);
       const node = this.ensureVesselNode(v);
@@ -477,31 +620,55 @@ export class PixiChartRenderer implements ChartRenderer {
         this.drawVessel(node, v, palette);
         node.appearanceKey = key;
       }
+      // Sixteen buckets of relative wind: a slow turn redraws a few times.
+      const bellyBucket = Math.round((((v.headingDeg % 360) + 360) % 360) / 22.5);
+      const sailKey = `${bellyBucket}|${Math.round(v.sailSet * 8)}|${v.standingMasts}`;
+      if (sailKey !== node.sailKey) {
+        this.drawSails(node, v, palette, windFrom);
+        node.sailKey = sailKey;
+      }
+
       node.container.visible = true;
       node.container.position.set(v.x, -v.y);
       node.container.rotation = (v.headingDeg * Math.PI) / 180;
+
       const drawnLengthPx = v.lengthM * camera.scale;
       const boost = drawnLengthPx < minPx ? minPx / Math.max(drawnLengthPx, 0.001) : 1;
-      node.container.scale.set(boost);
 
-      // Wake, proportional to speed. Redrawn only when it changes materially.
+      /*
+       * Roll, and a hull going down.
+       *
+       * Seen from above, a ship heeling shows less of her beam, so the roll is
+       * a narrowing across the hull rather than anything that moves her off
+       * her position — she is where the reconstruction says she is, whatever
+       * the sea is doing under her.
+       */
+      const wreck = v.destroyedAgeMs !== null ? wreckFor(v.destroyedAgeMs) : null;
+      const heel = Math.abs(v.roll) * 0.12 + (wreck ? (wreck.listDeg / 90) * 0.7 : 0);
+      const settle = wreck ? 0.55 + wreck.afloat * 0.45 : 1;
+      node.container.scale.set(boost * (1 - heel) * settle, boost * settle);
+      node.container.alpha = wreck ? wreck.alpha : 1;
+      node.sails.visible = !wreck;
+
+      // Wake, proportional to speed, with a curl of foam at the bow.
       const wakeLen = Math.min(3, v.speedMs * 2.2) * v.lengthM * 0.6;
       const wg = node.wake;
       wg.clear();
-      if (wakeLen > 2 && !options.reducedMotion) {
+      if (wakeLen > 2 && !options.reducedMotion && !wreck) {
         wg.moveTo(0, v.lengthM * 0.5);
         wg.lineTo(0, v.lengthM * 0.5 + wakeLen);
         wg.stroke({ color: palette.smoke as ColorSource, width: v.beamM * 0.35, alpha: 0.16 });
+        // Foam under the bow: these ships were barely making steerage way in
+        // the light airs, so it is a suggestion rather than a bow wave.
+        const foam = Math.min(1, v.speedMs / 1.6);
+        if (foam > 0.05) {
+          wg.moveTo(-v.beamM * 0.45, -v.lengthM * 0.34);
+          wg.quadraticCurveTo(0, -v.lengthM * 0.58, v.beamM * 0.45, -v.lengthM * 0.34);
+          wg.stroke({ color: palette.splash as ColorSource, width: v.beamM * 0.12, alpha: 0.28 * foam });
+        }
       }
-
-      // Muzzle flash on the firing side.
-      const fg = node.flash;
-      fg.clear();
-      if (v.firingSide && !options.reducedMotion) {
-        const side = v.firingSide === 'starboard' ? 1 : -1;
-        fg.rect(side * v.beamM * 0.55, -v.lengthM * 0.28, side * v.beamM * 0.5, v.lengthM * 0.56);
-        fg.fill({ color: palette.flash as ColorSource, alpha: 0.75 });
-      }
+      node.flash.clear();
+      node.hits.clear();
     }
     for (const [id, node] of this.vesselNodes) {
       if (!seen.has(id)) node.container.visible = false;
@@ -515,7 +682,7 @@ export class PixiChartRenderer implements ChartRenderer {
     const density = options.lowPower ? 0.4 : 1;
 
     if (!options.reducedMotion) {
-      for (const b of scene.broadsides) {
+      for (const { broadside: b, firerSide, targetSide } of scene.gunnery) {
         const firer = scene.vesselById.get(b.shipId);
         if (!firer) continue;
         const puffs = smokeFor(b, timeMs, wind.directionFromDeg, wind.speedKn * 0.514444, density);
@@ -529,8 +696,44 @@ export class PixiChartRenderer implements ChartRenderer {
           s.width = d;
           s.height = d;
           s.alpha = puff.alpha;
-          s.tint = (puff.dark > 0.65 ? palette.smokeDark : palette.smoke) as ColorSource;
+          // A puff still lit by the charge that made it is nearer flame than smoke.
+          s.tint = (
+            puff.lit > 0.45 ? palette.flash : puff.dark > 0.65 ? palette.smokeDark : palette.smoke
+          ) as ColorSource;
         }
+
+        /*
+         * The rolling broadside: the ripple of gunport flashes running the
+         * length of her deck, drawn in her own frame so it follows her round.
+         */
+        const firerNode = this.vesselNodes.get(b.shipId);
+        if (firerNode) {
+          const fg = firerNode.flash;
+          const glow = broadsideGlow(b, timeMs);
+          if (glow > 0) {
+            fg.rect(
+              firerSide * firer.beamM * 0.35,
+              -firer.lengthM * 0.36,
+              firerSide * firer.beamM * 0.3,
+              firer.lengthM * 0.72,
+            );
+            fg.fill({ color: palette.flash as ColorSource, alpha: glow * 0.22 });
+          }
+          for (const port of gunportFlashesFor(b, timeMs, {
+            lengthM: firer.lengthM,
+            beamM: firer.beamM,
+            decks: firer.decks,
+            side: firerSide,
+            density,
+          })) {
+            fg.circle(port.offsetX, -port.offsetY, port.radiusM);
+            fg.fill({
+              color: (port.heat > 0.8 ? palette.flash : palette.fire) as ColorSource,
+              alpha: port.alpha,
+            });
+          }
+        }
+
         const target = scene.vesselById.get(b.targetId);
         if (target) {
           for (const sp of splashesFor(b, timeMs, density)) {
@@ -544,17 +747,30 @@ export class PixiChartRenderer implements ChartRenderer {
             s.alpha = sp.alpha;
             s.tint = palette.splash as ColorSource;
           }
-        }
-        const flash = flashFor(b, timeMs);
-        if (flash > 0 && flashUsed < this.flashPool.length) {
-          const s = this.flashPool[flashUsed] as Sprite;
-          flashUsed += 1;
-          s.visible = true;
-          s.position.set(firer.x, -firer.y);
-          s.width = firer.lengthM * 1.1;
-          s.height = firer.lengthM * 1.1;
-          s.alpha = flash * 0.5;
-          s.tint = palette.flash as ColorSource;
+
+          /* And what the shot that did not miss did to her side. */
+          const targetNode = this.vesselNodes.get(b.targetId);
+          if (targetNode) {
+            const hg = targetNode.hits;
+            for (const hit of impactsFor(b, timeMs, {
+              lengthM: target.lengthM,
+              beamM: target.beamM,
+              side: targetSide,
+              density,
+            })) {
+              for (const sp of hit.splinters) {
+                hg.moveTo(hit.offsetX, -hit.offsetY);
+                hg.lineTo(hit.offsetX + sp.dx, -(hit.offsetY + sp.dy));
+                hg.stroke({
+                  color: palette.parchment as ColorSource,
+                  width: Math.max(0.2, target.beamM * 0.035),
+                  alpha: sp.alpha,
+                });
+              }
+              hg.circle(hit.offsetX, -hit.offsetY, hit.radiusM);
+              hg.fill({ color: palette.smokeDark as ColorSource, alpha: hit.alpha * 0.8 });
+            }
+          }
         }
       }
     }
@@ -612,6 +828,116 @@ export class PixiChartRenderer implements ChartRenderer {
         s.height = flame.radiusM * 2;
         s.alpha = flame.alpha;
         s.tint = (flame.heat > 0.72 ? palette.flash : palette.fire) as ColorSource;
+      }
+    }
+
+    /*
+     * The magazine, and what was left of her.
+     *
+     * Only one vessel in this reconstruction is destroyed on the day: the
+     * French Achille, whose fire reached her magazine at about half past five.
+     * She used to be removed from the chart on the instant. She now blows up
+     * and then goes, and the wreck keeps burning while she settles.
+     */
+    for (const v of scene.vessels) {
+      if (v.destroyedAgeMs === null) continue;
+      const wreck = wreckFor(v.destroyedAgeMs);
+      if (!wreck) continue;
+
+      if (v.destroyedBy === 'explosion') {
+        const blast = explosionFor(v.ship.id, v.destroyedAgeMs, {
+          lengthM: v.lengthM,
+          beamM: v.beamM,
+          density,
+          windDirFromDeg: wind.directionFromDeg,
+          windSpeedMs: wind.speedKn * 0.514444,
+          reducedMotion: options.reducedMotion,
+        });
+        if (blast) {
+          for (const puff of blast.smoke) {
+            if (smokeUsed >= this.smokePool.length) break;
+            const s = this.smokePool[smokeUsed] as Sprite;
+            smokeUsed += 1;
+            s.visible = true;
+            s.position.set(v.x + puff.offsetX, -(v.y + puff.offsetY));
+            s.width = puff.radiusM * 2;
+            s.height = puff.radiusM * 2;
+            s.alpha = puff.alpha;
+            s.tint = (puff.lit > 0.5 ? palette.fire : palette.smokeDark) as ColorSource;
+          }
+          // The shock ring and the white of the magazine itself.
+          const eg = this.effectGraphics;
+          if (blast.shockAlpha > 0) {
+            eg.circle(v.x, -v.y, blast.shockRingM);
+            eg.stroke({
+              color: palette.splash as ColorSource,
+              width: Math.max(2 / camera.scale, v.beamM * 0.4),
+              alpha: blast.shockAlpha,
+            });
+          }
+          for (const piece of blast.debris) {
+            if (piece.spar) {
+              const half = piece.radiusM;
+              const cos = Math.cos(piece.angle);
+              const sin = Math.sin(piece.angle);
+              eg.moveTo(v.x + piece.offsetX - cos * half, -(v.y + piece.offsetY) - sin * half);
+              eg.lineTo(v.x + piece.offsetX + cos * half, -(v.y + piece.offsetY) + sin * half);
+              eg.stroke({
+                color: palette.wreck as ColorSource,
+                width: Math.max(0.6, v.beamM * 0.09),
+                alpha: piece.alpha,
+              });
+            } else {
+              eg.circle(v.x + piece.offsetX, -(v.y + piece.offsetY), piece.radiusM);
+              eg.fill({ color: palette.wreck as ColorSource, alpha: piece.alpha * 0.9 });
+            }
+          }
+          if (blast.flash > 0 && flashUsed < this.flashPool.length) {
+            const s = this.flashPool[flashUsed] as Sprite;
+            flashUsed += 1;
+            s.visible = true;
+            s.position.set(v.x, -v.y);
+            s.width = v.lengthM * (1.6 + blast.flash * 2.6);
+            s.height = s.width;
+            s.alpha = Math.min(0.85, blast.flash * 0.85);
+            s.tint = palette.flash as ColorSource;
+          }
+          for (const flame of blast.fireball) {
+            if (flashUsed >= this.flashPool.length) break;
+            const s = this.flashPool[flashUsed] as Sprite;
+            flashUsed += 1;
+            s.visible = true;
+            s.position.set(v.x + flame.offsetX, -(v.y + flame.offsetY));
+            s.width = flame.radiusM * 2;
+            s.height = flame.radiusM * 2;
+            s.alpha = flame.alpha;
+            s.tint = (flame.heat > 0.6 ? palette.flash : palette.fire) as ColorSource;
+          }
+        }
+      }
+
+      // She was still burning as she went.
+      if (wreck.burning > 0.02) {
+        const embers = fireFor(`${v.ship.id}-wreck`, timeMs, {
+          lengthM: v.lengthM,
+          beamM: v.beamM,
+          density,
+          windDirFromDeg: wind.directionFromDeg,
+          windSpeedMs: wind.speedKn * 0.514444,
+          intensity: wreck.burning,
+          reducedMotion: options.reducedMotion,
+        });
+        for (const flame of embers.flames) {
+          if (flashUsed >= this.flashPool.length) break;
+          const s = this.flashPool[flashUsed] as Sprite;
+          flashUsed += 1;
+          s.visible = true;
+          s.position.set(v.x + flame.offsetX, -(v.y + flame.offsetY));
+          s.width = flame.radiusM * 2;
+          s.height = flame.radiusM * 2;
+          s.alpha = flame.alpha * wreck.alpha;
+          s.tint = (flame.heat > 0.72 ? palette.flash : palette.fire) as ColorSource;
+        }
       }
     }
 

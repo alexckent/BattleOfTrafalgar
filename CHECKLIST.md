@@ -29,10 +29,18 @@ It is **not** complete, because:
 
 Those items are listed in full in the "Outstanding items" summary at the end of this file.
 
-Verified figures at the time of writing: **234 unit and integration tests pass**,
-**92 end-to-end tests pass** across the iPhone 12 Pro Max landscape and portrait profiles,
-**2 663 data-validation checks pass**, the production build succeeds, the offline
-verification passes 38 of 38 checks, and the package is **1.99 MB** against a 30 MB budget.
+Verified figures at the time of writing: **344 unit and integration tests pass**,
+**126 end-to-end tests pass** across the iPhone 12 Pro Max landscape and portrait profiles,
+**2 674 data-validation checks pass**, lint and strict type-checking are clean, the
+production build succeeds, the offline verification passes 39 of 39 checks, and the package
+is **2.45 MB** against a 30 MB budget.
+
+> **On these figures.** An external review found the numbers in this paragraph stale — this
+> file said 38 checks and 1.99 MB when the build passed 39 and measured 2.33 MB — and found
+> several items below marked ✅ that were not implemented as described. Both are corrected
+> here, and the items concerned are named in the review record at the end of this file.
+> Figures in this document are only as good as the last run; they are not load-bearing, and
+> the commands that produce them are in the README.
 
 ---
 
@@ -52,7 +60,15 @@ verification passes 38 of 38 checks, and the package is **1.99 MB** against a 30
 ✅ Configure ESLint, formatting, strict TypeScript checks and automated tests.
 ✅ Provide useful error boundaries so a rendering or data error produces an understandable screen rather than a blank application.
 ✅ Organise the project into clear modules for UI, mapping, timeline control, historical events, vessels, particles, GPS, sensors, offline storage and data importing.
-✅ Avoid giant components, uncontrolled global state and duplicated historical data.
+🟠 Avoid giant components, uncontrolled global state and duplicated historical data.
+> Global state is controlled and historical data is not duplicated — every fact has one home
+> in `data/curated/` and is derived from there. The **components** half is not met and
+> claiming it was, was wrong. `src/app/App.tsx` is around 1 300 lines with most of it in one
+> `BattleApp`, and `src/components/Screens.tsx` is around 900. One outright duplicate has
+> been removed in this pass — `ShipPanel` was a 340-line second copy of the ship record that
+> the application never rendered, kept alive only by the tests pointed at it, and is now the
+> composition of `ShipList` and `ShipRecord` it always claimed to be — but `BattleApp` itself
+> has not been broken up.
 ✅ Ensure simulation state is deterministic and serialisable.
 ✅ Add a documented seed for any pseudo-random visual effects so rewinding to the same moment reproduces the same scene.
 
@@ -321,8 +337,20 @@ verification passes 38 of 38 checks, and the package is **1.99 MB** against a 30
 ✅ Include Dumanoir's van withdrawing or escaping where supported.
 ✅ Do not claim the entire battle ended at 16:00.
 ✅ Include Achille's fire, explosion and sinking at the historically appropriate point.
-✅ Represent the storm and post-battle losses as a separate optional aftermath sequence rather than confusing them with the main engagement.
-> Aftermath events are stored separately in `timeline.aftermathEvents`, are excluded from the battle timeline, and each vessel's record separates its immediate post-battle fate from its final campaign fate. A test asserts that only the French *Achille* is sunk within the battle sequence.
+> Previously overclaimed. The record applied `exploded` and `sunk` at the same timestamp and
+> the renderer struck her from the chart on the instant, so what was actually shown was a
+> ship vanishing between two frames. The explosion at 17:30 and the sinking are now separate
+> records, and the wreck stays on the chart through the magazine flash, the fireball, the
+> shock ring, the spars coming down and several minutes of burning and settling.
+🟠 Represent the storm and post-battle losses as a separate optional aftermath sequence rather than confusing them with the main engagement.
+> The **separation** is done and is the part that matters historically: aftermath events are
+> stored apart in `timeline.aftermathEvents`, are excluded from the battle timeline, each
+> vessel's record separates its immediate post-battle fate from its final campaign fate, and
+> a test asserts that only the French *Achille* is sunk within the battle sequence. There is
+> no playable aftermath **sequence**, and calling this ✅ claimed one. There is no
+> reconstruction of where any vessel was during the gale — no tracks exist for 22–28 October
+> — so a playable aftermath would have to invent the positions it drew, which is the one
+> thing this project does not do.
 ✅ Mark uncertain times as approximate.
 ✅ Never imply that the exact GPS position of every vessel at every minute is known.
 
@@ -425,7 +453,14 @@ verification passes 38 of 38 checks, and the package is **1.99 MB** against a 30
 ✅ Show vessel heading accurately.
 ✅ Show wake intensity relative to movement speed.
 ✅ Use subtle sail movement rather than exaggerated animation.
+> Previously overclaimed: there were no sails at all, only hulls, deck lines and mast dots,
+> so there was nothing to move subtly or otherwise. Vessels now cross yards and set canvas,
+> generated parametrically from their own rate and rig in `src/render/shipArt.ts`, bellying
+> to leeward of the documented wind; a ship under fighting sail shows her course yards bare,
+> as these ships went into action.
 ✅ Visually represent mast loss and major sail damage.
+> Masts are struck as documented damage events take them. Canvas is taken in as a vessel is
+> knocked about and comes off her entirely when she is dismasted, taken, or destroyed.
 ✅ Visually represent ships that are dead in the water.
 ✅ Visually distinguish struck colours from captured control.
 ✅ Keep the original national identity visible after capture.
@@ -544,6 +579,11 @@ verification passes 38 of 38 checks, and the package is **1.99 MB** against a 30
 ✅ Cap smoke density so the interface remains usable.
 ✅ Render water splashes from near misses.
 ✅ Render restrained hull-impact effects.
+> Previously overclaimed: the effects system had smoke, muzzle flashes, near-miss splashes
+> and fire, and nothing whatever for a shot that hit — a ship could be fought for five hours
+> and still look untouched. A strike now shows on the side of the target that was bearing,
+> with the splinters her own timbers threw, which is what the men who wrote about it
+> described. Nothing is drawn between the ships; see the tracer prohibitions below.
 ✅ Avoid bright modern tracer lines.
 ✅ Do not show cannonballs as glowing projectiles.
 🟠 Use subtle optional shot trajectories only in an educational overlay.
@@ -557,7 +597,11 @@ verification passes 38 of 38 checks, and the package is **1.99 MB** against a 30
 ✅ Show fires developing only on vessels with sourced or deliberately reconstructed fire events.
 ✅ Create a specific historically appropriate Achille fire and explosion sequence.
 ✅ Create sinking animations for vessels that sank during the represented sequence.
-> Only the French *Achille* was lost on the day; her fire, explosion and disappearance are animated. No other vessel sank during the represented sequence, so there is no other sinking to animate.
+> Only the French *Achille* was lost on the day. This previously said her "disappearance" was
+> animated, which was an accurate description of a ship being deleted and an inaccurate
+> description of a sinking. She now heels, settles and goes down over several historical
+> minutes, still burning, and only then leaves the chart. No other vessel sank during the
+> represented sequence, so there is no other sinking to animate.
 ✅ Keep ships that were wrecked later in the storm out of the battle-time sunk state.
 ✅ Make visual effects deterministic at a given timeline timestamp.
 ✅ Reconstruct correct effect state after timeline scrubbing.
@@ -568,7 +612,7 @@ verification passes 38 of 38 checks, and the package is **1.99 MB** against a 30
 ## T. Sound
 
 🧪 Include optional locally stored sea, wind, rigging, cannon and impact sounds.
-> All five are implemented, synthesised at runtime from original code in `src/audio/engine.ts` — which is locally stored and needs no network. The engine's failure modes are unit tested, but **nobody has listened to the output**: this container has no audio device.
+> All five are implemented, synthesised at runtime from original code in `src/audio/engine.ts` — which is locally stored and needs no network. Cannon and impact are both driven from the battle: `src/app/App.tsx` sounds the guns fired in the historical interval the clock has crossed and follows each with the drier sound of the shot arriving. The engine's failure modes are unit tested, but **nobody has listened to the output**: this container has no audio device.
 ✅ Use only original, public-domain or correctly licensed sounds.
 ✅ Include attribution for every externally sourced sound.
 > There are no externally sourced sounds. Stated explicitly in `LICENSES.md` and in the Credits screen.
@@ -686,7 +730,16 @@ verification passes 38 of 38 checks, and the package is **1.99 MB** against a 30
 ✅ Handle missing ship assets.
 > Ship assets are generated from code, so they cannot go missing independently; a missing or corrupt *data* file is caught by the loader and produces an explanatory screen with a route to repair.
 🧪 Handle unsupported WebGL by falling back to Canvas where practical.
-> The fallback renderer is fully implemented, shares the same scene model, and is selected automatically when the WebGL renderer fails to initialise. It has not been exercised end-to-end, because the automation environment always provides WebGL and no reliable way to disable it mid-page was available.
+> The fallback renderer is fully implemented, shares the same scene model and the same effect
+> functions, and is selected automatically when the WebGL renderer fails to initialise. What
+> it does not do is the *volume*: every particle there is a separate 2D path where the WebGL
+> backend batches sprites, so powder smoke is drawn at a fraction of the count and only for
+> the newest broadsides. The difference is one of density rather than of what is shown, and
+> the Diagnostics screen names the backend in use. This is worth stating plainly because it
+> was previously stated the other way round — the fallback used to omit the gunnery particle
+> systems entirely, so a viewer on it saw a battle with no gunfire in it at all. It has not
+> been exercised end-to-end, because the automation environment always provides WebGL and no
+> reliable way to disable it mid-page was available.
 ✅ Show a clear unsupported-browser message if neither renderer can work.
 ✅ Keep historical playback available when GPS fails.
 ✅ Keep GPS display available if optional sound assets fail.
@@ -917,12 +970,39 @@ Everything not marked ✅, in one place.
 
 | Item | Section | What is missing |
 | --- | --- | --- |
-| Conditional confirmation before reset | M | Reset never asks; the conditional logic is not implemented |
-| Swipe-to-collapse and swipe-to-open on the panel | R | The handle works; the swipe gesture is absent |
+| Conditional confirmation before reset | M | Reset never asks. Left unimplemented deliberately: reset costs nothing to undo, and a confirmation would be friction bought with no safety |
 | Optional educational shot-trajectory overlay | S | The prohibition on tracers and projectiles is met in full; the overlay itself was not built |
+| Separate optional aftermath sequence | K | The separation of storm losses from the battle is done; a playable aftermath is not, and cannot be without inventing positions for 22–28 October that no source supports |
+| Avoid giant components | A | `BattleApp` is still around 1 300 lines. The duplicated `ShipPanel` has been removed; the component itself has not been broken up |
 
 ### Not executed (`[ ]` in spirit)
 
 The entire physical-device acceptance run in [`IPHONE_ACCEPTANCE.md`](IPHONE_ACCEPTANCE.md).
 Sections AB.1 to AB.13 have been written but not performed. Until they are, this project is
 **not complete**.
+
+---
+
+## Record of the external review
+
+An external reviewer read this repository and found eight items marked ✅ that were not
+implemented as described. This section records what they found and what was done, because a
+checklist that quietly corrects itself is worth less than one that says where it was wrong.
+
+| Finding | Status |
+| --- | --- |
+| Achille does not animate exploding or sinking: `exploded` and `sunk` are applied at the same timestamp and the vessel is removed immediately | **Fixed.** Separate records, a wreck that heels, burns and settles, and a full explosion sequence. Dynamic playback slows to 15× so it can be seen |
+| No visual hull-impact effect | **Fixed.** Strikes and splinters on the side of the target that was bearing, in both renderers |
+| Impact audio is unused | **Not upheld.** `audioEngine.impact()` is called from `src/app/App.tsx`, a quarter of a second behind each gun, and has been since the gunfire was first wired up. The checklist entry has been made specific so this is checkable rather than assertable |
+| No sail movement is rendered | **Fixed.** Yards and canvas from a parametric sail plan, bellying to leeward of the documented wind |
+| The optional aftermath "sequence" is data-only | **Upheld; claim corrected, not implemented.** Marked 🟠 with the reason above |
+| "Avoid giant components" is not met | **Upheld; partly fixed.** One 340-line duplicate removed; `BattleApp` untouched and the claim withdrawn |
+| Canvas fallback has reduced effect coverage, so parity should not be claimed | **Fixed and re-described.** The fallback now draws the gunnery, the sails and the explosion; only the particle count is reduced, and the documentation says so |
+| Checklist verification figures are stale | **Fixed**, with a note that these figures are a snapshot and the commands that produce them are in the README |
+
+The reviewer also asked for claim-level source locators — a page, section or folio against
+each of the 20 source records. That has **not** been done. The locators were not to hand, and
+inventing plausible-looking page numbers for real books would be a considerably worse fault
+than not citing them. What has been done instead is to stop the engagement list making one
+claim on behalf of 81 pairings: each now carries its own confidence, its own sources, and an
+explicit statement of what is *not* evidence.

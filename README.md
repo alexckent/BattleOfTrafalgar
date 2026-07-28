@@ -29,7 +29,17 @@ iPhone and no signal.
 - **A sourced record for every vessel**, distinguishing original nationality from current
   control from currently displayed colours, with confidence ratings and citations.
 - **Battle Dispatches**, a chronological feed generated from structured historical events —
-  no language model, no network.
+  no language model, no network. Where the records disagree — Nelson's death, the morning
+  signals, two surrenders — the dispatch shows the reading it is not playing, rather than
+  presenting a contested minute as a settled one.
+- **The battle as it looked.** Vessels cross yards and set canvas; a broadside is a ripple of
+  gunport flashes running the length of the deck over a few seconds, not one flat bar of
+  light; a shot that hits throws splinters out of the target's own timbers; and the French
+  *Achille*'s magazine goes up, throws her spars clear, and leaves a burning wreck that
+  settles over several historical minutes. Every one of these is a pure function of the
+  historical timestamp, so rewinding reproduces exactly the same scene — and none of them
+  decides anything. Nothing is ever drawn in flight between two ships: a round shot was not
+  visible, and there are no tracers here.
 
 Everything is honest about its own limits: see
 [`HISTORICAL_METHODOLOGY.md`](HISTORICAL_METHODOLOGY.md).
@@ -74,11 +84,13 @@ run `sync:data` before developing, testing or building.
 | `npm run lint` | ESLint over the whole repository, zero warnings tolerated. |
 | `npm run typecheck` | TypeScript in strict mode. |
 | `npm test` | Vitest: unit and integration tests. |
-| `npm run test:e2e` | Playwright end-to-end tests against the production build, in iPhone 12 Pro Max landscape and portrait profiles. |
+| `npm run test:e2e` | Playwright end-to-end tests against the production build, in iPhone 12 Pro Max landscape and portrait profiles. Set `CHROMIUM_PATH` to run against a Chromium that is already installed. |
 | `npm run build` | Validates the data, type-checks, builds to `dist/`, then generates the SHA-256 asset manifest and enforces the package-size budget. |
 | `npm run preview` | Serves `dist/` on port 4173 with the service worker active. |
 | `npm run verify:offline` | Headless check that a freshly built `dist/` is complete, self-consistent and free of external references. |
 | `npm run size` | Prints the package size breakdown. |
+| `npm run build:icons` | Redraws `public/icons/` — the SVG and every PNG size — from one source, so the icon on a home screen cannot drift from the icon in the repository. Needs a Chromium; set `CHROMIUM_PATH` to use one already installed. |
+| `npm run build:og` | Redraws the link-preview image. Same requirement. |
 
 `npm run build` runs `validate:data` first, so a data error fails the build rather than
 shipping.
@@ -360,8 +372,11 @@ public/          manifest, service worker, icons
 - **Safari can evict service-worker caches after weeks of non-use.** Run the readiness check
   again if the app has been idle for a long time before a voyage.
 - **WebGL may be unavailable** in a locked-down configuration. The app falls back to a Canvas
-  2D renderer that draws the same coastline, vessels, tracks and position, but omits the
-  particle effects; the diagnostics screen says which backend is active.
+  2D renderer that draws the same coastline, vessels under sail, gunnery, fires, the
+  destruction of *Achille*, tracks and position, from the same shared effect functions — but
+  at a fraction of the particle count, because each one there is a separate 2D path rather
+  than a batched sprite. Powder smoke in particular is thinner and shorter-lived. The
+  diagnostics screen says which backend is active.
 - **Automated tests cannot fully substitute for a physical iPhone.** What still needs
   hands-on confirmation is listed in [`IPHONE_ACCEPTANCE.md`](IPHONE_ACCEPTANCE.md) and in
   the checklist.

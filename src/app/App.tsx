@@ -42,7 +42,7 @@ import { createFleetStateReconstructor, fleetStrength, type FleetState } from '@
 import { formatBattleTime, interpolateTrack } from '@/sim/timeline';
 import { ErrorBoundary } from './ErrorBoundary';
 import { logInfo } from './diagnostics';
-import { useAutoHide, useOnlineStatus, useOrientationHint, useWakeLock } from './hooks';
+import { useAutoHide, useOnlineStatus, useOrientationHint, useSwipeToDismiss, useWakeLock } from './hooks';
 import {
   clearToast,
   getAppState,
@@ -54,7 +54,14 @@ import {
   type PanelStage,
 } from './store';
 
-const APP_VERSION = '1.0.0';
+/**
+ * The version, taken from `package.json` at build time rather than typed out
+ * here a second time: the number on the Diagnostics screen has to be the same
+ * number as the one in the offline package manifest, or it is worse than
+ * useless to somebody trying to find out what their phone is holding.
+ */
+declare const __APP_VERSION__: string;
+const APP_VERSION = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '0.0.0-dev';
 
 const HEADING_SOURCE_LABEL: Record<HeadingSource, string> = {
   'gps-course': 'GPS course',
@@ -194,6 +201,15 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
     dataset.timeline.events.find((e) => e.type === 'first-fire')?.timeMs ??
     dataset.timeline.engagements[0]?.startMs ??
     null;
+  /*
+   * And the moments it slows right down for. A vessel being destroyed is the
+   * one thing on this day that a viewer will otherwise miss entirely: at 120×
+   * the whole of Achille's magazine, her spars coming down and the wreck going
+   * is over in about four seconds.
+   */
+  clock.climaxMs = dataset.timeline.events
+    .filter((e) => e.type === 'explosion')
+    .map((e) => e.timeMs);
   const preferences = useAppState((s) => s.preferences);
   const selectedShipId = useAppState((s) => s.selectedShipId);
   const panelStage = useAppState((s) => s.panelStage);
@@ -222,6 +238,26 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
 
   const online = useOnlineStatus();
   const { landscape, narrow } = useOrientationHint();
+
+  /*
+   * Swipe the panel away.
+   *
+   * In portrait it is a sheet that comes up from the foot of the screen, so it
+   * goes down; in landscape it is a column docked against the right-hand edge,
+   * so it goes right. A swipe steps it back one stage — full to peek, peek to
+   * shut — the same sequence the handle walks, which means a viewer who has
+   * taken the panel to the whole screen can always get out of it with the
+   * gesture the shape of the thing suggests.
+   */
+  const panelSwipe = useSwipeToDismiss(
+    landscape ? 'right' : 'down',
+    useCallback(() => {
+      setAppState({
+        panelStage: landscape ? 'closed' : getAppState().panelStage === 'full' ? 'peek' : 'closed',
+      });
+    }, [landscape]),
+    panelOpen,
+  );
   const wakeLock = useWakeLock(clockState.playing && screen === 'map');
 
   /* --- sensors --- */
@@ -866,6 +902,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         ? 'Expand the panel to the whole screen'
         : 'Close the panel';
 
+
   return (
     <div
       className={`app${settings.highContrast ? ' app--contrast' : ''}${landscape ? ' app--landscape' : ' app--portrait'}`}
@@ -1080,6 +1117,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         }${panelStage === 'full' ? ' app__panel--full' : ''}`}
         style={landscape ? { width: `${panelWidth}px` } : undefined}
         aria-label="Battle Dispatches and ship information"
+        {...panelSwipe}
       >
         {/*
           * One handle, three states in portrait: shut, a shallow drawer with the
@@ -1162,6 +1200,8 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
                   ship={selectedShip}
                   state={selectedState}
                   sources={dataset.sources.sources}
+                  engagements={dataset.timeline.engagements}
+                  shipName={shipName}
                   following={follow.kind === 'ship' && follow.shipId === selectedShipId}
                   onPrevious={() => cycleShip(-1)}
                   onNext={() => cycleShip(1)}

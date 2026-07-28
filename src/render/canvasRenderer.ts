@@ -2,7 +2,18 @@ import type { Projection } from '@/geo/projection';
 import type { Dataset } from '@/data/load';
 import { worldToScreen, type CameraState } from './camera';
 import { controlColour, hex, statusSymbol } from './palette';
-import { fireFor, fireIntensity } from './effects';
+import {
+  explosionFor,
+  fireFor,
+  fireIntensity,
+  gunportFlashesFor,
+  impactsFor,
+  smokeFor,
+  splashesFor,
+  swellPhaseM,
+  SWELL_SPACING_M,
+  wreckFor,
+} from './effects';
 
 /** A palette colour at a given opacity, for the 2D context's string colours. */
 function withAlpha(colour: number, alpha: number): string {
@@ -10,19 +21,29 @@ function withAlpha(colour: number, alpha: number): string {
   return `rgba(${(colour >> 16) & 0xff}, ${(colour >> 8) & 0xff}, ${colour & 0xff}, ${a.toFixed(3)})`;
 }
 import { buildScene, labelledVessels, type SceneModel } from './sceneModel';
-import { hullShape } from './shipArt';
+import { hullShape, sailBelly, sailPlan } from './shipArt';
 import type { ChartRenderer, RenderFrame, RendererStats } from './types';
 
 /**
  * Canvas 2D fallback renderer.
  *
  * Used when WebGL is unavailable. It draws the same scene model as the WebGL
- * renderer — the real coastline, every vessel in its correct position with its
- * control colour, status symbol and heading, the selected ship's track and the
- * user's position — but it deliberately omits the particle systems (smoke,
- * splashes, muzzle flashes), which are the expensive part. This is a documented
- * reduction, surfaced to the user in the diagnostics panel, not a silent one.
+ * renderer, from the same shared effect functions: the real coastline, every
+ * vessel with her sails, control colour, status symbol and heading, the
+ * gunport flashes of a rolling broadside, the splinters a hit threw, fires,
+ * the destruction of Achille, and the user's position.
+ *
+ * What it does not do is the *volume*. Every particle here is a separate 2D
+ * path, where the WebGL backend batches thousands of sprites, so the smoke —
+ * by far the heaviest part, and the part that survives longest on screen — is
+ * drawn at a fraction of the count and only for the most recent broadsides.
+ * The difference is one of density, not of what is shown, and the diagnostics
+ * panel names the backend in use so a viewer knows which they are looking at.
  */
+
+/** Smoke is the expensive part: only the newest broadsides get any here. */
+const CANVAS_SMOKE_WINDOW_MS = 30_000;
+const CANVAS_SMOKE_DENSITY = 0.25;
 export class CanvasChartRenderer implements ChartRenderer {
   readonly backend = 'canvas' as const;
 
@@ -130,14 +151,39 @@ export class CanvasChartRenderer implements ChartRenderer {
       ctx.stroke();
     }
 
+    // The swell, when the chart is close enough in for it to mean anything.
+    if (scene.detail === 'squadron' || scene.detail === 'ship') {
+      const phase = options.reducedMotion ? 0 : swellPhaseM(frame.timeMs);
+      const half = (Math.max(camera.widthPx, camera.heightPx) / camera.scale) * 0.75;
+      const count = Math.min(60, Math.ceil((half * 2) / SWELL_SPACING_M));
+      ctx.strokeStyle = withAlpha(palette.gridStrong, 0.1);
+      ctx.lineWidth = Math.max(1.2 / camera.scale, 6);
+      ctx.beginPath();
+      for (let i = 0; i < count; i += 1) {
+        // The swell ran in from the west, so the crests lie north–south.
+        const x = camera.centreX + (i - Math.floor(count / 2)) * SWELL_SPACING_M + phase;
+        ctx.moveTo(x, -(camera.centreY - half));
+        ctx.lineTo(x, -(camera.centreY + half));
+      }
+      ctx.stroke();
+    }
+
     // Vessels.
+    const windFrom = this.dataset.timeline.battle.wind.directionFromDeg;
+    let particles = 0;
     for (const v of scene.vessels) {
       const shape = hullShape(v.ship);
+      const wreck = v.destroyedAgeMs !== null ? wreckFor(v.destroyedAgeMs) : null;
       ctx.save();
+      ctx.globalAlpha = wreck ? wreck.alpha : 1;
       ctx.translate(v.x, -v.y);
       ctx.rotate((v.headingDeg * Math.PI) / 180);
       const drawnPx = v.lengthM * camera.scale;
       if (drawnPx < 9) ctx.scale(9 / drawnPx, 9 / drawnPx);
+      // Heel from the swell narrows her; a wreck settles as well as heeling.
+      const heel = Math.abs(v.roll) * 0.12 + (wreck ? (wreck.listDeg / 90) * 0.7 : 0);
+      const settle = wreck ? 0.55 + wreck.afloat * 0.45 : 1;
+      ctx.scale((1 - heel) * settle, settle);
       ctx.beginPath();
       shape.outline.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt[0], -pt[1]) : ctx.lineTo(pt[0], -pt[1])));
       ctx.closePath();
@@ -146,6 +192,78 @@ export class CanvasChartRenderer implements ChartRenderer {
       ctx.strokeStyle = hex(palette.nations[v.state.originalNation]);
       ctx.lineWidth = Math.max(1.1, v.beamM * 0.1);
       ctx.stroke();
+
+      // Yards and canvas, bellying to leeward, from the same shared plan the
+      // WebGL backend draws.
+      if (!wreck && v.sailSet > 0 && v.standingMasts > 0) {
+        const plan = sailPlan(v.ship);
+        const belly = sailBelly(v.headingDeg, windFrom);
+        ctx.strokeStyle = withAlpha(palette.ink, 0.75);
+        ctx.lineWidth = Math.max(0.35, v.beamM * 0.045);
+        for (let m = 0; m < Math.min(v.standingMasts, plan.length); m += 1) {
+          for (const yard of plan[m] ?? []) {
+            const halfSpan = yard.halfSpanM;
+            // Under fighting sail the courses are hauled up; the yard stays.
+            if (yard.kind === 'course' ? v.sailSet > 0.75 : v.sailSet > 0.2) {
+              const drop = yard.dropM * v.sailSet;
+              ctx.beginPath();
+              ctx.moveTo(-halfSpan, -yard.alongM);
+              ctx.quadraticCurveTo(belly.x * drop, -(yard.alongM + belly.y * drop), halfSpan, -yard.alongM);
+              ctx.closePath();
+              ctx.fillStyle = withAlpha(0xf2e9d6, 0.34 + 0.28 * v.sailSet);
+              ctx.fill();
+            }
+            ctx.beginPath();
+            ctx.moveTo(-halfSpan, -yard.alongM);
+            ctx.lineTo(halfSpan, -yard.alongM);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // The rolling broadside and the splinters, both in her own frame.
+      if (!options.reducedMotion) {
+        for (const { broadside: b, firerSide, targetSide } of scene.gunnery) {
+          if (b.shipId === v.ship.id) {
+            for (const port of gunportFlashesFor(b, frame.timeMs, {
+              lengthM: v.lengthM,
+              beamM: v.beamM,
+              decks: v.decks,
+              side: firerSide,
+              density: options.lowPower ? 0.4 : 0.8,
+            })) {
+              ctx.beginPath();
+              ctx.arc(port.offsetX, -port.offsetY, port.radiusM, 0, Math.PI * 2);
+              ctx.fillStyle = withAlpha(port.heat > 0.8 ? palette.flash : palette.fire, port.alpha);
+              ctx.fill();
+              particles += 1;
+            }
+          }
+          if (b.targetId === v.ship.id) {
+            for (const hit of impactsFor(b, frame.timeMs, {
+              lengthM: v.lengthM,
+              beamM: v.beamM,
+              side: targetSide,
+              density: options.lowPower ? 0.4 : 0.8,
+            })) {
+              ctx.strokeStyle = withAlpha(palette.parchment, hit.alpha * 0.8);
+              ctx.lineWidth = Math.max(0.2, v.beamM * 0.035);
+              ctx.beginPath();
+              for (const sp of hit.splinters) {
+                ctx.moveTo(hit.offsetX, -hit.offsetY);
+                ctx.lineTo(hit.offsetX + sp.dx, -(hit.offsetY + sp.dy));
+              }
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(hit.offsetX, -hit.offsetY, hit.radiusM, 0, Math.PI * 2);
+              ctx.fillStyle = withAlpha(palette.smokeDark, hit.alpha * 0.8);
+              ctx.fill();
+              particles += 1;
+            }
+          }
+        }
+      }
+
       if (v.selected) {
         ctx.beginPath();
         ctx.arc(0, 0, v.lengthM * 0.85, 0, Math.PI * 2);
@@ -171,7 +289,122 @@ export class CanvasChartRenderer implements ChartRenderer {
      * same shared model the WebGL backend uses.
      */
     const wind = this.dataset.timeline.battle.wind;
-    let particles = 0;
+    const windSpeedMs = wind.speedKn * 0.514444;
+
+    /*
+     * Powder smoke and near-miss splashes, at a fraction of the count and only
+     * for the newest broadsides. A five-hour fleet action leaves several
+     * hundred puffs standing on the WebGL chart; the same number of separate
+     * 2D arcs would not hold a frame rate on the hardware that needs this
+     * backend at all.
+     */
+    if (!options.reducedMotion) {
+      for (const b of scene.broadsides) {
+        if (frame.timeMs - b.firedAtMs > CANVAS_SMOKE_WINDOW_MS) continue;
+        const firer = scene.vesselById.get(b.shipId);
+        if (!firer) continue;
+        const smokeDensity = (options.lowPower ? 0.4 : 1) * CANVAS_SMOKE_DENSITY;
+        for (const puff of smokeFor(b, frame.timeMs, wind.directionFromDeg, windSpeedMs, smokeDensity)) {
+          ctx.beginPath();
+          ctx.arc(firer.x + puff.offsetX, -(firer.y + puff.offsetY), puff.radiusM, 0, Math.PI * 2);
+          ctx.fillStyle = withAlpha(puff.lit > 0.45 ? palette.flash : palette.smoke, puff.alpha * 0.8);
+          ctx.fill();
+          particles += 1;
+        }
+        const target = scene.vesselById.get(b.targetId);
+        if (!target) continue;
+        for (const sp of splashesFor(b, frame.timeMs, smokeDensity)) {
+          ctx.beginPath();
+          ctx.arc(target.x + sp.offsetX, -(target.y + sp.offsetY), sp.radiusM, 0, Math.PI * 2);
+          ctx.fillStyle = withAlpha(palette.splash, sp.alpha);
+          ctx.fill();
+          particles += 1;
+        }
+      }
+    }
+
+    /* The destruction of Achille, from the same shared model. */
+    for (const v of scene.vessels) {
+      if (v.destroyedAgeMs === null) continue;
+      const wreck = wreckFor(v.destroyedAgeMs);
+      if (!wreck) continue;
+      if (v.destroyedBy === 'explosion') {
+        const blast = explosionFor(v.ship.id, v.destroyedAgeMs, {
+          lengthM: v.lengthM,
+          beamM: v.beamM,
+          density: options.lowPower ? 0.4 : 0.7,
+          windDirFromDeg: wind.directionFromDeg,
+          windSpeedMs,
+          reducedMotion: options.reducedMotion,
+        });
+        if (blast) {
+          for (const puff of blast.smoke) {
+            ctx.beginPath();
+            ctx.arc(v.x + puff.offsetX, -(v.y + puff.offsetY), puff.radiusM, 0, Math.PI * 2);
+            ctx.fillStyle = withAlpha(puff.lit > 0.5 ? palette.fire : palette.smokeDark, puff.alpha);
+            ctx.fill();
+            particles += 1;
+          }
+          if (blast.shockAlpha > 0) {
+            ctx.beginPath();
+            ctx.arc(v.x, -v.y, blast.shockRingM, 0, Math.PI * 2);
+            ctx.strokeStyle = withAlpha(palette.splash, blast.shockAlpha);
+            ctx.lineWidth = Math.max(2 / camera.scale, v.beamM * 0.4);
+            ctx.stroke();
+          }
+          for (const flame of blast.fireball) {
+            ctx.beginPath();
+            ctx.arc(v.x + flame.offsetX, -(v.y + flame.offsetY), flame.radiusM, 0, Math.PI * 2);
+            ctx.fillStyle = withAlpha(flame.heat > 0.6 ? palette.flash : palette.fire, flame.alpha);
+            ctx.fill();
+            particles += 1;
+          }
+          for (const piece of blast.debris) {
+            ctx.strokeStyle = withAlpha(palette.wreck, piece.alpha);
+            ctx.lineWidth = Math.max(0.6, v.beamM * 0.09);
+            ctx.beginPath();
+            if (piece.spar) {
+              const cos = Math.cos(piece.angle) * piece.radiusM;
+              const sin = Math.sin(piece.angle) * piece.radiusM;
+              ctx.moveTo(v.x + piece.offsetX - cos, -(v.y + piece.offsetY) - sin);
+              ctx.lineTo(v.x + piece.offsetX + cos, -(v.y + piece.offsetY) + sin);
+              ctx.stroke();
+            } else {
+              ctx.arc(v.x + piece.offsetX, -(v.y + piece.offsetY), piece.radiusM, 0, Math.PI * 2);
+              ctx.fillStyle = withAlpha(palette.wreck, piece.alpha * 0.9);
+              ctx.fill();
+            }
+            particles += 1;
+          }
+          if (blast.flash > 0) {
+            ctx.beginPath();
+            ctx.arc(v.x, -v.y, v.lengthM * (1.5 + blast.flash * 3), 0, Math.PI * 2);
+            ctx.fillStyle = withAlpha(palette.flash, blast.flash * 0.7);
+            ctx.fill();
+          }
+        }
+      }
+      // She was still burning as she settled.
+      if (wreck.burning > 0.02) {
+        const embers = fireFor(`${v.ship.id}-wreck`, frame.timeMs, {
+          lengthM: v.lengthM,
+          beamM: v.beamM,
+          density: options.lowPower ? 0.4 : 0.7,
+          windDirFromDeg: wind.directionFromDeg,
+          windSpeedMs,
+          intensity: wreck.burning,
+          reducedMotion: options.reducedMotion,
+        });
+        for (const flame of embers.flames) {
+          ctx.beginPath();
+          ctx.arc(v.x + flame.offsetX, -(v.y + flame.offsetY), flame.radiusM, 0, Math.PI * 2);
+          ctx.fillStyle = withAlpha(flame.heat > 0.72 ? palette.flash : palette.fire, flame.alpha * wreck.alpha);
+          ctx.fill();
+          particles += 1;
+        }
+      }
+    }
+
     for (const v of scene.vessels) {
       const intensity = fireIntensity(v.state, frame.timeMs);
       if (intensity <= 0) continue;

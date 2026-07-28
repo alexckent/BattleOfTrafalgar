@@ -1462,6 +1462,53 @@ a {
   gap: 5px;
 }
 
+/*
+ * Who she fought, and on what evidence.
+ *
+ * Each entry is a badge, an opponent and two lines of provenance, so unlike the
+ * compact badge rows above it needs to stack rather than wrap.
+ */
+.shipcard__engagements {
+  list-style: none;
+  padding-left: 0;
+  margin: 6px 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shipcard__engagements > li {
+  padding-left: 8px;
+  border-left: 2px solid var(--brass-dim);
+  line-height: 1.35;
+}
+
+.shipcard__muted {
+  color: var(--ink-dim);
+  font-size: 0.85em;
+}
+
+/* What the sources say that this reconstruction is not playing. */
+.dispatch__dispute {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-left: 2px solid var(--brass);
+  background: rgba(201, 162, 74, 0.07);
+}
+
+.dispatch__dispute h4 {
+  margin: 0 0 4px;
+  font-size: 0.85em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.dispatch__dispute ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
 .shipcard__notes {
   font-size: 13px;
   border-left: 3px solid var(--brass-dim);
@@ -2401,12 +2448,31 @@ a {
  * Asked for a second time, the portrait panel takes the screen. The handle
  * comes inside it, because there is no longer an outside to hang from.
  */
+/*
+ * The panel at full height.
+ *
+ * This is the one that was unusable on a phone. At full height the panel
+ * reaches the very top of the screen, so it — not the chart — owns the top
+ * safe area, and the handle was being placed at `top: 0`, which on a notched
+ * iPhone in portrait is underneath the status bar. There was then no way to
+ * shut the panel at all without turning the phone to landscape, where the
+ * handle moves to the side. The handle now sits below the inset, where a
+ * thumb can reach it, and the whole panel takes a downward swipe as well.
+ */
 .app--portrait .app__panel--full {
   height: 100dvh;
   max-height: 100dvh;
+  /* Room for the inset and for the handle itself, so the handle sits in a gap
+     rather than on top of the first section's heading. */
+  padding-top: calc(var(--safe-t) + 34px);
 }
 
 .app--portrait .app__panel--full .app__panel-handle {
-  top: 0;
+  top: var(--safe-t);
   border-radius: 0 0 8px 8px;
+  /* Wider and deeper than the peek handle: at full height it is the only way
+     out of the panel other than the swipe, so it is worth a proper target. */
+  width: 120px;
+  height: 34px;
+  min-height: 34px;
 }

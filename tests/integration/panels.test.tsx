@@ -145,6 +145,8 @@ function renderShipPanel(overrides: Partial<Parameters<typeof ShipPanel>[0]> = {
     selected: dataset.shipsById.get('fr-bucentaure') ?? null,
     state: fleet.get('fr-bucentaure') ?? null,
     sources: dataset.sources.sources,
+    engagements: dataset.timeline.engagements,
+    shipName,
     search: '',
     nationFilter: { British: true, French: true, Spanish: true },
     statusFilter: { active: true, damaged: true, disabled: true, captured: true, sunk: true, escaped: true },
