@@ -25,6 +25,27 @@ if not exist "dist\index.html" (
   exit /b 1
 )
 
+rem The same version check build.cmd makes, for anyone who runs this on its own.
+where node >nul 2>nul
+if errorlevel 1 (
+  echo.
+  echo  Node.js was not found. Install the LTS version from https://nodejs.org/ ,
+  echo  close this window, open a new one, and run this script again.
+  echo.
+  popd
+  endlocal
+  pause
+  exit /b 1
+)
+call node "%~dp0scripts\check-node.mjs"
+if errorlevel 1 (
+  echo.
+  popd
+  endlocal
+  pause
+  exit /b 1
+)
+
 echo.
 echo  Serving dist\ at http://127.0.0.1:4173/
 echo.

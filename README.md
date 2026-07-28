@@ -38,8 +38,9 @@ Everything is honest about its own limits: see
 
 ## Prerequisites
 
-- **Node.js 22.22.2 or later** and npm 10 or later. (Built and tested on Node 22.22.2.)
-  The application itself builds on Node 20; the test environment, jsdom 30, is what needs 22.
+- **Node.js 20.19, 22.13 or 24 and later** — the range in `engines.node` — and npm 10 or later.
+  (Built and tested on Node 22.22.2.) `node scripts/check-node.mjs` answers the question for
+  whatever you have installed; the Windows scripts run it for you before they do anything.
 - A **modern browser** for development. The production target is Safari on iOS 16.4+.
 - **Network access** is needed only for `npm install`, `npm run sync:data` and the first
   install of the app on a device. Everything else, including the full test suite, runs
