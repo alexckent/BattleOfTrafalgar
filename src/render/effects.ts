@@ -594,6 +594,86 @@ export function withinFiringArc(shipHeadingDeg: number, bearingToTargetDeg: numb
   return null;
 }
 
+/* ------------------------------------------------------------------ */
+/* Placing a broadside                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * A broadside that has been checked against the geometry.
+ *
+ * `firerSide` is the side she fired from and `targetSide` the side of the
+ * target that was struck, both +1 for starboard and -1 for port.
+ *
+ * This test used to live inside the scene builder, so the renderer applied it
+ * and the sound did not: the audio worked straight from `broadsidesInWindow`,
+ * and a pairing the chart had ruled out — out of range, or bearing through her
+ * own bow — was still heard firing, and still heard hitting something that
+ * was never drawn being hit. One placement, consumed by both, is the fix.
+ */
+export interface PlacedBroadside {
+  broadside: Broadside;
+  firerSide: 1 | -1;
+  targetSide: 1 | -1;
+  /** Range in metres at the moment of firing. */
+  rangeM: number;
+}
+
+/** Where a vessel is and which way she is pointing, in world metres. */
+export interface VesselPlacement {
+  x: number;
+  y: number;
+  headingDeg: number;
+}
+
+/**
+ * Every broadside in the window that the geometry actually supports.
+ *
+ * A ship does not fire through her own bow or stern, and she does not fire at
+ * a ship that is not there: the engagement list is documented, the positions
+ * are reconstructed, and where the two disagree — usually a pairing recorded as
+ * fighting all afternoon that this chart has several kilometres apart — the
+ * broadside is dropped rather than drawn, or sounded, into empty water.
+ */
+export function placeGunnery(
+  engagements: readonly Engagement[],
+  fleet: FleetState,
+  fromMs: number,
+  toMs: number,
+  locate: (shipId: string) => VesselPlacement | null,
+): PlacedBroadside[] {
+  const out: PlacedBroadside[] = [];
+  for (const b of broadsidesInWindow(engagements, fleet, fromMs, toMs)) {
+    const firer = locate(b.shipId);
+    const target = locate(b.targetId);
+    if (!firer || !target) continue;
+    const dx = target.x - firer.x;
+    const dy = target.y - firer.y;
+    const bearing = (Math.atan2(dx, dy) * 180) / Math.PI;
+    const side = withinFiringArc(firer.headingDeg, bearing);
+    if (!side) continue;
+    const rangeM = Math.hypot(dx, dy);
+    const carry = gunneryCarry(rangeM);
+    if (carry <= 0) continue;
+
+    /*
+     * Which side of the target took it. A ship lying square to her opponent is
+     * hit on the side that bears; a ship being raked from ahead or astern is
+     * hit on whichever side the shot came from, which is what the sign of the
+     * relative bearing gives.
+     */
+    let rel = (bearing + 180 - target.headingDeg) % 360;
+    if (rel < 0) rel += 360;
+
+    out.push({
+      broadside: carry === 1 ? b : { ...b, intensity: b.intensity * carry },
+      firerSide: side === 'starboard' ? 1 : -1,
+      targetSide: rel < 180 ? 1 : -1,
+      rangeM,
+    });
+  }
+  return out;
+}
+
 export const EFFECT_DENSITY: Record<'low' | 'medium' | 'high', number> = {
   low: 0.35,
   medium: 1,

@@ -118,6 +118,33 @@ async function settle(until: () => boolean = () => true, timeoutMs = 3000): Prom
   } while (!until() && Date.now() < deadline);
 }
 
+/**
+ * Wait until the churn is over, not merely until it has begun.
+ *
+ * StrictMode mounts, unmounts and remounts, and the renderer's boot is
+ * asynchronous, so "the first renderer exists" is not the same as "the
+ * lifecycle has finished" — and asserting the second while only the first is
+ * true is a test that passes or fails on how busy the machine is. This waits
+ * for the renderer count, the teardown count and the number of canvases in the
+ * document to hold steady across several polls before anything is asserted.
+ */
+async function settleQuiet(timeoutMs = 5000): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  let signature = '';
+  let stable = 0;
+  while (Date.now() < deadline && stable < 5) {
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 25));
+    });
+    const next = `${created.length}|${destroyed.length}|${document.querySelectorAll('canvas').length}`;
+    if (next === signature) stable += 1;
+    else {
+      signature = next;
+      stable = 0;
+    }
+  }
+}
+
 beforeEach(() => {
   created.length = 0;
   destroyed.length = 0;
@@ -134,6 +161,7 @@ describe('chart renderer lifecycle', () => {
   it('gives every renderer instance its own canvas element', async () => {
     renderMap(true);
     await settle(() => created.length > 0);
+    await settleQuiet();
 
     /*
      * StrictMode mounts, unmounts and remounts. However many renderers that

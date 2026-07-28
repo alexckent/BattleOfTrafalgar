@@ -10,6 +10,78 @@ Credits and Offline readiness screens.
 
 ---
 
+## [1.1.1] — 2026-07-28
+
+Application version 1.1.1. Historical data version 1.1.0, unchanged.
+
+A second review of the 1.1.0 work. It retracted the impact-audio finding — that one was
+wrong, and had been wrong before the first review — and accepted the refusal to invent page
+and folio numbers, on the terms that the missing locators stay an explicit research backlog.
+It then found five further defects, four of them in work 1.1.0 had just claimed as done.
+
+### Fixed — provenance
+
+- **A pairing could claim more than its evidence.** The derivation that carries an event's
+  confidence on to an engagement collapsed everything that was neither `documented` nor
+  `high-confidence-reconstruction` into `approximate` — which quietly promoted the three
+  pairings whose only attestation is a *disputed* event: Bellerophon and Monarca, and the two
+  on Santísima Trinidad. A pairing now takes the strongest confidence its attesting events
+  actually carry, and never a label none of them carries.
+- **And validation did not notice.** Checking that a confidence label is *valid* is not a
+  check. Three real ones replace it: a pairing may not claim a confidence none of its
+  attesting events carries; one that says it inherits must carry exactly what it inherits;
+  and a pairing attested only by disputed events must say so. Putting the old derivation back
+  now fails validation with the three pairings named, which is how it was confirmed.
+- **The pairing sources were stored and never shown.** The ship record said "attested by the
+  events cited below" and the list below was the *vessel's* sources — so the one thing the
+  per-pairing evidence exists for, seeing what carries this pairing rather than what carries
+  the ship, was the one thing it did not do. Each engagement now names the events that attest
+  it and lists its own sources, in place.
+
+### Fixed — the chart
+
+- **Ship names no longer collide.** Every "important" vessel was exempt from the collision
+  test, and the sixteen importance-1 and -2 ships are exactly the ones that pile up in a
+  melee, so the exemption guaranteed an unreadable cluster precisely where the action was.
+  Placement is now shared by both renderers and nothing is exempt: priority decides who gets
+  the position under their own hull rather than who may overlap, a name that cannot fit works
+  outwards through a ring of candidates, one that had to travel is joined back to its ship
+  with a leader line, and what still cannot be placed fades rather than being drawn through
+  its neighbour. The selected vessel is never dropped.
+- **The gunfire you hear is the gunfire you see.** The sound worked straight from the
+  engagement list while the chart applied a firing-arc and range test on top, so a pairing the
+  chart had ruled out — bearing through her own bow, or two kilometres off — was still heard
+  firing, and still heard hitting something nothing was drawn hitting. Both go through one
+  `placeGunnery` now. The impact also sounded 260 ms after the gun against a visual flight
+  time of 700; it uses the same constant as the splashes and the splinters.
+- **A restored scroll position no longer shifts the chart off the top of the window.** `body`
+  was locked and `html` was not, so reading down the Offline readiness screen and reloading to
+  take an update brought the map back with a blank strip beneath it. The root element is
+  locked as well, and scroll restoration is turned off.
+
+### Fixed — the checklist
+
+- **"Swipe-to-collapse" was still marked partial**, with a note claiming no gesture existed,
+  three commits after it was implemented and covered by 13 tests. It is now ✅, and it is out
+  of the outstanding-items table where it should never have remained.
+- **"All automated tests pass" was not reproducible.** The renderer lifecycle test waited for
+  the *first* renderer to be created and then asserted things that only hold once StrictMode's
+  unmount-and-remount has finished, so it passed or failed on how busy the machine was. It now
+  waits for the lifecycle to go quiet — renderer count, teardown count and canvases in the
+  document all steady — before asserting anything. Five consecutive runs pass.
+- The component line counts in the giant-components entry were stale, and are measured.
+
+### Not done
+
+- **Switching automatically from "Fit to battle" to "Show action" once firing begins.** A good
+  suggestion, and also a silent change to a control the viewer has set. The label work above
+  was the part of that recommendation that could be taken without taking the view mode out of
+  their hands.
+- The aftermath animation, the trajectory overlay, and breaking up `BattleApp`, all for the
+  reasons already recorded.
+
+---
+
 ## [1.1.0] — 2026-07-28
 
 Application version 1.1.0. Historical data version 1.1.0.
@@ -86,6 +158,23 @@ what has been built since.
 - **The Canvas fallback draws all of it**: sails, the rolling broadside, splinters, the
   explosion and the wreck, from the same shared functions. Only the particle *count* is
   reduced, and the reduction is now described accurately.
+
+### Changed — reported from the phone
+
+- **The dispatch flash is readable.** It was set at 11.5px, which is a caption on a line that
+  is only ever read out of the corner of an eye. It is now 15px, in a box that grew with it
+  so the same sentence still fits.
+- **Tapping the dispatch flash takes you to the action.** It used to answer the tap by opening
+  the side panel over the top of the battle, which is the opposite of what somebody reading
+  *"Victory passes under Bucentaure's stern"* wants to happen next. It now seeks back to the
+  moment the dispatch describes, frames the chart on the ships it names, selects and follows
+  the principal one, and leaves the panel shut. It also drops the playback to 30×: the flash
+  carries dispatches up to four historical minutes old, which at 300× is under a second, so
+  framing the ships and then running straight past them would have answered the tap with
+  nothing.
+- **Hiding the fleet-strength tally now says so.** It is shown by default and always has been,
+  but the × wrote the preference away in silence, with nothing on screen to say the tally had
+  been switched off rather than lost, or where to switch it back on.
 
 ### Added — evidence
 

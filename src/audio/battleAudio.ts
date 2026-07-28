@@ -1,4 +1,4 @@
-import { broadsidesInWindow, type Broadside } from '@/render/effects';
+import { placeGunnery, type Broadside, type VesselPlacement } from '@/render/effects';
 import type { FleetState } from '@/sim/state';
 import type { Engagement } from '@/types/data';
 
@@ -14,6 +14,13 @@ import type { Engagement } from '@/types/data';
  * crossed. It is deliberately *not* a subscription to the renderer: the sound
  * has to survive the chart being suspended, and it must be as reproducible as
  * everything else here — the same interval always yields the same guns.
+ *
+ * It is, however, the *same placement* the renderer uses. It used to work
+ * straight from the raw engagement list while the chart applied a firing-arc
+ * and range test on top, so a pairing the chart had ruled out — bearing through
+ * her own bow, or two kilometres off — was still heard firing, and still heard
+ * hitting something nothing was ever drawn hitting. Both now go through
+ * `placeGunnery`.
  */
 
 /** Beyond this much historical time in one step, assume a scrub, not playback. */
@@ -64,12 +71,12 @@ export function gunsBetween(
   fromMs: number,
   toMs: number,
   proximityOf: (shipId: string) => number,
+  locate: (shipId: string) => VesselPlacement | null,
 ): SoundedGun[] {
   const step = toMs - fromMs;
   if (step <= 0 || step > MAX_SOUNDED_STEP_MS) return [];
-  const fired = broadsidesInWindow(engagements, fleet, fromMs, toMs);
-  return fired
-    .map((broadside) => ({ broadside, proximity: proximityOf(broadside.shipId) }))
+  return placeGunnery(engagements, fleet, fromMs, toMs, locate)
+    .map(({ broadside }) => ({ broadside, proximity: proximityOf(broadside.shipId) }))
     // Nothing off the chart is sounded at all.
     .filter((gun) => gun.proximity > 0)
     .sort((a, b) => b.proximity - a.proximity)

@@ -520,6 +520,53 @@ check(
     .filter((e) => e.pairingBasis === 'event')
     .every((e) => Array.isArray(e.attestedBy) && e.attestedBy.length > 0),
 );
+/*
+ * And it claims no more than those events do.
+ *
+ * Accepting any valid confidence label is not a check: the derivation used to
+ * fall through to `approximate` for anything that was neither `documented` nor
+ * `high-confidence-reconstruction`, which quietly promoted the pairings whose
+ * only attestation is a *disputed* event, and every one of these checks still
+ * passed. A pairing must carry a confidence one of its own attesting events
+ * actually carries.
+ */
+const CURATED = path.join(ROOT, 'data', 'curated');
+const engagementsCurated = read(path.join(CURATED, 'engagements.json'));
+const eventById = new Map(events.map((e) => [e.id, e]));
+const overclaimed = timeline.engagements
+  .filter((e) => e.pairingBasis === 'event')
+  .filter((e) => !e.attestedBy.some((id) => eventById.get(id)?.confidence === e.pairingConfidence));
+check(
+  'no pairing claims a confidence none of its attesting events carries',
+  overclaimed.length === 0,
+  overclaimed.map((e) => `${e.a}|${e.b} claims ${e.pairingConfidence}`).join(', '),
+);
+const wronglyInherited = timeline.engagements
+  .filter((e) => e.pairingBasis === 'inherited')
+  .filter((e) => e.pairingConfidence !== engagementsCurated.confidence);
+check(
+  'a pairing that says it inherits carries exactly what it inherits',
+  wronglyInherited.length === 0,
+  wronglyInherited.map((e) => `${e.a}|${e.b}`).join(', '),
+);
+/*
+ * A disputed event must not leave its pairing looking settled, which is the
+ * specific way the promotion above went wrong.
+ */
+const disputedPairings = timeline.engagements.filter(
+  (e) =>
+    e.pairingBasis === 'event' &&
+    e.attestedBy.length > 0 &&
+    e.attestedBy.every((id) => eventById.get(id)?.confidence === 'disputed'),
+);
+check(
+  'a pairing attested only by disputed events says so',
+  disputedPairings.every((e) => e.pairingConfidence === 'disputed'),
+  disputedPairings
+    .filter((e) => e.pairingConfidence !== 'disputed')
+    .map((e) => `${e.a}|${e.b}`)
+    .join(', '),
+);
 const separatelyAttested = timeline.engagements.filter((e) => e.pairingBasis !== 'inherited').length;
 console.log(
   `  ${separatelyAttested} of ${timeline.engagements.length} pairings are separately attested; ` +

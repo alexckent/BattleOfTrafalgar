@@ -147,6 +147,7 @@ function renderShipPanel(overrides: Partial<Parameters<typeof ShipPanel>[0]> = {
     sources: dataset.sources.sources,
     engagements: dataset.timeline.engagements,
     shipName,
+    eventTitle: (id: string) => timeline.events.find((e) => e.id === id)?.title ?? id,
     search: '',
     nationFilter: { British: true, French: true, Spanish: true },
     statusFilter: { active: true, damaged: true, disabled: true, captured: true, sunk: true, escaped: true },
