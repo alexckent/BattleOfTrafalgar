@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { enterWithoutGps, menuAction, openMenu, setOrientation } from './helpers';
+import { enterWithoutGps, menuAction, openMenu, setOrientation, openPanel } from './helpers';
 
 /**
  * Live position and orientation.
@@ -78,7 +78,7 @@ test.describe('live position', () => {
     await context.setGeolocation(CADIZ);
     await page.goto('/');
     await page.getByRole('button', { name: 'GO' }).click();
-    await page.getByRole('tab', { name: 'Ship' }).click();
+    await openPanel(page);
     await expect(page.getByText('Latitude')).toBeVisible({ timeout: 20_000 });
     await expect(page.getByText('36.53000°')).toBeVisible();
     await expect(page.getByText('Accuracy')).toBeVisible();
@@ -94,7 +94,7 @@ test.describe('live position', () => {
     await page.waitForTimeout(1500);
     await context.setGeolocation(IN_THEATRE);
     await expect(page.getByText(/inside the Trafalgar battle theatre/i)).toBeVisible({ timeout: 20_000 });
-    await page.getByRole('tab', { name: 'Ship' }).click();
+    await openPanel(page);
     await expect(page.getByText('Inside the battle theatre')).toBeVisible();
   });
 
@@ -120,7 +120,7 @@ test.describe('simulated cruise route', () => {
     await page.getByLabel(/built-in simulated cruise route/i).check();
     await page.getByRole('button', { name: 'Close' }).click();
     await expect(page.locator('.pill--warn')).toHaveText('SIMULATED GPS', { timeout: 20_000 });
-    await page.getByRole('tab', { name: 'Ship' }).click();
+    await openPanel(page);
     await expect(page.getByText('SIMULATED position')).toBeVisible();
   });
 
@@ -149,7 +149,7 @@ test.describe('simulated cruise route', () => {
     await page.getByLabel(/built-in simulated cruise route/i).check();
     await page.getByRole('button', { name: 'Close' }).click();
     await setOrientation(page, 'Course Up');
-    await page.getByRole('tab', { name: 'Ship' }).click();
+    await openPanel(page);
     await expect(page.getByText('Chart heading from')).toBeVisible({ timeout: 20_000 });
     await expect(page.locator('.position').getByText('GPS course')).toBeVisible();
     await expect(page.locator('.quality__fill')).toBeVisible();
@@ -160,7 +160,7 @@ test.describe('simulated cruise route', () => {
     await menuAction(page, 'Settings');
     await page.getByLabel(/built-in simulated cruise route/i).check();
     await page.getByRole('button', { name: 'Close' }).click();
-    await page.getByRole('tab', { name: 'Ship' }).click();
+    await openPanel(page);
     await expect(page.getByRole('button', { name: 'Clear movement track' })).toBeVisible({ timeout: 20_000 });
     await page.getByRole('button', { name: 'Clear movement track' }).click();
   });

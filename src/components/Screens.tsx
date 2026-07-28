@@ -201,9 +201,10 @@ export function HelpScreen({ onClose }: { onClose: () => void }): JSX.Element {
         </p>
       </section>
       <section>
-        <h2>Installing on the iPhone Home Screen</h2>
+        <h2>Installing it on the Home Screen</h2>
+        <h3>iPhone and iPad</h3>
         <ol>
-          <li>Open the app in Safari over HTTPS.</li>
+          <li>Open the app in Safari over HTTPS. It must be Safari; other iOS browsers cannot install it.</li>
           <li>
             Tap the <strong>Share</strong> button (the square with the arrow).
           </li>
@@ -212,6 +213,22 @@ export function HelpScreen({ onClose }: { onClose: () => void }): JSX.Element {
           </li>
           <li>Launch it from the Home Screen icon — it opens full screen, with no browser chrome.</li>
         </ol>
+        <h3>Android</h3>
+        <ol>
+          <li>Open the app in Chrome (Edge, Samsung Internet, Brave and Firefox work too).</li>
+          <li>
+            Tap the <strong>Install app</strong> prompt, or the install icon in the address bar. If neither appears,
+            open <strong>⋮</strong> and choose <strong>Add to Home screen</strong> → <strong>Install</strong>.
+          </li>
+          <li>
+            Launch it from the app drawer or the Home screen. Android keeps it as a real installed app, so its storage
+            is much less likely to be evicted than on iOS.
+          </li>
+        </ol>
+        <p>
+          Either way, run the <strong>Offline readiness check</strong> before you lose signal, and confirm it in
+          Airplane Mode.
+        </p>
       </section>
       <section>
         <h2>Permissions</h2>
@@ -665,6 +682,11 @@ export function SettingsScreen({
         {toggle('showPlaceLabels', 'Place names on the coast')}
         {toggle('showLegend', 'Legend panel')}
         {toggle('showFleetStrength', 'Fleet strength panel')}
+        {toggle(
+          'showDispatchFlash',
+          'Flash new dispatches over the chart',
+          'When the side panel is closed, a short line in the corner says what has just happened to the ships you are watching.',
+        )}
       </section>
       <section>
         <h2>Effects and performance</h2>
@@ -847,8 +869,19 @@ export function EventListScreen({
   onJump,
 }: {
   onClose: () => void;
-  events: { id: string; time: string; title: string; markerLabel?: string; precision: string; confidence: string; timeMs: number }[];
-  onJump: (ms: number) => void;
+  events: {
+    id: string;
+    time: string;
+    title: string;
+    markerLabel?: string;
+    precision: string;
+    confidence: string;
+    timeMs: number;
+    ships: string[];
+    primaryShip?: string;
+  }[];
+  /** The whole event, not just its time: the chart is framed on it as well. */
+  onJump: (event: { timeMs: number; ships: string[]; primaryShip?: string }) => void;
 }): JSX.Element {
   return (
     <Screen title="Major events" onClose={onClose}>
@@ -859,7 +892,7 @@ export function EventListScreen({
               type="button"
               className="eventlist__item"
               onClick={() => {
-                onJump(e.timeMs);
+                onJump(e);
                 onClose();
               }}
             >

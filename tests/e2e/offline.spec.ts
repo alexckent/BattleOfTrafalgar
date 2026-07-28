@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { enterWithoutGps, menuAction } from './helpers';
+import { enterWithoutGps, menuAction, openPanel } from './helpers';
 
 /**
  * Offline behaviour.
@@ -55,8 +55,8 @@ test.describe('offline operation', () => {
       await expect(page.locator('canvas')).toBeVisible();
       await expect(page.locator('.pill--offline')).toHaveText('Offline');
       // The historical data must have come from the cache, not the network.
-      await expect(page.getByRole('tab', { name: 'Battle Dispatches' })).toBeVisible();
-      await page.getByRole('tab', { name: 'Ship' }).click();
+      await expect(page.getByRole('region', { name: 'Battle Dispatches' })).toBeVisible();
+      await openPanel(page);
       await expect(page.locator('.shippanel__item')).toHaveCount(73);
     } finally {
       await context.setOffline(false);

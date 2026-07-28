@@ -20,7 +20,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "verify:offline": "node scripts/verify-offline.mjs",
-    "size": "node scripts/report-size.mjs"
+    "size": "node scripts/report-size.mjs",
+    "build:og": "node scripts/build-og-image.mjs"
   },
   "dependencies": {
     "pixi.js": "8.6.6",

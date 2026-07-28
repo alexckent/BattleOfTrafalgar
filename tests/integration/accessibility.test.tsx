@@ -62,6 +62,7 @@ describe('automated accessibility checks', () => {
         onZoom={vi.fn()}
         onViewMode={vi.fn()}
         onInteraction={vi.fn()}
+        onHoverChange={vi.fn()}
       />,
     );
     expect(await auditViolations(container)).toEqual([]);
@@ -148,6 +149,7 @@ describe('accessible names and semantics', () => {
         onZoom={vi.fn()}
         onViewMode={vi.fn()}
         onInteraction={vi.fn()}
+        onHoverChange={vi.fn()}
       />,
     );
     for (const button of screen.getAllByRole('button')) {

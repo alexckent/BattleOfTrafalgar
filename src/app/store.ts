@@ -40,6 +40,8 @@ export interface Settings {
   showPlaceLabels: boolean;
   showLegend: boolean;
   showFleetStrength: boolean;
+  /** A one-line flash of a new dispatch over the chart when the panel is shut. */
+  showDispatchFlash: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -65,6 +67,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showPlaceLabels: true,
   showLegend: false,
   showFleetStrength: true,
+  showDispatchFlash: true,
 };
 
 export interface Preferences {
@@ -89,6 +92,25 @@ export const DEFAULT_PREFERENCES: Preferences = {
 };
 
 export type PanelTab = 'dispatches' | 'ship';
+
+/**
+ * How much of the side panel is showing.
+ *
+ * Portrait has three states rather than two. `peek` is a shallow drawer with
+ * the fleet-strength tally and nothing else, so the chart keeps most of a tall
+ * screen; asking again gives `full`, which takes the screen and brings the
+ * dispatches and the ship record with it. In landscape there is room for the
+ * whole column at once, so `peek` and `full` look the same.
+ */
+export type PanelStage = 'closed' | 'peek' | 'full';
+
+/** Which section of the side panel the reader has collapsed. */
+export interface PanelSections {
+  strength: boolean;
+  ship: boolean;
+  position: boolean;
+  dispatches: boolean;
+}
 export type Screen = 'welcome' | 'map' | 'help' | 'credits' | 'offline' | 'settings' | 'diagnostics';
 
 /**
@@ -124,7 +146,8 @@ export interface AppState {
   screen: Screen;
   previousScreen: Screen;
   selectedShipId: string | null;
-  panelOpen: boolean;
+  panelStage: PanelStage;
+  panelSections: PanelSections;
   panelTab: PanelTab;
   panelWidth: number;
   follow: FollowMode;
@@ -214,7 +237,13 @@ export const initialAppState: AppState = {
   screen: 'welcome',
   previousScreen: 'welcome',
   selectedShipId: null,
-  panelOpen: true,
+  /*
+   * `peek` rather than `full`: in landscape the column has room for everything
+   * and shows it, and in portrait the app opens with the shallow drawer — the
+   * tally and nothing more — so a tall screen keeps its chart.
+   */
+  panelStage: 'peek',
+  panelSections: { strength: true, ship: true, position: false, dispatches: true },
   panelTab: 'dispatches',
   panelWidth: 340,
   follow: { kind: 'none', shipId: null },

@@ -45,10 +45,29 @@ function processedData(): Plugin {
   };
 }
 
+/**
+ * The absolute address the site is served from.
+ *
+ * Only the link-preview tags need it: Facebook and the rest fetch the page from
+ * their own servers and will not resolve a relative image URL. Everything else
+ * in the build stays relative, so the app still runs from any subdirectory.
+ * Override with SITE_URL when deploying somewhere else.
+ */
+const SITE_URL = (process.env.SITE_URL ?? 'https://alexckent.github.io/BattleOfTrafalgar/').replace(/\/*$/, '/');
+
+function siteUrl(): Plugin {
+  return {
+    name: 'trafalgar-site-url',
+    transformIndexHtml(html) {
+      return html.replaceAll('__SITE_URL__', SITE_URL);
+    },
+  };
+}
+
 export default defineConfig(({ command }) => ({
   // GitHub Pages serves the site from /<repo>/, so asset URLs must be relative.
   base: command === 'build' ? './' : '/',
-  plugins: [react(), processedData()],
+  plugins: [react(), processedData(), siteUrl()],
   resolve: { alias: { '@': path.join(ROOT, 'src') } },
   build: {
     target: 'es2022',

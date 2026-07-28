@@ -80,6 +80,26 @@ describe('Battle Dispatches feed', () => {
     expect(props.onSeek).toHaveBeenCalled();
   });
 
+  it('hands over the ships as well as the time, so the chart can be framed on them', async () => {
+    /*
+     * Jumping used to move the clock and nothing else, which on a chart showing
+     * fifteen kilometres of ocean left the thing you asked to see as a few
+     * pixels somewhere. The feed now says what the dispatch is about.
+     */
+    const user = userEvent.setup();
+    const props = renderFeed();
+    await user.click(screen.getAllByRole('button', { name: /Jump the timeline to/i })[0]!);
+    const moment = (props.onSeek as unknown as { mock: { calls: unknown[][] } }).mock.calls[0]![0] as {
+      timeMs: number;
+      ships: string[];
+      primaryShipId: string | null;
+    };
+    // 1805 is before the epoch, so the timestamp is negative; it is still a time.
+    expect(Number.isFinite(moment.timeMs)).toBe(true);
+    expect(moment.ships.length).toBeGreaterThan(0);
+    expect(moment.primaryShipId).toBeTruthy();
+  });
+
   it('selects the relevant ship when its chip is tapped', async () => {
     const user = userEvent.setup();
     const props = renderFeed();

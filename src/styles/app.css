@@ -2225,3 +2225,195 @@ a {
   font: inherit;
   font-size: 13px;
 }
+
+/* --- Panel sections ------------------------------------------------- */
+
+/*
+ * Every section of the side panel — the tally, the selected ship, your
+ * position, the dispatches, the vessel list — wears this. One convention,
+ * one set of controls: a chevron that collapses, and an ✕ only where a panel
+ * can be taken out of the column altogether.
+ */
+.panelsection {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--brass-dim);
+  background: rgba(8, 24, 31, 0.4);
+}
+
+/*
+ * Inside a scrolling column every section sizes to its own content: a section
+ * that grows to fill can also be *shrunk* by the ones after it, and the
+ * dispatches were being crushed to a single line by the vessel list below.
+ * The feed gets a generous height of its own and scrolls inside it.
+ */
+.panelsection--fill > .panelsection__body {
+  min-height: 220px;
+  max-height: 55dvh;
+}
+
+.panelsection--ship {
+  background: rgba(23, 46, 56, 0.55);
+}
+
+.panelsection__head {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+}
+
+.panelsection__toggle {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--brass);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+
+.panelsection__chevron {
+  color: var(--ink-dim);
+  font-size: 11px;
+}
+
+.panelsection__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panelsection__summary {
+  margin-left: auto;
+  color: var(--ink-dim);
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.panelsection__dismiss {
+  flex: none;
+  width: 34px;
+  min-height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-dim);
+  font: inherit;
+  cursor: pointer;
+}
+
+.panelsection__dismiss:hover {
+  color: var(--danger);
+}
+
+.panelsection__body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 10px 10px;
+}
+
+
+
+/* --- Dispatch flash ------------------------------------------------- */
+
+.app__flash {
+  position: absolute;
+  top: calc(58px + var(--safe-t));
+  right: calc(12px + var(--safe-r));
+  z-index: 7;
+  max-width: min(320px, 62vw);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dispatchflash {
+  border: 1px solid rgba(138, 111, 49, 0.5);
+  border-radius: 8px;
+  background: rgba(7, 22, 28, 0.82);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11.5px;
+  line-height: 1.35;
+  text-align: right;
+  padding: 6px 9px;
+  cursor: pointer;
+  animation: flash-in 320ms ease-out;
+}
+
+.dispatchflash__ship {
+  color: var(--brass);
+  margin-right: 4px;
+}
+
+@keyframes flash-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dispatchflash {
+    animation: none;
+  }
+}
+
+/* Portrait's shallow drawer: just deep enough for the tally. */
+.app--portrait .app__panel--peek {
+  height: auto;
+  max-height: 42dvh;
+  min-height: 0;
+}
+
+/*
+ * The column of sections scrolls as a whole, and each section's body scrolls
+ * inside itself. Without this the vessel list — seventy-three ships — grew to
+ * ten times the height of the panel and crushed the dispatches above it to a
+ * single line.
+ */
+.app__panel-stack {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+}
+
+.panelsection__head {
+  flex: none;
+}
+
+.panelsection__body {
+  max-height: 60dvh;
+}
+
+
+
+/*
+ * Asked for a second time, the portrait panel takes the screen. The handle
+ * comes inside it, because there is no longer an outside to hang from.
+ */
+.app--portrait .app__panel--full {
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
+.app--portrait .app__panel--full .app__panel-handle {
+  top: 0;
+  border-radius: 0 0 8px 8px;
+}

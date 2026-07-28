@@ -16,6 +16,39 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Trafalgar 1805" />
+
+    <!--
+      Link preview, for Facebook, WhatsApp, Slack, iMessage and the rest.
+
+      The absolute address is substituted at build time (see vite.config.ts):
+      these consumers fetch the page from their own servers and will not resolve
+      a relative image. The picture itself is generated from this application's
+      own reconstruction by `npm run build:og`.
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Trafalgar 1805" />
+    <meta property="og:title" content="Trafalgar 1805: Live Battle Map" />
+    <meta
+      property="og:description"
+      content="An animated, sourced reconstruction of the Battle of Trafalgar on a geographically accurate chart — with your own position on the same map. Works entirely offline."
+    />
+    <meta property="og:url" content="__SITE_URL__" />
+    <meta property="og:image" content="__SITE_URL__og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A chart of the Battle of Trafalgar at ten past noon: two British columns in red cutting the Franco-Spanish line in blue and yellow, off the coast of Cádiz."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Trafalgar 1805: Live Battle Map" />
+    <meta
+      name="twitter:description"
+      content="An animated, sourced reconstruction of the Battle of Trafalgar — with your own position on the same chart. Works offline."
+    />
+    <meta name="twitter:image" content="__SITE_URL__og-image.png" />
+
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />

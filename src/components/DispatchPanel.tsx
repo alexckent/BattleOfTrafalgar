@@ -33,7 +33,8 @@ interface Props {
   sources: SourceRecord[];
   shipName: (id: string) => string;
   onSelectShip: (id: string) => void;
-  onSeek: (ms: number) => void;
+  /** Go to this dispatch: the timeline, the framing and the ship it names. */
+  onSeek: (dispatch: { timeMs: number; ships: string[]; primaryShipId: string | null }) => void;
   onFilterShip: (id: string | null) => void;
   onFilterCategory: (category: string | null) => void;
   onInteraction: () => void;
@@ -141,7 +142,7 @@ export function DispatchFeed(props: Props): JSX.Element {
                 <button
                   type="button"
                   className="dispatch__time"
-                  onClick={() => onSeek(d.timeMs)}
+                  onClick={() => onSeek({ timeMs: d.timeMs, ships: d.shipIds, primaryShipId: d.primaryShipId })}
                   aria-label={`Jump the timeline to ${d.time}`}
                 >
                   {d.time}
