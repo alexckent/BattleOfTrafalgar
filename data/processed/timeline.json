@@ -2585,7 +2585,7 @@
       "intensity": 0.8,
       "startMs": -5181535800000,
       "endMs": -5181527700000,
-      "pairingConfidence": "approximate",
+      "pairingConfidence": "disputed",
       "pairingSources": [
         "wikipedia-oob",
         "adkin-2005"
@@ -3177,7 +3177,7 @@
       "intensity": 0.7,
       "startMs": -5181529200000,
       "endMs": -5181526200000,
-      "pairingConfidence": "approximate",
+      "pairingConfidence": "disputed",
       "pairingSources": [
         "wikipedia-oob",
         "adkin-2005",
@@ -3340,7 +3340,7 @@
       "primary": true,
       "startMs": -5181533400000,
       "endMs": -5181526200000,
-      "pairingConfidence": "approximate",
+      "pairingConfidence": "disputed",
       "pairingSources": [
         "wikipedia-oob",
         "adkin-2005",

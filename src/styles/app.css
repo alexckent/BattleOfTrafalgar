@@ -66,10 +66,23 @@ body,
   height: 100dvh;
 }
 
+/*
+ * The document itself does not scroll — either of them.
+ *
+ * `body` was locked and `html` was not, which is invisible until something
+ * restores a scroll position: reload after reading down the Offline readiness
+ * screen and the browser puts `scrollY` back, so the full-screen chart came up
+ * shifted off the top of the window with a blank strip under it. Locking the
+ * root element as well means there is no scroll position to restore.
+ */
 html {
   /* Prevent overscroll bounce and pull-to-refresh over the chart. */
   overscroll-behavior: none;
   -webkit-text-size-adjust: 100%;
+  overflow: hidden;
+  height: 100%;
+  position: fixed;
+  width: 100%;
 }
 
 body {
@@ -1486,6 +1499,25 @@ a {
 .shipcard__muted {
   color: var(--ink-dim);
   font-size: 0.85em;
+}
+
+/* The sources for one pairing, as distinct from the sources for the vessel. */
+.shipcard__pairsources {
+  list-style: none;
+  padding-left: 0;
+  margin: 4px 0 0;
+  font-size: 0.82em;
+  color: var(--ink-dim);
+}
+
+.shipcard__pairsources > li {
+  padding-left: 12px;
+  text-indent: -12px;
+}
+
+.shipcard__pairsources > li::before {
+  content: '· ';
+  color: var(--brass);
 }
 
 /* What the sources say that this reconstruction is not playing. */

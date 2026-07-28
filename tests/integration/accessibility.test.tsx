@@ -98,6 +98,7 @@ describe('automated accessibility checks', () => {
         sources={dataset.sources.sources}
         engagements={dataset.timeline.engagements}
         shipName={(id) => dataset.shipsById.get(id)?.displayName ?? id}
+        eventTitle={(id) => dataset.timeline.events.find((e) => e.id === id)?.title ?? id}
         search=""
         nationFilter={{ British: true, French: true, Spanish: true }}
         statusFilter={{ active: true, damaged: true, disabled: true, captured: true, sunk: true, escaped: true }}
@@ -169,6 +170,7 @@ describe('accessible names and semantics', () => {
         sources={dataset.sources.sources}
         engagements={dataset.timeline.engagements}
         shipName={(id) => dataset.shipsById.get(id)?.displayName ?? id}
+        eventTitle={(id) => dataset.timeline.events.find((e) => e.id === id)?.title ?? id}
         search=""
         nationFilter={{ British: true, French: true, Spanish: true }}
         statusFilter={{ active: true, damaged: true, disabled: true, captured: true, sunk: true, escaped: true }}
@@ -199,6 +201,7 @@ describe('accessible names and semantics', () => {
         sources={dataset.sources.sources}
         engagements={dataset.timeline.engagements}
         shipName={(id) => dataset.shipsById.get(id)?.displayName ?? id}
+        eventTitle={(id) => dataset.timeline.events.find((e) => e.id === id)?.title ?? id}
         search=""
         nationFilter={{ British: true, French: true, Spanish: true }}
         statusFilter={{ active: true, damaged: true, disabled: true, captured: true, sunk: true, escaped: true }}

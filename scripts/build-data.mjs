@@ -466,13 +466,21 @@ function attestationFor(a, b) {
     };
   }
   const sources = [...new Set(naming.flatMap((ev) => ev.sources ?? []))];
-  const best = naming.some((ev) => ev.confidence === 'documented')
-    ? 'documented'
-    : naming.some((ev) => ev.confidence === 'high-confidence-reconstruction')
-      ? 'high-confidence-reconstruction'
-      : 'approximate';
+  /*
+   * The pairing takes the strongest confidence its attesting events actually
+   * carry — and never a label none of them carries.
+   *
+   * This used to fall through to `approximate` for anything that was neither
+   * `documented` nor `high-confidence-reconstruction`, which silently promoted
+   * the two pairings whose only attestation is a *disputed* event: Monarca and
+   * Bellerophon, and Santísima Trinidad. Saying "approximate" about a pairing
+   * whose sources materially disagree claims more than the record does, which
+   * is the exact fault this whole structure exists to prevent.
+   */
+  const ORDER = ['documented', 'high-confidence-reconstruction', 'approximate', 'disputed'];
+  const carried = ORDER.find((level) => naming.some((ev) => ev.confidence === level));
   return {
-    pairingConfidence: best,
+    pairingConfidence: carried ?? engagementsFile.confidence,
     pairingSources: sources,
     pairingBasis: 'event',
     attestedBy: naming.map((ev) => ev.id),

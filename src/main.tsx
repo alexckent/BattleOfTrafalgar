@@ -15,6 +15,19 @@ import './styles/app.css';
 window.addEventListener('error', (e) => recordError(e.error ?? e.message, 'uncaught error'));
 window.addEventListener('unhandledrejection', (e) => recordError(e.reason, 'unhandled promise rejection'));
 
+/*
+ * Nothing here scrolls, so nothing should be restored.
+ *
+ * The stylesheet locks both the root element and the body, but a browser
+ * restores the previous scroll position before any of it is applied: after
+ * reading down the Offline readiness screen and reloading to take an update,
+ * the chart came back shifted off the top of the window with a blank strip
+ * beneath it. Telling the browser not to restore is the fix; the wind-back is
+ * the belt to that pair of braces, for a reload that has already happened.
+ */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+
 const container = document.getElementById('root');
 if (!container) throw new Error('Root element missing from index.html');
 

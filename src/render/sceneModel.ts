@@ -4,13 +4,11 @@ import { isAfloat, isDeadInTheWater, type ShipRuntimeState } from '@/sim/state';
 import type { Dataset } from '@/data/load';
 import type { Ship } from '@/types/data';
 import {
-  broadsidesInWindow,
   EFFECT_DENSITY,
-  gunneryCarry,
   MAX_SMOKE_PUFFS,
+  placeGunnery,
   shipRoll,
   SMOKE_LIFETIME_MS,
-  withinFiringArc,
   wreckFor,
   type Broadside,
 } from './effects';
@@ -143,51 +141,30 @@ export function buildScene(dataset: Dataset, proj: Projection, frame: RenderFram
     vesselById.set(ship.id, visual);
   }
 
-  // Broadsides currently visible: any fired within the smoke lifetime.
+  /*
+   * Broadsides currently visible: any fired within the smoke lifetime, checked
+   * against the geometry. The check lives in `placeGunnery` rather than here so
+   * that the sound applies exactly the same one — it used to work from the raw
+   * engagement list, and could therefore be heard firing at a ship the chart
+   * had ruled out as out of range or dead astern.
+   */
   const density = EFFECT_DENSITY[options.effectsDensity] * (options.lowPower ? 0.4 : 1);
   const windowStart = timeMs - SMOKE_LIFETIME_MS;
-  const raw = broadsidesInWindow(dataset.timeline.engagements, fleet, windowStart, timeMs);
+
+  const placed = placeGunnery(dataset.timeline.engagements, fleet, windowStart, timeMs, (id) => {
+    const v = vesselById.get(id);
+    return v ? { x: v.x, y: v.y, headingDeg: v.headingDeg } : null;
+  });
 
   const broadsides: Broadside[] = [];
   const gunnery: GunneryEvent[] = [];
-  for (const b of raw) {
-    const firer = vesselById.get(b.shipId);
-    const target = vesselById.get(b.targetId);
-    if (!firer || !target) continue;
-    const dx = target.x - firer.x;
-    const dy = target.y - firer.y;
-    const bearing = (Math.atan2(dx, dy) * 180) / Math.PI;
-    const side = withinFiringArc(firer.headingDeg, bearing);
-    if (!side) continue; // cannot fire through her own bow or stern
-    /*
-     * And she does not fire at a ship that is not there.
-     *
-     * The engagement list is documented; the positions are reconstructed, and
-     * the two do not always agree — a pairing recorded as fighting all
-     * afternoon can be several kilometres apart on this chart, usually where
-     * one of them was in fact drawing away. Drawing broadsides in that case
-     * would be a visual claim the reconstruction cannot support: a ship firing
-     * into empty water. Where the geometry disagrees with the engagement, the
-     * gunfire is simply not drawn; the engagement is still listed in the ship
-     * record and the dispatches, which is where the evidence actually lives.
-     */
-    const range = Math.hypot(dx, dy);
-    const carry = gunneryCarry(range);
-    if (carry <= 0) continue;
-    const placed = carry === 1 ? b : { ...b, intensity: b.intensity * carry };
-    broadsides.push(placed);
-
-    /*
-     * Which side of the target took it. A ship lying square to her opponent is
-     * hit on the side that bears; a ship being raked from ahead or astern is
-     * hit on whichever side the shot came from, which is what the sign of the
-     * relative bearing gives.
-     */
-    let rel = (bearing + 180 - target.headingDeg) % 360;
-    if (rel < 0) rel += 360;
-    const targetSide: 1 | -1 = rel < 180 ? 1 : -1;
-    gunnery.push({ broadside: placed, firerSide: side === 'starboard' ? 1 : -1, targetSide });
-    if (timeMs - b.firedAtMs < 1200) firer.firingSide = side;
+  for (const p of placed) {
+    broadsides.push(p.broadside);
+    gunnery.push({ broadside: p.broadside, firerSide: p.firerSide, targetSide: p.targetSide });
+    if (timeMs - p.broadside.firedAtMs < 1200) {
+      const firer = vesselById.get(p.broadside.shipId);
+      if (firer) firer.firingSide = p.firerSide === 1 ? 'starboard' : 'port';
+    }
   }
 
   let selectedPast: { x: number; y: number }[] = [];

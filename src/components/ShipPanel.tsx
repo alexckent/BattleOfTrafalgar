@@ -25,6 +25,7 @@ interface Props {
   sources: SourceRecord[];
   engagements: readonly Engagement[];
   shipName: (id: string) => string;
+  eventTitle: (id: string) => string;
   search: string;
   nationFilter: Record<string, boolean>;
   statusFilter: Record<string, boolean>;
@@ -206,7 +207,7 @@ function ArmamentSection({ armament }: { armament: Armament }): JSX.Element {
  * described itself as, which is the two of them side by side.
  */
 export function ShipPanel(props: Props): JSX.Element {
-  const { selected, state, sources, engagements, shipName, ...rest } = props;
+  const { selected, state, sources, engagements, shipName, eventTitle, ...rest } = props;
   return (
     <>
       <ShipList
@@ -229,6 +230,7 @@ export function ShipPanel(props: Props): JSX.Element {
           sources={sources}
           engagements={engagements}
           shipName={shipName}
+          eventTitle={eventTitle}
           following={rest.following}
           onPrevious={rest.onPrevious}
           onNext={rest.onNext}
@@ -256,6 +258,7 @@ export function ShipRecord({
   sources,
   engagements,
   shipName,
+  eventTitle,
   following,
   onPrevious,
   onNext,
@@ -267,6 +270,7 @@ export function ShipRecord({
   sources: readonly SourceRecord[];
   engagements: readonly Engagement[];
   shipName: (id: string) => string;
+  eventTitle: (id: string) => string;
   following: boolean;
   onPrevious: () => void;
   onNext: () => void;
@@ -468,9 +472,44 @@ export function ShipRecord({
                     <span className="shipcard__muted">
                       {e.pairingBasis === 'inherited'
                         ? 'Pairing carried by the general narrative sources for the action, not separately cited.'
-                        : 'Pairing separately attested by the events cited below.'}{' '}
+                        : 'Pairing separately attested.'}{' '}
                       Times are reconstruction; the rate of fire is a model.
                     </span>
+                    {/*
+                      * The pairing's own evidence, here rather than referred to.
+                      *
+                      * This used to say "the events cited below" and then show,
+                      * below, the sources for the *ship* — so the one thing the
+                      * per-pairing evidence was built for, being able to see what
+                      * carries this pairing rather than what carries the vessel,
+                      * was the one thing it did not do.
+                      */}
+                    {e.attestedBy.length > 0 ? (
+                      <>
+                        <br />
+                        <span className="shipcard__muted">
+                          Attested by: {e.attestedBy.map((id) => eventTitle(id)).join('; ')}.
+                        </span>
+                      </>
+                    ) : null}
+                    <ul className="shipcard__pairsources">
+                      {e.pairingSources.map((id) => {
+                        const src = sourceById.get(id);
+                        return (
+                          <li key={`${e.a}-${e.b}-${e.start}-${id}`}>
+                            {src ? `Tier ${src.tier}: ${src.title}` : id}
+                            {src?.url ? (
+                              <>
+                                {' '}
+                                <a href={src.url} target="_blank" rel="noreferrer noopener">
+                                  link
+                                </a>
+                              </>
+                            ) : null}
+                          </li>
+                        );
+                      })}
+                    </ul>
                   </li>
                 ))}
               </ul>

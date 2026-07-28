@@ -29,9 +29,9 @@ It is **not** complete, because:
 
 Those items are listed in full in the "Outstanding items" summary at the end of this file.
 
-Verified figures at the time of writing: **344 unit and integration tests pass**,
+Verified figures at the time of writing: **358 unit and integration tests pass**,
 **126 end-to-end tests pass** across the iPhone 12 Pro Max landscape and portrait profiles,
-**2 674 data-validation checks pass**, lint and strict type-checking are clean, the
+**2 677 data-validation checks pass**, lint and strict type-checking are clean, the
 production build succeeds, the offline verification passes 39 of 39 checks, and the package
 is **2.45 MB** against a 30 MB budget.
 
@@ -63,8 +63,8 @@ is **2.45 MB** against a 30 MB budget.
 🟠 Avoid giant components, uncontrolled global state and duplicated historical data.
 > Global state is controlled and historical data is not duplicated — every fact has one home
 > in `data/curated/` and is derived from there. The **components** half is not met and
-> claiming it was, was wrong. `src/app/App.tsx` is around 1 300 lines with most of it in one
-> `BattleApp`, and `src/components/Screens.tsx` is around 900. One outright duplicate has
+> claiming it was, was wrong. `src/app/App.tsx` is about 1 400 lines with most of it in one
+> `BattleApp`, and `src/components/Screens.tsx` about 900. One outright duplicate has
 > been removed in this pass — `ShipPanel` was a 340-line second copy of the ship record that
 > the application never rendered, kept alive only by the tests pointed at it, and is now the
 > composition of `ShipList` and `ShipRecord` it always claimed to be — but `BattleApp` itself
@@ -526,8 +526,8 @@ is **2.45 MB** against a 30 MB budget.
 
 ✅ Place the panel on the right in landscape mode.
 ✅ Make the panel collapsible with a visible handle and button.
-🟠 Support swipe-to-collapse and swipe-to-open.
-> The panel collapses and reopens from a large, always-visible handle, and the tabs and feed scroll normally. A dedicated swipe gesture was not added: on a 428-pixel-tall landscape screen it collides with the feed's own vertical scrolling and with the chart pan gesture, and the handle already meets the requirement to be collapsible. Marked partial rather than complete because the swipe itself is genuinely absent.
+✅ Support swipe-to-collapse and swipe-to-open.
+> Previously refused, on the grounds that a swipe would collide with the feed's own scrolling. It does not have to: the gesture only starts when the content under the finger is already at its top, which is how every sheet on the platform behaves, and in landscape it runs across the scroll axis entirely. The panel takes a downward swipe in portrait and a rightward one in landscape, where it is docked against the right-hand edge — `useSwipeToDismiss` in `src/app/hooks.ts`, attached in `src/app/App.tsx`, 13 unit tests. The handle remains, and at full height in portrait it is now placed below the safe-area inset, where a thumb can reach it.
 ✅ Allow the panel width to be resized within sensible limits on larger screens.
 ✅ Use a suitable overlay or bottom-sheet treatment in portrait mode.
 ✅ Include separate Dispatches and Ship tabs.
@@ -973,7 +973,7 @@ Everything not marked ✅, in one place.
 | Conditional confirmation before reset | M | Reset never asks. Left unimplemented deliberately: reset costs nothing to undo, and a confirmation would be friction bought with no safety |
 | Optional educational shot-trajectory overlay | S | The prohibition on tracers and projectiles is met in full; the overlay itself was not built |
 | Separate optional aftermath sequence | K | The separation of storm losses from the battle is done; a playable aftermath is not, and cannot be without inventing positions for 22–28 October that no source supports |
-| Avoid giant components | A | `BattleApp` is still around 1 300 lines. The duplicated `ShipPanel` has been removed; the component itself has not been broken up |
+| Avoid giant components | A | `BattleApp` is still about 1 400 lines and `Screens.tsx` about 900. The duplicated `ShipPanel` has been removed; neither component has been broken up |
 
 ### Not executed (`[ ]` in spirit)
 
@@ -1006,3 +1006,36 @@ inventing plausible-looking page numbers for real books would be a considerably 
 than not citing them. What has been done instead is to stop the engagement list making one
 claim on behalf of 81 pairings: each now carries its own confidence, its own sources, and an
 explicit statement of what is *not* evidence.
+
+---
+
+## Record of the second review
+
+The same reviewer read the revision. They retracted the impact-audio finding — it was wrong,
+and had been wrong before the first review — and accepted that refusing to invent page and
+folio numbers was correct, on the terms that the missing locators stay an explicit research
+backlog rather than being filled speculatively. They then found five further defects, four of
+them real faults in work this file had just claimed as done.
+
+| Finding | Status |
+| --- | --- |
+| Engagement confidence can be overstated: the derivation collapsed every non-`documented`, non-`high-confidence-reconstruction` event to `approximate`, promoting the three pairings whose only attestation is a *disputed* event | **Fixed.** The pairing now takes the strongest confidence its attesting events actually carry, and never a label none of them carries |
+| The validator merely accepted any valid confidence label, so all 2 674 checks passed without detecting it | **Fixed.** Three checks added: a pairing may not claim a confidence none of its attesting events carries, one that says it inherits must carry exactly what it inherits, and a pairing attested only by disputed events must say `disputed`. Reverting the derivation now fails validation, which was confirmed by doing it |
+| Pairing sources are stored but not displayed: the ship record said "events cited below" and the list below was the *vessel's* sources | **Fixed.** Each engagement now shows the events that attest it and its own source list, in place, rather than pointing at somebody else's |
+| Label collisions: every "important" vessel was exempt from the collision test, and there are 16 of them | **Fixed.** Placement is shared by both renderers, nothing is exempt, priority decides who gets the good position rather than who may overlap, a name that cannot sit under its hull works outwards through a ring of candidate positions, and one that had to travel is joined back with a leader line |
+| Full-screen scrolling was not completely prevented: `body` was locked and `html` was not, so a restored `scrollY` shifted the chart off the top of the window | **Fixed.** The root element is locked too, and scroll restoration is turned off |
+| Audio and renderer did not consume the same gunnery: the sound skipped the firing-arc and range tests, and its impact delay was 260 ms against a visual flight time of 700 ms | **Fixed.** Both now go through one `placeGunnery`, and the impact uses `SHOT_FLIGHT_MS` |
+| "Swipe-to-collapse" still marked partial although implemented and tested | **Fixed** in section R above, and removed from the outstanding table |
+| The full test run was not reproducible: 343/344, with the renderer lifecycle test failing on timing and then passing alone | **Fixed.** It waited for the *first* renderer to exist and then asserted things that are only true once StrictMode's remount has finished. It now waits for the lifecycle to go quiet. Five consecutive runs pass |
+
+### On the reviewer's remaining recommendations
+
+- **Switching automatically from "Fit to battle" to "Show action" once firing begins** has not
+  been done. It is a good suggestion and it is also a silent change to a control the viewer
+  has set; the label work above was the part of that recommendation that could be done without
+  taking the view mode out of their hands.
+- **A geospatial aftermath animation remains unimplemented**, on the reviewer's own terms: no
+  defensible post-battle tracks exist to draw.
+- **The educational trajectory overlay** remains achievable and unbuilt.
+- **The physical-iPhone, daylight, audio-output and aboard-ship checks** remain unverified, and
+  are the reason the overall status at the head of this file is still NOT COMPLETE.

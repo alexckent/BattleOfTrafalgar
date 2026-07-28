@@ -32,6 +32,7 @@ import { HeadingSmoother, selectHeading, type HeadingSource } from '@/geo/headin
 import { createProjection } from '@/geo/projection';
 import { useGeolocation } from '@/gps/useGeolocation';
 import { serviceWorkerStatus, subscribeServiceWorker, type ServiceWorkerStatus } from '@/offline/register';
+import { SHOT_FLIGHT_MS } from '@/render/effects';
 import { getPalette, statusLabel } from '@/render/palette';
 import { worldToScreen } from '@/render/camera';
 import type { RenderOptions, RendererStats } from '@/render/types';
@@ -420,20 +421,38 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         return;
       }
       const camera = mapRef.current?.camera();
+      /* Where a vessel is, in the same world metres the chart works in. */
+      const locate = (shipId: string) => {
+        const track = dataset.tracksById.get(shipId);
+        const pos = track ? interpolateTrack(track, now) : null;
+        if (!pos) return null;
+        const world = projection.forward(pos.lon, pos.lat);
+        return { x: world.x, y: world.y, headingDeg: pos.headingDeg };
+      };
       const proximityOf = (shipId: string): number => {
         // No camera means no view, and nothing to be inside it.
         if (!camera) return 0;
-        const track = dataset.tracksById.get(shipId);
-        const pos = track ? interpolateTrack(track, now) : null;
-        if (!pos) return 0;
-        const world = projection.forward(pos.lon, pos.lat);
+        const world = locate(shipId);
+        if (!world) return 0;
         const screen = worldToScreen(camera, world.x, world.y);
         return proximityFor(screen.x, screen.y, camera.widthPx, camera.heightPx);
       };
-      for (const gun of gunsBetween(dataset.timeline.engagements, reconstruct(now), last, now, proximityOf)) {
+      for (const gun of gunsBetween(
+        dataset.timeline.engagements,
+        reconstruct(now),
+        last,
+        now,
+        proximityOf,
+        locate,
+      )) {
         audioEngine.cannon(gun.proximity);
-        // The shot arriving is a quieter, drier sound a moment later.
-        window.setTimeout(() => audioEngine.impact(gun.proximity * 0.6), 260);
+        /*
+         * The shot arriving is a quieter, drier sound a moment later — and the
+         * moment is the one the splashes and the splinters use, so what is
+         * heard striking is what is seen striking. It was 260 ms against a
+         * visual flight time of 700.
+         */
+        window.setTimeout(() => audioEngine.impact(gun.proximity * 0.6), SHOT_FLIGHT_MS);
       }
       last = now;
     }, 140);
@@ -729,6 +748,11 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
   }, [gps.fix, projection]);
 
   const shipName = useCallback((id: string) => dataset.shipsById.get(id)?.displayName ?? id, [dataset]);
+  /** An event's own title, so a pairing can name what attests it. */
+  const eventTitle = useCallback(
+    (id: string) => dataset.timeline.events.find((e) => e.id === id)?.title ?? id,
+    [dataset],
+  );
 
   /*
    * The newest dispatch worth flashing over the chart.
@@ -1248,6 +1272,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
                   sources={dataset.sources.sources}
                   engagements={dataset.timeline.engagements}
                   shipName={shipName}
+                  eventTitle={eventTitle}
                   following={follow.kind === 'ship' && follow.shipId === selectedShipId}
                   onPrevious={() => cycleShip(-1)}
                   onNext={() => cycleShip(1)}

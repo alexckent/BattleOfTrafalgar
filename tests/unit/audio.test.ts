@@ -1,7 +1,10 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { AudioEngine } from '@/audio/engine';
 import { gunsBetween, proximityFor, MAX_GUNS_PER_STEP } from '@/audio/battleAudio';
+import { GUNNERY_LIMIT_M, withinFiringArc } from '@/render/effects';
 import { createFleetStateReconstructor } from '@/sim/state';
+import { createProjection } from '@/geo/projection';
+import { interpolateTrack } from '@/sim/timeline';
 import { dataset, t, timeline } from '../fixtures';
 
 const reconstruct = createFleetStateReconstructor(dataset.ships, timeline.events);
@@ -53,10 +56,28 @@ describe('gunfire reaches the ear', () => {
   const engagements = timeline.engagements;
   const near = () => 1;
 
+  /*
+   * Where the ships are, in the same world metres the chart works in.
+   *
+   * The sound now goes through the renderer's own placement, so it needs the
+   * same positions: a broadside the chart rules out — bearing through her own
+   * bow, or a pairing this reconstruction has kilometres apart — must not be
+   * heard either. Passing the real tracks is what makes that testable.
+   */
+  const centre = dataset.timeline.battle.geography.theatre.centre;
+  const projection = createProjection(centre.lat, centre.lon);
+  const locateAt = (atMs: number) => (shipId: string) => {
+    const track = dataset.tracksById.get(shipId);
+    const pos = track ? interpolateTrack(track, atMs) : null;
+    if (!pos) return null;
+    const world = projection.forward(pos.lon, pos.lat);
+    return { x: world.x, y: world.y, headingDeg: pos.headingDeg };
+  };
+
   it('sounds the guns fired in the interval the clock has just crossed', () => {
     const at = t('13:00');
     const fleet = reconstruct(at);
-    const guns = gunsBetween(engagements, fleet, at - 20_000, at, near);
+    const guns = gunsBetween(engagements, fleet, at - 20_000, at, near, locateAt(at));
     expect(guns.length).toBeGreaterThan(0);
     for (const gun of guns) {
       expect(gun.broadside.firedAtMs).toBeGreaterThan(at - 20_000);
@@ -66,16 +87,16 @@ describe('gunfire reaches the ear', () => {
 
   it('is silent before the first shot', () => {
     const at = t('09:00');
-    expect(gunsBetween(engagements, reconstruct(at), at - 20_000, at, near)).toEqual([]);
+    expect(gunsBetween(engagements, reconstruct(at), at - 20_000, at, near, locateAt(at))).toEqual([]);
   });
 
   it('says nothing at all on a scrub, a loop or a reversal', () => {
     const at = t('13:00');
     const fleet = reconstruct(at);
     // A jump of a quarter of an hour is a scrub, not playback.
-    expect(gunsBetween(engagements, fleet, at - 15 * 60_000, at, near)).toEqual([]);
+    expect(gunsBetween(engagements, fleet, at - 15 * 60_000, at, near, locateAt(at))).toEqual([]);
     // Backwards is not a sound anything makes.
-    expect(gunsBetween(engagements, fleet, at, at - 20_000, near)).toEqual([]);
+    expect(gunsBetween(engagements, fleet, at, at - 20_000, near, locateAt(at))).toEqual([]);
   });
 
   it('caps how many guns one step can fire, keeping the nearest', () => {
@@ -86,7 +107,7 @@ describe('gunfire reaches the ear', () => {
       call += 1;
       return (call % 10) / 10;
     };
-    const guns = gunsBetween(engagements, fleet, at - 60_000, at, varying);
+    const guns = gunsBetween(engagements, fleet, at - 60_000, at, varying, locateAt(at));
     expect(guns.length).toBeLessThanOrEqual(MAX_GUNS_PER_STEP);
     const proximities = guns.map((g) => g.proximity);
     expect([...proximities].sort((a, b) => b - a)).toEqual(proximities);
@@ -101,16 +122,46 @@ describe('gunfire reaches the ear', () => {
     const at = t('13:30');
     const fleet = reconstruct(at);
     const offScreen = () => 0;
-    expect(gunsBetween(engagements, fleet, at - 20_000, at, offScreen)).toEqual([]);
+    expect(gunsBetween(engagements, fleet, at - 20_000, at, offScreen, locateAt(at))).toEqual([]);
     // With one ship in view, only that ship is heard.
     let call = 0;
     const oneInView = (): number => {
       call += 1;
       return call === 1 ? 0.8 : 0;
     };
-    const guns = gunsBetween(engagements, fleet, at - 20_000, at, oneInView);
+    const guns = gunsBetween(engagements, fleet, at - 20_000, at, oneInView, locateAt(at));
     expect(guns).toHaveLength(1);
     expect(guns[0]!.proximity).toBe(0.8);
+  });
+
+  it('sounds only what the chart would draw', () => {
+    /*
+     * Regression: the sound worked straight from the engagement list while the
+     * chart applied a firing-arc and range test on top, so a pairing the chart
+     * had ruled out was heard firing — and heard hitting something nothing was
+     * ever drawn hitting. Both go through the same placement now.
+     */
+    const at = t('13:30');
+    const fleet = reconstruct(at);
+    const locate = locateAt(at);
+    const sounded = gunsBetween(engagements, fleet, at - 60_000, at, near, locate);
+    for (const gun of sounded) {
+      const firer = locate(gun.broadside.shipId);
+      const target = locate(gun.broadside.targetId);
+      expect(firer).not.toBeNull();
+      expect(target).not.toBeNull();
+      const dx = target!.x - firer!.x;
+      const dy = target!.y - firer!.y;
+      const bearing = (Math.atan2(dx, dy) * 180) / Math.PI;
+      // She bore on her target, and it was inside the limit of aimed fire.
+      expect(withinFiringArc(firer!.headingDeg, bearing)).not.toBeNull();
+      expect(Math.hypot(dx, dy)).toBeLessThan(GUNNERY_LIMIT_M);
+    }
+  });
+
+  it('says nothing at all when nothing can be placed on the chart', () => {
+    const at = t('13:30');
+    expect(gunsBetween(engagements, reconstruct(at), at - 20_000, at, near, () => null)).toEqual([]);
   });
 
   it('is loudest alongside the view centre and silent off the chart', () => {

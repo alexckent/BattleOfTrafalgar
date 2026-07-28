@@ -20,6 +20,7 @@ function withAlpha(colour: number, alpha: number): string {
   const a = Math.max(0, Math.min(1, alpha));
   return `rgba(${(colour >> 16) & 0xff}, ${(colour >> 8) & 0xff}, ${colour & 0xff}, ${a.toFixed(3)})`;
 }
+import { labelPriority, placeLabels } from './labels';
 import { buildScene, labelledVessels, type SceneModel } from './sceneModel';
 import { hullShape, sailBelly, sailPlan } from './shipArt';
 import type { ChartRenderer, RenderFrame, RendererStats } from './types';
@@ -471,16 +472,50 @@ export class CanvasChartRenderer implements ChartRenderer {
     ctx.font = '12px Georgia, "Times New Roman", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    for (const v of labelledVessels(scene, camera, options.showAllLabels)) {
-      const s = worldToScreen(camera, v.x, v.y);
-      if (s.x < 0 || s.y < 0 || s.x > camera.widthPx || s.y > camera.heightPx) continue;
-      const symbol = statusSymbol(v.state.status);
-      const text = symbol ? `${symbol} ${v.ship.displayName}` : v.ship.displayName;
+    /*
+     * The same placement the WebGL backend uses, with the 2D context's own
+     * text metrics: names are placed in priority order, moved out of one
+     * another's way, and joined back to their hull with a leader where they
+     * had to travel to find room.
+     */
+    const labelled = labelledVessels(scene, camera, options.showAllLabels);
+    const selectedById = new Map(labelled.map((v) => [v.ship.id, v.selected]));
+    const placed = placeLabels(
+      labelled.map((v) => {
+        const s = worldToScreen(camera, v.x, v.y);
+        const symbol = statusSymbol(v.state.status);
+        return {
+          id: v.ship.id,
+          text: symbol ? `${symbol} ${v.ship.displayName}` : v.ship.displayName,
+          x: s.x,
+          y: s.y,
+          priority: labelPriority(v),
+          selected: v.selected,
+        };
+      }),
+      {
+        widthPx: camera.widthPx,
+        heightPx: camera.heightPx,
+        fontSize: 12,
+        measure: (text) => ctx.measureText(text).width,
+      },
+    );
+    for (const label of placed) {
+      if (label.leader) {
+        ctx.strokeStyle = withAlpha(palette.inkFaint, 0.45);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(label.anchorX, label.anchorY);
+        ctx.lineTo(label.x, label.y + 7);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = label.alpha;
       ctx.strokeStyle = '#07161c';
       ctx.lineWidth = 3;
-      ctx.strokeText(text, s.x, s.y + 10);
-      ctx.fillStyle = hex(v.selected ? palette.selection : palette.ink);
-      ctx.fillText(text, s.x, s.y + 10);
+      ctx.strokeText(label.text, label.x, label.y);
+      ctx.fillStyle = hex(selectedById.get(label.id) ? palette.selection : palette.ink);
+      ctx.fillText(label.text, label.x, label.y);
+      ctx.globalAlpha = 1;
     }
 
     const dt = performance.now() - t0;

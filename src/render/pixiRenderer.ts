@@ -24,6 +24,7 @@ import {
   wreckFor,
 } from './effects';
 import { controlColour, damageAlpha, daylightTint, statusSymbol, type Palette } from './palette';
+import { labelPriority, placeLabels, type LabelCandidate } from './labels';
 import { buildScene, labelledVessels, type SceneModel, type VesselVisual } from './sceneModel';
 import { ensignFor, hullShape, sailBelly, sailPlan } from './shipArt';
 import type { ChartRenderer, RenderFrame, RendererStats } from './types';
@@ -106,6 +107,8 @@ export class PixiChartRenderer implements ChartRenderer {
   private splashPool: Sprite[] = [];
   private flashPool: Sprite[] = [];
   private labelPool: Text[] = [];
+  /** Leader lines joining a moved label back to the hull it names. */
+  private labelLeaders = new Graphics();
   private vesselNodes = new Map<string, VesselNode>();
 
   private smokeTexture: Texture;
@@ -144,6 +147,7 @@ export class PixiChartRenderer implements ChartRenderer {
     this.trackLayer.addChild(this.trackGraphics);
     this.uncertaintyLayer.addChild(this.uncertaintyGraphics);
     this.userLayer.addChild(this.userGraphics);
+    this.labelLayer.addChild(this.labelLeaders);
     this.app.stage.addChild(this.root, this.labelLayer);
 
     for (let i = 0; i < SMOKE_POOL; i += 1) {
@@ -1005,17 +1009,31 @@ export class PixiChartRenderer implements ChartRenderer {
     const wanted = labelledVessels(scene, camera, showAll);
     const detail = detailLevel(camera);
     const fontSize = detail === 'ship' ? 13 : 11;
-    let used = 0;
-    // Simple greedy overlap rejection in screen space.
-    const placed: { x: number; y: number }[] = [];
 
-    for (const v of wanted) {
+    const byId = new Map(wanted.map((v) => [v.ship.id, v]));
+    const candidates: LabelCandidate[] = wanted.map((v) => {
       const s = worldToScreen(camera, v.x, v.y);
-      if (s.x < -80 || s.y < -40 || s.x > camera.widthPx + 80 || s.y > camera.heightPx + 40) continue;
-      const collides = placed.some((p) => Math.abs(p.x - s.x) < 74 && Math.abs(p.y - s.y) < 15);
-      if (collides && !v.selected && !v.important) continue;
-      placed.push(s);
+      const symbol = statusSymbol(v.state.status);
+      return {
+        id: v.ship.id,
+        text: symbol ? `${symbol} ${v.ship.displayName}` : v.ship.displayName,
+        x: s.x,
+        y: s.y,
+        priority: labelPriority(v),
+        selected: v.selected,
+      };
+    });
 
+    const placed = placeLabels(candidates, {
+      widthPx: camera.widthPx,
+      heightPx: camera.heightPx,
+      fontSize,
+    });
+
+    const leaders = this.labelLeaders;
+    leaders.clear();
+    let used = 0;
+    for (const label of placed) {
       let text = this.labelPool[used];
       if (!text) {
         text = new Text({
@@ -1032,15 +1050,23 @@ export class PixiChartRenderer implements ChartRenderer {
         this.labelPool.push(text);
       }
       used += 1;
-      const symbol = statusSymbol(v.state.status);
-      text.text = symbol ? `${symbol} ${v.ship.displayName}` : v.ship.displayName;
+      const v = byId.get(label.id);
+      text.text = label.text;
       text.style.fontSize = fontSize;
-      text.style.fill = (v.selected ? palette.selection : palette.ink) as ColorSource;
-      text.position.set(s.x, s.y + 10);
+      text.style.fill = (v?.selected ? palette.selection : palette.ink) as ColorSource;
+      text.position.set(label.x, label.y);
       text.rotation = 0; // always upright, whatever the chart rotation
       text.visible = true;
-      text.alpha = v.selected ? 1 : 0.88;
+      text.alpha = label.alpha;
+
+      // A name that had to go looking for a place is joined back to her hull,
+      // so a reader is never left guessing which ship it belongs to.
+      if (label.leader) {
+        leaders.moveTo(label.anchorX, label.anchorY);
+        leaders.lineTo(label.x, label.y + fontSize * 0.6);
+      }
     }
+    leaders.stroke({ color: palette.inkFaint as ColorSource, width: 1, alpha: 0.45 });
     for (let i = used; i < this.labelPool.length; i += 1) (this.labelPool[i] as Text).visible = false;
   }
 
