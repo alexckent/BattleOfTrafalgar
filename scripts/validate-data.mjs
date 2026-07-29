@@ -492,6 +492,75 @@ check(
  * states its own, states where it got it, and states separately that the
  * minutes and the rate of fire are not evidence at all.
  */
+/*
+ * The dispatch and the chart must describe the same afternoon.
+ *
+ * An event that says two named ships are alongside — breaking the line, raking
+ * a stern, opening fire — is a claim the reconstruction has to be able to
+ * support at the moment it is made. Two have been caught disagreeing: the first
+ * shots, announced eleven minutes before any gunfire was drawn, and Royal
+ * Sovereign cutting the line, announced while the reconstruction had her 1.1 km
+ * from the ship she was said to be raking. Both were visible on screen and
+ * neither was visible to any check, so this is the check.
+ */
+console.log('\nDispatches against the reconstruction');
+const CONTACT_LIMIT_M = 600;
+/** The outside edge of aimed fire, matching `GUNNERY_LIMIT_M` in the renderer. */
+const GUNNERY_LIMIT_M = 1200;
+const trackOf = new Map(tracks.tracks.map((tr) => [tr.shipId, tr]));
+function positionAt(shipId, ms) {
+  const tr = trackOf.get(shipId);
+  if (!tr) return null;
+  const kf = tr.keyframes;
+  if (kf.length === 0) return null;
+  if (ms <= kf[0].timeMs) return kf[0];
+  if (ms >= kf[kf.length - 1].timeMs) return kf[kf.length - 1];
+  for (let i = 0; i < kf.length - 1; i += 1) {
+    if (ms <= kf[i + 1].timeMs) {
+      const a = kf[i];
+      const b = kf[i + 1];
+      const f = (ms - a.timeMs) / (b.timeMs - a.timeMs);
+      return { lat: a.lat + (b.lat - a.lat) * f, lon: a.lon + (b.lon - a.lon) * f };
+    }
+  }
+  return kf[kf.length - 1];
+}
+
+/*
+ * Events whose text asserts a distance between two named ships, and what it
+ * asserts. Listed explicitly rather than inferred from the prose: a machine
+ * reading "passing under the stern of" is a worse idea than naming the handful
+ * of events that say it.
+ *
+ * The two claims are not the same. Breaking the line means passing within a
+ * ship's length of a stern; the first shots of the day were fired at long
+ * range, as the lee column came down, and the reconstruction should *not* be
+ * made to put those two hulls alongside at ten to twelve.
+ */
+const RANGE_CLAIMS = [
+  { id: 'ev-first-fire', limitM: GUNNERY_LIMIT_M, claim: 'within long gunshot' },
+  { id: 'ev-rs-breaks-line', limitM: CONTACT_LIMIT_M, claim: 'alongside' },
+  { id: 'ev-victory-breaks-line', limitM: CONTACT_LIMIT_M, claim: 'alongside' },
+];
+const tooFarApart = [];
+for (const { id, limitM, claim } of RANGE_CLAIMS) {
+  const ev = events.find((e) => e.id === id);
+  if (!ev) continue;
+  const [a, b] = ev.ships;
+  if (!a || !b) continue;
+  const pa = positionAt(a, ev.timeMs);
+  const pb = positionAt(b, ev.timeMs);
+  if (!pa || !pb) continue;
+  const apart = distanceM(pa.lat, pa.lon, pb.lat, pb.lon);
+  console.log(`  ${ev.time} ${ev.title}: ${apart.toFixed(0)} m apart (needs ${claim}, ≤ ${limitM} m)`);
+  if (apart > limitM) tooFarApart.push(`${id} ${apart.toFixed(0)} m, needs ${claim}`);
+}
+check(
+  'a dispatch that places two ships at a distance is supported by the reconstruction',
+  tooFarApart.length === 0,
+  tooFarApart.join(', '),
+);
+
 console.log('\nEngagement evidence');
 const CONFIDENCE_LEVELS = ['documented', 'high-confidence-reconstruction', 'approximate', 'disputed'];
 check(

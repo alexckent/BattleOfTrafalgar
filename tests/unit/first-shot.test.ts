@@ -66,17 +66,25 @@ describe('the documented opening salvo', () => {
     expect(first!.broadside.targetId).toBe('gb-royal-sovereign');
   });
 
-  it('survives the placement that the reconstructed geometry would have rejected', () => {
+  it('is placed whatever the reconstructed geometry says', () => {
     /*
-     * At 11:50 this reconstruction has the two ships about 1 560 m apart, well
-     * beyond the limit of aimed fire, which is why every generated candidate
-     * was dropped. A documented salvo is not subject to that filter.
+     * The reconstruction used to have the two ships about 1 560 m apart at
+     * 11:50 — beyond the limit of aimed fire, which is why every generated
+     * candidate was dropped and the battle opened eleven minutes late. The
+     * run-in has since been shortened so that the columns reach the line when
+     * the record says they did, and they are now about 1 080 m apart, inside
+     * that limit. The exemption stays regardless: a documented salvo is not
+     * subject to a filter that exists to police the *reconstruction's* own
+     * guesses, and it must not start depending on the geometry happening to
+     * agree with it.
      */
     const at = firstFire.timeMs;
     const placed = placeGunnery(engagements, reconstruct(at), at - 1000, at + 1000, locateAt(at));
     const salvo = placed.find((p) => p.broadside.anchored);
     expect(salvo).toBeDefined();
-    expect(salvo!.rangeM).toBeGreaterThan(1200);
+    expect(salvo!.broadside.shipId).toBe('fr-fougueux');
+    // Long range: this was not a broadside alongside.
+    expect(salvo!.rangeM).toBeGreaterThan(600);
   });
 
   it('reaches the ear at the same moment it reaches the eye', () => {
