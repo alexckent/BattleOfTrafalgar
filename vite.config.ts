@@ -53,7 +53,9 @@ function processedData(): Plugin {
  * in the build stays relative, so the app still runs from any subdirectory.
  * Override with SITE_URL when deploying somewhere else.
  */
-const SITE_URL = (process.env.SITE_URL ?? 'https://alexckent.github.io/BattleOfTrafalgar/').replace(/\/*$/, '/');
+const SITE_URL = (
+  process.env.SITE_URL ?? 'https://files.alexkent.com/files/trafalgar/'
+).replace(/\/*$/, '/');
 
 function siteUrl(): Plugin {
   return {
@@ -77,7 +79,8 @@ const PKG_VERSION = (JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'u
   .version;
 
 export default defineConfig(({ command }) => ({
-  // GitHub Pages serves the site from /<repo>/, so asset URLs must be relative.
+  // Production may be installed in any subdirectory, so runtime asset URLs
+  // must remain relative to the installation rather than to the domain root.
   base: command === 'build' ? './' : '/',
   define: { __APP_VERSION__: JSON.stringify(PKG_VERSION) },
   plugins: [react(), processedData(), siteUrl()],
