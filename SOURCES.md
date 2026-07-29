@@ -148,15 +148,19 @@ Wikipedia infobox is silent.
 
 ## Media, artwork, fonts and sound
 
-There are none from third parties, by design.
+The chart artwork and sound remain original; twelve historical ship depictions are bundled
+from Wikimedia Commons.
 
 - **All artwork is original.** The vessel silhouettes are parametric vector shapes generated
   by `src/render/shipArt.ts` from each vessel's own recorded rate, gun count and number of
   decks. The ensigns are original vector renderings of the published 1801 British, 1794
   French and 1785 Spanish naval ensign specifications. The chart decoration, icons and
   launch mark are original vector work.
-- **No Wikimedia Commons image, sound or other media asset is bundled** with the
-  application.
+- **Twelve Wikimedia Commons ship depictions are bundled locally.** The pinned file titles,
+  subject notes and accuracy qualifications are in `data/curated/ship-images.json`; the raw
+  API evidence and normalized rights records are in `data/raw/wikimedia/ship-images*.json`.
+  Every current file is marked public domain. The Credits screen lists each work, artist,
+  date, qualification, source page and retrieval date.
 - **No webfont is downloaded or bundled.** The interface uses the system serif
   (Georgia / Iowan Old Style / Times) and system sans-serif stacks already present on the
   device, so there is no font licence to satisfy and nothing to fetch at runtime.
@@ -184,6 +188,9 @@ Consulted for platform behaviour; no code or asset was copied from any of them.
 - MediaWiki — Action API and attribution guidance.
   <https://www.mediawiki.org/wiki/API:Main_page> ·
   <https://www.mediawiki.org/wiki/Attribution_API>
+- Wikimedia Commons — `imageinfo` API metadata and public-domain ship-image files, retrieved
+  29 July 2026.
+  <https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia>
 
 ---
 

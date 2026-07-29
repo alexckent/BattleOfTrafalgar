@@ -64,6 +64,14 @@ check('manifest declares SHA-256', manifest.algorithm === 'SHA-256');
 check('manifest declares an application version', /^\d+\.\d+\.\d+$/.test(manifest.version ?? ''));
 check('manifest declares a historical data version', /^\d+\.\d+\.\d+$/.test(manifest.dataVersion ?? ''));
 check('manifest records a build timestamp', Boolean(Date.parse(manifest.builtAt ?? '')));
+const shipImageFiles = manifest.files.filter((entry) => entry.url.startsWith('./ship-images/'));
+check(
+  'all 12 ship depictions have a thumbnail and panel image',
+  shipImageFiles.length === 24 &&
+    shipImageFiles.filter((entry) => entry.url.endsWith('-thumb.jpg')).length === 12 &&
+    shipImageFiles.filter((entry) => entry.url.endsWith('-panel.jpg')).length === 12,
+  `found ${shipImageFiles.length} files`,
+);
 
 let verified = 0;
 let missing = 0;
@@ -129,6 +137,10 @@ if (injected) {
     ['ships.json', 'timeline.json', 'tracks.json', 'dispatches.json', 'sources.json', 'geography.geojson'].every(
       (n) => injected.files.some((f) => f.url.endsWith(n)),
     ),
+  );
+  check(
+    'the worker precaches every ship depiction',
+    shipImageFiles.every((image) => injected.files.some((entry) => entry.url === image.url)),
   );
   notes.push(`the service worker will precache ${injected.files.length} files`);
 }

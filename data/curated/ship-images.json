@@ -1,0 +1,129 @@
+{
+  "policy": {
+    "allowedRightsStatuses": ["public-domain", "cc0"],
+    "maximumBundledBytes": 8388608,
+    "method": "Each file title is pinned by hand after subject and rights review. scripts/sync-data.mjs retrieves the current Wikimedia Commons imageinfo record and local 320 px and 1200 px derivatives. No image is loaded from Commons at runtime."
+  },
+  "images": [
+    {
+      "shipId": "gb-victory",
+      "fileTitle": "File:HMS Victory commanded by Sir John Lindsay 1778 (maritime journal of Robert Raymond) 092631.jpg",
+      "title": "His Majesty's Ship Victory of 100 Guns",
+      "creator": "Robert Raymond",
+      "created": "1778",
+      "kind": "contemporary-drawing",
+      "alt": "A 1778 watercolour profile of HMS Victory under sail, flying the British ensign.",
+      "historicalNote": "The earliest known in-service image of Victory, made 27 years before Trafalgar. Later refits mean that details of her 1805 rig and paint may differ."
+    },
+    {
+      "shipId": "gb-royal-sovereign",
+      "fileTitle": "File:John Wilson Carmichael - The opening engagement at Trafalgar; H.M.S. 'Royal Sovereign' raking the stern of the Spanish flagship 'Santa Ana'.jpg",
+      "title": "The Opening Engagement at Trafalgar",
+      "creator": "James Wilson Carmichael",
+      "created": "1856",
+      "kind": "later-battle-scene",
+      "alt": "Royal Sovereign raking the stern of Santa Ana in a later painting of Trafalgar.",
+      "historicalNote": "Painted 51 years after the battle. It identifies Royal Sovereign and Santa Ana, but is an artistic reconstruction rather than an eyewitness record."
+    },
+    {
+      "shipId": "gb-temeraire",
+      "fileTitle": "File:The Fighting Temeraire, JMW Turner, National Gallery.jpg",
+      "title": "The Fighting Temeraire Tugged to Her Last Berth to Be Broken Up, 1838",
+      "creator": "J. M. W. Turner",
+      "created": "1839",
+      "kind": "later-ship-portrait",
+      "alt": "Turner's painting of the veteran HMS Temeraire being towed to her final berth in 1838.",
+      "historicalNote": "This famous painting shows Temeraire 33 years after Trafalgar, stripped down and under tow. It is not a reconstruction of her battle-day appearance."
+    },
+    {
+      "shipId": "gb-bellerophon",
+      "fileTitle": "File:HMS Bellerophon Lying at Anchor by Thomas Luny (cropped).jpg",
+      "title": "HMS Bellerophon Lying at Anchor off Berry Head",
+      "creator": "Thomas Luny",
+      "created": "1827",
+      "kind": "later-ship-portrait",
+      "alt": "Thomas Luny's painting of HMS Bellerophon at anchor with sails furled.",
+      "historicalNote": "The painting represents Bellerophon in 1815 with Napoleon aboard and was completed in 1827. It is the same vessel, but not her 1805 battle condition."
+    },
+    {
+      "shipId": "fr-bucentaure",
+      "fileTitle": "File:Le Bucentaure Anonymous.jpg",
+      "title": "Le Bucentaure",
+      "creator": "Anonymous",
+      "created": "7 September 1803",
+      "kind": "contemporary-drawing",
+      "alt": "A contemporary watercolour broadside view of the French ship Bucentaure under sail.",
+      "historicalNote": "Made at Captain Jean-Jacques Magendie's request two years before Trafalgar. It is a contemporary ship portrait, although small details may not reflect later changes."
+    },
+    {
+      "shipId": "fr-redoutable",
+      "fileTitle": "File:Le Breton Trafalgar PU5704.jpg",
+      "title": "Redoutable Attacks Victory at Trafalgar",
+      "creator": "Louis Le Breton",
+      "created": "mid-19th century",
+      "kind": "later-battle-scene",
+      "alt": "A later French depiction of Redoutable alongside Victory and Temeraire at Trafalgar.",
+      "historicalNote": "Le Breton was born after Trafalgar. The print names Redoutable and the ships around her, but reconstructs the close action retrospectively."
+    },
+    {
+      "shipId": "fr-achille",
+      "fileTitle": "File:Richard Brydges Beechey (1808-1895) - Destruction by Fire of the 74-Gun Ship 'Achille' at the Close of the Battle of Trafalgar - PLYMG.1940.32 - The Box.jpg",
+      "title": "Destruction by Fire of the 74-Gun Ship Achille",
+      "creator": "Richard Brydges Beechey",
+      "created": "19th century",
+      "kind": "later-battle-scene",
+      "alt": "A later painting of the French Achille burning at the close of the Battle of Trafalgar.",
+      "historicalNote": "Beechey was born after the battle. This is a later artistic reconstruction of Achille's destruction, not a contemporary view."
+    },
+    {
+      "shipId": "fr-fougueux",
+      "fileTitle": "File:Belleisle PU4054 (cropped).jpg",
+      "title": "Belleisle, Fifteen Minutes Past Noon, 21 October 1805",
+      "creator": "Edward Duncan, after William John Huggins",
+      "created": "1835",
+      "kind": "later-battle-scene",
+      "alt": "A later battle print identifying Fougueux near Belleisle, Indomptable, Santa Ana and Royal Sovereign.",
+      "historicalNote": "The print identifies several ships, including Fougueux, but was published 30 years after Trafalgar and is not a ship portrait."
+    },
+    {
+      "shipId": "es-santisima-trinidad",
+      "fileTitle": "File:Santissima Trinidad RMG A5090.tiff",
+      "title": "Santissima Trinidad",
+      "creator": "Jacob Hägg",
+      "created": "1913",
+      "kind": "later-ship-portrait",
+      "alt": "Jacob Hägg's detailed later portrait of the Spanish four-decker Santísima Trinidad under sail.",
+      "historicalNote": "Drawn more than a century after the ship was lost. It is an informed later reconstruction, not contemporary evidence of her exact 1805 appearance."
+    },
+    {
+      "shipId": "es-santa-ana",
+      "fileTitle": "File:Navío santa ana de 112 cañones.jpg",
+      "title": "Navío Santa Ana de 112 Cañones",
+      "creator": "Unknown artist",
+      "created": "19th century",
+      "kind": "later-ship-portrait",
+      "alt": "A 19th-century broadside depiction of the Spanish 112-gun ship Santa Ana under sail.",
+      "historicalNote": "The artist and precise date are not established. Commons identifies the subject as Santa Ana, but the picture is a later depiction."
+    },
+    {
+      "shipId": "es-principe-de-asturias",
+      "fileTitle": "File:A055a161 0950 (cropped) Combatido en Trafalgar por cuatro navíos ingleses, el navío español que montaba el almirante Gravina.jpg",
+      "title": "Príncipe de Asturias Engaged at Trafalgar",
+      "creator": "Vicente Urrabieta (attributed)",
+      "created": "1854",
+      "kind": "later-battle-scene",
+      "alt": "A 1854 illustration of Admiral Gravina's Príncipe de Asturias engaged by British ships at Trafalgar.",
+      "historicalNote": "Published in a Spanish naval history 49 years after Trafalgar. It identifies Gravina's flagship, but is a retrospective illustration."
+    },
+    {
+      "shipId": "es-san-juan-nepomuceno",
+      "fileTitle": "File:San Juan Nepomuceno 1765 Berlingueromuseonavalmadrid.jpg",
+      "title": "San Juan Nepomuceno",
+      "creator": "Alejo Berlinguero",
+      "created": "late 18th century",
+      "kind": "contemporary-drawing",
+      "alt": "A Spanish naval drawing of San Juan Nepomuceno seen broadside under sail.",
+      "historicalNote": "A contemporary-era drawing of the named vessel. The digitisation record does not establish an exact drawing date, so it should not be read as a plan of her 1805 fitting."
+    }
+  ]
+}

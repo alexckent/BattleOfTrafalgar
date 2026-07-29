@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, forwardRef } from 'react';
 import type { Projection } from '@/geo/projection';
-import type { Dataset } from '@/data/load';
+import { assetUrl, type Dataset } from '@/data/load';
 import type { Fix } from '@/gps/useGeolocation';
 import { recordError, logWarn } from '@/app/diagnostics';
 import {
@@ -11,8 +11,9 @@ import {
   type CameraState,
 } from '@/render/camera';
 import { CanvasChartRenderer } from '@/render/canvasRenderer';
+import { statusLabel } from '@/render/palette';
 import type { ChartRenderer, RenderOptions, RendererStats } from '@/render/types';
-import type { FleetState } from '@/sim/state';
+import type { FleetState, ShipRuntimeState } from '@/sim/state';
 
 export interface MapViewHandle {
   fitTo(points: { x: number; y: number }[]): void;
@@ -45,6 +46,10 @@ interface Props {
 }
 
 const DOUBLE_TAP_MS = 300;
+const HOVER_DELAY_MS = 250;
+const HOVER_CARD_WIDTH = 248;
+const HOVER_CARD_HEIGHT = 220;
+const HOVER_CARD_GAP = 14;
 
 /**
  * The chart canvas.
@@ -101,10 +106,45 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
   });
   const lastTap = useRef(0);
   const lastPick = useRef<{ x: number; y: number; at: number; index: number; candidates: string[] } | null>(null);
+  const hoverTimer = useRef<number | null>(null);
+  const hoverCandidate = useRef<string | null>(null);
+  const hoverPosition = useRef({ x: 0, y: 0 });
+  const [hoverCard, setHoverCard] = useState<{
+    shipId: string;
+    x: number;
+    y: number;
+    state: ShipRuntimeState | null;
+  } | null>(null);
   const [fatal, setFatal] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const propsRef = useRef(props);
   propsRef.current = props;
+
+  const hoverCardPosition = useCallback((position: { x: number; y: number }): { x: number; y: number } => {
+    const camera = cameraRef.current;
+    const maxX = Math.max(8, camera.widthPx - HOVER_CARD_WIDTH - 8);
+    const maxY = Math.max(8, camera.heightPx - HOVER_CARD_HEIGHT - 8);
+    const preferredY =
+      position.y + HOVER_CARD_HEIGHT + HOVER_CARD_GAP <= camera.heightPx
+        ? position.y + HOVER_CARD_GAP
+        : position.y - HOVER_CARD_HEIGHT - HOVER_CARD_GAP;
+    return {
+      x: Math.min(maxX, Math.max(8, position.x + HOVER_CARD_GAP)),
+      y: Math.min(maxY, Math.max(8, preferredY)),
+    };
+  }, []);
+
+  const clearHover = useCallback((): void => {
+    if (hoverTimer.current !== null) {
+      window.clearTimeout(hoverTimer.current);
+      hoverTimer.current = null;
+    }
+    hoverCandidate.current = null;
+    wrapRef.current?.removeAttribute('data-ship-hover');
+    setHoverCard(null);
+  }, []);
+
+  useEffect(() => clearHover, [clearHover]);
 
   /* ---------- renderer lifecycle ---------- */
   useEffect(() => {
@@ -388,8 +428,44 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
     return { x: e.clientX - rect.left, y: e.clientY - rect.top };
   }, []);
 
+  const inspectHover = useCallback(
+    (e: React.PointerEvent): void => {
+      if (e.pointerType !== 'mouse' || pointers.current.size > 0) {
+        clearHover();
+        return;
+      }
+      const position = pointerPos(e);
+      hoverPosition.current = position;
+      const shipId = rendererRef.current?.pickAll(cameraRef.current, position.x, position.y)[0] ?? null;
+      if (!shipId) {
+        clearHover();
+        return;
+      }
+      wrapRef.current?.setAttribute('data-ship-hover', 'true');
+      if (shipId === hoverCandidate.current) {
+        setHoverCard((current) =>
+          current?.shipId === shipId ? { ...current, ...hoverCardPosition(position) } : current,
+        );
+        return;
+      }
+
+      if (hoverTimer.current !== null) window.clearTimeout(hoverTimer.current);
+      hoverCandidate.current = shipId;
+      setHoverCard(null);
+      hoverTimer.current = window.setTimeout(() => {
+        hoverTimer.current = null;
+        if (hoverCandidate.current !== shipId) return;
+        const currentProps = propsRef.current;
+        const state = currentProps.getFleet(currentProps.getTimeMs()).get(shipId) ?? null;
+        setHoverCard({ shipId, ...hoverCardPosition(hoverPosition.current), state });
+      }, HOVER_DELAY_MS);
+    },
+    [clearHover, hoverCardPosition, pointerPos],
+  );
+
   const onPointerDown = useCallback(
     (e: React.PointerEvent) => {
+      clearHover();
       onInteraction();
       try {
         (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -420,12 +496,16 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
         gesture.current = { mode: 'pan', startDist: 0, startScale: cameraRef.current.scale, moved: 0, multi: false };
       }
     },
-    [onInteraction, pointerPos],
+    [clearHover, onInteraction, pointerPos],
   );
 
   const onPointerMove = useCallback(
     (e: React.PointerEvent) => {
-      if (!pointers.current.has(e.pointerId)) return;
+      if (!pointers.current.has(e.pointerId)) {
+        inspectHover(e);
+        return;
+      }
+      clearHover();
       const prev = pointers.current.get(e.pointerId);
       const now = pointerPos(e);
       pointers.current.set(e.pointerId, now);
@@ -478,7 +558,7 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
         if (gesture.current.moved > 8) onUserPan();
       }
     },
-    [onInteraction, onUserPan, onUserZoom, pointerPos],
+    [clearHover, inspectHover, onInteraction, onUserPan, onUserZoom, pointerPos],
   );
 
   const onPointerUp = useCallback(
@@ -539,6 +619,7 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
 
   const onWheel = useCallback(
     (e: React.WheelEvent) => {
+      clearHover();
       onInteraction();
       const cam = cameraRef.current;
       const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
@@ -564,8 +645,10 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
       targetRef.current = {};
       onUserZoom();
     },
-    [onInteraction, onUserZoom],
+    [clearHover, onInteraction, onUserZoom],
   );
+
+  const hoveredShip = hoverCard ? dataset.shipsById.get(hoverCard.shipId) ?? null : null;
 
   useImperativeHandle(
     ref,
@@ -607,10 +690,34 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
+      onPointerLeave={clearHover}
       onWheel={onWheel}
     >
       {/* The renderer's canvas is appended here; React owns nothing inside. */}
       <div className="mapview__surface" ref={surfaceRef} />
+      {hoverCard && hoveredShip ? (
+        <div
+          className={`ship-hover${hoveredShip.depiction ? '' : ' ship-hover--text-only'}`}
+          style={{ left: hoverCard.x, top: hoverCard.y }}
+          role="tooltip"
+          data-ship-id={hoveredShip.id}
+        >
+          {hoveredShip.depiction ? (
+            <img src={assetUrl(hoveredShip.depiction.thumbnailPath)} alt="" decoding="async" />
+          ) : null}
+          <div className="ship-hover__body">
+            <strong>{hoveredShip.displayName}</strong>
+            <span>
+              {hoveredShip.nationAtBattle} · {hoveredShip.vesselTypeLabel}
+            </span>
+            <span>
+              {hoveredShip.guns ?? 'Unestablished'} guns ·{' '}
+              {hoverCard.state ? statusLabel(hoverCard.state.status) : 'Status unavailable'}
+            </span>
+            <small>Click for the full ship record</small>
+          </div>
+        </div>
+      ) : null}
       {fatal ? (
         <div className="mapview__fatal" role="alert">
           <p>{fatal}</p>

@@ -167,6 +167,16 @@
           "minimum": 0,
           "maximum": 200
         },
+        "depiction": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/depiction"
+            }
+          ]
+        },
         "commanders": {
           "type": "array",
           "items": {
@@ -405,6 +415,117 @@
         },
         "note": {
           "type": "string"
+        }
+      }
+    },
+    "depiction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "thumbnailPath",
+        "panelPath",
+        "alt",
+        "title",
+        "creator",
+        "created",
+        "kind",
+        "historicalNote",
+        "fileTitle",
+        "pageId",
+        "sourcePageUrl",
+        "originalFileUrl",
+        "retrievedAt",
+        "project",
+        "rightsStatus",
+        "rightsBasis",
+        "licenseName",
+        "licenseUrl",
+        "attributionRequired"
+      ],
+      "properties": {
+        "thumbnailPath": {
+          "type": "string",
+          "pattern": "^ship-images/[a-z0-9-]+-thumb\\.jpg$"
+        },
+        "panelPath": {
+          "type": "string",
+          "pattern": "^ship-images/[a-z0-9-]+-panel\\.jpg$"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 20
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "contemporary-drawing",
+            "later-ship-portrait",
+            "later-battle-scene"
+          ]
+        },
+        "historicalNote": {
+          "type": "string",
+          "minLength": 20
+        },
+        "fileTitle": {
+          "type": "string",
+          "pattern": "^File:"
+        },
+        "pageId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sourcePageUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://commons\\.wikimedia\\.org/"
+        },
+        "originalFileUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://upload\\.wikimedia\\.org/"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "project": {
+          "const": "commons.wikimedia.org"
+        },
+        "rightsStatus": {
+          "enum": [
+            "public-domain",
+            "cc0"
+          ]
+        },
+        "rightsBasis": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "licenseName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "licenseUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "attributionRequired": {
+          "type": "boolean"
         }
       }
     },

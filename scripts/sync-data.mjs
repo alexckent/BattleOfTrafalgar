@@ -8,6 +8,7 @@
  *
  * Sources
  *  - English Wikipedia, via the supported MediaWiki Action API (no HTML scraping)
+ *  - Wikimedia Commons, via imageinfo (curated public-domain ship depictions)
  *  - Wikidata, via wbgetentities
  *  - OpenStreetMap, via the Overpass API (coastline + place nodes)
  *
@@ -25,14 +26,18 @@ import { extractOrderOfBattle, parseShipInfobox, plain } from './lib/parse-oob.m
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RAW = path.join(ROOT, 'data', 'raw');
+const CURATED = path.join(ROOT, 'data', 'curated');
 const PROCESSED = path.join(ROOT, 'data', 'processed');
+const PUBLIC_SHIP_IMAGES = path.join(ROOT, 'public', 'ship-images');
 
 const WIKI_API = 'https://en.wikipedia.org/w/api.php';
+const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
 const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
 const OVERPASS = 'https://overpass-api.de/api/interpreter';
 
 const ARGS = new Set(process.argv.slice(2));
 const OFFLINE = ARGS.has('--offline');
+const IMAGES_ONLY = ARGS.has('--images-only');
 
 const RETRIEVED = new Date().toISOString().slice(0, 10);
 
@@ -49,6 +54,150 @@ function readRaw(rel) {
     throw new Error(`Missing raw cache ${rel}. Run "npm run sync:data" with network access.`);
   }
   return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+/* ------------------------------------------------------------------ */
+/* Wikimedia Commons ship depictions                                  */
+/* ------------------------------------------------------------------ */
+
+async function fetchCommonsImageInfo(titles, width) {
+  const query = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    formatversion: '2',
+    prop: 'imageinfo',
+    iiprop: 'url|size|mime|extmetadata',
+    iiurlwidth: String(width),
+    titles: titles.join('|'),
+  });
+  return fetchJson(`${COMMONS_API}?${query}`, { label: `commons ship images ${width}px` });
+}
+
+async function downloadImage(url, file, label) {
+  const response = await politeFetch(url, {
+    label,
+    headers: { Accept: 'image/*' },
+  });
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (!/^image\//.test(response.headers.get('content-type') ?? '')) {
+    throw new Error(`${label}: Commons did not return an image`);
+  }
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, bytes);
+  console.log(`  wrote ${path.relative(ROOT, file)} (${(bytes.length / 1024).toFixed(1)} kB)`);
+}
+
+function imageInfoByTitle(response) {
+  return new Map(
+    (response.query?.pages ?? [])
+      .filter((page) => !page.missing && page.imageinfo?.[0])
+      .map((page) => [page.title, { pageId: page.pageid, ...page.imageinfo[0] }]),
+  );
+}
+
+async function syncShipImages() {
+  const catalog = JSON.parse(fs.readFileSync(path.join(CURATED, 'ship-images.json'), 'utf8'));
+  const titles = catalog.images.map((image) => image.fileTitle);
+  const [thumbnailResponse, panelResponse] = await Promise.all([
+    fetchCommonsImageInfo(titles, 320),
+    fetchCommonsImageInfo(titles, 1200),
+  ]);
+
+  // Keep the unmodified API evidence as well as the small normalized record
+  // consumed by the build. If Commons metadata changes, the exact response
+  // behind the previous checked-in attribution remains reviewable.
+  writeJson(path.join(RAW, 'wikimedia', 'ship-images-api.json'), {
+    retrievedAt: RETRIEVED,
+    api: COMMONS_API,
+    thumbnailResponse,
+    panelResponse,
+  });
+
+  const thumbnails = imageInfoByTitle(thumbnailResponse);
+  const panels = imageInfoByTitle(panelResponse);
+  const normalized = [];
+  fs.mkdirSync(PUBLIC_SHIP_IMAGES, { recursive: true });
+
+  for (const curated of catalog.images) {
+    const thumbnail = thumbnails.get(curated.fileTitle);
+    const panel = panels.get(curated.fileTitle);
+    if (!thumbnail || !panel) throw new Error(`Commons file not found: ${curated.fileTitle}`);
+
+    const metadata = panel.extmetadata ?? {};
+    const licenseName = metadata.LicenseShortName?.value ?? '';
+    const copyrighted = metadata.Copyrighted?.value ?? '';
+    const rightsStatus =
+      /public domain/i.test(licenseName) && /^false$/i.test(copyrighted)
+        ? 'public-domain'
+        : /^cc0/i.test(licenseName)
+          ? 'cc0'
+          : 'restricted';
+    if (!catalog.policy.allowedRightsStatuses.includes(rightsStatus)) {
+      throw new Error(
+        `${curated.fileTitle} is ${licenseName || 'unlicensed'} (${copyrighted || 'copyright unknown'}), ` +
+          `which is outside the curated media policy`,
+      );
+    }
+
+    const thumbnailPath = `ship-images/${curated.shipId}-thumb.jpg`;
+    const panelPath = `ship-images/${curated.shipId}-panel.jpg`;
+    await downloadImage(
+      thumbnail.thumburl ?? thumbnail.url,
+      path.join(ROOT, 'public', thumbnailPath),
+      `commons thumbnail ${curated.shipId}`,
+    );
+    await downloadImage(
+      panel.thumburl ?? panel.url,
+      path.join(ROOT, 'public', panelPath),
+      `commons panel image ${curated.shipId}`,
+    );
+
+    normalized.push({
+      shipId: curated.shipId,
+      fileTitle: curated.fileTitle,
+      pageId: panel.pageId,
+      sourcePageUrl: panel.descriptionurl,
+      originalFileUrl: panel.url,
+      thumbnailPath,
+      panelPath,
+      thumbnailBytes: fs.statSync(path.join(ROOT, 'public', thumbnailPath)).size,
+      panelBytes: fs.statSync(path.join(ROOT, 'public', panelPath)).size,
+      mimeType: panel.mime,
+      retrievedAt: RETRIEVED,
+      project: 'commons.wikimedia.org',
+      rightsStatus,
+      licenseName,
+      licenseUrl:
+        metadata.LicenseUrl?.value ??
+        (rightsStatus === 'cc0'
+          ? 'https://creativecommons.org/publicdomain/zero/1.0/'
+          : 'https://creativecommons.org/publicdomain/mark/1.0/'),
+      attributionRequired: /^true$/i.test(metadata.AttributionRequired?.value ?? ''),
+      commonsCreator: metadata.Artist?.value ?? null,
+      commonsCreated: metadata.DateTimeOriginal?.value ?? null,
+      rightsBasis: (metadata.Categories?.value ?? '')
+        .split('|')
+        .filter((category) => /^(PD-|CC-PD-Mark|CC0)/i.test(category)),
+    });
+  }
+
+  const bundledBytes = normalized.reduce((sum, image) => sum + image.thumbnailBytes + image.panelBytes, 0);
+  if (bundledBytes > catalog.policy.maximumBundledBytes) {
+    throw new Error(
+      `Ship depictions total ${(bundledBytes / 1024 / 1024).toFixed(2)} MB; ` +
+        `the curated limit is ${(catalog.policy.maximumBundledBytes / 1024 / 1024).toFixed(2)} MB`,
+    );
+  }
+  writeJson(path.join(RAW, 'wikimedia', 'ship-images.json'), {
+    metadata: {
+      retrievedAt: RETRIEVED,
+      api: COMMONS_API,
+      project: 'commons.wikimedia.org',
+      count: normalized.length,
+      bundledBytes,
+    },
+    images: normalized,
+  });
 }
 
 /* ------------------------------------------------------------------ */
@@ -533,7 +682,12 @@ function buildShipImport() {
 /* ------------------------------------------------------------------ */
 
 async function main() {
-  console.log(`Trafalgar data sync (${OFFLINE ? 'offline rebuild' : 'network'})`);
+  console.log(`Trafalgar data sync (${OFFLINE ? 'offline rebuild' : IMAGES_ONLY ? 'ship images only' : 'network'})`);
+  if (IMAGES_ONLY) {
+    await syncShipImages();
+    console.log('Done. Curated image choices are unchanged; run "npm run validate:data".');
+    return;
+  }
   if (!OFFLINE) {
     console.log('- Wikipedia: Battle of Trafalgar order of battle');
     const oob = await fetchArticle('Battle of Trafalgar order of battle');
@@ -560,6 +714,9 @@ async function main() {
     console.log(`- Wikidata: ${wikidataIds.filter(Boolean).length} entities`);
     const entities = await fetchWikidata(wikidataIds);
     writeJson(path.join(RAW, 'wikidata', 'ships.json'), entities);
+
+    console.log('- Wikimedia Commons: curated public-domain ship depictions');
+    await syncShipImages();
 
     await syncGeography();
   }

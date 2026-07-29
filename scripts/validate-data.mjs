@@ -16,8 +16,10 @@ import addFormats from 'ajv-formats';
 import { distanceM, pointInMultiPolygon } from './lib/geo.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const CURATED = path.join(ROOT, 'data', 'curated');
 const PROCESSED = path.join(ROOT, 'data', 'processed');
 const SCHEMA = path.join(ROOT, 'data', 'schema');
+const PUBLIC = path.join(ROOT, 'public');
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
@@ -93,8 +95,76 @@ console.log(
   `  British ${byNation('British')} · French ${byNation('French')} · Spanish ${byNation('Spanish')} · total ${line.length}`,
 );
 console.log(`  support vessels: ${ships.ships.length - line.length}`);
-
 const ids = new Set(ships.ships.map((s) => s.id));
+
+/* ------------------------------------------------------------------ */
+/* 2a. Curated ship depictions                                         */
+/* ------------------------------------------------------------------ */
+
+console.log('\nShip depictions');
+const imageCatalog = read(path.join(CURATED, 'ship-images.json'));
+const imageImport = read(path.join(ROOT, 'data', 'raw', 'wikimedia', 'ship-images.json'));
+const depictedShips = ships.ships.filter((ship) => ship.depiction);
+const depictedIds = new Set(depictedShips.map((ship) => ship.id));
+const catalogIds = new Set(imageCatalog.images.map((image) => image.shipId));
+const importedIds = new Set(imageImport.images.map((image) => image.shipId));
+check('exactly 12 historically reviewed ship depictions are bundled', depictedShips.length === 12, `found ${depictedShips.length}`);
+check('every curated depiction has a unique ship id', catalogIds.size === imageCatalog.images.length);
+check('every Commons import has a unique ship id', importedIds.size === imageImport.images.length);
+check(
+  'every curated depiction names a real ship',
+  imageCatalog.images.every((image) => ids.has(image.shipId)),
+  imageCatalog.images.filter((image) => !ids.has(image.shipId)).map((image) => image.shipId).join(', '),
+);
+check(
+  'processed, curated and imported depiction sets agree',
+  [...catalogIds].every((id) => depictedIds.has(id) && importedIds.has(id)) &&
+    depictedIds.size === catalogIds.size &&
+    importedIds.size === catalogIds.size,
+);
+check(
+  'every bundled depiction is public domain or CC0',
+  depictedShips.every((ship) => ['public-domain', 'cc0'].includes(ship.depiction.rightsStatus)),
+);
+check(
+  'every depiction has complete claim-level provenance',
+  depictedShips.every(
+    (ship) =>
+      ship.depiction.title &&
+      ship.depiction.creator &&
+      ship.depiction.created &&
+      ship.depiction.historicalNote &&
+      ship.depiction.fileTitle.startsWith('File:') &&
+      ship.depiction.sourcePageUrl.startsWith('https://commons.wikimedia.org/') &&
+      ship.depiction.licenseUrl &&
+      ship.depiction.retrievedAt,
+  ),
+);
+check(
+  'ship artwork paths are local rather than runtime network dependencies',
+  depictedShips.every(
+    (ship) =>
+      !/^(?:https?:)?\/\//.test(ship.depiction.thumbnailPath) &&
+      !/^(?:https?:)?\/\//.test(ship.depiction.panelPath) &&
+      !ship.depiction.thumbnailPath.includes('..') &&
+      !ship.depiction.panelPath.includes('..'),
+  ),
+);
+const imagePaths = depictedShips.flatMap((ship) => [ship.depiction.thumbnailPath, ship.depiction.panelPath]);
+check('every ship artwork path is unique', new Set(imagePaths).size === imagePaths.length);
+const missingImages = imagePaths.filter((file) => !fs.existsSync(path.join(PUBLIC, file)));
+check('every ship artwork file exists locally', missingImages.length === 0, missingImages.join(', '));
+const bundledImageBytes = imagePaths.reduce(
+  (sum, file) => sum + (fs.existsSync(path.join(PUBLIC, file)) ? fs.statSync(path.join(PUBLIC, file)).size : 0),
+  0,
+);
+check(
+  'bundled ship artwork remains inside its 8 MB budget',
+  bundledImageBytes <= imageCatalog.policy.maximumBundledBytes,
+  `${(bundledImageBytes / 1024 / 1024).toFixed(2)} MB`,
+);
+console.log(`  ${depictedShips.length} ships · ${(bundledImageBytes / 1024 / 1024).toFixed(2)} MB · local and rights-checked`);
+
 const byIdShip = new Map(ships.ships.map((s) => [s.id, s]));
 check('every ship id is unique', ids.size === ships.ships.length);
 check(
@@ -599,7 +669,6 @@ check(
  * passed. A pairing must carry a confidence one of its own attesting events
  * actually carries.
  */
-const CURATED = path.join(ROOT, 'data', 'curated');
 const engagementsCurated = read(path.join(CURATED, 'engagements.json'));
 const eventById = new Map(events.map((e) => [e.id, e]));
 const overclaimed = timeline.engagements

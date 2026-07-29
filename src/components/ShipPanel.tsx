@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { assetUrl } from '@/data/load';
 import { statusLabel } from '@/render/palette';
 import type { ShipRuntimeState } from '@/sim/state';
 import type {
@@ -17,6 +18,12 @@ const FLAG_STATE_LABEL: Record<string, string> = {
   'captor-colours': "Flying the captor's colours",
   destroyed: 'Destroyed',
 };
+
+const DEPICTION_KIND_LABEL = {
+  'contemporary-drawing': 'Contemporary-era drawing',
+  'later-ship-portrait': 'Later ship portrait',
+  'later-battle-scene': 'Later battle scene',
+} as const;
 
 interface Props {
   ships: Ship[];
@@ -305,6 +312,32 @@ export function ShipRecord({
             </p>
             {selected.disambiguation ? <p className="shipcard__warn">{selected.disambiguation}</p> : null}
           </header>
+
+          {selected.depiction ? (
+            <figure className="shipcard__depiction">
+              <img
+                src={assetUrl(selected.depiction.panelPath)}
+                alt={selected.depiction.alt}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <strong>{selected.depiction.title}</strong>
+                <span>
+                  {selected.depiction.creator}, {selected.depiction.created} ·{' '}
+                  {DEPICTION_KIND_LABEL[selected.depiction.kind]}
+                </span>
+                <span>{selected.depiction.historicalNote}</span>
+                <span>
+                  {selected.depiction.licenseName}. Source:{' '}
+                  <a href={selected.depiction.sourcePageUrl} target="_blank" rel="noreferrer noopener">
+                    Wikimedia Commons file page
+                  </a>
+                  .
+                </span>
+              </figcaption>
+            </figure>
+          ) : null}
 
           <div className="shipcard__nav">
             <button type="button" className="btn btn--small" onClick={onPrevious}>

@@ -53,6 +53,13 @@ test.describe('offline operation', () => {
   test('precaches the whole package and reports it as verified', async ({ page }) => {
     const count = await installOfflinePackage(page);
     expect(count).toBeGreaterThanOrEqual(20);
+    const shipImageEntries = await page.evaluate(async () => {
+      const manifest = await (await fetch('./asset-manifest.json', { cache: 'no-cache' })).json();
+      return manifest.files.filter((file: { url: string; precache: boolean }) =>
+        file.precache && file.url.includes('/ship-images/'),
+      ).length;
+    });
+    expect(shipImageEntries).toBe(24);
 
     await enterWithoutGps(page);
     await menuAction(page, 'Offline readiness');
@@ -76,6 +83,11 @@ test.describe('offline operation', () => {
       await openPanel(page);
       await expect(page.getByRole('region', { name: 'Battle Dispatches' })).toBeVisible();
       await expect(page.locator('.shippanel__item')).toHaveCount(73);
+      await page.getByPlaceholder('Search vessels…').fill('Victory');
+      await page.getByRole('button', { name: /^Victory/ }).first().click();
+      const depiction = page.getByRole('img', { name: /1778 watercolour profile of HMS Victory/i });
+      await expect(depiction).toBeVisible();
+      expect(await depiction.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
     } finally {
       await context.setOffline(false);
     }

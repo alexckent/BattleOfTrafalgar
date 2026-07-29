@@ -21,6 +21,7 @@ import { makeProjection, dirFromBearing } from './lib/geo.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CURATED = path.join(ROOT, 'data', 'curated');
+const RAW = path.join(ROOT, 'data', 'raw');
 const PROCESSED = path.join(ROOT, 'data', 'processed');
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -37,6 +38,10 @@ const eventsFile = read(path.join(CURATED, 'events.json'));
 const engagementsFile = read(path.join(CURATED, 'engagements.json'));
 const sources = read(path.join(CURATED, 'sources.json'));
 const armamentFile = read(path.join(CURATED, 'armament.json'));
+const shipImagesFile = read(path.join(CURATED, 'ship-images.json'));
+const shipImagesImport = read(path.join(RAW, 'wikimedia', 'ship-images.json'));
+const curatedImageByShip = new Map(shipImagesFile.images.map((image) => [image.shipId, image]));
+const importedImageByShip = new Map(shipImagesImport.images.map((image) => [image.shipId, image]));
 
 const DATE = battle.date;
 /** "13:15" -> epoch milliseconds on the battle date (treated as UTC for determinism). */
@@ -62,6 +67,37 @@ const TYPE_MAP = {
 };
 
 const UNKNOWN = 'Not established';
+
+function depictionFor(shipId) {
+  const curated = curatedImageByShip.get(shipId);
+  if (!curated) return null;
+  const imported = importedImageByShip.get(shipId);
+  if (!imported) throw new Error(`Curated ship depiction has no Commons import: ${shipId}`);
+  if (curated.fileTitle !== imported.fileTitle) {
+    throw new Error(`Commons import for ${shipId} is ${imported.fileTitle}, expected ${curated.fileTitle}`);
+  }
+  return {
+    thumbnailPath: imported.thumbnailPath,
+    panelPath: imported.panelPath,
+    alt: curated.alt,
+    title: curated.title,
+    creator: curated.creator,
+    created: curated.created,
+    kind: curated.kind,
+    historicalNote: curated.historicalNote,
+    fileTitle: curated.fileTitle,
+    pageId: imported.pageId,
+    sourcePageUrl: imported.sourcePageUrl,
+    originalFileUrl: imported.originalFileUrl,
+    retrievedAt: imported.retrievedAt,
+    project: imported.project,
+    rightsStatus: imported.rightsStatus,
+    rightsBasis: imported.rightsBasis,
+    licenseName: imported.licenseName,
+    licenseUrl: imported.licenseUrl,
+    attributionRequired: imported.attributionRequired,
+  };
+}
 
 /** Parse Wikipedia's outcome strings, e.g. "Captured 21 Oct\nFoundered 23 Oct". */
 function parseOutcome(outcome) {
@@ -262,6 +298,7 @@ for (const row of importData.ships) {
     },
     notes: overlay.notes ?? null,
     importance: overlay.importance ?? (isLine ? 4 : 5),
+    depiction: depictionFor(id),
     attribution: row.attribution,
     wikidata: row.wikidata ? { id: row.wikidata.id, url: row.wikidata.url, license: row.wikidata.license } : null,
     sources: attributionSources,

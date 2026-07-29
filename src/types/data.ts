@@ -156,6 +156,30 @@ export interface GunsAlternative {
   sources: string[];
 }
 
+export type ShipDepictionKind = 'contemporary-drawing' | 'later-ship-portrait' | 'later-battle-scene';
+
+export interface ShipDepiction {
+  thumbnailPath: string;
+  panelPath: string;
+  alt: string;
+  title: string;
+  creator: string;
+  created: string;
+  kind: ShipDepictionKind;
+  historicalNote: string;
+  fileTitle: string;
+  pageId: number;
+  sourcePageUrl: string;
+  originalFileUrl: string;
+  retrievedAt: string;
+  project: 'commons.wikimedia.org';
+  rightsStatus: 'public-domain' | 'cc0';
+  rightsBasis: string[];
+  licenseName: string;
+  licenseUrl: string;
+  attributionRequired: boolean;
+}
+
 export interface Ship {
   id: string;
   displayName: string;
@@ -201,6 +225,7 @@ export interface Ship {
   presentDay: PresentDay;
   notes: string | null;
   importance: number;
+  depiction: ShipDepiction | null;
   attribution: WikiAttribution | null;
   wikidata: { id: string; url: string; license: string } | null;
   sources: string[];

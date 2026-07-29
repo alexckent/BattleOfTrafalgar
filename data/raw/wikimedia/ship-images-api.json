@@ -1,0 +1,2261 @@
+{
+  "retrievedAt": "2026-07-29",
+  "api": "https://commons.wikimedia.org/w/api.php",
+  "thumbnailResponse": {
+    "batchcomplete": true,
+    "query": {
+      "pages": [
+        {
+          "pageid": 3036383,
+          "ns": 6,
+          "title": "File:Le Bucentaure Anonymous.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 59143,
+              "width": 591,
+              "height": 402,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Le_Bucentaure_Anonymous.jpg/330px-Le_Bucentaure_Anonymous.jpg",
+              "thumbwidth": 320,
+              "thumbheight": 218,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Le_Bucentaure_Anonymous.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Le_Bucentaure_Anonymous.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Le_Bucentaure_Anonymous.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=3036383",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2007-11-07 00:23:07",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Le Bucentaure Anonymous",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Bucentaure (ship, 1803)|PD Old|CC-PD-Mark|PD-old missing SDC copyright status",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "French ship <i><a href=\"https://en.wikipedia.org/wiki/French_ship_Bucentaure_(1804)\" class=\"extiw\" title=\"en:French ship Bucentaure (1804)\">Bucentaure</a></i>. <br>\n<p>Anonymous watercolour made at the request of <i>Bucentaure'</i>s captain, Captain Jean-Jacques Magendie.<br>\n</p>\nFrigate in the back reported to be a <i>Africa</i>, to be verified.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "20 fructidor an XI (7 September 1803)",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external autonumber\" href=\"http://www.robin-brooks.com/articles/bucentaure-and-the-battle-of-trafalgar.shtml\">[1]</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<span lang=\"en\">Anonymous</span><span style=\"display:none\">Unknown author</span>",
+                  "source": "commons-desc-page"
+                },
+                "Permission": {
+                  "value": "<table class=\"licensetpl\" style=\"display:none\">\n<tbody><tr>\n<td><span class=\"licensetpl_short\">Public domain</span><span class=\"licensetpl_long\">Public domain</span><span class=\"licensetpl_link_req\">false</span><span class=\"licensetpl_attr_req\">false</span>\n</td></tr></tbody></table>\n<table style=\"width: 100%; clear: both; margin: 0.5em auto; background-color: var(--background-color-progressive-subtle, #f7f8ff); color: var(--color-base, #202122); border: var(--border-subtle, 2px solid #8888aa); border-spacing: 8px; padding: 0px;\" dir=\"ltr\" class=\"layouttemplate\" lang=\"en\">\n<tbody><tr>\n<td rowspan=\"2\"><span typeof=\"mw:File\"><span title=\"Public domain\"><img alt=\"Public domain\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/120px-PD-icon.svg.png\" decoding=\"async\" width=\"64\" height=\"64\" class=\"mw-file-element\" srcset=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/250px-PD-icon.svg.png 2x\" data-file-width=\"196\" data-file-height=\"196\"></span></span>\n</td>\n<td>\n<p>This work is in the <b><a href=\"https://en.wikipedia.org/wiki/public_domain\" class=\"extiw\" title=\"en:public domain\">public domain</a></b> in its country of origin and other countries and areas where the <a href=\"https://en.wikipedia.org/wiki/List_of_countries%27_copyright_lengths\" class=\"extiw\" title=\"w:List of countries' copyright lengths\">copyright term</a> is the author's <b>life plus 70 years or fewer</b>.\n</p>\n<hr>\n<span typeof=\"mw:File\"><span><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/40px-Dialog-warning.svg.png\" decoding=\"async\" width=\"25\" height=\"25\" class=\"mw-file-element\" srcset=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/60px-Dialog-warning.svg.png 2x\" data-file-width=\"48\" data-file-height=\"48\"></span></span> <small>You must also include a <a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_tags/Country-specific_tags#United_States_of_America\" title=\"Commons:Copyright tags/Country-specific tags\">United States public domain tag</a> to indicate why this work is in the public domain in the United States.<div class=\"navigation-not-searchable\"> Note that a few countries have copyright terms longer than 70 years: Mexico has 100 years, Jamaica has 95 years, Colombia has 80 years, and Guatemala and Samoa have 75 years. This image may <i>not</i> be in the public domain in these countries, which moreover do <i>not</i> implement the <a href=\"https://en.wikipedia.org/wiki/rule_of_the_shorter_term\" class=\"extiw\" title=\"w:rule of the shorter term\">rule of the shorter term</a>. Honduras has a general copyright term of 75 years, but it <i>does</i> implement the rule of the shorter term. Copyright may extend on works created by French who died for France in <a href=\"https://en.wikipedia.org/wiki/World_War_II\" class=\"extiw\" title=\"w:World War II\">World War II</a> (<a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/France\" title=\"Commons:Copyright rules by territory/France\">more information</a>), Russians who served in <a href=\"https://en.wikipedia.org/wiki/Eastern_Front_(World_War_II)\" class=\"extiw\" title=\"w:Eastern Front (World War II)\">the Eastern Front of World War II</a> (known as the Great Patriotic War in Russia) and posthumously <a href=\"https://en.wikipedia.org/wiki/Rehabilitation_(Soviet)\" class=\"extiw\" title=\"w:Rehabilitation (Soviet)\">rehabilitated</a> victims of Soviet repressions (<a href=\"//commons.wikimedia.org/wiki/Template:PD-Russia\" title=\"Template:PD-Russia\">more information</a>).</div></small>\n</td></tr>\n<tr>\n<td colspan=\"2\" style=\"text-align:center;font-size:x-small;line-height:140%;\"><a href=\"https://creativecommons.org/publicdomain/mark/1.0/deed.en\" class=\"extiw\" title=\"ccorg:publicdomain/mark/1.0/deed.en\">This file has been identified as being free of known restrictions under copyright law, including all related and neighboring rights.</a>\n</td></tr></tbody></table><span class=\"licensetpl_link\" style=\"display:none;\">https://creativecommons.org/publicdomain/mark/1.0/</span><span class=\"licensetpl_short\" style=\"display:none;\">PDM</span><span class=\"licensetpl_long\" style=\"display:none;\">Creative Commons Public Domain Mark 1.0</span><span class=\"licensetpl_link_req\" style=\"display:none;\">false</span><span class=\"licensetpl_attr_req\" style=\"display:none;\">false</span>",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 3097916,
+          "ns": 6,
+          "title": "File:Le Breton Trafalgar PU5704.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 584003,
+              "width": 1280,
+              "height": 980,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Le_Breton_Trafalgar_PU5704.jpg/330px-Le_Breton_Trafalgar_PU5704.jpg",
+              "thumbwidth": 320,
+              "thumbheight": 245,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Le_Breton_Trafalgar_PU5704.jpg/960px-Le_Breton_Trafalgar_PU5704.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Le_Breton_Trafalgar_PU5704.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Le_Breton_Trafalgar_PU5704.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=3097916",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2013-05-03 10:54:42",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Le Breton Trafalgar PU5704",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Redoutable (ship, 1791)|Louis Le Breton|PD-Art (PD-old-100)|CC-PD-Mark|Paintings of the Battle of Trafalgar|PD-Art missing SDC copyright status|PD-old missing SDC copyright status",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Combat de Trafalgar. Les Anglais ayant coupe la ligne Francaise, le <i>Redoutable</i>, Ct Lucas attaque le <i>Victory</i> monte par l'Amiral Nelson, trois fois il tente l'abordage, lorsque pris en flanc par le 3 Ponts le <i>Temeraire</i>, dont un",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external autonumber\" href=\"http://www.nmm.ac.uk/collections/prints/viewPrint.cfm?ID=PAD5704\">[1]</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Louis_Le_Breton\" class=\"extiw\" title=\"w:en:Louis Le Breton\"><span title=\"French painter (1818–1866)\">Louis Le Breton</span></a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "Permission": {
+                  "value": "<table cellspacing=\"8\" cellpadding=\"0\" style=\"clear:both; margin:0.5em auto; background-color: var(--background-color-interactive, #f0f0f0); color: inherit; border: 2px solid var(--border-color-subtle, #e0e0e0); width:100%;\" class=\"layouttemplate\" dir=\"ltr\" lang=\"en\">\n<tbody><tr>\n<td>\n<div class=\"center\">This is a faithful photographic reproduction of a two-dimensional, <a href=\"//commons.wikimedia.org/wiki/Public_domain\" class=\"mw-redirect\" title=\"Public domain\">public domain</a> work of art. The work of art itself is in the public domain for the following reason:</div>\n<div dir=\"auto\">\n<table class=\"licensetpl\" style=\"display:none\">\n<tbody><tr>\n<td><span class=\"licensetpl_short\">Public domain</span><span class=\"licensetpl_long\">Public domain</span><span class=\"licensetpl_link_req\">false</span><span class=\"licensetpl_attr_req\">false</span>\n</td></tr></tbody></table>\n<table style=\"width: 100%; clear: both; margin: 0.5em auto; background-color: var(--background-color-progressive-subtle, #f7f8ff); color: var(--color-base, #202122); border: var(--border-subtle, 2px solid #8888aa); border-spacing: 8px; padding: 0px;\" dir=\"ltr\" class=\"layouttemplate\" lang=\"en\">\n<tbody><tr>\n<td rowspan=\"2\"><span typeof=\"mw:File\"><span title=\"Public domain\"><img alt=\"Public domain\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/120px-PD-icon.svg.png\" decoding=\"async\" width=\"64\" height=\"64\" class=\"mw-file-element\" srcset=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/250px-PD-icon.svg.png 2x\" data-file-width=\"196\" data-file-height=\"196\"></span></span>\n</td>\n<td>\n<p>This work is in the <b><a href=\"https://en.wikipedia.org/wiki/public_domain\" class=\"extiw\" title=\"en:public domain\">public domain</a></b> in its country of origin and other countries and areas where the <a href=\"https://en.wikipedia.org/wiki/List_of_countries%27_copyright_lengths\" class=\"extiw\" title=\"w:List of countries' copyright lengths\">copyright term</a> is the author's <b>life plus 100 years or fewer</b>.\n</p>\n<hr><span typeof=\"mw:File\"><span><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/40px-Dialog-warning.svg.png\" decoding=\"async\" width=\"25\" height=\"25\" class=\"mw-file-element\" srcset=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/60px-Dialog-warning.svg.png 2x\" data-file-width=\"48\" data-file-height=\"48\"></span></span> <small>You must also include a <a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_tags/Country-specific_tags#United_States_of_America\" title=\"Commons:Copyright tags/Country-specific tags\">United States public domain tag</a> to indicate why this work is in the public domain in the United States.<div class=\"navigation-not-searchable\"></div></small>\n</td></tr>\n<tr>\n<td colspan=\"2\" style=\"text-align:center;font-size:x-small;line-height:140%;\"><a href=\"https://creativecommons.org/publicdomain/mark/1.0/deed.en\" class=\"extiw\" title=\"ccorg:publicdomain/mark/1.0/deed.en\">This file has been identified as being free of known restrictions under copyright law, including all related and neighboring rights.</a>\n</td></tr></tbody></table><span class=\"licensetpl_link\" style=\"display:none;\">https://creativecommons.org/publicdomain/mark/1.0/</span><span class=\"licensetpl_short\" style=\"display:none;\">PDM</span><span class=\"licensetpl_long\" style=\"display:none;\">Creative Commons Public Domain Mark 1.0</span><span class=\"licensetpl_link_req\" style=\"display:none;\">false</span><span class=\"licensetpl_attr_req\" style=\"display:none;\">false</span></div>\n<div class=\"center\">The official position taken by the Wikimedia Foundation is that \"<i>faithful reproductions of two-dimensional public domain works of art are public domain</i>\".<br><b>This photographic reproduction is therefore also considered to be in the public domain in the United States.</b> In other jurisdictions, re-use of this content may be restricted; <b>see <a href=\"//commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs\" title=\"Commons:Reuse of PD-Art photographs\">Reuse of PD-Art photographs</a> for details.</b></div> \n</td></tr></tbody></table>",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 5110743,
+          "ns": 6,
+          "title": "File:Navío santa ana de 112 cañones.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 456791,
+              "width": 799,
+              "height": 593,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Nav%C3%ADo_santa_ana_de_112_ca%C3%B1ones.jpg/330px-Nav%C3%ADo_santa_ana_de_112_ca%C3%B1ones.jpg",
+              "thumbwidth": 320,
+              "thumbheight": 237,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/4/49/Nav%C3%ADo_santa_ana_de_112_ca%C3%B1ones.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Nav%C3%ADo_santa_ana_de_112_ca%C3%B1ones.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Nav%C3%ADo_santa_ana_de_112_ca%C3%B1ones.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=5110743",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2008-11-01 12:35:36",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Navío santa ana de 112 cañones",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "18th-century ships|Santa Ana (ship, 1784)|PD Old|Template Unknown (author)|CC-PD-Mark|PD-old missing SDC copyright status",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Spanish <a href=\"https://en.wikipedia.org/wiki/Ship_of_the_line\" class=\"extiw\" title=\"en:Ship of the line\">ship of the line</a> <i>Santa Ana</i> (19th century depiction).",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "19<sup>th</sup> century<div style=\"display: none;\">date QS:P,+1850-00-00T00:00:00Z/7</div>",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://www.sbhac.net/Republica/Imagenes/EntreRep/Antiguo/Trafalgar/Trafalgar.htm\">http://www.sbhac.net/Republica/Imagenes/EntreRep/Antiguo/Trafalgar/Trafalgar.htm</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Unknown author<span style=\"display: none;\">Unknown author</span>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 37144597,
+          "ns": 6,
+          "title": "File:The Fighting Temeraire, JMW Turner, National Gallery.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 8438383,
+              "width": 5684,
+              "height": 4223,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/The_Fighting_Temeraire%2C_JMW_Turner%2C_National_Gallery.jpg/330px-The_Fighting_Temeraire%2C_JMW_Turner%2C_National_Gallery.jpg",
+              "thumbwidth": 320,
+              "thumbheight": 238,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/The_Fighting_Temeraire%2C_JMW_Turner%2C_National_Gallery.jpg/960px-The_Fighting_Temeraire%2C_JMW_Turner%2C_National_Gallery.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/The_Fighting_Temeraire%2C_JMW_Turner%2C_National_Gallery.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:The_Fighting_Temeraire,_JMW_Turner,_National_Gallery.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=37144597",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2014-12-05 01:38:27",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "<div class=\"fn\">\n<div style=\"font-weight:bold;display:inline-block;\"><div style=\"display:inline-block\" dir=\"ltr\" lang=\"en\"><i>The Fighting Temeraire tugged to her last berth to be broken up, 1838 <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q257580#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png\" decoding=\"async\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span></i></div></div><div style=\"display: none;\">title QS:P1476,en:\"The Fighting Temeraire tugged to her last berth to be broken up, 1838 <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q257580#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png\" decoding=\"async\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>\"</div><div style=\"display: none;\">label QS:Len,\"The Fighting Temeraire tugged to her last berth to be broken up, 1838 <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q257580#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png\" decoding=\"async\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>\"</div><div style=\"display: none;\">label QS:Les,\"El Temerario remolcado a dique seco\"</div><div style=\"display: none;\">label QS:Lhu,\"A Temeraire utolsó útja\"</div><div style=\"display: none;\">label QS:Last,\"El Temerariu arremolcáu a dique secu\"</div><div style=\"display: none;\">label QS:Lca,\"El Temerari remolcat a dic sec\"</div><div style=\"display: none;\">label QS:Lde,\"The Fighting Temeraire\"</div><div style=\"display: none;\">label QS:Lfa,\"تمرر جنگجو\"</div><div style=\"display: none;\">label QS:Lzh,\"勇莽號戰艦\"</div><div style=\"display: none;\">label QS:Lda,\"The Fighting Temeraire\"</div><div style=\"display: none;\">label QS:Lja,\"戦艦テメレール号\"</div><div style=\"display: none;\">label QS:Lsk,\"Vojnová loď Temeraire\"</div><div style=\"display: none;\">label QS:Luk,\"Останній рейс «Тімірера»\"</div><div style=\"display: none;\">label QS:Lko,\"파이팅 테메레르\"</div><div style=\"display: none;\">label QS:Leo,\"La Lasta Vojaĝo de La Temeraro\"</div><div style=\"display: none;\">label QS:Lit,\"La valorosa Téméraire\"</div><div style=\"display: none;\">label QS:Lfr,\"Le Dernier Voyage du Téméraire\"</div><div style=\"display: none;\">label QS:Lpt,\"A Temeraire de Combate\"</div><div style=\"display: none;\">label QS:Lsr,\"Poslednja plovidba Temerera (slika Vilijama Tarner)\"</div><div style=\"display: none;\">label QS:Lsl,\"The Fighting Temeraire\"</div><div style=\"display: none;\">label QS:Llb,\"D'Krichsschëff HMS Temeraire gëtt ofgeschleeft, fir ofgewrackt ze ginn\"</div><div style=\"display: none;\">label QS:Lnn,\"The Fighting Temeraire\"</div><div style=\"display: none;\">label QS:Lnb,\"The Fighting Temeraire\"</div><div style=\"display: none;\">label QS:Lnl,\"The fighting Temeraire\"</div><div style=\"display: none;\">label QS:Lru,\"Последний рейс корабля «Отважный»\"</div><div style=\"display: none;\">label QS:Lcs,\"The Fighting Temeraire\"</div><div style=\"display: none;\">label QS:Lsv,\"The Fighting Temeraire\"</div><div style=\"display: none;\">label QS:Larz,\"تم سحب المقاتله الى رصيفها الاخير ليتم تفكيكها\"</div><div style=\"display: none;\">label QS:Lbg,\"Битката на Темерар\"</div><div style=\"display: none;\">label QS:Lar,\"سحب المقاتلة تيميراير إلى مثواها الأخير (لوحة)\"</div><div style=\"display: none;\">label QS:Lhe,\"הטמרייר הלוחמת\"</div><div style=\"display: none;\">label QS:Lpl,\"Ostatnia droga Temeraire'a\"</div></div>",
+                  "source": "commons-desc-page"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "The Fighting Téméraire|PD-old-100-expired|Featured pictures on Wikipedia, English|PD-Art (PD-old-auto-expired)|Artworks with Wikidata item|Artworks with known accession number|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Artworks digital representation of 2D work|Files with Assessments template missing SDC Commons no value quality assessment|Paintings uploaded by Chris Woodrich",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:J._M._W._Turner\" class=\"extiw\" title=\"w:en:J. M. W. Turner\"><span title=\"English painter and draftsman (c.1775–1851)\">J. M. W. Turner</span></a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "ImageDescription": {
+                  "value": "<i>The Fighting Temeraire</i>. 1839, by Joseph Mallord William Turner. Measures 3' x 4'",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "1839<div style=\"display: none;\">date QS:P571,+1839-00-00T00:00:00Z/9</div>",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"http://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire\">National Gallery of Art</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 62867331,
+          "ns": 6,
+          "title": "File:Santissima Trinidad RMG A5090.tiff",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 32968940,
+              "width": 2892,
+              "height": 3800,
+              "pagecount": 1,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Santissima_Trinidad_RMG_A5090.tiff/lossy-page1-330px-Santissima_Trinidad_RMG_A5090.tiff.jpg",
+              "thumbwidth": 320,
+              "thumbheight": 420,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Santissima_Trinidad_RMG_A5090.tiff/lossy-page1-960px-Santissima_Trinidad_RMG_A5090.tiff.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Santissima_Trinidad_RMG_A5090.tiff",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Santissima_Trinidad_RMG_A5090.tiff",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=62867331",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2017-09-29 05:39:08",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Santissima Trinidad RMG A5090",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "1913 in art|Santísima Trinidad (ship, 1769)|Images uploaded by Fæ|Artworks without Wikidata item|PD-old-100-expired|PD-Art (PD-old-100-expired)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Prints, drawings and watercolours of the Royal Museums Greenwich|Marine paintings by Jacob Hägg",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Artist": {
+                  "value": "<div class=\"fn value\">\nJacob Hagg</div>",
+                  "source": "commons-desc-page"
+                },
+                "ImageDescription": {
+                  "value": "Santissima Trinidad<br>\n<p>Signed by artist in graphite below image.<br>\n</p>\nSantissima Trinidad",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "1913<div style=\"display: none;\">date QS:P571,+1913-00-00T00:00:00Z/9</div>",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://collections.rmg.co.uk/collections/objects/156619\">http://collections.rmg.co.uk/collections/objects/156619</a>",
+                  "source": "commons-desc-page"
+                },
+                "Permission": {
+                  "value": "<p>The original artefact or artwork has been assessed as public domain by age, and faithful reproductions of the two dimensional work are also public domain. No permission is required for reuse for any purpose.\n</p><p>The text of this image record has been derived from the Royal Museums Greenwich catalogue and image metadata. Individual data and facts such as date, author and title are not copyrightable, but reuse of longer descriptive text from the catalogue may not be considered <span lang=\"en\" dir=\"ltr\"><a href=\"https://en.wikipedia.org/wiki/Fair_use\" class=\"extiw\" title=\"en:Fair use\"><span lang=\"en\" dir=\"ltr\">fair use</span></a></span>. Reuse of the text must be attributed to the \"National Maritime Museum, Greenwich, London\" and a Creative Commons <a rel=\"nofollow\" class=\"external text\" href=\"https://creativecommons.org/licenses/by-nc-sa/3.0/\">CC-BY-NC-SA-3.0 license</a> may apply if not rewritten. Refer to <a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/*/collections.rmg.co.uk/page/7d7ded6fb50d6031e2884961a200be58.html\">Royal Museums Greenwich copyright</a>.\n</p>\n<hr>\n<span style=\"font-size:small;line-height:1.4\" class=\"plainlinks noprint\"><a class=\"external text\" data-mw-original-href=\"//commons.wikimedia.org/wiki/Template:Royal_Museums_Greenwich/de\" href=\"https://commons.wikimedia.org/wiki/Template:Royal_Museums_Greenwich/de\"><bdi class=\"language lang-de\" lang=\"de\">Deutsch</bdi></a> <b>∙</b> <a class=\"external text\" data-mw-original-href=\"//commons.wikimedia.org/wiki/Template:Royal_Museums_Greenwich/en\" href=\"https://commons.wikimedia.org/wiki/Template:Royal_Museums_Greenwich/en\"><bdi class=\"language lang-en\" lang=\"en\">English</bdi></a> <b>∙</b> <small class=\"plainlinks\"><a class=\"external text\" data-mw-original-href=\"//commons.wikimedia.org/w/index.php?title=Template:Royal_Museums_Greenwich/lang&amp;action=edit\" href=\"https://commons.wikimedia.org/w/index.php?title=Template:Royal_Museums_Greenwich/lang&amp;action=edit\">+/−</a></small></span>",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/tiff"
+            }
+          ]
+        },
+        {
+          "pageid": 67342370,
+          "ns": 6,
+          "title": "File:San Juan Nepomuceno 1765 Berlingueromuseonavalmadrid.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 59916,
+              "width": 509,
+              "height": 755,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/San_Juan_Nepomuceno_1765_Berlingueromuseonavalmadrid.jpg/330px-San_Juan_Nepomuceno_1765_Berlingueromuseonavalmadrid.jpg",
+              "thumbwidth": 320,
+              "thumbheight": 475,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/a/a8/San_Juan_Nepomuceno_1765_Berlingueromuseonavalmadrid.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/San_Juan_Nepomuceno_1765_Berlingueromuseonavalmadrid.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:San_Juan_Nepomuceno_1765_Berlingueromuseonavalmadrid.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=67342370",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2018-03-14 16:55:56",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "San Juan Nepomuceno 1765 Berlingueromuseonavalmadrid",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Interior of the Museo Naval, Madrid|Alejo Berlinguero|San Juan Nepomuceno (ship, 1765)|PD-old-100-expired|PD-Art (PD-old-auto-expired)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Images uploaded by Broichmore",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Navío de la Armada Española <b>San Juan Nepomuceno</b> (1765). Dibujo realizado por Alejo Berlinguero (1750-1810), museo naval de Madrid.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2018-03-14",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "Museo Naval de Madrid",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://www.wikidata.org/wiki/Q94635666\" class=\"extiw\" title=\"d:Q94635666\">Alejo Berlinguero</a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 93193002,
+          "ns": 6,
+          "title": "File:A055a161 0950 (cropped) Combatido en Trafalgar por cuatro navíos ingleses, el navío español que montaba el almirante Gravina.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 2021864,
+              "width": 2979,
+              "height": 2108,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/A055a161_0950_%28cropped%29_Combatido_en_Trafalgar_por_cuatro_nav%C3%ADos_ingleses%2C_el_nav%C3%ADo_espa%C3%B1ol_que_montaba_el_almirante_Gravina.jpg/330px-A055a161_0950_%28cropped%29_Combatido_en_Trafalgar_por_cuatro_nav%C3%ADos_ingleses%2C_el_nav%C3%ADo_espa%C3%B1ol_que_montaba_el_almirante_Gravina.jpg",
+              "thumbwidth": 320,
+              "thumbheight": 226,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/A055a161_0950_%28cropped%29_Combatido_en_Trafalgar_por_cuatro_nav%C3%ADos_ingleses%2C_el_nav%C3%ADo_espa%C3%B1ol_que_montaba_el_almirante_Gravina.jpg/960px-A055a161_0950_%28cropped%29_Combatido_en_Trafalgar_por_cuatro_nav%C3%ADos_ingleses%2C_el_nav%C3%ADo_espa%C3%B1ol_que_montaba_el_almirante_Gravina.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/A055a161_0950_%28cropped%29_Combatido_en_Trafalgar_por_cuatro_nav%C3%ADos_ingleses%2C_el_nav%C3%ADo_espa%C3%B1ol_que_montaba_el_almirante_Gravina.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:A055a161_0950_(cropped)_Combatido_en_Trafalgar_por_cuatro_nav%C3%ADos_ingleses,_el_nav%C3%ADo_espa%C3%B1ol_que_montaba_el_almirante_Gravina.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=93193002",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2020-08-16 12:33:59",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "A055a161 0950 (cropped) Combatido en Trafalgar por cuatro navíos ingleses, el navío español que montaba el almirante Gravina",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Historia de la Marina Real Española (1854)|Battle of Trafalgar|PD-old-70-expired|Príncipe de Asturias (ship, 1794)|Lithographs of Spain|Extracted images|CC-PD-Mark|Art works by Vicente Urrabieta|PD-old missing SDC copyright status",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Vea la imagen en su contexto\n<p>Datos bibliográficos: \nTítulo / Autor: \nHistoria de la Marina Real Española : desde el descubrimiento de las américas hasta el combate de Trafalgar\nAutor\nFerrer de Couto, José 1820-1877 \nMarch y Labores, José m. 1865) \n</p><p>Más detalles: \nEditor\nMadrid : s.n.\nFecha de creación\n, 1854\nFormato\n2 v. : il. ; 33 cm\nFuente\nCatálogo de la biblioteca\nIdentificador\nOCLC : (OCoLC)433895000\nIlustraciones\nLám. de Urrabieta, C. Mugica y Augusto de Belbedero\nProcedencia\nHazañas La Rúa, Joaquín\nNota al título\nSegun Palau, en el t. II se declara que José Ferrer de Couto escribió hasta la pag. 594 del t I ; el resto de la obra, de José March y Labores cuyo nombre figura en la portada del t. II\nRef. bibliográficas\nPalau , 90491\nLugar de Impresión\nEspaña Madrid\nNota desc. física\nVol. I ( 669 p. [i.e. 696], [11] h.de grab. ) -- vol. II ( 835 p.)\nVol. I carente de port. datos tomados del vol. II\n</p><p>Signatura: \nA 055(a)/160\nA 055(a)/161\n</p>\nLocalización: Catálogo Fama",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2019-11-14 15:31:00",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.flickr.com/photos/37667416@N04/49788245898/\">https://www.flickr.com/photos/37667416@N04/49788245898/</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Biblioteca Rector Machado y Nuñez",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 95448380,
+          "ns": 6,
+          "title": "File:HMS Victory commanded by Sir John Lindsay 1778 (maritime journal of Robert Raymond) 092631.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 2305911,
+              "width": 2043,
+              "height": 1296,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/HMS_Victory_commanded_by_Sir_John_Lindsay_1778_%28maritime_journal_of_Robert_Raymond%29_092631.jpg/330px-HMS_Victory_commanded_by_Sir_John_Lindsay_1778_%28maritime_journal_of_Robert_Raymond%29_092631.jpg",
+              "thumbwidth": 320,
+              "thumbheight": 203,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/HMS_Victory_commanded_by_Sir_John_Lindsay_1778_%28maritime_journal_of_Robert_Raymond%29_092631.jpg/960px-HMS_Victory_commanded_by_Sir_John_Lindsay_1778_%28maritime_journal_of_Robert_Raymond%29_092631.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/HMS_Victory_commanded_by_Sir_John_Lindsay_1778_%28maritime_journal_of_Robert_Raymond%29_092631.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:HMS_Victory_commanded_by_Sir_John_Lindsay_1778_(maritime_journal_of_Robert_Raymond)_092631.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=95448380",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2020-10-25 13:49:56",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "HMS Victory commanded by Sir John Lindsay 1778 (maritime journal of Robert Raymond) 092631",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Red Ensigns (British Empire)|HMS Victory (ship, 1765)|Union Jack (1606–1801)|PD-old-100-expired|PD-Art (PD-old-100-expired)|Images with extracted images|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Images uploaded by Broichmore|Robert Raymond (warrant officer)",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "His Majesty's Ship <i>Victory</i> of 100 guns Commanded by Sir John Lindsay. Knight of the most noble order of the Bath, a watercolour by Robert Raymond (Warrant Officer)<br>\n<p>Taken from the Maritime Journal of Warrant Officer <i>Robert Raymond</i> RN (1767-1783). commencing, 13 May 1767.” Folio, 320 pp., 377 x 245 mm., bound in contemporary half vellum and pasteboards.<br>\nThe earliest known in-service image of the <i>Victory</i>.<br>\n</p>\nmaritime journal raymond robert manuscript journal of a british sailor",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "1778",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.christies.com/lotfinder/Lot/maritime-journal-raymond-robert-manuscript-journal-of-6005471-details.aspx\">https://www.christies.com/lotfinder/Lot/maritime-journal-raymond-robert-manuscript-journal-of-6005471-details.aspx</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Robert Raymond (active 1767-1783)",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 112299993,
+          "ns": 6,
+          "title": "File:John Wilson Carmichael - The opening engagement at Trafalgar; H.M.S. 'Royal Sovereign' raking the stern of the Spanish flagship 'Santa Ana'.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 877676,
+              "width": 2880,
+              "height": 1674,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/John_Wilson_Carmichael_-_The_opening_engagement_at_Trafalgar%3B_H.M.S._%27Royal_Sovereign%27_raking_the_stern_of_the_Spanish_flagship_%27Santa_Ana%27.jpg/330px-John_Wilson_Carmichael_-_The_opening_engagement_at_Trafalgar%3B_H.M.S._%27Royal_Sovereign%27_raking_the_stern_of_the_Spanish_flagship_%27Santa_Ana%27.jpg",
+              "thumbwidth": 320,
+              "thumbheight": 186,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/John_Wilson_Carmichael_-_The_opening_engagement_at_Trafalgar%3B_H.M.S._%27Royal_Sovereign%27_raking_the_stern_of_the_Spanish_flagship_%27Santa_Ana%27.jpg/960px-John_Wilson_Carmichael_-_The_opening_engagement_at_Trafalgar%3B_H.M.S._%27Royal_Sovereign%27_raking_the_stern_of_the_Spanish_flagship_%27Santa_Ana%27.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/John_Wilson_Carmichael_-_The_opening_engagement_at_Trafalgar%3B_H.M.S._%27Royal_Sovereign%27_raking_the_stern_of_the_Spanish_flagship_%27Santa_Ana%27.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:John_Wilson_Carmichael_-_The_opening_engagement_at_Trafalgar;_H.M.S._%27Royal_Sovereign%27_raking_the_stern_of_the_Spanish_flagship_%27Santa_Ana%27.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=112299993",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2021-11-05 12:09:00",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "<div class=\"fn\">\nThe Opening Engagement at Trafalgar; H.M.S. 'Royal Sovereign' raking the stern of the Spanish flagship 'Santa Ana'</div>",
+                  "source": "commons-desc-page"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Battle of Trafalgar|John Carmichael|HMS Royal Sovereign (ship, 1786)|18th-century ships|Santa Ana (ship, 1784)|PD-old-100-expired|PD-Art (PD-old-auto-expired)|Images with extracted images|CC-PD-Mark|Paintings without Wikidata item|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Images from Sotheby's|Images uploaded by Broichmore",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:John_Wilson_Carmichael\" class=\"extiw\" title=\"w:en:John Wilson Carmichael\"><span title=\"English marine painter (1800-1868)\">James Wilson Carmichael</span></a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "ImageDescription": {
+                  "value": "The Opening Engagement at Trafalgar; H.M.S. 'Royal Sovereign' raking the stern of the Spanish flagship 'Santa Ana'<br>\n<p>signed and dated lower right: JW Carmichael/ 1856<br>\n</p>\nLot number: Live Auction of-royal-and-noble-descent-l18306 lot 117 Sale  2018<br>",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "1856<div style=\"display: none;\">date QS:P571,+1856-00-00T00:00:00Z/9</div>",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.sothebys.com/en/auctions/ecatalogue/2018/of-royal-and-noble-descent-l18306/lot.117.html\">https://www.sothebys.com/en/auctions/ecatalogue/2018/of-royal-and-noble-descent-l18306/lot.117.html</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 164357351,
+          "ns": 6,
+          "title": "File:Richard Brydges Beechey (1808-1895) - Destruction by Fire of the 74-Gun Ship 'Achille' at the Close of the Battle of Trafalgar - PLYMG.1940.32 - The Box.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 95288,
+              "width": 1200,
+              "height": 794,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Richard_Brydges_Beechey_%281808-1895%29_-_Destruction_by_Fire_of_the_74-Gun_Ship_%27Achille%27_at_the_Close_of_the_Battle_of_Trafalgar_-_PLYMG.1940.32_-_The_Box.jpg/330px-Richard_Brydges_Beechey_%281808-1895%29_-_Destruction_by_Fire_of_the_74-Gun_Ship_%27Achille%27_at_the_Close_of_the_Battle_of_Trafalgar_-_PLYMG.1940.32_-_The_Box.jpg",
+              "thumbwidth": 320,
+              "thumbheight": 212,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Richard_Brydges_Beechey_%281808-1895%29_-_Destruction_by_Fire_of_the_74-Gun_Ship_%27Achille%27_at_the_Close_of_the_Battle_of_Trafalgar_-_PLYMG.1940.32_-_The_Box.jpg/960px-Richard_Brydges_Beechey_%281808-1895%29_-_Destruction_by_Fire_of_the_74-Gun_Ship_%27Achille%27_at_the_Close_of_the_Battle_of_Trafalgar_-_PLYMG.1940.32_-_The_Box.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Richard_Brydges_Beechey_%281808-1895%29_-_Destruction_by_Fire_of_the_74-Gun_Ship_%27Achille%27_at_the_Close_of_the_Battle_of_Trafalgar_-_PLYMG.1940.32_-_The_Box.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Richard_Brydges_Beechey_(1808-1895)_-_Destruction_by_Fire_of_the_74-Gun_Ship_%27Achille%27_at_the_Close_of_the_Battle_of_Trafalgar_-_PLYMG.1940.32_-_The_Box.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=164357351",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2025-04-28 22:44:16",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "<div class=\"fn\">\n<div style=\"font-weight:bold;display:inline-block;\"><div style=\"display:inline-block\" dir=\"ltr\" lang=\"en\"><i>Destruction by Fire of the 74-Gun Ship 'Achille' at the Close of the Battle of Trafalgar <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q119981065#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png\" decoding=\"async\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span></i></div></div><div style=\"display: none;\">title QS:P1476,en:\"Destruction by Fire of the 74-Gun Ship 'Achille' at the Close of the Battle of Trafalgar <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q119981065#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png\" decoding=\"async\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>\"</div><div style=\"display: none;\">label QS:Len,\"Destruction by Fire of the 74-Gun Ship 'Achille' at the Close of the Battle of Trafalgar <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q119981065#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png\" decoding=\"async\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>\"</div></div>",
+                  "source": "commons-desc-page"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Richard Brydges Beechey|PD-old-100-expired|PD-Art (PD-old-auto-expired)|Artworks with Wikidata item|Artworks with known accession number|CC-PD-Mark|Artworks with accession number from Wikidata|Artworks with Wikidata item missing genre|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Artworks digital representation of 2D work|Marine paintings in the Box, Plymouth",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Richard_Brydges_Beechey\" class=\"extiw\" title=\"w:en:Richard Brydges Beechey\"><span title=\"British artist and Royal Navy officer (1808-1895)\">Richard Brydges Beechey</span></a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://artuk.org/discover/artworks/destruction-by-fire-of-the-74-gun-ship-achille-at-the-close-of-the-battle-of-trafalgar-147489\">Art UK</a> <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:OOjs_UI_icon_edit-ltr-progressive.svg\" class=\"mw-file-description\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png\" decoding=\"async\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 169527189,
+          "ns": 6,
+          "title": "File:Belleisle PU4054 (cropped).jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 662535,
+              "width": 1213,
+              "height": 746,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Belleisle_PU4054_%28cropped%29.jpg/330px-Belleisle_PU4054_%28cropped%29.jpg",
+              "thumbwidth": 320,
+              "thumbheight": 197,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Belleisle_PU4054_%28cropped%29.jpg/960px-Belleisle_PU4054_%28cropped%29.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Belleisle_PU4054_%28cropped%29.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Belleisle_PU4054_(cropped).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=169527189",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2025-07-09 07:27:39",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "<div class=\"fn\">\nBelleisle, 15 minutes past noon. Octr 21st 1805</div>",
+                  "source": "commons-desc-page"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "William John Huggins|HMS Royal Sovereign (ship, 1786)|HMS Belleisle (1795)|Santa Ana (ship, 1784)|Edward Duncan|Artworks without Wikidata item|Fougueux (ship, 1785)|PD-old-100-expired|PD-Art (PD-old-auto-expired)|Artworks with known accession number|Extracted images|CC-PD-Mark|Indomptable (ship, 1791)|Square-riggers under sail|Prints in the Royal Museums Greenwich",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Edward_Duncan\" class=\"extiw\" title=\"w:en:Edward Duncan\"><span title=\"English artist (1803-1882)\">Edward Duncan</span></a></bdi> / <bdi>After <a href=\"https://en.wikipedia.org/wiki/en:William_John_Huggins\" class=\"extiw\" title=\"w:en:William John Huggins\"><span title=\"British artist (1781-1845)\">William John Huggins</span></a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "ImageDescription": {
+                  "value": "<div class=\"description\">\nBelleisle 15 minutes past Noon. Octr 21st 1805. Fougueux. Belleisle. Indomptable. Santa Ana. Royal Sovereign</div>",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "January 1835<div style=\"display: none;\">date QS:P571,+1835-01-00T00:00:00Z/10</div>",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://collections.rmg.co.uk/collections/objects/108205.html\">https://collections.rmg.co.uk/collections/objects/108205.html</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 192598186,
+          "ns": 6,
+          "title": "File:HMS Bellerophon Lying at Anchor by Thomas Luny (cropped).jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 351830,
+              "width": 1217,
+              "height": 1448,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/HMS_Bellerophon_Lying_at_Anchor_by_Thomas_Luny_%28cropped%29.jpg/330px-HMS_Bellerophon_Lying_at_Anchor_by_Thomas_Luny_%28cropped%29.jpg",
+              "thumbwidth": 320,
+              "thumbheight": 381,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/HMS_Bellerophon_Lying_at_Anchor_by_Thomas_Luny_%28cropped%29.jpg/960px-HMS_Bellerophon_Lying_at_Anchor_by_Thomas_Luny_%28cropped%29.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/HMS_Bellerophon_Lying_at_Anchor_by_Thomas_Luny_%28cropped%29.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:HMS_Bellerophon_Lying_at_Anchor_by_Thomas_Luny_(cropped).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=192598186",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2026-05-22 16:03:21",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "<div class=\"fn\">\nH.M.S. Bellerophon lying at anchor off Berry Head, Torbay with the defeated Emperor Napoleon onboard prior to his transfer onto H.M.S. Northumberland, 6 August 1815</div>",
+                  "source": "commons-desc-page"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Art of France|Napoleon I of France|1827 paintings|HMS Bellerophon (ship, 1786)|Artworks without Wikidata item|PD-old-100-expired|PD-Art (PD-old-auto-expired)|Extracted images|Sold at Christie's|Paintings of flags of the United Kingdom|19th-century sailing ships in paintings|CC-PD-Mark|Images from Christie's|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Images uploaded by Broichmore|Marine paintings by Thomas Luny|Napoleon on the Bellerophon|Ships in Plymouth Sound",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Thomas_Luny\" class=\"extiw\" title=\"w:en:Thomas Luny\"><span title=\"British artist (1759-1837)\">Thomas Luny</span></a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "ImageDescription": {
+                  "value": "H.M.S. Bellerophon lying at anchor off Berry Head, Torbay with the defeated Emperor Napoleon onboard prior to his transfer onto H.M.S. Northumberland, 6 August 1815",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "1827<div style=\"display: none;\">date QS:P571,+1827-00-00T00:00:00Z/9</div>",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a href=\"https://en.wikipedia.org/wiki/Christie%27s\" class=\"extiw\" title=\"en:Christie's\">Christie's</a>, LotFinder:  entry  <a rel=\"nofollow\" class=\"external text\" href=\"https://www.christies.com/LotFinder/lot_details.aspx?intObjectID=6010538\">6010538</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "panelResponse": {
+    "batchcomplete": true,
+    "query": {
+      "pages": [
+        {
+          "pageid": 3036383,
+          "ns": 6,
+          "title": "File:Le Bucentaure Anonymous.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 59143,
+              "width": 591,
+              "height": 402,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Le_Bucentaure_Anonymous.jpg",
+              "thumbwidth": 591,
+              "thumbheight": 402,
+              "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Le_Bucentaure_Anonymous.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Le_Bucentaure_Anonymous.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=3036383",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2007-11-07 00:23:07",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Le Bucentaure Anonymous",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Bucentaure (ship, 1803)|PD Old|CC-PD-Mark|PD-old missing SDC copyright status",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "French ship <i><a href=\"https://en.wikipedia.org/wiki/French_ship_Bucentaure_(1804)\" class=\"extiw\" title=\"en:French ship Bucentaure (1804)\">Bucentaure</a></i>. <br>\n<p>Anonymous watercolour made at the request of <i>Bucentaure'</i>s captain, Captain Jean-Jacques Magendie.<br>\n</p>\nFrigate in the back reported to be a <i>Africa</i>, to be verified.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "20 fructidor an XI (7 September 1803)",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external autonumber\" href=\"http://www.robin-brooks.com/articles/bucentaure-and-the-battle-of-trafalgar.shtml\">[1]</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<span lang=\"en\">Anonymous</span><span style=\"display:none\">Unknown author</span>",
+                  "source": "commons-desc-page"
+                },
+                "Permission": {
+                  "value": "<table class=\"licensetpl\" style=\"display:none\">\n<tbody><tr>\n<td><span class=\"licensetpl_short\">Public domain</span><span class=\"licensetpl_long\">Public domain</span><span class=\"licensetpl_link_req\">false</span><span class=\"licensetpl_attr_req\">false</span>\n</td></tr></tbody></table>\n<table style=\"width: 100%; clear: both; margin: 0.5em auto; background-color: var(--background-color-progressive-subtle, #f7f8ff); color: var(--color-base, #202122); border: var(--border-subtle, 2px solid #8888aa); border-spacing: 8px; padding: 0px;\" dir=\"ltr\" class=\"layouttemplate\" lang=\"en\">\n<tbody><tr>\n<td rowspan=\"2\"><span typeof=\"mw:File\"><span title=\"Public domain\"><img alt=\"Public domain\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/120px-PD-icon.svg.png\" decoding=\"async\" width=\"64\" height=\"64\" class=\"mw-file-element\" srcset=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/250px-PD-icon.svg.png 2x\" data-file-width=\"196\" data-file-height=\"196\"></span></span>\n</td>\n<td>\n<p>This work is in the <b><a href=\"https://en.wikipedia.org/wiki/public_domain\" class=\"extiw\" title=\"en:public domain\">public domain</a></b> in its country of origin and other countries and areas where the <a href=\"https://en.wikipedia.org/wiki/List_of_countries%27_copyright_lengths\" class=\"extiw\" title=\"w:List of countries' copyright lengths\">copyright term</a> is the author's <b>life plus 70 years or fewer</b>.\n</p>\n<hr>\n<span typeof=\"mw:File\"><span><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/40px-Dialog-warning.svg.png\" decoding=\"async\" width=\"25\" height=\"25\" class=\"mw-file-element\" srcset=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/60px-Dialog-warning.svg.png 2x\" data-file-width=\"48\" data-file-height=\"48\"></span></span> <small>You must also include a <a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_tags/Country-specific_tags#United_States_of_America\" title=\"Commons:Copyright tags/Country-specific tags\">United States public domain tag</a> to indicate why this work is in the public domain in the United States.<div class=\"navigation-not-searchable\"> Note that a few countries have copyright terms longer than 70 years: Mexico has 100 years, Jamaica has 95 years, Colombia has 80 years, and Guatemala and Samoa have 75 years. This image may <i>not</i> be in the public domain in these countries, which moreover do <i>not</i> implement the <a href=\"https://en.wikipedia.org/wiki/rule_of_the_shorter_term\" class=\"extiw\" title=\"w:rule of the shorter term\">rule of the shorter term</a>. Honduras has a general copyright term of 75 years, but it <i>does</i> implement the rule of the shorter term. Copyright may extend on works created by French who died for France in <a href=\"https://en.wikipedia.org/wiki/World_War_II\" class=\"extiw\" title=\"w:World War II\">World War II</a> (<a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/France\" title=\"Commons:Copyright rules by territory/France\">more information</a>), Russians who served in <a href=\"https://en.wikipedia.org/wiki/Eastern_Front_(World_War_II)\" class=\"extiw\" title=\"w:Eastern Front (World War II)\">the Eastern Front of World War II</a> (known as the Great Patriotic War in Russia) and posthumously <a href=\"https://en.wikipedia.org/wiki/Rehabilitation_(Soviet)\" class=\"extiw\" title=\"w:Rehabilitation (Soviet)\">rehabilitated</a> victims of Soviet repressions (<a href=\"//commons.wikimedia.org/wiki/Template:PD-Russia\" title=\"Template:PD-Russia\">more information</a>).</div></small>\n</td></tr>\n<tr>\n<td colspan=\"2\" style=\"text-align:center;font-size:x-small;line-height:140%;\"><a href=\"https://creativecommons.org/publicdomain/mark/1.0/deed.en\" class=\"extiw\" title=\"ccorg:publicdomain/mark/1.0/deed.en\">This file has been identified as being free of known restrictions under copyright law, including all related and neighboring rights.</a>\n</td></tr></tbody></table><span class=\"licensetpl_link\" style=\"display:none;\">https://creativecommons.org/publicdomain/mark/1.0/</span><span class=\"licensetpl_short\" style=\"display:none;\">PDM</span><span class=\"licensetpl_long\" style=\"display:none;\">Creative Commons Public Domain Mark 1.0</span><span class=\"licensetpl_link_req\" style=\"display:none;\">false</span><span class=\"licensetpl_attr_req\" style=\"display:none;\">false</span>",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 3097916,
+          "ns": 6,
+          "title": "File:Le Breton Trafalgar PU5704.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 584003,
+              "width": 1280,
+              "height": 980,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Le_Breton_Trafalgar_PU5704.jpg",
+              "thumbwidth": 1280,
+              "thumbheight": 980,
+              "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Le_Breton_Trafalgar_PU5704.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Le_Breton_Trafalgar_PU5704.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=3097916",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2013-05-03 10:54:42",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Le Breton Trafalgar PU5704",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Redoutable (ship, 1791)|Louis Le Breton|PD-Art (PD-old-100)|CC-PD-Mark|Paintings of the Battle of Trafalgar|PD-Art missing SDC copyright status|PD-old missing SDC copyright status",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Combat de Trafalgar. Les Anglais ayant coupe la ligne Francaise, le <i>Redoutable</i>, Ct Lucas attaque le <i>Victory</i> monte par l'Amiral Nelson, trois fois il tente l'abordage, lorsque pris en flanc par le 3 Ponts le <i>Temeraire</i>, dont un",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external autonumber\" href=\"http://www.nmm.ac.uk/collections/prints/viewPrint.cfm?ID=PAD5704\">[1]</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Louis_Le_Breton\" class=\"extiw\" title=\"w:en:Louis Le Breton\"><span title=\"French painter (1818–1866)\">Louis Le Breton</span></a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "Permission": {
+                  "value": "<table cellspacing=\"8\" cellpadding=\"0\" style=\"clear:both; margin:0.5em auto; background-color: var(--background-color-interactive, #f0f0f0); color: inherit; border: 2px solid var(--border-color-subtle, #e0e0e0); width:100%;\" class=\"layouttemplate\" dir=\"ltr\" lang=\"en\">\n<tbody><tr>\n<td>\n<div class=\"center\">This is a faithful photographic reproduction of a two-dimensional, <a href=\"//commons.wikimedia.org/wiki/Public_domain\" class=\"mw-redirect\" title=\"Public domain\">public domain</a> work of art. The work of art itself is in the public domain for the following reason:</div>\n<div dir=\"auto\">\n<table class=\"licensetpl\" style=\"display:none\">\n<tbody><tr>\n<td><span class=\"licensetpl_short\">Public domain</span><span class=\"licensetpl_long\">Public domain</span><span class=\"licensetpl_link_req\">false</span><span class=\"licensetpl_attr_req\">false</span>\n</td></tr></tbody></table>\n<table style=\"width: 100%; clear: both; margin: 0.5em auto; background-color: var(--background-color-progressive-subtle, #f7f8ff); color: var(--color-base, #202122); border: var(--border-subtle, 2px solid #8888aa); border-spacing: 8px; padding: 0px;\" dir=\"ltr\" class=\"layouttemplate\" lang=\"en\">\n<tbody><tr>\n<td rowspan=\"2\"><span typeof=\"mw:File\"><span title=\"Public domain\"><img alt=\"Public domain\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/120px-PD-icon.svg.png\" decoding=\"async\" width=\"64\" height=\"64\" class=\"mw-file-element\" srcset=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/250px-PD-icon.svg.png 2x\" data-file-width=\"196\" data-file-height=\"196\"></span></span>\n</td>\n<td>\n<p>This work is in the <b><a href=\"https://en.wikipedia.org/wiki/public_domain\" class=\"extiw\" title=\"en:public domain\">public domain</a></b> in its country of origin and other countries and areas where the <a href=\"https://en.wikipedia.org/wiki/List_of_countries%27_copyright_lengths\" class=\"extiw\" title=\"w:List of countries' copyright lengths\">copyright term</a> is the author's <b>life plus 100 years or fewer</b>.\n</p>\n<hr><span typeof=\"mw:File\"><span><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/40px-Dialog-warning.svg.png\" decoding=\"async\" width=\"25\" height=\"25\" class=\"mw-file-element\" srcset=\"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/60px-Dialog-warning.svg.png 2x\" data-file-width=\"48\" data-file-height=\"48\"></span></span> <small>You must also include a <a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_tags/Country-specific_tags#United_States_of_America\" title=\"Commons:Copyright tags/Country-specific tags\">United States public domain tag</a> to indicate why this work is in the public domain in the United States.<div class=\"navigation-not-searchable\"></div></small>\n</td></tr>\n<tr>\n<td colspan=\"2\" style=\"text-align:center;font-size:x-small;line-height:140%;\"><a href=\"https://creativecommons.org/publicdomain/mark/1.0/deed.en\" class=\"extiw\" title=\"ccorg:publicdomain/mark/1.0/deed.en\">This file has been identified as being free of known restrictions under copyright law, including all related and neighboring rights.</a>\n</td></tr></tbody></table><span class=\"licensetpl_link\" style=\"display:none;\">https://creativecommons.org/publicdomain/mark/1.0/</span><span class=\"licensetpl_short\" style=\"display:none;\">PDM</span><span class=\"licensetpl_long\" style=\"display:none;\">Creative Commons Public Domain Mark 1.0</span><span class=\"licensetpl_link_req\" style=\"display:none;\">false</span><span class=\"licensetpl_attr_req\" style=\"display:none;\">false</span></div>\n<div class=\"center\">The official position taken by the Wikimedia Foundation is that \"<i>faithful reproductions of two-dimensional public domain works of art are public domain</i>\".<br><b>This photographic reproduction is therefore also considered to be in the public domain in the United States.</b> In other jurisdictions, re-use of this content may be restricted; <b>see <a href=\"//commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs\" title=\"Commons:Reuse of PD-Art photographs\">Reuse of PD-Art photographs</a> for details.</b></div> \n</td></tr></tbody></table>",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 5110743,
+          "ns": 6,
+          "title": "File:Navío santa ana de 112 cañones.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 456791,
+              "width": 799,
+              "height": 593,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Nav%C3%ADo_santa_ana_de_112_ca%C3%B1ones.jpg",
+              "thumbwidth": 799,
+              "thumbheight": 593,
+              "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Nav%C3%ADo_santa_ana_de_112_ca%C3%B1ones.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Nav%C3%ADo_santa_ana_de_112_ca%C3%B1ones.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=5110743",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2008-11-01 12:35:36",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Navío santa ana de 112 cañones",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "18th-century ships|Santa Ana (ship, 1784)|PD Old|Template Unknown (author)|CC-PD-Mark|PD-old missing SDC copyright status",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Spanish <a href=\"https://en.wikipedia.org/wiki/Ship_of_the_line\" class=\"extiw\" title=\"en:Ship of the line\">ship of the line</a> <i>Santa Ana</i> (19th century depiction).",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "19<sup>th</sup> century<div style=\"display: none;\">date QS:P,+1850-00-00T00:00:00Z/7</div>",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://www.sbhac.net/Republica/Imagenes/EntreRep/Antiguo/Trafalgar/Trafalgar.htm\">http://www.sbhac.net/Republica/Imagenes/EntreRep/Antiguo/Trafalgar/Trafalgar.htm</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Unknown author<span style=\"display: none;\">Unknown author</span>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 37144597,
+          "ns": 6,
+          "title": "File:The Fighting Temeraire, JMW Turner, National Gallery.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 8438383,
+              "width": 5684,
+              "height": 4223,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/The_Fighting_Temeraire%2C_JMW_Turner%2C_National_Gallery.jpg/1280px-The_Fighting_Temeraire%2C_JMW_Turner%2C_National_Gallery.jpg",
+              "thumbwidth": 1200,
+              "thumbheight": 892,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/The_Fighting_Temeraire%2C_JMW_Turner%2C_National_Gallery.jpg/3840px-The_Fighting_Temeraire%2C_JMW_Turner%2C_National_Gallery.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/The_Fighting_Temeraire%2C_JMW_Turner%2C_National_Gallery.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:The_Fighting_Temeraire,_JMW_Turner,_National_Gallery.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=37144597",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2014-12-05 01:38:27",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "<div class=\"fn\">\n<div style=\"font-weight:bold;display:inline-block;\"><div style=\"display:inline-block\" dir=\"ltr\" lang=\"en\"><i>The Fighting Temeraire tugged to her last berth to be broken up, 1838 <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q257580#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png\" decoding=\"async\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span></i></div></div><div style=\"display: none;\">title QS:P1476,en:\"The Fighting Temeraire tugged to her last berth to be broken up, 1838 <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q257580#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png\" decoding=\"async\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>\"</div><div style=\"display: none;\">label QS:Len,\"The Fighting Temeraire tugged to her last berth to be broken up, 1838 <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q257580#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png\" decoding=\"async\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>\"</div><div style=\"display: none;\">label QS:Les,\"El Temerario remolcado a dique seco\"</div><div style=\"display: none;\">label QS:Lhu,\"A Temeraire utolsó útja\"</div><div style=\"display: none;\">label QS:Last,\"El Temerariu arremolcáu a dique secu\"</div><div style=\"display: none;\">label QS:Lca,\"El Temerari remolcat a dic sec\"</div><div style=\"display: none;\">label QS:Lde,\"The Fighting Temeraire\"</div><div style=\"display: none;\">label QS:Lfa,\"تمرر جنگجو\"</div><div style=\"display: none;\">label QS:Lzh,\"勇莽號戰艦\"</div><div style=\"display: none;\">label QS:Lda,\"The Fighting Temeraire\"</div><div style=\"display: none;\">label QS:Lja,\"戦艦テメレール号\"</div><div style=\"display: none;\">label QS:Lsk,\"Vojnová loď Temeraire\"</div><div style=\"display: none;\">label QS:Luk,\"Останній рейс «Тімірера»\"</div><div style=\"display: none;\">label QS:Lko,\"파이팅 테메레르\"</div><div style=\"display: none;\">label QS:Leo,\"La Lasta Vojaĝo de La Temeraro\"</div><div style=\"display: none;\">label QS:Lit,\"La valorosa Téméraire\"</div><div style=\"display: none;\">label QS:Lfr,\"Le Dernier Voyage du Téméraire\"</div><div style=\"display: none;\">label QS:Lpt,\"A Temeraire de Combate\"</div><div style=\"display: none;\">label QS:Lsr,\"Poslednja plovidba Temerera (slika Vilijama Tarner)\"</div><div style=\"display: none;\">label QS:Lsl,\"The Fighting Temeraire\"</div><div style=\"display: none;\">label QS:Llb,\"D'Krichsschëff HMS Temeraire gëtt ofgeschleeft, fir ofgewrackt ze ginn\"</div><div style=\"display: none;\">label QS:Lnn,\"The Fighting Temeraire\"</div><div style=\"display: none;\">label QS:Lnb,\"The Fighting Temeraire\"</div><div style=\"display: none;\">label QS:Lnl,\"The fighting Temeraire\"</div><div style=\"display: none;\">label QS:Lru,\"Последний рейс корабля «Отважный»\"</div><div style=\"display: none;\">label QS:Lcs,\"The Fighting Temeraire\"</div><div style=\"display: none;\">label QS:Lsv,\"The Fighting Temeraire\"</div><div style=\"display: none;\">label QS:Larz,\"تم سحب المقاتله الى رصيفها الاخير ليتم تفكيكها\"</div><div style=\"display: none;\">label QS:Lbg,\"Битката на Темерар\"</div><div style=\"display: none;\">label QS:Lar,\"سحب المقاتلة تيميراير إلى مثواها الأخير (لوحة)\"</div><div style=\"display: none;\">label QS:Lhe,\"הטמרייר הלוחמת\"</div><div style=\"display: none;\">label QS:Lpl,\"Ostatnia droga Temeraire'a\"</div></div>",
+                  "source": "commons-desc-page"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "The Fighting Téméraire|PD-old-100-expired|Featured pictures on Wikipedia, English|PD-Art (PD-old-auto-expired)|Artworks with Wikidata item|Artworks with known accession number|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Artworks digital representation of 2D work|Files with Assessments template missing SDC Commons no value quality assessment|Paintings uploaded by Chris Woodrich",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:J._M._W._Turner\" class=\"extiw\" title=\"w:en:J. M. W. Turner\"><span title=\"English painter and draftsman (c.1775–1851)\">J. M. W. Turner</span></a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "ImageDescription": {
+                  "value": "<i>The Fighting Temeraire</i>. 1839, by Joseph Mallord William Turner. Measures 3' x 4'",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "1839<div style=\"display: none;\">date QS:P571,+1839-00-00T00:00:00Z/9</div>",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"http://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire\">National Gallery of Art</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 62867331,
+          "ns": 6,
+          "title": "File:Santissima Trinidad RMG A5090.tiff",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 32968940,
+              "width": 2892,
+              "height": 3800,
+              "pagecount": 1,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Santissima_Trinidad_RMG_A5090.tiff/lossy-page1-1280px-Santissima_Trinidad_RMG_A5090.tiff.jpg",
+              "thumbwidth": 1200,
+              "thumbheight": 1577,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Santissima_Trinidad_RMG_A5090.tiff/lossy-page1-1920px-Santissima_Trinidad_RMG_A5090.tiff.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Santissima_Trinidad_RMG_A5090.tiff",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Santissima_Trinidad_RMG_A5090.tiff",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=62867331",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2017-09-29 05:39:08",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Santissima Trinidad RMG A5090",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "1913 in art|Santísima Trinidad (ship, 1769)|Images uploaded by Fæ|Artworks without Wikidata item|PD-old-100-expired|PD-Art (PD-old-100-expired)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Prints, drawings and watercolours of the Royal Museums Greenwich|Marine paintings by Jacob Hägg",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Artist": {
+                  "value": "<div class=\"fn value\">\nJacob Hagg</div>",
+                  "source": "commons-desc-page"
+                },
+                "ImageDescription": {
+                  "value": "Santissima Trinidad<br>\n<p>Signed by artist in graphite below image.<br>\n</p>\nSantissima Trinidad",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "1913<div style=\"display: none;\">date QS:P571,+1913-00-00T00:00:00Z/9</div>",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://collections.rmg.co.uk/collections/objects/156619\">http://collections.rmg.co.uk/collections/objects/156619</a>",
+                  "source": "commons-desc-page"
+                },
+                "Permission": {
+                  "value": "<p>The original artefact or artwork has been assessed as public domain by age, and faithful reproductions of the two dimensional work are also public domain. No permission is required for reuse for any purpose.\n</p><p>The text of this image record has been derived from the Royal Museums Greenwich catalogue and image metadata. Individual data and facts such as date, author and title are not copyrightable, but reuse of longer descriptive text from the catalogue may not be considered <span lang=\"en\" dir=\"ltr\"><a href=\"https://en.wikipedia.org/wiki/Fair_use\" class=\"extiw\" title=\"en:Fair use\"><span lang=\"en\" dir=\"ltr\">fair use</span></a></span>. Reuse of the text must be attributed to the \"National Maritime Museum, Greenwich, London\" and a Creative Commons <a rel=\"nofollow\" class=\"external text\" href=\"https://creativecommons.org/licenses/by-nc-sa/3.0/\">CC-BY-NC-SA-3.0 license</a> may apply if not rewritten. Refer to <a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/*/collections.rmg.co.uk/page/7d7ded6fb50d6031e2884961a200be58.html\">Royal Museums Greenwich copyright</a>.\n</p>\n<hr>\n<span style=\"font-size:small;line-height:1.4\" class=\"plainlinks noprint\"><a class=\"external text\" data-mw-original-href=\"//commons.wikimedia.org/wiki/Template:Royal_Museums_Greenwich/de\" href=\"https://commons.wikimedia.org/wiki/Template:Royal_Museums_Greenwich/de\"><bdi class=\"language lang-de\" lang=\"de\">Deutsch</bdi></a> <b>∙</b> <a class=\"external text\" data-mw-original-href=\"//commons.wikimedia.org/wiki/Template:Royal_Museums_Greenwich/en\" href=\"https://commons.wikimedia.org/wiki/Template:Royal_Museums_Greenwich/en\"><bdi class=\"language lang-en\" lang=\"en\">English</bdi></a> <b>∙</b> <small class=\"plainlinks\"><a class=\"external text\" data-mw-original-href=\"//commons.wikimedia.org/w/index.php?title=Template:Royal_Museums_Greenwich/lang&amp;action=edit\" href=\"https://commons.wikimedia.org/w/index.php?title=Template:Royal_Museums_Greenwich/lang&amp;action=edit\">+/−</a></small></span>",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/tiff"
+            }
+          ]
+        },
+        {
+          "pageid": 67342370,
+          "ns": 6,
+          "title": "File:San Juan Nepomuceno 1765 Berlingueromuseonavalmadrid.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 59916,
+              "width": 509,
+              "height": 755,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/San_Juan_Nepomuceno_1765_Berlingueromuseonavalmadrid.jpg",
+              "thumbwidth": 509,
+              "thumbheight": 755,
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/San_Juan_Nepomuceno_1765_Berlingueromuseonavalmadrid.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:San_Juan_Nepomuceno_1765_Berlingueromuseonavalmadrid.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=67342370",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2018-03-14 16:55:56",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "San Juan Nepomuceno 1765 Berlingueromuseonavalmadrid",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Interior of the Museo Naval, Madrid|Alejo Berlinguero|San Juan Nepomuceno (ship, 1765)|PD-old-100-expired|PD-Art (PD-old-auto-expired)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Images uploaded by Broichmore",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Navío de la Armada Española <b>San Juan Nepomuceno</b> (1765). Dibujo realizado por Alejo Berlinguero (1750-1810), museo naval de Madrid.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2018-03-14",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "Museo Naval de Madrid",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://www.wikidata.org/wiki/Q94635666\" class=\"extiw\" title=\"d:Q94635666\">Alejo Berlinguero</a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 93193002,
+          "ns": 6,
+          "title": "File:A055a161 0950 (cropped) Combatido en Trafalgar por cuatro navíos ingleses, el navío español que montaba el almirante Gravina.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 2021864,
+              "width": 2979,
+              "height": 2108,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/A055a161_0950_%28cropped%29_Combatido_en_Trafalgar_por_cuatro_nav%C3%ADos_ingleses%2C_el_nav%C3%ADo_espa%C3%B1ol_que_montaba_el_almirante_Gravina.jpg/1280px-A055a161_0950_%28cropped%29_Combatido_en_Trafalgar_por_cuatro_nav%C3%ADos_ingleses%2C_el_nav%C3%ADo_espa%C3%B1ol_que_montaba_el_almirante_Gravina.jpg",
+              "thumbwidth": 1200,
+              "thumbheight": 849,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/3/3a/A055a161_0950_%28cropped%29_Combatido_en_Trafalgar_por_cuatro_nav%C3%ADos_ingleses%2C_el_nav%C3%ADo_espa%C3%B1ol_que_montaba_el_almirante_Gravina.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/A055a161_0950_%28cropped%29_Combatido_en_Trafalgar_por_cuatro_nav%C3%ADos_ingleses%2C_el_nav%C3%ADo_espa%C3%B1ol_que_montaba_el_almirante_Gravina.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:A055a161_0950_(cropped)_Combatido_en_Trafalgar_por_cuatro_nav%C3%ADos_ingleses,_el_nav%C3%ADo_espa%C3%B1ol_que_montaba_el_almirante_Gravina.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=93193002",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2020-08-16 12:33:59",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "A055a161 0950 (cropped) Combatido en Trafalgar por cuatro navíos ingleses, el navío español que montaba el almirante Gravina",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Historia de la Marina Real Española (1854)|Battle of Trafalgar|PD-old-70-expired|Príncipe de Asturias (ship, 1794)|Lithographs of Spain|Extracted images|CC-PD-Mark|Art works by Vicente Urrabieta|PD-old missing SDC copyright status",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Vea la imagen en su contexto\n<p>Datos bibliográficos: \nTítulo / Autor: \nHistoria de la Marina Real Española : desde el descubrimiento de las américas hasta el combate de Trafalgar\nAutor\nFerrer de Couto, José 1820-1877 \nMarch y Labores, José m. 1865) \n</p><p>Más detalles: \nEditor\nMadrid : s.n.\nFecha de creación\n, 1854\nFormato\n2 v. : il. ; 33 cm\nFuente\nCatálogo de la biblioteca\nIdentificador\nOCLC : (OCoLC)433895000\nIlustraciones\nLám. de Urrabieta, C. Mugica y Augusto de Belbedero\nProcedencia\nHazañas La Rúa, Joaquín\nNota al título\nSegun Palau, en el t. II se declara que José Ferrer de Couto escribió hasta la pag. 594 del t I ; el resto de la obra, de José March y Labores cuyo nombre figura en la portada del t. II\nRef. bibliográficas\nPalau , 90491\nLugar de Impresión\nEspaña Madrid\nNota desc. física\nVol. I ( 669 p. [i.e. 696], [11] h.de grab. ) -- vol. II ( 835 p.)\nVol. I carente de port. datos tomados del vol. II\n</p><p>Signatura: \nA 055(a)/160\nA 055(a)/161\n</p>\nLocalización: Catálogo Fama",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2019-11-14 15:31:00",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.flickr.com/photos/37667416@N04/49788245898/\">https://www.flickr.com/photos/37667416@N04/49788245898/</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Biblioteca Rector Machado y Nuñez",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 95448380,
+          "ns": 6,
+          "title": "File:HMS Victory commanded by Sir John Lindsay 1778 (maritime journal of Robert Raymond) 092631.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 2305911,
+              "width": 2043,
+              "height": 1296,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/HMS_Victory_commanded_by_Sir_John_Lindsay_1778_%28maritime_journal_of_Robert_Raymond%29_092631.jpg/1280px-HMS_Victory_commanded_by_Sir_John_Lindsay_1778_%28maritime_journal_of_Robert_Raymond%29_092631.jpg",
+              "thumbwidth": 1200,
+              "thumbheight": 761,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/1/1f/HMS_Victory_commanded_by_Sir_John_Lindsay_1778_%28maritime_journal_of_Robert_Raymond%29_092631.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/HMS_Victory_commanded_by_Sir_John_Lindsay_1778_%28maritime_journal_of_Robert_Raymond%29_092631.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:HMS_Victory_commanded_by_Sir_John_Lindsay_1778_(maritime_journal_of_Robert_Raymond)_092631.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=95448380",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2020-10-25 13:49:56",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "HMS Victory commanded by Sir John Lindsay 1778 (maritime journal of Robert Raymond) 092631",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Red Ensigns (British Empire)|HMS Victory (ship, 1765)|Union Jack (1606–1801)|PD-old-100-expired|PD-Art (PD-old-100-expired)|Images with extracted images|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Images uploaded by Broichmore|Robert Raymond (warrant officer)",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "His Majesty's Ship <i>Victory</i> of 100 guns Commanded by Sir John Lindsay. Knight of the most noble order of the Bath, a watercolour by Robert Raymond (Warrant Officer)<br>\n<p>Taken from the Maritime Journal of Warrant Officer <i>Robert Raymond</i> RN (1767-1783). commencing, 13 May 1767.” Folio, 320 pp., 377 x 245 mm., bound in contemporary half vellum and pasteboards.<br>\nThe earliest known in-service image of the <i>Victory</i>.<br>\n</p>\nmaritime journal raymond robert manuscript journal of a british sailor",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "1778",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.christies.com/lotfinder/Lot/maritime-journal-raymond-robert-manuscript-journal-of-6005471-details.aspx\">https://www.christies.com/lotfinder/Lot/maritime-journal-raymond-robert-manuscript-journal-of-6005471-details.aspx</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Robert Raymond (active 1767-1783)",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 112299993,
+          "ns": 6,
+          "title": "File:John Wilson Carmichael - The opening engagement at Trafalgar; H.M.S. 'Royal Sovereign' raking the stern of the Spanish flagship 'Santa Ana'.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 877676,
+              "width": 2880,
+              "height": 1674,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/John_Wilson_Carmichael_-_The_opening_engagement_at_Trafalgar%3B_H.M.S._%27Royal_Sovereign%27_raking_the_stern_of_the_Spanish_flagship_%27Santa_Ana%27.jpg/1280px-John_Wilson_Carmichael_-_The_opening_engagement_at_Trafalgar%3B_H.M.S._%27Royal_Sovereign%27_raking_the_stern_of_the_Spanish_flagship_%27Santa_Ana%27.jpg",
+              "thumbwidth": 1200,
+              "thumbheight": 698,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/a/a9/John_Wilson_Carmichael_-_The_opening_engagement_at_Trafalgar%3B_H.M.S._%27Royal_Sovereign%27_raking_the_stern_of_the_Spanish_flagship_%27Santa_Ana%27.jpg"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/John_Wilson_Carmichael_-_The_opening_engagement_at_Trafalgar%3B_H.M.S._%27Royal_Sovereign%27_raking_the_stern_of_the_Spanish_flagship_%27Santa_Ana%27.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:John_Wilson_Carmichael_-_The_opening_engagement_at_Trafalgar;_H.M.S._%27Royal_Sovereign%27_raking_the_stern_of_the_Spanish_flagship_%27Santa_Ana%27.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=112299993",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2021-11-05 12:09:00",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "<div class=\"fn\">\nThe Opening Engagement at Trafalgar; H.M.S. 'Royal Sovereign' raking the stern of the Spanish flagship 'Santa Ana'</div>",
+                  "source": "commons-desc-page"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Battle of Trafalgar|John Carmichael|HMS Royal Sovereign (ship, 1786)|18th-century ships|Santa Ana (ship, 1784)|PD-old-100-expired|PD-Art (PD-old-auto-expired)|Images with extracted images|CC-PD-Mark|Paintings without Wikidata item|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Images from Sotheby's|Images uploaded by Broichmore",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:John_Wilson_Carmichael\" class=\"extiw\" title=\"w:en:John Wilson Carmichael\"><span title=\"English marine painter (1800-1868)\">James Wilson Carmichael</span></a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "ImageDescription": {
+                  "value": "The Opening Engagement at Trafalgar; H.M.S. 'Royal Sovereign' raking the stern of the Spanish flagship 'Santa Ana'<br>\n<p>signed and dated lower right: JW Carmichael/ 1856<br>\n</p>\nLot number: Live Auction of-royal-and-noble-descent-l18306 lot 117 Sale  2018<br>",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "1856<div style=\"display: none;\">date QS:P571,+1856-00-00T00:00:00Z/9</div>",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.sothebys.com/en/auctions/ecatalogue/2018/of-royal-and-noble-descent-l18306/lot.117.html\">https://www.sothebys.com/en/auctions/ecatalogue/2018/of-royal-and-noble-descent-l18306/lot.117.html</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 164357351,
+          "ns": 6,
+          "title": "File:Richard Brydges Beechey (1808-1895) - Destruction by Fire of the 74-Gun Ship 'Achille' at the Close of the Battle of Trafalgar - PLYMG.1940.32 - The Box.jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 95288,
+              "width": 1200,
+              "height": 794,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Richard_Brydges_Beechey_%281808-1895%29_-_Destruction_by_Fire_of_the_74-Gun_Ship_%27Achille%27_at_the_Close_of_the_Battle_of_Trafalgar_-_PLYMG.1940.32_-_The_Box.jpg",
+              "thumbwidth": 1200,
+              "thumbheight": 794,
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Richard_Brydges_Beechey_%281808-1895%29_-_Destruction_by_Fire_of_the_74-Gun_Ship_%27Achille%27_at_the_Close_of_the_Battle_of_Trafalgar_-_PLYMG.1940.32_-_The_Box.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Richard_Brydges_Beechey_(1808-1895)_-_Destruction_by_Fire_of_the_74-Gun_Ship_%27Achille%27_at_the_Close_of_the_Battle_of_Trafalgar_-_PLYMG.1940.32_-_The_Box.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=164357351",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2025-04-28 22:44:16",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "<div class=\"fn\">\n<div style=\"font-weight:bold;display:inline-block;\"><div style=\"display:inline-block\" dir=\"ltr\" lang=\"en\"><i>Destruction by Fire of the 74-Gun Ship 'Achille' at the Close of the Battle of Trafalgar <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q119981065#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png\" decoding=\"async\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span></i></div></div><div style=\"display: none;\">title QS:P1476,en:\"Destruction by Fire of the 74-Gun Ship 'Achille' at the Close of the Battle of Trafalgar <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q119981065#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png\" decoding=\"async\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>\"</div><div style=\"display: none;\">label QS:Len,\"Destruction by Fire of the 74-Gun Ship 'Achille' at the Close of the Battle of Trafalgar <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q119981065#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png\" decoding=\"async\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>\"</div></div>",
+                  "source": "commons-desc-page"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Richard Brydges Beechey|PD-old-100-expired|PD-Art (PD-old-auto-expired)|Artworks with Wikidata item|Artworks with known accession number|CC-PD-Mark|Artworks with accession number from Wikidata|Artworks with Wikidata item missing genre|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Artworks digital representation of 2D work|Marine paintings in the Box, Plymouth",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Richard_Brydges_Beechey\" class=\"extiw\" title=\"w:en:Richard Brydges Beechey\"><span title=\"British artist and Royal Navy officer (1808-1895)\">Richard Brydges Beechey</span></a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://artuk.org/discover/artworks/destruction-by-fire-of-the-74-gun-ship-achille-at-the-close-of-the-battle-of-trafalgar-147489\">Art UK</a> <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:OOjs_UI_icon_edit-ltr-progressive.svg\" class=\"mw-file-description\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png\" decoding=\"async\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 169527189,
+          "ns": 6,
+          "title": "File:Belleisle PU4054 (cropped).jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 662535,
+              "width": 1213,
+              "height": 746,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Belleisle_PU4054_%28cropped%29.jpg",
+              "thumbwidth": 1213,
+              "thumbheight": 746,
+              "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Belleisle_PU4054_%28cropped%29.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Belleisle_PU4054_(cropped).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=169527189",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2025-07-09 07:27:39",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "<div class=\"fn\">\nBelleisle, 15 minutes past noon. Octr 21st 1805</div>",
+                  "source": "commons-desc-page"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "William John Huggins|HMS Royal Sovereign (ship, 1786)|HMS Belleisle (1795)|Santa Ana (ship, 1784)|Edward Duncan|Artworks without Wikidata item|Fougueux (ship, 1785)|PD-old-100-expired|PD-Art (PD-old-auto-expired)|Artworks with known accession number|Extracted images|CC-PD-Mark|Indomptable (ship, 1791)|Square-riggers under sail|Prints in the Royal Museums Greenwich",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Edward_Duncan\" class=\"extiw\" title=\"w:en:Edward Duncan\"><span title=\"English artist (1803-1882)\">Edward Duncan</span></a></bdi> / <bdi>After <a href=\"https://en.wikipedia.org/wiki/en:William_John_Huggins\" class=\"extiw\" title=\"w:en:William John Huggins\"><span title=\"British artist (1781-1845)\">William John Huggins</span></a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "ImageDescription": {
+                  "value": "<div class=\"description\">\nBelleisle 15 minutes past Noon. Octr 21st 1805. Fougueux. Belleisle. Indomptable. Santa Ana. Royal Sovereign</div>",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "January 1835<div style=\"display: none;\">date QS:P571,+1835-01-00T00:00:00Z/10</div>",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://collections.rmg.co.uk/collections/objects/108205.html\">https://collections.rmg.co.uk/collections/objects/108205.html</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        },
+        {
+          "pageid": 192598186,
+          "ns": 6,
+          "title": "File:HMS Bellerophon Lying at Anchor by Thomas Luny (cropped).jpg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 351830,
+              "width": 1217,
+              "height": 1448,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/2/20/HMS_Bellerophon_Lying_at_Anchor_by_Thomas_Luny_%28cropped%29.jpg",
+              "thumbwidth": 1217,
+              "thumbheight": 1448,
+              "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/HMS_Bellerophon_Lying_at_Anchor_by_Thomas_Luny_%28cropped%29.jpg",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:HMS_Bellerophon_Lying_at_Anchor_by_Thomas_Luny_(cropped).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=192598186",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2026-05-22 16:03:21",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "<div class=\"fn\">\nH.M.S. Bellerophon lying at anchor off Berry Head, Torbay with the defeated Emperor Napoleon onboard prior to his transfer onto H.M.S. Northumberland, 6 August 1815</div>",
+                  "source": "commons-desc-page"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Art of France|Napoleon I of France|1827 paintings|HMS Bellerophon (ship, 1786)|Artworks without Wikidata item|PD-old-100-expired|PD-Art (PD-old-auto-expired)|Extracted images|Sold at Christie's|Paintings of flags of the United Kingdom|19th-century sailing ships in paintings|CC-PD-Mark|Images from Christie's|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Images uploaded by Broichmore|Marine paintings by Thomas Luny|Napoleon on the Bellerophon|Ships in Plymouth Sound",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Thomas_Luny\" class=\"extiw\" title=\"w:en:Thomas Luny\"><span title=\"British artist (1759-1837)\">Thomas Luny</span></a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "ImageDescription": {
+                  "value": "H.M.S. Bellerophon lying at anchor off Berry Head, Torbay with the defeated Emperor Napoleon onboard prior to his transfer onto H.M.S. Northumberland, 6 August 1815",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "1827<div style=\"display: none;\">date QS:P571,+1827-00-00T00:00:00Z/9</div>",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a href=\"https://en.wikipedia.org/wiki/Christie%27s\" class=\"extiw\" title=\"en:Christie's\">Christie's</a>, LotFinder:  entry  <a rel=\"nofollow\" class=\"external text\" href=\"https://www.christies.com/LotFinder/lot_details.aspx?intObjectID=6010538\">6010538</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              },
+              "mime": "image/jpeg"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -421,6 +421,65 @@ a {
   border-radius: 6px;
 }
 
+.mapview[data-ship-hover='true'] {
+  cursor: pointer;
+}
+
+.ship-hover {
+  position: absolute;
+  z-index: 8;
+  width: 248px;
+  overflow: hidden;
+  pointer-events: none;
+  border: 1px solid rgba(204, 164, 88, 0.72);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(16, 41, 49, 0.98), rgba(6, 21, 28, 0.98)),
+    var(--sea-deep);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+  color: var(--ink);
+}
+
+.ship-hover > img {
+  display: block;
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  object-position: center;
+  border-bottom: 1px solid rgba(204, 164, 88, 0.42);
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.ship-hover__body {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px 9px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.ship-hover__body strong {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--parchment);
+}
+
+.ship-hover__body span {
+  color: var(--ink-dim);
+}
+
+.ship-hover__body small {
+  margin-top: 3px;
+  color: var(--brass);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ship-hover--text-only {
+  width: 220px;
+}
+
 .app__panel {
   position: relative;
   flex: 0 0 auto;
@@ -1410,6 +1469,40 @@ a {
   margin: 2px 0 8px;
   font-size: 12px;
   color: var(--ink-dim);
+}
+
+.shipcard__depiction {
+  margin: 0 0 10px;
+  overflow: hidden;
+  border: 1px solid rgba(204, 164, 88, 0.48);
+  border-radius: 7px;
+  background: rgba(2, 12, 17, 0.8);
+}
+
+.shipcard__depiction img {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 34vh, 280px);
+  object-fit: contain;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(46, 77, 82, 0.5), rgba(2, 12, 17, 0.92)),
+    var(--sea-deep);
+}
+
+.shipcard__depiction figcaption {
+  display: grid;
+  gap: 3px;
+  padding: 8px 9px 9px;
+  border-top: 1px solid rgba(204, 164, 88, 0.35);
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--ink-dim);
+}
+
+.shipcard__depiction figcaption strong {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--parchment);
 }
 
 .shipcard__warn {

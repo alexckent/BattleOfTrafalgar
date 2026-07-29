@@ -47,8 +47,35 @@ Wikidata item and names the licence.
 
 ### Wikimedia Commons
 
-**Nothing is used.** No Commons image, sound or other media asset is bundled or referenced.
-All artwork in this application is original.
+Twelve ship drawings and paintings are downloaded from Wikimedia Commons at build time and
+bundled locally. Every selected file is marked **Public domain** (or, should one be added in
+future, CC0) on its individual Commons description page. Attribution is not legally required
+for the current public-domain set, but the application gives full credit and provenance
+anyway.
+
+The reviewed subjects are *Victory*, *Royal Sovereign*, *Téméraire*, *Bellerophon*,
+*Bucentaure*, *Redoutable*, *Achille*, *Fougueux*, *Santísima Trinidad*, *Santa Ana*,
+*Príncipe de Asturias* and *San Juan Nepomuceno*. The exact file title, Commons page id,
+creator, date, source URL, retrieval date, rights basis and licence URL are stored with each
+ship in `data/processed/ships.json` and displayed in the ship record and Credits screen.
+
+**Acquisition and safeguards:**
+
+- `data/curated/ship-images.json` pins the reviewed subject, caption, date and historical
+  qualification. A later painting is never described as a battle-day photograph or plan.
+- `npm run sync:images` uses the supported MediaWiki Action API `imageinfo` module, caches
+  the raw response in `data/raw/wikimedia/`, and stores 320 px and 1200 px derivatives under
+  `public/ship-images/`.
+- `npm run validate:data` rejects any record that is not public domain or CC0, lacks
+  provenance, names a missing local file, uses a runtime network path, or takes the complete
+  image set above 8 MB.
+- No image is hotlinked. Some works are held by museums, but no file is downloaded directly
+  from Royal Museums Greenwich or another museum website; the bundled files and the rights
+  records used here are the reviewed Commons versions.
+
+The Commons reuse guide is <https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia>.
+The Public Domain Mark used by these records is
+<https://creativecommons.org/publicdomain/mark/1.0/>.
 
 ---
 
@@ -165,5 +192,6 @@ matters of historical fact.
 3. Keep the Wikipedia attribution — title, page id, revision id, retrieval date, licence —
    with any Wikipedia-derived values, and license adaptations of that text under
    CC BY-SA 4.0.
-4. That is all. There is no font, sound or image licence to worry about, because there are
-   no third-party fonts, sounds or images.
+4. Preserve the ship-image provenance and public-domain/CC0 rights records when redistributing
+   the historical depictions. The present set does not require attribution, but keeping the
+   supplied credits is strongly recommended.

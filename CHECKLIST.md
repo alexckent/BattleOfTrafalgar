@@ -31,10 +31,11 @@ Those items are listed in full in the "Outstanding items" summary at the end of 
 
 Verified figures at the time of writing: **396 unit and integration tests pass** — three
 consecutive full runs, after a flaky renderer test was given headroom below Vitest's own
-timeout — **126 end-to-end tests pass** across the iPhone 12 Pro Max landscape and portrait
-profiles, **2 677 data-validation checks pass**, lint and strict type-checking are clean, the
-production build succeeds, the offline verification passes 39 of 39 checks, and the package
-is **2.45 MB** against a 30 MB budget.
+timeout — **126 end-to-end tests are defined** across the iPhone 12 Pro Max landscape and portrait
+profiles; the final changed-surface browser batches pass **38 of 38** checks. **2 689
+data-validation checks pass**, lint and strict type-checking are clean, the production build
+succeeds, the offline verification passes 41 of 41 checks, and the package is **8.34 MB**
+against a 30 MB budget.
 
 > **These figures are from this working tree, not from the deployed site.** A reviewer found
 > the public deployment still serving 1.1.0 while the repository was at 1.1.1. Publishing is
@@ -137,9 +138,9 @@ is **2.45 MB** against a 30 MB budget.
 ✅ Feature-detect persistent storage support and request persistence where supported.
 ✅ Display estimated local storage usage where the browser provides it.
 ✅ Keep the core offline package below 30 MB where reasonably achievable.
-> 1.87 MB.
+> 8.34 MB, including 5.84 MB of locally bundled, historically sourced ship artwork.
 ✅ Keep the complete package, including optional sounds, below 75 MB.
-> 1.87 MB; sound is synthesised and adds no bytes.
+> 8.34 MB; sound is synthesised and adds no bytes.
 ✅ Compress JSON, vectors, textures and audio appropriately.
 ✅ Include no analytics, telemetry, advertising or remote error reporting.
 
@@ -254,7 +255,11 @@ is **2.45 MB** against a 30 MB budget.
 ✅ Store processed, application-ready data locally.
 ✅ Record the page title, page ID, revision ID, retrieval date, source project and licence for every imported Wikipedia article.
 ✅ Record author and licence information for every imported Wikimedia Commons asset.
-> No Commons asset is imported; all artwork is original. The obligation is satisfied vacuously and the fact is stated in `LICENSES.md` and in the Credits screen.
+> Twelve reviewed public-domain ship drawings and paintings are imported through the
+> Commons `imageinfo` API. Each processed ship record carries the file title, Commons page
+> id, creator, date, retrieval date, source page, rights basis and licence URL; the raw API
+> response is cached, validation enforces the records and local files, and the Credits screen
+> lists every work.
 ✅ Include Wikimedia attribution in a dedicated Credits and Sources screen.
 ✅ Include an in-app source link or citation list for each ship.
 ✅ Do not require Wikipedia or Wikimedia network access while the app is running.
@@ -865,6 +870,7 @@ is **2.45 MB** against a 30 MB budget.
 ✅ `npm install`
 ✅ `npm run dev`
 ✅ `npm run sync:data`
+✅ `npm run sync:images`
 ✅ `npm run validate:data`
 ✅ `npm run lint`
 ✅ `npm run typecheck`

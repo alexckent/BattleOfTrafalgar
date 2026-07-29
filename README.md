@@ -52,7 +52,7 @@ Everything is honest about its own limits: see
   (Built and tested on Node 22.22.2.) `node scripts/check-node.mjs` answers the question for
   whatever you have installed; the Windows scripts run it for you before they do anything.
 - A **modern browser** for development. The production target is Safari on iOS 16.4+.
-- **Network access** is needed only for `npm install`, `npm run sync:data` and the first
+- **Network access** is needed only for `npm install`, the data/media sync commands and the first
   install of the app on a device. Everything else, including the full test suite, runs
   offline against the committed dataset.
 - Chromium for the end-to-end tests, installed with `npx playwright install chromium`.
@@ -79,7 +79,8 @@ run `sync:data` before developing, testing or building.
 | --- | --- |
 | `npm install` | Installs dependencies from the committed `package-lock.json`. |
 | `npm run dev` | Vite dev server on port 5173, with the processed dataset served at `/data/`. |
-| `npm run sync:data` | Re-downloads every external source (Wikipedia, Wikidata, OpenStreetMap) into `data/raw/` and regenerates the machine-derived parts of `data/processed/`. Needs network. Never touches `data/curated/`. |
+| `npm run sync:data` | Re-downloads every external source (Wikipedia, Wikimedia Commons, Wikidata, OpenStreetMap) into `data/raw/`, refreshes the pinned local ship-image derivatives and regenerates the machine-derived parts of `data/processed/`. Needs network. Never touches `data/curated/`. |
+| `npm run sync:images` | Refreshes only the twelve curated Commons rights records and local 320/1200-pixel ship images. Needs network; never hotlinks media at runtime. |
 | `npm run validate:data` | Rebuilds the processed dataset from the curated layer and runs its full schema and invariant suite. Exits non-zero on any critical failure. |
 | `npm run lint` | ESLint over the whole repository, zero warnings tolerated. |
 | `npm run typecheck` | TypeScript in strict mode. |

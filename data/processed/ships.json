@@ -151,6 +151,7 @@
       },
       "notes": "Separated from the fleet during the night after a missed signal, Africa came down alone from the north and engaged the Combined Fleet's van.",
       "importance": 2,
+      "depiction": null,
       "attribution": {
         "title": "HMS Africa (1781)",
         "pageId": 1015611,
@@ -362,6 +363,33 @@
       },
       "notes": "Nelson's flagship and the leading ship of the weather column.",
       "importance": 1,
+      "depiction": {
+        "thumbnailPath": "ship-images/gb-victory-thumb.jpg",
+        "panelPath": "ship-images/gb-victory-panel.jpg",
+        "alt": "A 1778 watercolour profile of HMS Victory under sail, flying the British ensign.",
+        "title": "His Majesty's Ship Victory of 100 Guns",
+        "creator": "Robert Raymond",
+        "created": "1778",
+        "kind": "contemporary-drawing",
+        "historicalNote": "The earliest known in-service image of Victory, made 27 years before Trafalgar. Later refits mean that details of her 1805 rig and paint may differ.",
+        "fileTitle": "File:HMS Victory commanded by Sir John Lindsay 1778 (maritime journal of Robert Raymond) 092631.jpg",
+        "pageId": 95448380,
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:HMS_Victory_commanded_by_Sir_John_Lindsay_1778_(maritime_journal_of_Robert_Raymond)_092631.jpg",
+        "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/HMS_Victory_commanded_by_Sir_John_Lindsay_1778_%28maritime_journal_of_Robert_Raymond%29_092631.jpg",
+        "retrievedAt": "2026-07-29",
+        "project": "commons.wikimedia.org",
+        "rightsStatus": "public-domain",
+        "rightsBasis": [
+          "PD-old-100-expired",
+          "PD-Art (PD-old-100-expired)",
+          "CC-PD-Mark",
+          "PD-Art missing SDC copyright status",
+          "PD-old missing SDC copyright status"
+        ],
+        "licenseName": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attributionRequired": false
+      },
       "attribution": {
         "title": "HMS Victory",
         "pageId": 29302821,
@@ -544,6 +572,33 @@
       },
       "notes": null,
       "importance": 2,
+      "depiction": {
+        "thumbnailPath": "ship-images/gb-temeraire-thumb.jpg",
+        "panelPath": "ship-images/gb-temeraire-panel.jpg",
+        "alt": "Turner's painting of the veteran HMS Temeraire being towed to her final berth in 1838.",
+        "title": "The Fighting Temeraire Tugged to Her Last Berth to Be Broken Up, 1838",
+        "creator": "J. M. W. Turner",
+        "created": "1839",
+        "kind": "later-ship-portrait",
+        "historicalNote": "This famous painting shows Temeraire 33 years after Trafalgar, stripped down and under tow. It is not a reconstruction of her battle-day appearance.",
+        "fileTitle": "File:The Fighting Temeraire, JMW Turner, National Gallery.jpg",
+        "pageId": 37144597,
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:The_Fighting_Temeraire,_JMW_Turner,_National_Gallery.jpg",
+        "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/The_Fighting_Temeraire%2C_JMW_Turner%2C_National_Gallery.jpg",
+        "retrievedAt": "2026-07-29",
+        "project": "commons.wikimedia.org",
+        "rightsStatus": "public-domain",
+        "rightsBasis": [
+          "PD-old-100-expired",
+          "PD-Art (PD-old-auto-expired)",
+          "CC-PD-Mark",
+          "PD-Art missing SDC copyright status",
+          "PD-old missing SDC copyright status"
+        ],
+        "licenseName": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attributionRequired": false
+      },
       "attribution": {
         "title": "HMS Temeraire (1798)",
         "pageId": 1507963,
@@ -701,6 +756,7 @@
       },
       "notes": null,
       "importance": 3,
+      "depiction": null,
       "attribution": {
         "title": "HMS Neptune (1797)",
         "pageId": 1507593,
@@ -850,6 +906,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Leviathan (1790)",
         "pageId": 2019820,
@@ -1005,6 +1062,7 @@
       },
       "notes": "Received the surrender of Bucentaure; Captain Pellew sent a marine officer, Captain James Atcherley, to take possession, and Villeneuve gave himself up.",
       "importance": 2,
+      "depiction": null,
       "attribution": {
         "title": "HMS Conqueror (1801)",
         "pageId": 1513685,
@@ -1143,6 +1201,7 @@
       },
       "notes": null,
       "importance": 3,
+      "depiction": null,
       "attribution": {
         "title": "HMS Britannia (1762)",
         "pageId": 1507706,
@@ -1298,6 +1357,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Agamemnon (1781)",
         "pageId": 1211904,
@@ -1447,6 +1507,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Ajax (1798)",
         "pageId": 1506210,
@@ -1602,6 +1663,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Orion (1787)",
         "pageId": 1514299,
@@ -1751,6 +1813,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Minotaur (1793)",
         "pageId": 2050609,
@@ -1900,6 +1963,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Spartiate (1798)",
         "pageId": 1514239,
@@ -2068,6 +2132,33 @@
       },
       "notes": "Newly coppered and the fastest sailer in the fleet on the day, Royal Sovereign drew well ahead of her column and was the first British ship to break the Combined Fleet's line.",
       "importance": 1,
+      "depiction": {
+        "thumbnailPath": "ship-images/gb-royal-sovereign-thumb.jpg",
+        "panelPath": "ship-images/gb-royal-sovereign-panel.jpg",
+        "alt": "Royal Sovereign raking the stern of Santa Ana in a later painting of Trafalgar.",
+        "title": "The Opening Engagement at Trafalgar",
+        "creator": "James Wilson Carmichael",
+        "created": "1856",
+        "kind": "later-battle-scene",
+        "historicalNote": "Painted 51 years after the battle. It identifies Royal Sovereign and Santa Ana, but is an artistic reconstruction rather than an eyewitness record.",
+        "fileTitle": "File:John Wilson Carmichael - The opening engagement at Trafalgar; H.M.S. 'Royal Sovereign' raking the stern of the Spanish flagship 'Santa Ana'.jpg",
+        "pageId": 112299993,
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:John_Wilson_Carmichael_-_The_opening_engagement_at_Trafalgar;_H.M.S._%27Royal_Sovereign%27_raking_the_stern_of_the_Spanish_flagship_%27Santa_Ana%27.jpg",
+        "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/John_Wilson_Carmichael_-_The_opening_engagement_at_Trafalgar%3B_H.M.S._%27Royal_Sovereign%27_raking_the_stern_of_the_Spanish_flagship_%27Santa_Ana%27.jpg",
+        "retrievedAt": "2026-07-29",
+        "project": "commons.wikimedia.org",
+        "rightsStatus": "public-domain",
+        "rightsBasis": [
+          "PD-old-100-expired",
+          "PD-Art (PD-old-auto-expired)",
+          "CC-PD-Mark",
+          "PD-Art missing SDC copyright status",
+          "PD-old missing SDC copyright status"
+        ],
+        "licenseName": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attributionRequired": false
+      },
       "attribution": {
         "title": "HMS Royal Sovereign (1786)",
         "pageId": 1286867,
@@ -2226,6 +2317,7 @@
       },
       "notes": "Completely dismasted in the melee and left a defenceless hulk, but never struck her colours.",
       "importance": 2,
+      "depiction": null,
       "attribution": {
         "title": "HMS Belleisle (1795)",
         "pageId": 2050594,
@@ -2381,6 +2473,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Mars (1794)",
         "pageId": 1517084,
@@ -2553,6 +2646,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Tonnant",
         "pageId": 1148608,
@@ -2708,6 +2802,33 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": {
+        "thumbnailPath": "ship-images/gb-bellerophon-thumb.jpg",
+        "panelPath": "ship-images/gb-bellerophon-panel.jpg",
+        "alt": "Thomas Luny's painting of HMS Bellerophon at anchor with sails furled.",
+        "title": "HMS Bellerophon Lying at Anchor off Berry Head",
+        "creator": "Thomas Luny",
+        "created": "1827",
+        "kind": "later-ship-portrait",
+        "historicalNote": "The painting represents Bellerophon in 1815 with Napoleon aboard and was completed in 1827. It is the same vessel, but not her 1805 battle condition.",
+        "fileTitle": "File:HMS Bellerophon Lying at Anchor by Thomas Luny (cropped).jpg",
+        "pageId": 192598186,
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:HMS_Bellerophon_Lying_at_Anchor_by_Thomas_Luny_(cropped).jpg",
+        "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/HMS_Bellerophon_Lying_at_Anchor_by_Thomas_Luny_%28cropped%29.jpg",
+        "retrievedAt": "2026-07-29",
+        "project": "commons.wikimedia.org",
+        "rightsStatus": "public-domain",
+        "rightsBasis": [
+          "PD-old-100-expired",
+          "PD-Art (PD-old-auto-expired)",
+          "CC-PD-Mark",
+          "PD-Art missing SDC copyright status",
+          "PD-old missing SDC copyright status"
+        ],
+        "licenseName": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attributionRequired": false
+      },
       "attribution": {
         "title": "HMS Bellerophon (1786)",
         "pageId": 329612,
@@ -2857,6 +2978,7 @@
       },
       "notes": "Suffered the heaviest casualties of any British ship at Trafalgar.",
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Colossus (1803)",
         "pageId": 1510373,
@@ -3014,6 +3136,7 @@
       },
       "notes": null,
       "importance": 3,
+      "depiction": null,
       "attribution": {
         "title": "HMS Achille (1798)",
         "pageId": 2584966,
@@ -3170,6 +3293,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Revenge (1805)",
         "pageId": 2016096,
@@ -3319,6 +3443,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Polyphemus (1782)",
         "pageId": 1513852,
@@ -3476,6 +3601,7 @@
       },
       "notes": null,
       "importance": 3,
+      "depiction": null,
       "attribution": {
         "title": "HMS Swiftsure (1804)",
         "pageId": 1514173,
@@ -3631,6 +3757,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Dreadnought (1801)",
         "pageId": 717425,
@@ -3780,6 +3907,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Defiance (1783)",
         "pageId": 1148704,
@@ -3929,6 +4057,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Thunderer (1783)",
         "pageId": 1514144,
@@ -4079,6 +4208,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Defence (1763)",
         "pageId": 1148652,
@@ -4234,6 +4364,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Prince (1788)",
         "pageId": 1507882,
@@ -4322,6 +4453,7 @@
       },
       "notes": "Repeating frigate; Collingwood shifted his flag to her after the action and wrote the Trafalgar despatch aboard.",
       "importance": 3,
+      "depiction": null,
       "attribution": {
         "title": "HMS Euryalus (1803)",
         "pageId": 2305154,
@@ -4410,6 +4542,7 @@
       },
       "notes": null,
       "importance": 5,
+      "depiction": null,
       "attribution": {
         "title": "HMS Naiad (1797)",
         "pageId": 2320784,
@@ -4498,6 +4631,7 @@
       },
       "notes": null,
       "importance": 5,
+      "depiction": null,
       "attribution": {
         "title": "HMS Phoebe (1795)",
         "pageId": 2158629,
@@ -4586,6 +4720,7 @@
       },
       "notes": null,
       "importance": 5,
+      "depiction": null,
       "attribution": {
         "title": "HMS Sirius (1797)",
         "pageId": 2328337,
@@ -4674,6 +4809,7 @@
       },
       "notes": "Carried the news of the victory and of Nelson's death to England.",
       "importance": 5,
+      "depiction": null,
       "attribution": {
         "title": "HMS Pickle (1800)",
         "pageId": 1655934,
@@ -4762,6 +4898,7 @@
       },
       "notes": null,
       "importance": 5,
+      "depiction": null,
       "attribution": {
         "title": "HMS Entreprenante",
         "pageId": 28654405,
@@ -4942,6 +5079,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "Spanish ship Neptuno (1795)",
         "pageId": 26739899,
@@ -5108,6 +5246,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "French ship Scipion (1801)",
         "pageId": 2416185,
@@ -5286,6 +5425,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "Spanish ship Rayo (1749)",
         "pageId": 31495523,
@@ -5460,6 +5600,7 @@
       },
       "notes": "Led the four van ships that broke away to the south-west late in the action and were taken a fortnight later off Cape Ortegal.",
       "importance": 2,
+      "depiction": null,
       "attribution": {
         "title": "French ship Formidable (1795)",
         "pageId": 2137297,
@@ -5621,6 +5762,7 @@
       },
       "notes": "Escaped with Dumanoir and was taken at Cape Ortegal; served the Royal Navy for over a century as HMS Implacable before being scuttled in 1949. Her stern gallery and figurehead survive in the National Maritime Museum, Greenwich.",
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Implacable (1805)",
         "pageId": 2415788,
@@ -5781,6 +5923,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "French ship Mont Blanc (1793)",
         "pageId": 2416074,
@@ -5947,6 +6090,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "Spanish ship San Francisco de Asis (1767)",
         "pageId": 34971143,
@@ -6121,6 +6265,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "Spanish ship San Agustín (1768)",
         "pageId": 3296337,
@@ -6276,6 +6421,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "French ship Héros (1801)",
         "pageId": 2444466,
@@ -6490,6 +6636,33 @@
       },
       "notes": "The largest warship in the world at the time and the only four-decker present. Captured on the day and foundered under tow in the gale on 23 October.",
       "importance": 1,
+      "depiction": {
+        "thumbnailPath": "ship-images/es-santisima-trinidad-thumb.jpg",
+        "panelPath": "ship-images/es-santisima-trinidad-panel.jpg",
+        "alt": "Jacob Hägg's detailed later portrait of the Spanish four-decker Santísima Trinidad under sail.",
+        "title": "Santissima Trinidad",
+        "creator": "Jacob Hägg",
+        "created": "1913",
+        "kind": "later-ship-portrait",
+        "historicalNote": "Drawn more than a century after the ship was lost. It is an informed later reconstruction, not contemporary evidence of her exact 1805 appearance.",
+        "fileTitle": "File:Santissima Trinidad RMG A5090.tiff",
+        "pageId": 62867331,
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Santissima_Trinidad_RMG_A5090.tiff",
+        "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Santissima_Trinidad_RMG_A5090.tiff",
+        "retrievedAt": "2026-07-29",
+        "project": "commons.wikimedia.org",
+        "rightsStatus": "public-domain",
+        "rightsBasis": [
+          "PD-old-100-expired",
+          "PD-Art (PD-old-100-expired)",
+          "CC-PD-Mark",
+          "PD-Art missing SDC copyright status",
+          "PD-old missing SDC copyright status"
+        ],
+        "licenseName": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attributionRequired": false
+      },
       "attribution": {
         "title": "Spanish ship Nuestra Señora de la Santísima Trinidad",
         "pageId": 2565987,
@@ -6668,6 +6841,30 @@
       },
       "notes": "Villeneuve's flagship. Her surrender was the surrender of one ship and of the Combined Fleet's commander-in-chief; it was NOT a fleet-wide surrender, and fighting continued for roughly three more hours.",
       "importance": 1,
+      "depiction": {
+        "thumbnailPath": "ship-images/fr-bucentaure-thumb.jpg",
+        "panelPath": "ship-images/fr-bucentaure-panel.jpg",
+        "alt": "A contemporary watercolour broadside view of the French ship Bucentaure under sail.",
+        "title": "Le Bucentaure",
+        "creator": "Anonymous",
+        "created": "7 September 1803",
+        "kind": "contemporary-drawing",
+        "historicalNote": "Made at Captain Jean-Jacques Magendie's request two years before Trafalgar. It is a contemporary ship portrait, although small details may not reflect later changes.",
+        "fileTitle": "File:Le Bucentaure Anonymous.jpg",
+        "pageId": 3036383,
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Le_Bucentaure_Anonymous.jpg",
+        "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Le_Bucentaure_Anonymous.jpg",
+        "retrievedAt": "2026-07-29",
+        "project": "commons.wikimedia.org",
+        "rightsStatus": "public-domain",
+        "rightsBasis": [
+          "CC-PD-Mark",
+          "PD-old missing SDC copyright status"
+        ],
+        "licenseName": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attributionRequired": false
+      },
       "attribution": {
         "title": "French ship Bucentaure (1803)",
         "pageId": 1949761,
@@ -6823,6 +7020,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "French ship Neptune (1803)",
         "pageId": 2444258,
@@ -6989,6 +7187,32 @@
       },
       "notes": "Captain Lucas had trained his crew intensively in musketry and boarding. A musket shot from Redoutable's mizzen top mortally wounded Nelson. Redoutable suffered proportionally the heaviest casualties of any ship in the battle.",
       "importance": 1,
+      "depiction": {
+        "thumbnailPath": "ship-images/fr-redoutable-thumb.jpg",
+        "panelPath": "ship-images/fr-redoutable-panel.jpg",
+        "alt": "A later French depiction of Redoutable alongside Victory and Temeraire at Trafalgar.",
+        "title": "Redoutable Attacks Victory at Trafalgar",
+        "creator": "Louis Le Breton",
+        "created": "mid-19th century",
+        "kind": "later-battle-scene",
+        "historicalNote": "Le Breton was born after Trafalgar. The print names Redoutable and the ships around her, but reconstructs the close action retrospectively.",
+        "fileTitle": "File:Le Breton Trafalgar PU5704.jpg",
+        "pageId": 3097916,
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Le_Breton_Trafalgar_PU5704.jpg",
+        "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Le_Breton_Trafalgar_PU5704.jpg",
+        "retrievedAt": "2026-07-29",
+        "project": "commons.wikimedia.org",
+        "rightsStatus": "public-domain",
+        "rightsBasis": [
+          "PD-Art (PD-old-100)",
+          "CC-PD-Mark",
+          "PD-Art missing SDC copyright status",
+          "PD-old missing SDC copyright status"
+        ],
+        "licenseName": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attributionRequired": false
+      },
       "attribution": {
         "title": "French ship Redoutable (1795)",
         "pageId": 1946932,
@@ -7120,6 +7344,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "Spanish ship San Leandro (1787)",
         "pageId": 74114684,
@@ -7313,6 +7538,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "Spanish ship San Justo",
         "pageId": 72936190,
@@ -7500,6 +7726,30 @@
       },
       "notes": "Royal Sovereign broke the line under her stern and fought her for over two hours. Retaken by Cosmao's sortie from Cádiz on 23 October.",
       "importance": 2,
+      "depiction": {
+        "thumbnailPath": "ship-images/es-santa-ana-thumb.jpg",
+        "panelPath": "ship-images/es-santa-ana-panel.jpg",
+        "alt": "A 19th-century broadside depiction of the Spanish 112-gun ship Santa Ana under sail.",
+        "title": "Navío Santa Ana de 112 Cañones",
+        "creator": "Unknown artist",
+        "created": "19th century",
+        "kind": "later-ship-portrait",
+        "historicalNote": "The artist and precise date are not established. Commons identifies the subject as Santa Ana, but the picture is a later depiction.",
+        "fileTitle": "File:Navío santa ana de 112 cañones.jpg",
+        "pageId": 5110743,
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Nav%C3%ADo_santa_ana_de_112_ca%C3%B1ones.jpg",
+        "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Nav%C3%ADo_santa_ana_de_112_ca%C3%B1ones.jpg",
+        "retrievedAt": "2026-07-29",
+        "project": "commons.wikimedia.org",
+        "rightsStatus": "public-domain",
+        "rightsBasis": [
+          "CC-PD-Mark",
+          "PD-old missing SDC copyright status"
+        ],
+        "licenseName": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attributionRequired": false
+      },
       "attribution": {
         "title": "Spanish ship Santa Ana (1784)",
         "pageId": 31486255,
@@ -7661,6 +7911,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "French ship Indomptable (1790)",
         "pageId": 2445848,
@@ -7821,6 +8072,31 @@
       },
       "notes": "Fired the first shots of the battle, at Royal Sovereign.",
       "importance": 4,
+      "depiction": {
+        "thumbnailPath": "ship-images/fr-fougueux-thumb.jpg",
+        "panelPath": "ship-images/fr-fougueux-panel.jpg",
+        "alt": "A later battle print identifying Fougueux near Belleisle, Indomptable, Santa Ana and Royal Sovereign.",
+        "title": "Belleisle, Fifteen Minutes Past Noon, 21 October 1805",
+        "creator": "Edward Duncan, after William John Huggins",
+        "created": "1835",
+        "kind": "later-battle-scene",
+        "historicalNote": "The print identifies several ships, including Fougueux, but was published 30 years after Trafalgar and is not a ship portrait.",
+        "fileTitle": "File:Belleisle PU4054 (cropped).jpg",
+        "pageId": 169527189,
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Belleisle_PU4054_(cropped).jpg",
+        "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Belleisle_PU4054_%28cropped%29.jpg",
+        "retrievedAt": "2026-07-29",
+        "project": "commons.wikimedia.org",
+        "rightsStatus": "public-domain",
+        "rightsBasis": [
+          "PD-old-100-expired",
+          "PD-Art (PD-old-auto-expired)",
+          "CC-PD-Mark"
+        ],
+        "licenseName": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attributionRequired": false
+      },
       "attribution": {
         "title": "French ship Fougueux (1785)",
         "pageId": 2444399,
@@ -7981,6 +8257,7 @@
       },
       "notes": "Captain Infernet turned back into the battle alone rather than follow Dumanoir away, and fought until almost every mast was gone.",
       "importance": 2,
+      "depiction": null,
       "attribution": {
         "title": "French ship Intrépide (1800)",
         "pageId": 2416274,
@@ -8154,6 +8431,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "Spanish ship Monarca (1794)",
         "pageId": 45579662,
@@ -8309,6 +8587,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "French ship Pluton (1805)",
         "pageId": 2703277,
@@ -8503,6 +8782,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "Spanish ship Bahama",
         "pageId": 39287801,
@@ -8663,6 +8943,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "French ship Aigle (1800)",
         "pageId": 2416439,
@@ -8820,6 +9101,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "Spanish ship Montañés (1794)",
         "pageId": 45579866,
@@ -8993,6 +9275,7 @@
       },
       "notes": "Boarded and taken by Tonnant, then retaken by her own surviving crew during the gale of 23 October and brought into Cádiz.",
       "importance": 2,
+      "depiction": null,
       "attribution": {
         "title": "French ship Algésiras (1804)",
         "pageId": 2416431,
@@ -9167,6 +9450,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "Spanish ship Argonauta (1798)",
         "pageId": 45606526,
@@ -9297,6 +9581,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Swiftsure (1787)",
         "pageId": 6890327,
@@ -9452,6 +9737,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "French ship Argonaute (1798)",
         "pageId": 10796024,
@@ -9606,6 +9892,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "Spanish ship San Ildefonso",
         "pageId": 30594095,
@@ -9761,6 +10048,33 @@
       },
       "notes": "Caught fire late in the action, burned for over an hour and blew up. She is the only ship of either fleet destroyed outright on 21 October.",
       "importance": 1,
+      "depiction": {
+        "thumbnailPath": "ship-images/fr-achille-thumb.jpg",
+        "panelPath": "ship-images/fr-achille-panel.jpg",
+        "alt": "A later painting of the French Achille burning at the close of the Battle of Trafalgar.",
+        "title": "Destruction by Fire of the 74-Gun Ship Achille",
+        "creator": "Richard Brydges Beechey",
+        "created": "19th century",
+        "kind": "later-battle-scene",
+        "historicalNote": "Beechey was born after the battle. This is a later artistic reconstruction of Achille's destruction, not a contemporary view.",
+        "fileTitle": "File:Richard Brydges Beechey (1808-1895) - Destruction by Fire of the 74-Gun Ship 'Achille' at the Close of the Battle of Trafalgar - PLYMG.1940.32 - The Box.jpg",
+        "pageId": 164357351,
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Richard_Brydges_Beechey_(1808-1895)_-_Destruction_by_Fire_of_the_74-Gun_Ship_%27Achille%27_at_the_Close_of_the_Battle_of_Trafalgar_-_PLYMG.1940.32_-_The_Box.jpg",
+        "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Richard_Brydges_Beechey_%281808-1895%29_-_Destruction_by_Fire_of_the_74-Gun_Ship_%27Achille%27_at_the_Close_of_the_Battle_of_Trafalgar_-_PLYMG.1940.32_-_The_Box.jpg",
+        "retrievedAt": "2026-07-29",
+        "project": "commons.wikimedia.org",
+        "rightsStatus": "public-domain",
+        "rightsBasis": [
+          "PD-old-100-expired",
+          "PD-Art (PD-old-auto-expired)",
+          "CC-PD-Mark",
+          "PD-Art missing SDC copyright status",
+          "PD-old missing SDC copyright status"
+        ],
+        "licenseName": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attributionRequired": false
+      },
       "attribution": {
         "title": "French ship Achille (1804)",
         "pageId": 2445948,
@@ -9944,6 +10258,31 @@
       },
       "notes": "Gravina's flagship. Escaped to Cádiz with the surviving remnant of the Combined Fleet.",
       "importance": 2,
+      "depiction": {
+        "thumbnailPath": "ship-images/es-principe-de-asturias-thumb.jpg",
+        "panelPath": "ship-images/es-principe-de-asturias-panel.jpg",
+        "alt": "A 1854 illustration of Admiral Gravina's Príncipe de Asturias engaged by British ships at Trafalgar.",
+        "title": "Príncipe de Asturias Engaged at Trafalgar",
+        "creator": "Vicente Urrabieta (attributed)",
+        "created": "1854",
+        "kind": "later-battle-scene",
+        "historicalNote": "Published in a Spanish naval history 49 years after Trafalgar. It identifies Gravina's flagship, but is a retrospective illustration.",
+        "fileTitle": "File:A055a161 0950 (cropped) Combatido en Trafalgar por cuatro navíos ingleses, el navío español que montaba el almirante Gravina.jpg",
+        "pageId": 93193002,
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:A055a161_0950_(cropped)_Combatido_en_Trafalgar_por_cuatro_nav%C3%ADos_ingleses,_el_nav%C3%ADo_espa%C3%B1ol_que_montaba_el_almirante_Gravina.jpg",
+        "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/A055a161_0950_%28cropped%29_Combatido_en_Trafalgar_por_cuatro_nav%C3%ADos_ingleses%2C_el_nav%C3%ADo_espa%C3%B1ol_que_montaba_el_almirante_Gravina.jpg",
+        "retrievedAt": "2026-07-29",
+        "project": "commons.wikimedia.org",
+        "rightsStatus": "public-domain",
+        "rightsBasis": [
+          "PD-old-70-expired",
+          "CC-PD-Mark",
+          "PD-old missing SDC copyright status"
+        ],
+        "licenseName": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attributionRequired": false
+      },
       "attribution": {
         "title": "Spanish ship Principe de Asturias (1794)",
         "pageId": 31478714,
@@ -10104,6 +10443,7 @@
       },
       "notes": null,
       "importance": 4,
+      "depiction": null,
       "attribution": {
         "title": "HMS Berwick (1775)",
         "pageId": 2997154,
@@ -10303,6 +10643,33 @@
       },
       "notes": "Commodore Churruca, one of the ablest officers of the Spanish navy, was killed by a round shot; his crew fought on until the ship was overwhelmed from several sides.",
       "importance": 2,
+      "depiction": {
+        "thumbnailPath": "ship-images/es-san-juan-nepomuceno-thumb.jpg",
+        "panelPath": "ship-images/es-san-juan-nepomuceno-panel.jpg",
+        "alt": "A Spanish naval drawing of San Juan Nepomuceno seen broadside under sail.",
+        "title": "San Juan Nepomuceno",
+        "creator": "Alejo Berlinguero",
+        "created": "late 18th century",
+        "kind": "contemporary-drawing",
+        "historicalNote": "A contemporary-era drawing of the named vessel. The digitisation record does not establish an exact drawing date, so it should not be read as a plan of her 1805 fitting.",
+        "fileTitle": "File:San Juan Nepomuceno 1765 Berlingueromuseonavalmadrid.jpg",
+        "pageId": 67342370,
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:San_Juan_Nepomuceno_1765_Berlingueromuseonavalmadrid.jpg",
+        "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/San_Juan_Nepomuceno_1765_Berlingueromuseonavalmadrid.jpg",
+        "retrievedAt": "2026-07-29",
+        "project": "commons.wikimedia.org",
+        "rightsStatus": "public-domain",
+        "rightsBasis": [
+          "PD-old-100-expired",
+          "PD-Art (PD-old-auto-expired)",
+          "CC-PD-Mark",
+          "PD-Art missing SDC copyright status",
+          "PD-old missing SDC copyright status"
+        ],
+        "licenseName": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attributionRequired": false
+      },
       "attribution": {
         "title": "Spanish ship San Juan Nepomuceno",
         "pageId": 2957990,
@@ -10397,6 +10764,7 @@
       },
       "notes": null,
       "importance": 5,
+      "depiction": null,
       "attribution": {
         "title": "French frigate Cornélie (1797)",
         "pageId": 23961811,
@@ -10491,6 +10859,7 @@
       },
       "notes": null,
       "importance": 5,
+      "depiction": null,
       "attribution": {
         "title": "French frigate Hermione (1804)",
         "pageId": 23961516,
@@ -10585,6 +10954,7 @@
       },
       "notes": null,
       "importance": 5,
+      "depiction": null,
       "attribution": {
         "title": "French frigate Hortense",
         "pageId": 23961513,
@@ -10679,6 +11049,7 @@
       },
       "notes": null,
       "importance": 5,
+      "depiction": null,
       "attribution": {
         "title": "French frigate Rhin",
         "pageId": 23961813,
@@ -10773,6 +11144,7 @@
       },
       "notes": null,
       "importance": 5,
+      "depiction": null,
       "attribution": {
         "title": "French frigate Thémis (1799)",
         "pageId": 23962234,
@@ -10867,6 +11239,7 @@
       },
       "notes": null,
       "importance": 5,
+      "depiction": null,
       "attribution": {
         "title": "French brig Furet (1801)",
         "pageId": 23994752,
@@ -10961,6 +11334,7 @@
       },
       "notes": null,
       "importance": 5,
+      "depiction": null,
       "attribution": {
         "title": "French brig Argus (1800)",
         "pageId": 23995060,

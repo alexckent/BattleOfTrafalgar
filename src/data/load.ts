@@ -62,9 +62,14 @@ const DATA_FILES = [
 ] as const;
 
 export function dataUrl(name: string): string {
-  // `import.meta.env.BASE_URL` is "/" in dev and "./" for the GitHub Pages build.
+  return assetUrl(`data/${name}`);
+}
+
+/** Resolve a bundled public asset relative to this particular installation. */
+export function assetUrl(path: string): string {
+  // `import.meta.env.BASE_URL` is "/" in dev and "./" in a portable production build.
   const base = import.meta.env.BASE_URL ?? '/';
-  return `${base.endsWith('/') ? base : `${base}/`}data/${name}`;
+  return `${base.endsWith('/') ? base : `${base}/`}${path.replace(/^\.?\//, '')}`;
 }
 
 async function loadJson<T>(name: string): Promise<T> {

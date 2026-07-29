@@ -636,6 +636,8 @@ test.describe('help, credits and offline', () => {
     await expect(page.getByText(/OpenStreetMap contributors/).first()).toBeVisible();
     await expect(page.getByText(/Open Database License/).first()).toBeVisible();
     await expect(page.getByText(/evidence-based visual reconstruction/i)).toBeVisible();
+    await expect(page.getByText(/bundles 12 reviewed ship drawings and paintings/i)).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Commons file page' })).toHaveCount(12);
   });
 
   test('the offline readiness check verifies the real asset manifest', async ({ page }) => {

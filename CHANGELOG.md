@@ -10,6 +10,35 @@ Credits and Offline readiness screens.
 
 ---
 
+## [1.5.0] — 2026-07-29
+
+Application version 1.5.0. Historical data version 1.1.0, unchanged.
+
+### Added — historically sourced ship artwork
+
+- Twelve prominent British, French and Spanish vessels now carry locally bundled drawings
+  or paintings. A selected vessel shows the larger work, its creator and date, and a plain
+  statement of whether it is contemporary or a later reconstruction.
+- A mouse or trackpad hover over any charted vessel opens a compact ship preview after
+  250 ms. It uses the topmost hull in a crowded melee, remains inside the chart, and never
+  changes the existing touch, pan, pinch, double-tap or repeated-selection gestures.
+- `npm run sync:images` retrieves the pinned Commons `imageinfo` records and 320/1200-pixel
+  derivatives at build time. The application never hotlinks them.
+
+### Rights and evidence
+
+- Only Commons files marked public domain or CC0 are accepted. The first candidate for the
+  French *Achille* was a copyrighted modern model photograph and was rejected; a
+  public-domain later painting of her destruction is used instead.
+- Every work records its file title, Commons page id, source page, retrieval date, creator,
+  date, rights basis, licence link, local paths, alt text and a historical-accuracy note.
+  Validation checks all of that, requires the local files and enforces an 8 MB artwork
+  budget.
+- The raw Commons API response is committed alongside the normalized attribution record,
+  and the Credits screen lists all twelve works individually.
+
+---
+
 ## [1.4.0] — 2026-07-29
 
 Application version 1.4.0. Historical data version 1.1.0; the position

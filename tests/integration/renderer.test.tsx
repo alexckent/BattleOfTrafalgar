@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MapView } from '@/components/MapView';
 import { clearDiagnostics, diagnosticEntries } from '@/app/diagnostics';
 import type { Dataset } from '@/data/load';
@@ -282,6 +282,62 @@ describe('selecting a vessel in a crowded melee', () => {
     });
     await tap({ x: 500, y: 300 });
     expect(onSelectShip.mock.calls.map((c) => c[0])).toEqual(['gb-victory', 'gb-victory']);
+  });
+});
+
+describe('mouse ship previews', () => {
+  const move = async (pointerType: string, x = 200, y = 150): Promise<void> => {
+    const surface = document.querySelector('.mapview') as HTMLElement;
+    await act(async () => {
+      surface.dispatchEvent(
+        new PointerEvent('pointermove', {
+          pointerId: 9,
+          clientX: x,
+          clientY: y,
+          bubbles: true,
+          isPrimary: true,
+          pointerType,
+        }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 300));
+    });
+  };
+
+  it('uses the topmost picked ship after the hover delay', async () => {
+    stackedUnderTap = ['gb-victory', 'fr-redoutable'];
+    renderMap(false);
+    await settle(() => created.length > 0);
+
+    await move('mouse');
+    const tooltip = screen.getByRole('tooltip');
+    expect(tooltip).toHaveAttribute('data-ship-id', 'gb-victory');
+    expect(tooltip).toHaveTextContent('Victory');
+    expect(tooltip.querySelector('img')).toHaveAttribute('src', '/ship-images/gb-victory-thumb.jpg');
+  });
+
+  it('does not show a hover card for a touch pointer', async () => {
+    stackedUnderTap = ['gb-victory'];
+    renderMap(false);
+    await settle(() => created.length > 0);
+
+    await move('touch');
+    expect(screen.queryByRole('tooltip')).toBeNull();
+  });
+
+  it('clamps the preview inside the map and dismisses it on pointer leave', async () => {
+    stackedUnderTap = ['gb-victory'];
+    renderMap(false);
+    await settle(() => created.length > 0);
+
+    await move('mouse', 790, 590);
+    const tooltip = screen.getByRole('tooltip');
+    expect(Number.parseFloat(tooltip.style.left)).toBeLessThanOrEqual(544);
+    expect(Number.parseFloat(tooltip.style.top)).toBeLessThanOrEqual(372);
+
+    await act(async () => {
+      fireEvent.pointerLeave(document.querySelector('.mapview') as HTMLElement, { pointerType: 'mouse' });
+    });
+    expect(screen.queryByRole('tooltip')).toBeNull();
   });
 });
 

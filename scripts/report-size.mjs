@@ -16,7 +16,9 @@ const mb = (n) => `${(n / 1024 / 1024).toFixed(2)} MB`;
 
 const groups = new Map();
 for (const f of manifest.files) {
-  const key = f.url.startsWith('./data/')
+  const key = f.url.startsWith('./ship-images/')
+    ? 'ship artwork'
+    : f.url.startsWith('./data/')
     ? 'historical data'
     : f.url.startsWith('./assets/')
       ? 'application code'

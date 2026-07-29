@@ -169,6 +169,23 @@ function renderShipPanel(overrides: Partial<Parameters<typeof ShipPanel>[0]> = {
 }
 
 describe('Ship panel', () => {
+  it('shows a locally bundled, qualified depiction when the selected ship has one', () => {
+    renderShipPanel();
+    const image = screen.getByRole('img', { name: /contemporary watercolour broadside view of the French ship Bucentaure/i });
+    expect(image).toHaveAttribute('src', '/ship-images/fr-bucentaure-panel.jpg');
+    expect(screen.getByText(/Made at Captain Jean-Jacques Magendie's request/i)).toBeInTheDocument();
+    expect(screen.getByText(/Wikimedia Commons file page/i)).toBeInTheDocument();
+  });
+
+  it('does not invent an image or placeholder for a ship without reviewed artwork', () => {
+    renderShipPanel({
+      selected: dataset.shipsById.get('gb-africa') ?? null,
+      state: reconstruct(t('15:00')).get('gb-africa') ?? null,
+    });
+    expect(screen.queryByRole('figure')).not.toBeInTheDocument();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+  });
+
   it('shows original nationality, current control and current colours as separate facts', () => {
     renderShipPanel();
     expect(screen.getByText('Nation at the battle')).toBeInTheDocument();
