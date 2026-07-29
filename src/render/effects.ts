@@ -33,7 +33,24 @@ export interface Broadside {
   shipId: string;
   targetId: string;
   intensity: number;
+  /**
+   * A documented salvo, not a generated one.
+   *
+   * The model produces broadsides from an engagement's start plus a jitter, and
+   * the placement then drops any the reconstructed geometry cannot support.
+   * That is right for the thousands of rounds nobody recorded, and wrong for
+   * the handful that are: the first shots of the battle are documented as
+   * Fougueux at about ten to twelve, and left to itself the model opened
+   * eleven minutes late with Royal Sovereign firing first. An anchored salvo
+   * fires when the record says, from the ship the record names, and is not
+   * subject to the range and firing-arc filters — the evidence outranks the
+   * reconstruction that disagrees with it.
+   */
+  anchored?: boolean;
 }
+
+/** Shot index used for a documented salvo, so it can never collide with k >= 0. */
+export const ANCHORED_SHOT_INDEX = -1;
 
 /**
  * Every broadside fired in `[fromMs, toMs]`.
@@ -50,6 +67,29 @@ export function broadsidesInWindow(
   const out: Broadside[] = [];
   for (let e = 0; e < engagements.length; e += 1) {
     const eng = engagements[e] as Engagement;
+
+    /*
+     * The documented opening salvo comes first, and comes whatever the model
+     * would otherwise have produced.
+     */
+    const salvo = eng.openingSalvo;
+    if (salvo && salvo.atMs >= fromMs && salvo.atMs <= toMs) {
+      const firerId = salvo.by;
+      const targetId = firerId === eng.a ? eng.b : eng.a;
+      const state = fleet.get(firerId);
+      if (state && firepowerFactor(state) > 0) {
+        out.push({
+          engagementIndex: e,
+          shotIndex: ANCHORED_SHOT_INDEX,
+          firedAtMs: salvo.atMs,
+          shipId: firerId,
+          targetId,
+          intensity: salvo.intensity,
+          anchored: true,
+        });
+      }
+    }
+
     const overlapStart = Math.max(eng.startMs, fromMs);
     const overlapEnd = Math.min(eng.endMs, toMs);
     if (overlapEnd < overlapStart) continue;
@@ -62,6 +102,8 @@ export function broadsidesInWindow(
       const jitter = randSigned(e, k, 0) * BROADSIDE_JITTER_MS * 0.5;
       const firedAtMs = eng.startMs + k * interval + jitter;
       if (firedAtMs < overlapStart || firedAtMs > overlapEnd) continue;
+      // Nothing generated may precede a documented opening salvo.
+      if (salvo && firedAtMs < salvo.atMs) continue;
 
       // Both ships fire, on alternating half-intervals, if they still can.
       for (const [shipId, targetId, phase] of [
@@ -158,7 +200,7 @@ export interface Splash {
 
 /** Near-miss splashes around the target. Purely visual; never damages anything. */
 export function splashesFor(broadside: Broadside, nowMs: number, density: number): Splash[] {
-  const ageMs = nowMs - broadside.firedAtMs - 700; // shot flight time
+  const ageMs = nowMs - broadside.firedAtMs - SHOT_FLIGHT_MS;
   if (ageMs < 0 || ageMs > SPLASH_LIFETIME_MS) return [];
   const age = ageMs / SPLASH_LIFETIME_MS;
   const count = Math.max(1, Math.round(3 * density));
@@ -649,10 +691,17 @@ export function placeGunnery(
     const dx = target.x - firer.x;
     const dy = target.y - firer.y;
     const bearing = (Math.atan2(dx, dy) * 180) / Math.PI;
-    const side = withinFiringArc(firer.headingDeg, bearing);
-    if (!side) continue;
     const rangeM = Math.hypot(dx, dy);
-    const carry = gunneryCarry(rangeM);
+    /*
+     * A documented salvo is drawn and sounded whatever the geometry says. At
+     * 11:50 this reconstruction has Fougueux and Royal Sovereign about 1 560 m
+     * apart — beyond the range at which generated gunfire is drawn — and the
+     * record says she fired. The record wins; the reconstruction is what is
+     * uncertain here, not the event.
+     */
+    const side = withinFiringArc(firer.headingDeg, bearing) ?? (b.anchored ? 'starboard' : null);
+    if (!side) continue;
+    const carry = b.anchored ? 1 : gunneryCarry(rangeM);
     if (carry <= 0) continue;
 
     /*

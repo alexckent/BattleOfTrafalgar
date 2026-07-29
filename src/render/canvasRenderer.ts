@@ -498,6 +498,7 @@ export class CanvasChartRenderer implements ChartRenderer {
         heightPx: camera.heightPx,
         fontSize: 12,
         measure: (text) => ctx.measureText(text).width,
+        exclusions: frame.labelExclusions,
       },
     );
     for (const label of placed) {

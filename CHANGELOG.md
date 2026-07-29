@@ -10,6 +10,75 @@ Credits and Offline readiness screens.
 
 ---
 
+## [1.2.0] — 2026-07-29
+
+Application version 1.2.0. Historical data version 1.1.0.
+
+A third review. Three P1 defects, two of them in fixes the previous release claimed complete
+— which is the finding under the findings: each had been reported fixed on the strength of
+the change being made rather than the failure being reproduced and then found gone.
+
+### Fixed — the first shots
+
+- **The dispatch announced the opening of the battle eleven historical minutes before
+  anything fired.** RMG records Fougueux firing on Royal Sovereign at about ten to twelve, and
+  the dispatch said so; the firing model did not. Its first candidate carries a negative
+  jitter and falls outside its own engagement, the next is Royal Sovereign rather than
+  Fougueux, and every candidate before 12:01 is beyond the 1 200 m range at which gunfire is
+  drawn — the two ships being about 1 560 m apart at 11:50 in this reconstruction. So the
+  first broadside seen or heard was late, and from the wrong ship.
+
+  The opening salvo is now stated in the data with its own sources, fires from the ship the
+  record names at the time the record gives, and is exempt from the range and firing-arc
+  filters. That exemption is the point: those filters exist to stop the *reconstruction*
+  drawing gunfire it cannot support, and here it is the reconstruction that is uncertain, not
+  the event. Nothing generated may precede it. Ten regression tests, including that the
+  dispatch, the drawn broadside and the cannon audio all cross the same timestamp.
+
+### Fixed — twice-reported defects, properly this time
+
+- **The retained scroll offset.** The previous fix locked `html` and called
+  `window.scrollTo(0, 0)`; the failure persisted, because the offset can sit on
+  `document.body`, which that API does not address, and because `overflow: hidden` does not
+  reset an offset already there. Both scrolling elements are cleared — at start-up, on `load`
+  and on `pageshow` — and the body is pinned to the viewport so there is nowhere to hold one.
+- **The impact audio clock.** The previous fix divided a wall-clock delay by the playback
+  speed, which is arithmetic applied to the wrong mechanism. Impacts are now detected as a
+  crossing of the historical clock, exactly as the guns already were, so the strike is heard
+  when it is drawn at every speed and nothing is left pending to survive a pause, a seek, or
+  the sound being switched off. The duplicated literal `700` in the splash model is now
+  `SHOT_FLIGHT_MS` as well.
+
+### Fixed — history
+
+- **The 18:00 event contradicted its own citation.** "The last guns fall silent" claimed
+  firing ceased at six o'clock and cited the RMG chronology, which places it at half past
+  five — where this dataset already has "Organised fighting ends", and past which no
+  engagement extends. It is now what it actually marks: Collingwood turning to the prizes and
+  to the weather coming in from the west, at `approximate` confidence.
+
+### Fixed — the chart and the suite
+
+- **Names now avoid the interface furniture, not merely each other.** A vessel low on the
+  chart could have her name placed neatly under the control bar and the algorithm would count
+  that a success. Placement takes exclusion rectangles measured from the DOM, so they follow
+  orientation, safe-area insets and whether the bar is showing.
+- **Pixi measures text rather than estimating it** from character count, which was wrong
+  enough on names like *Nuestra Señora de la Santísima Trinidad* to leave gaps and overlaps.
+- **The suite is reproducible.** `settleQuiet`'s budget equalled Vitest's default five-second
+  timeout, so a loaded run could time out the very test the wait was added to stabilise, and
+  the failure cascaded through the file. The wait is 2 500 ms and the test declares 20 000 ms.
+  Three consecutive full runs pass.
+
+### Not actionable here
+
+- **The public deployment is still an older build.** Publishing to `files.alexkent.com` is a
+  manual upload outside this repository, so nothing in this tree can put it right or assert
+  what is live. `CHECKLIST.md` now says that explicitly rather than letting its own figures be
+  read as a statement about the deployed site.
+
+---
+
 ## [1.1.2] — 2026-07-28
 
 Application version 1.1.2. Historical data version 1.1.0, unchanged.

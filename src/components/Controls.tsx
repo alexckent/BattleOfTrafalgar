@@ -131,6 +131,7 @@ export function Controls(props: Props): JSX.Element {
   return (
     <div
       className={`controls${visible ? '' : ' controls--hidden'}`}
+      {...(visible ? { 'data-chart-overlay': true } : {})}
       aria-hidden={visible ? undefined : true}
       // Hidden controls must not keep intercepting touches.
       {...(visible ? {} : { inert: '' as unknown as boolean })}

@@ -1065,15 +1065,15 @@
       "marker": false
     },
     {
-      "id": "dsp-ev-firing-ceases",
-      "eventId": "ev-firing-ceases",
+      "id": "dsp-ev-secure-the-prizes",
+      "eventId": "ev-secure-the-prizes",
       "timeMs": -5181516000000,
       "time": "18:00",
       "precision": "approximate",
       "category": "order",
-      "type": "end",
-      "text": "The last guns are silent. The wind is freshening from the west and the swell is getting up. Collingwood orders the prizes taken in tow.",
-      "detail": null,
+      "type": "transition",
+      "text": "With the action over, Collingwood orders the prizes taken in tow. The wind is freshening from the west and the swell is getting up; the gale that will wreck most of them is a day away.",
+      "detail": "This event used to be titled \"The last guns fall silent\" and dated the end of firing to six o'clock, citing the Royal Museums Greenwich chronology — which in fact places the cessation of firing at about half past five, where this reconstruction already has \"Organised fighting ends\". No engagement in the dataset extends past 17:30 either, so the claim contradicted both its own source and the rest of the data. What remains at six o'clock is the transition it actually marks: the fleet's attention turning from the battle to the prizes and to the weather coming in from the west.",
       "quotation": null,
       "alternatives": null,
       "shipIds": [],
@@ -1083,7 +1083,7 @@
         "nelson-dispatch",
         "rmg-timeline"
       ],
-      "confidence": "documented",
+      "confidence": "approximate",
       "marker": false
     }
   ]

@@ -85,13 +85,23 @@ html {
   width: 100%;
 }
 
+/*
+ * The body is pinned to the viewport, not merely told not to overflow.
+ *
+ * Locking `html` was not enough on its own: a retained `document.body.scrollTop`
+ * survives it, and `overflow: hidden` does not reset an offset that is already
+ * there. Fixing the body to the viewport leaves nowhere for such an offset to
+ * be applied, and `src/main.tsx` clears any that a reload restored.
+ */
 body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
   background: var(--sea-deep);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 15px;
   line-height: 1.45;
-  overflow: hidden;
   overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
 }

@@ -260,6 +260,28 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
     };
     document.addEventListener('visibilitychange', onVisibility);
 
+    /*
+     * Where the interface furniture is, so ship names can be kept out from
+     * under it. Measured from the DOM — the bar, the heads-up display and the
+     * panel handle move with orientation, safe-area insets and whether the
+     * controls are showing — but only a few times a second, because reading
+     * layout on every frame is the one thing guaranteed to cost more than it
+     * saves.
+     */
+    let exclusions: { x0: number; y0: number; x1: number; y1: number }[] = [];
+    const measureFurniture = (): void => {
+      const canvas = surfaceRef.current?.querySelector('canvas');
+      if (!canvas) return;
+      const base = canvas.getBoundingClientRect();
+      exclusions = [...document.querySelectorAll('[data-chart-overlay]')].flatMap((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return [];
+        return [{ x0: r.left - base.left, y0: r.top - base.top, x1: r.right - base.left, y1: r.bottom - base.top }];
+      });
+    };
+    measureFurniture();
+    const furnitureTimer = setInterval(measureFurniture, 400);
+
     const loop = (): void => {
       rafRef.current = requestAnimationFrame(loop);
       // Rendering is suspended entirely when the app is not visible.
@@ -288,6 +310,7 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
           camera: cameraRef.current,
           fleet: p.getFleet(timeMs),
           options: p.options,
+          labelExclusions: exclusions,
           userFix: p.userFix,
           userTrack: p.userTrack,
           userHeadingDeg: p.userHeadingDeg,
@@ -308,6 +331,7 @@ export const MapView = forwardRef<MapViewHandle, Props>(function MapView(props, 
     rafRef.current = requestAnimationFrame(loop);
     return () => {
       document.removeEventListener('visibilitychange', onVisibility);
+      clearInterval(furnitureTimer);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     };

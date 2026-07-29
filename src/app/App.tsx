@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { audioEngine } from '@/audio/engine';
-import { gunsBetween, proximityFor } from '@/audio/battleAudio';
+import { gunsBetween, impactsBetween, proximityFor } from '@/audio/battleAudio';
 import { Controls } from '@/components/Controls';
 import { DispatchFeed } from '@/components/DispatchPanel';
 import { MainMenu } from '@/components/MainMenu';
@@ -32,7 +32,6 @@ import { HeadingSmoother, selectHeading, type HeadingSource } from '@/geo/headin
 import { createProjection } from '@/geo/projection';
 import { useGeolocation } from '@/gps/useGeolocation';
 import { serviceWorkerStatus, subscribeServiceWorker, type ServiceWorkerStatus } from '@/offline/register';
-import { SHOT_FLIGHT_MS } from '@/render/effects';
 import { getPalette, statusLabel } from '@/render/palette';
 import { worldToScreen } from '@/render/camera';
 import type { RenderOptions, RendererStats } from '@/render/types';
@@ -446,23 +445,24 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         locate,
       )) {
         audioEngine.cannon(gun.proximity);
-        /*
-         * The shot arriving is a quieter, drier sound a moment later — and the
-         * moment is the one the splashes and the splinters use, so what is
-         * heard striking is what is seen striking.
-         *
-         * `SHOT_FLIGHT_MS` is *historical* time and `setTimeout` counts real
-         * time, so it has to be converted: at 300× the chart draws the strike
-         * about two milliseconds after the flash, and waiting the full seven
-         * hundred would put the sound most of a second after the splinters had
-         * come and gone. At 1× the two are the same number, which is the case
-         * the constant was written for.
-         */
-        const speed = Math.max(1, Math.abs(clock.get().speed));
-        window.setTimeout(() => {
-          // Do not land a strike into a chart that has since been stopped.
-          if (clock.get().playing) audioEngine.impact(gun.proximity * 0.6);
-        }, SHOT_FLIGHT_MS / speed);
+      }
+      /*
+       * And the shots arriving, which is a separate crossing of the historical
+       * clock rather than a timer. A ball takes `SHOT_FLIGHT_MS` of historical
+       * time to get there — the same delay the splashes and the splinters are
+       * drawn with — so what is heard striking is what is seen striking, at
+       * every playback speed, and there is nothing pending to outlive a pause,
+       * a seek, or the sound being turned off.
+       */
+      for (const gun of impactsBetween(
+        dataset.timeline.engagements,
+        reconstruct(now),
+        last,
+        now,
+        proximityOf,
+        locate,
+      )) {
+        audioEngine.impact(gun.proximity * 0.6);
       }
       last = now;
     }, 140);
@@ -977,7 +977,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         />
         ) : null}
 
-        <div className="app__topleft">
+        <div className="app__topleft" data-chart-overlay>
           {settings.showCompass ? (
             <CompassRose
               rotationDeg={chartRotationForCompass}
@@ -1032,7 +1032,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           ) : null}
         </div>
 
-        <div className="app__topright">
+        <div className="app__topright" data-chart-overlay>
           {gps.fix?.simulated ? <span className="pill pill--warn">SIMULATED GPS</span> : null}
           <button
             type="button"
@@ -1191,6 +1191,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         <button
           type="button"
           className="app__panel-handle"
+          data-chart-overlay
           onClick={() => setAppState({ panelStage: nextPanelStage })}
           aria-expanded={panelOpen}
           aria-label={panelStageLabel}

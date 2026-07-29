@@ -109,6 +109,10 @@ export class PixiChartRenderer implements ChartRenderer {
   private labelPool: Text[] = [];
   /** Leader lines joining a moved label back to the hull it names. */
   private labelLeaders = new Graphics();
+  /** Where the interface furniture is, so names stay out from under it. */
+  private labelExclusions: readonly { x0: number; y0: number; x1: number; y1: number }[] = [];
+  /** Measured text widths, so placement uses real metrics rather than a guess. */
+  private textWidths = new Map<string, number>();
   private vesselNodes = new Map<string, VesselNode>();
 
   private smokeTexture: Texture;
@@ -548,6 +552,7 @@ export class PixiChartRenderer implements ChartRenderer {
     if (this.destroyed) return;
     const t0 = performance.now();
     const { camera, options, timeMs } = frame;
+    this.labelExclusions = frame.labelExclusions ?? [];
     const palette = options.palette;
     const scene = buildScene(this.dataset, this.proj, frame);
     this.scene = scene;
@@ -1005,6 +1010,28 @@ export class PixiChartRenderer implements ChartRenderer {
     };
   }
 
+  /**
+   * The real width of a label, from Pixi's own text metrics.
+   *
+   * Placement used a character-count estimate, which is close for this serif
+   * and wrong enough on a name like "Nuestra Señora de la Santísima Trinidad"
+   * to leave a gap or an overlap. Measuring means creating a `Text`, so the
+   * results are cached: there are 73 vessels and two font sizes.
+   */
+  private measureText(text: string, fontSize: number): number {
+    const key = `${fontSize}|${text}`;
+    const cached = this.textWidths.get(key);
+    if (cached !== undefined) return cached;
+    const probe = new Text({
+      text,
+      style: { fontFamily: 'Georgia, "Times New Roman", serif', fontSize, fill: 0xffffff },
+    });
+    const width = probe.width;
+    probe.destroy();
+    this.textWidths.set(key, width);
+    return width;
+  }
+
   private renderLabels(scene: SceneModel, camera: CameraState, palette: Palette, showAll: boolean): void {
     const wanted = labelledVessels(scene, camera, showAll);
     const detail = detailLevel(camera);
@@ -1028,6 +1055,8 @@ export class PixiChartRenderer implements ChartRenderer {
       widthPx: camera.widthPx,
       heightPx: camera.heightPx,
       fontSize,
+      exclusions: this.labelExclusions,
+      measure: (text, size) => this.measureText(text, size),
     });
 
     const leaders = this.labelLeaders;
