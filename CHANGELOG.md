@@ -10,6 +10,48 @@ Credits and Offline readiness screens.
 
 ---
 
+## [1.3.0] — 2026-07-29
+
+Application version 1.3.0. Historical data version 1.1.0, unchanged.
+
+### Added — detail that follows the zoom
+
+- **Fine detail is drawn only where it can be seen, and more of it where there is room.** With
+  the whole battle on screen a vessel is about nine pixels long, and her yards, the canvas on
+  them, the heel the swell gives her, the ripple of flame down her gun deck and the splinters
+  a strike throws were all being computed and composited at that size. None of it covered a
+  pixel; all of it cost the same as if it had, and seventy-three hulls' worth of invisible
+  work is what drops frames in the middle of the melee, which is exactly where the frames
+  matter. Close in, the opposite was true: there was room for far more than was being drawn.
+
+  Two things make hiding it safe, and both are the point rather than an implementation
+  detail:
+
+  - **Every threshold is a band, not a line.** Each feature fades across a range of zoom, so
+    there is no frame at which detail switches on. A viewer never sees it happen — which is
+    the whole purpose of hiding work.
+  - **The bands are generous.** A first rate on a 600-pixel axis is nine pixels long when
+    about 3 800 m is visible; canvas is still at full strength there and does not finish
+    fading until 9 000 m. Nothing is dropped while it is still legible.
+
+- **At close quarters a broadside gains detail rather than merely keeping it.** Inside a
+  couple of hundred metres of the hull, more of her guns take part in the ripple and each
+  port throws its own jet of powder smoke standing out from the ship's side — which is what a
+  broadside at a cable's distance actually looked like.
+
+- **Configurable, in Settings → Effects and performance → Detail distance.** *Close in only*,
+  *Standard* and *Keep detail wide* scale every band by a factor, for a machine that cannot
+  afford the standard distances or one that can afford much more. The bands themselves are a
+  single documented table in `src/render/detail.ts`.
+
+Both rendering backends read the same budget from the scene model, so the Canvas fallback
+thins out at exactly the same distances as the WebGL chart. Fifteen tests cover the bands,
+including that strength never steps by more than a twentieth across a fade, that it falls
+monotonically as the chart pulls back, and that every feature is still at full strength at
+the zoom where a hull stops being legible.
+
+---
+
 ## [1.2.0] — 2026-07-29
 
 Application version 1.2.0. Historical data version 1.1.0.

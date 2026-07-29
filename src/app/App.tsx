@@ -484,6 +484,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
       showProjectedTrack: settings.showProjectedTrack,
       showUserTrack: settings.showUserTrack,
       effectsDensity: settings.effectsDensity,
+      detailPreference: settings.detailPreference,
       lowPower: settings.lowPower,
       reducedMotion: settings.reducedMotion,
       selectedShipId,

@@ -701,6 +701,24 @@ export function SettingsScreen({
             <option value="high">High</option>
           </select>
         </label>
+        <label className="setting">
+          <span>Detail distance</span>
+          <select
+            value={settings.detailPreference}
+            onChange={(e) => onChange({ detailPreference: e.target.value as Settings['detailPreference'] })}
+          >
+            <option value="lean">Close in only</option>
+            <option value="standard">Standard</option>
+            <option value="rich">Keep detail wide</option>
+          </select>
+        </label>
+        <p className="setting__note">
+          Yards, canvas, the heel of a hull in the swell, the ripple of flame down a gun deck and the splinters a
+          strike throws are drawn only when the chart is close enough in for them to be seen — they cost the same
+          whether or not they cover a pixel, and seventy-three hulls of invisible detail is what drops frames in the
+          middle of the melee. Each one fades in over a range of zoom rather than appearing at a threshold, so there
+          is no moment at which detail switches on. This moves those ranges.
+        </p>
         {toggle('lowPower', 'Low-power mode', 'Fewer particles and simpler drawing, for a long day on deck.')}
         {toggle('reducedMotion', 'Reduced motion', 'No smoke, wakes or easing. Follows your system setting by default.')}
         <p className="setting__note">

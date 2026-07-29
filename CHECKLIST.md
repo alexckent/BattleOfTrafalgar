@@ -29,7 +29,7 @@ It is **not** complete, because:
 
 Those items are listed in full in the "Outstanding items" summary at the end of this file.
 
-Verified figures at the time of writing: **381 unit and integration tests pass** — three
+Verified figures at the time of writing: **396 unit and integration tests pass** — three
 consecutive full runs, after a flaky renderer test was given headroom below Vitest's own
 timeout — **126 end-to-end tests pass** across the iPhone 12 Pro Max landscape and portrait
 profiles, **2 677 data-validation checks pass**, lint and strict type-checking are clean, the

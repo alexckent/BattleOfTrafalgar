@@ -12,6 +12,15 @@ export interface RenderOptions {
   showProjectedTrack: boolean;
   showUserTrack: boolean;
   effectsDensity: 'low' | 'medium' | 'high';
+  /**
+   * How far out from the ships the fine detail survives.
+   *
+   * Yards, canvas, heel, the gunport ripple and the splinters cost seventy-three
+   * hulls' worth of work whether or not they cover a pixel. This moves the zoom
+   * bands over which each of them fades, so a machine that can afford it keeps
+   * them at a wider view and one that cannot brings them in.
+   */
+  detailPreference: 'lean' | 'standard' | 'rich';
   lowPower: boolean;
   reducedMotion: boolean;
   selectedShipId: string | null;

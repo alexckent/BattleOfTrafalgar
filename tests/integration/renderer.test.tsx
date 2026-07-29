@@ -80,6 +80,7 @@ const options: RenderOptions = {
   reducedMotion: true,
   lowPower: true,
   effectsDensity: 'low',
+  detailPreference: 'standard',
   diagnostics: false,
   selectedShipId: null,
   followedShipId: null,

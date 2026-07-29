@@ -339,6 +339,7 @@ export class PixiChartRenderer implements ChartRenderer {
     const g = node.sails;
     g.clear();
     if (v.sailSet <= 0 || v.standingMasts <= 0) return;
+    // `sailSet` already carries the zoom fade from the scene model.
 
     const plan = sailPlan(v.ship);
     const belly = sailBelly(v.headingDeg, windDirFromDeg);
@@ -516,7 +517,10 @@ export class PixiChartRenderer implements ChartRenderer {
   ): void {
     const g = this.swellGraphics;
     g.clear();
-    if (scene.detail === 'overview' || scene.detail === 'fleet') return;
+    // Faded with the zoom rather than switched at a level boundary, so the
+    // crests arrive gradually instead of appearing between two frames.
+    const strength = scene.budget.swell;
+    if (strength <= 0) return;
 
     // The swell at Trafalgar came in from the west, ahead of the gale.
     const fromDeg = 270;
@@ -542,7 +546,7 @@ export class PixiChartRenderer implements ChartRenderer {
     g.stroke({
       color: palette.gridStrong as ColorSource,
       width: Math.max(1.2 / camera.scale, 6),
-      alpha: 0.1,
+      alpha: 0.1 * strength,
     });
   }
 
@@ -663,17 +667,25 @@ export class PixiChartRenderer implements ChartRenderer {
       const wakeLen = Math.min(3, v.speedMs * 2.2) * v.lengthM * 0.6;
       const wg = node.wake;
       wg.clear();
-      if (wakeLen > 2 && !options.reducedMotion && !wreck) {
+      if (wakeLen > 2 && !options.reducedMotion && !wreck && scene.budget.wake > 0) {
         wg.moveTo(0, v.lengthM * 0.5);
         wg.lineTo(0, v.lengthM * 0.5 + wakeLen);
-        wg.stroke({ color: palette.smoke as ColorSource, width: v.beamM * 0.35, alpha: 0.16 });
+        wg.stroke({
+          color: palette.smoke as ColorSource,
+          width: v.beamM * 0.35,
+          alpha: 0.16 * scene.budget.wake,
+        });
         // Foam under the bow: these ships were barely making steerage way in
         // the light airs, so it is a suggestion rather than a bow wave.
         const foam = Math.min(1, v.speedMs / 1.6);
         if (foam > 0.05) {
           wg.moveTo(-v.beamM * 0.45, -v.lengthM * 0.34);
           wg.quadraticCurveTo(0, -v.lengthM * 0.58, v.beamM * 0.45, -v.lengthM * 0.34);
-          wg.stroke({ color: palette.splash as ColorSource, width: v.beamM * 0.12, alpha: 0.28 * foam });
+          wg.stroke({
+            color: palette.splash as ColorSource,
+            width: v.beamM * 0.12,
+            alpha: 0.28 * foam * scene.budget.wake,
+          });
         }
       }
       node.flash.clear();
@@ -728,18 +740,52 @@ export class PixiChartRenderer implements ChartRenderer {
             );
             fg.fill({ color: palette.flash as ColorSource, alpha: glow * 0.22 });
           }
-          for (const port of gunportFlashesFor(b, timeMs, {
-            lengthM: firer.lengthM,
-            beamM: firer.beamM,
-            decks: firer.decks,
-            side: firerSide,
-            density,
-          })) {
-            fg.circle(port.offsetX, -port.offsetY, port.radiusM);
-            fg.fill({
-              color: (port.heat > 0.8 ? palette.flash : palette.fire) as ColorSource,
-              alpha: port.alpha,
-            });
+          /*
+           * The ripple of individual gunports, and how much of it is worth
+           * drawing.
+           *
+           * With the whole battle on screen a gun deck is a few pixels: the
+           * ports are computed, hashed and filled to produce a smudge, so the
+           * ripple fades out and the wash of light above carries the broadside
+           * on its own. Close in the opposite applies — there is room for every
+           * port and for the smoke each one makes, which is what a broadside at
+           * a cable's distance actually looked like.
+           */
+          const ports = scene.budget.gunports;
+          if (ports > 0) {
+            const closeUp = scene.budget.closeQuarters;
+            for (const port of gunportFlashesFor(b, timeMs, {
+              lengthM: firer.lengthM,
+              beamM: firer.beamM,
+              decks: firer.decks,
+              side: firerSide,
+              density: density * (0.35 + ports * 0.65) * (1 + closeUp),
+            })) {
+              fg.circle(port.offsetX, -port.offsetY, port.radiusM);
+              fg.fill({
+                color: (port.heat > 0.8 ? palette.flash : palette.fire) as ColorSource,
+                alpha: port.alpha * ports,
+              });
+              /*
+               * At close quarters each port throws its own jet of powder smoke,
+               * standing out from the ship's side before the wind takes it.
+               */
+              if (closeUp > 0 && smokeUsed < this.smokePool.length) {
+                const sp = this.smokePool[smokeUsed] as Sprite;
+                smokeUsed += 1;
+                const heading = (firer.headingDeg * Math.PI) / 180;
+                const cos = Math.cos(heading);
+                const sin = Math.sin(heading);
+                const east = port.offsetX * cos + port.offsetY * sin;
+                const north = port.offsetY * cos - port.offsetX * sin;
+                sp.visible = true;
+                sp.position.set(firer.x + east, -(firer.y + north));
+                sp.width = port.radiusM * 5;
+                sp.height = port.radiusM * 5;
+                sp.alpha = port.alpha * 0.4 * closeUp;
+                sp.tint = palette.smoke as ColorSource;
+              }
+            }
           }
         }
 
@@ -759,13 +805,16 @@ export class PixiChartRenderer implements ChartRenderer {
 
           /* And what the shot that did not miss did to her side. */
           const targetNode = this.vesselNodes.get(b.targetId);
-          if (targetNode) {
+          // Splinters are the finest detail on the chart — a few metres of
+          // flying timber — so they are the first thing to go as the view
+          // widens, and the last to be missed.
+          if (targetNode && scene.budget.splinters > 0) {
             const hg = targetNode.hits;
             for (const hit of impactsFor(b, timeMs, {
               lengthM: target.lengthM,
               beamM: target.beamM,
               side: targetSide,
-              density,
+              density: density * (0.4 + scene.budget.splinters * 0.6) * (1 + scene.budget.closeQuarters),
             })) {
               for (const sp of hit.splinters) {
                 hg.moveTo(hit.offsetX, -hit.offsetY);
@@ -773,11 +822,14 @@ export class PixiChartRenderer implements ChartRenderer {
                 hg.stroke({
                   color: palette.parchment as ColorSource,
                   width: Math.max(0.2, target.beamM * 0.035),
-                  alpha: sp.alpha,
+                  alpha: sp.alpha * scene.budget.splinters,
                 });
               }
               hg.circle(hit.offsetX, -hit.offsetY, hit.radiusM);
-              hg.fill({ color: palette.smokeDark as ColorSource, alpha: hit.alpha * 0.8 });
+              hg.fill({
+                color: palette.smokeDark as ColorSource,
+                alpha: hit.alpha * 0.8 * scene.budget.splinters,
+              });
             }
           }
         }
