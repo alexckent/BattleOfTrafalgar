@@ -125,6 +125,24 @@ describe('label placement', () => {
     }
   });
 
+  it('keeps names out from under the interface furniture', () => {
+    /*
+     * Placement avoided other labels and nothing else, so a vessel low on the
+     * chart could have her name drawn neatly underneath the control bar and
+     * the algorithm would count it a success.
+     */
+    const bar = { x0: 0, y0: 500, x1: 900, y1: 600 };
+    const placed = placeLabels([candidate('Achille', 450, 470)], { ...VIEW, exclusions: [bar] });
+    expect(placed).toHaveLength(1);
+    const b = box(placed[0]!);
+    expect(b.y1).toBeLessThanOrEqual(bar.y0);
+  });
+
+  it('drops a name it can only place under the furniture', () => {
+    const wall = { x0: 0, y0: 0, x1: 900, y1: 600 };
+    expect(placeLabels([candidate('Nowhere', 450, 300)], { ...VIEW, exclusions: [wall] })).toHaveLength(0);
+  });
+
   it('drops what is off the chart entirely', () => {
     const placed = placeLabels([candidate('Away', -400, -400), candidate('Here', 400, 300)], VIEW);
     expect(placed.map((l) => l.id)).toEqual(['Here']);

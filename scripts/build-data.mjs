@@ -491,8 +491,24 @@ const engagements = engagementsFile.engagements.map((e, i) => {
   if (!byId.has(e.a)) throw new Error(`Engagement ${i}: unknown ship ${e.a}`);
   if (!byId.has(e.b)) throw new Error(`Engagement ${i}: unknown ship ${e.b}`);
   const derived = attestationFor(e.a, e.b);
+  /*
+   * A documented opening salvo, where there is one.
+   *
+   * The firing model generates broadsides from an engagement's start time plus
+   * a hash-derived jitter, and the renderer then drops any whose geometry it
+   * cannot support. For the first engagement of the day that combination put
+   * the opening shots eleven minutes late and fired them from the wrong ship:
+   * the jitter on the first candidate is negative so it falls outside the
+   * engagement and is discarded, the next candidate is Royal Sovereign rather
+   * than Fougueux, and every candidate before 12:01 is beyond the range at
+   * which gunfire is drawn. What the record actually says — Fougueux fired
+   * first, at about ten to twelve — is not a thing the model should be left to
+   * rediscover, so it is stated.
+   */
+  const openingSalvo = e.openingSalvo ? { ...e.openingSalvo, atMs: t(e.openingSalvo.at) } : null;
   return {
     ...e,
+    openingSalvo,
     startMs: t(e.start),
     endMs: t(e.end),
     index: i,

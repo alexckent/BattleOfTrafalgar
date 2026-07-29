@@ -10,6 +10,143 @@ Credits and Offline readiness screens.
 
 ---
 
+## [1.3.0] — 2026-07-29
+
+Application version 1.3.0. Historical data version 1.1.0, unchanged.
+
+### Added — detail that follows the zoom
+
+- **Fine detail is drawn only where it can be seen, and more of it where there is room.** With
+  the whole battle on screen a vessel is about nine pixels long, and her yards, the canvas on
+  them, the heel the swell gives her, the ripple of flame down her gun deck and the splinters
+  a strike throws were all being computed and composited at that size. None of it covered a
+  pixel; all of it cost the same as if it had, and seventy-three hulls' worth of invisible
+  work is what drops frames in the middle of the melee, which is exactly where the frames
+  matter. Close in, the opposite was true: there was room for far more than was being drawn.
+
+  Two things make hiding it safe, and both are the point rather than an implementation
+  detail:
+
+  - **Every threshold is a band, not a line.** Each feature fades across a range of zoom, so
+    there is no frame at which detail switches on. A viewer never sees it happen — which is
+    the whole purpose of hiding work.
+  - **The bands are generous.** A first rate on a 600-pixel axis is nine pixels long when
+    about 3 800 m is visible; canvas is still at full strength there and does not finish
+    fading until 9 000 m. Nothing is dropped while it is still legible.
+
+- **At close quarters a broadside gains detail rather than merely keeping it.** Inside a
+  couple of hundred metres of the hull, more of her guns take part in the ripple and each
+  port throws its own jet of powder smoke standing out from the ship's side — which is what a
+  broadside at a cable's distance actually looked like.
+
+- **Configurable, in Settings → Effects and performance → Detail distance.** *Close in only*,
+  *Standard* and *Keep detail wide* scale every band by a factor, for a machine that cannot
+  afford the standard distances or one that can afford much more. The bands themselves are a
+  single documented table in `src/render/detail.ts`.
+
+Both rendering backends read the same budget from the scene model, so the Canvas fallback
+thins out at exactly the same distances as the WebGL chart. Fifteen tests cover the bands,
+including that strength never steps by more than a twentieth across a fade, that it falls
+monotonically as the chart pulls back, and that every feature is still at full strength at
+the zoom where a hull stops being legible.
+
+---
+
+## [1.2.0] — 2026-07-29
+
+Application version 1.2.0. Historical data version 1.1.0.
+
+A third review. Three P1 defects, two of them in fixes the previous release claimed complete
+— which is the finding under the findings: each had been reported fixed on the strength of
+the change being made rather than the failure being reproduced and then found gone.
+
+### Fixed — the first shots
+
+- **The dispatch announced the opening of the battle eleven historical minutes before
+  anything fired.** RMG records Fougueux firing on Royal Sovereign at about ten to twelve, and
+  the dispatch said so; the firing model did not. Its first candidate carries a negative
+  jitter and falls outside its own engagement, the next is Royal Sovereign rather than
+  Fougueux, and every candidate before 12:01 is beyond the 1 200 m range at which gunfire is
+  drawn — the two ships being about 1 560 m apart at 11:50 in this reconstruction. So the
+  first broadside seen or heard was late, and from the wrong ship.
+
+  The opening salvo is now stated in the data with its own sources, fires from the ship the
+  record names at the time the record gives, and is exempt from the range and firing-arc
+  filters. That exemption is the point: those filters exist to stop the *reconstruction*
+  drawing gunfire it cannot support, and here it is the reconstruction that is uncertain, not
+  the event. Nothing generated may precede it. Ten regression tests, including that the
+  dispatch, the drawn broadside and the cannon audio all cross the same timestamp.
+
+### Fixed — twice-reported defects, properly this time
+
+- **The retained scroll offset.** The previous fix locked `html` and called
+  `window.scrollTo(0, 0)`; the failure persisted, because the offset can sit on
+  `document.body`, which that API does not address, and because `overflow: hidden` does not
+  reset an offset already there. Both scrolling elements are cleared — at start-up, on `load`
+  and on `pageshow` — and the body is pinned to the viewport so there is nowhere to hold one.
+- **The impact audio clock.** The previous fix divided a wall-clock delay by the playback
+  speed, which is arithmetic applied to the wrong mechanism. Impacts are now detected as a
+  crossing of the historical clock, exactly as the guns already were, so the strike is heard
+  when it is drawn at every speed and nothing is left pending to survive a pause, a seek, or
+  the sound being switched off. The duplicated literal `700` in the splash model is now
+  `SHOT_FLIGHT_MS` as well.
+
+### Fixed — history
+
+- **The 18:00 event contradicted its own citation.** "The last guns fall silent" claimed
+  firing ceased at six o'clock and cited the RMG chronology, which places it at half past
+  five — where this dataset already has "Organised fighting ends", and past which no
+  engagement extends. It is now what it actually marks: Collingwood turning to the prizes and
+  to the weather coming in from the west, at `approximate` confidence.
+
+### Fixed — the chart and the suite
+
+- **Names now avoid the interface furniture, not merely each other.** A vessel low on the
+  chart could have her name placed neatly under the control bar and the algorithm would count
+  that a success. Placement takes exclusion rectangles measured from the DOM, so they follow
+  orientation, safe-area insets and whether the bar is showing.
+- **Pixi measures text rather than estimating it** from character count, which was wrong
+  enough on names like *Nuestra Señora de la Santísima Trinidad* to leave gaps and overlaps.
+- **The suite is reproducible.** `settleQuiet`'s budget equalled Vitest's default five-second
+  timeout, so a loaded run could time out the very test the wait was added to stabilise, and
+  the failure cascaded through the file. The wait is 2 500 ms and the test declares 20 000 ms.
+  Three consecutive full runs pass.
+
+### Not actionable here
+
+- **The public deployment is still an older build.** Publishing to `files.alexkent.com` is a
+  manual upload outside this repository, so nothing in this tree can put it right or assert
+  what is live. `CHECKLIST.md` now says that explicitly rather than letting its own figures be
+  read as a statement about the deployed site.
+
+---
+
+## [1.1.2] — 2026-07-28
+
+Application version 1.1.2. Historical data version 1.1.0, unchanged.
+
+Two findings from the automated review on the merged pull request. Both are real, both are
+in the dispatch-flash work from 1.1.0, and both only appear at speed — which is the default.
+
+### Fixed
+
+- **The flash could stick on the chart for ever, and then do nothing when tapped.** Its
+  removal timer was armed by the effect that watched the incoming text and cancelled by that
+  effect's cleanup. When the backing dispatch aged out of the caller's four-minute window —
+  under a second of real time at 300× — the cleanup cancelled the timer and the re-run
+  returned early without clearing what was displayed, so the line stayed up until another
+  dispatch happened along. Tapping it then asked the caller to act on whatever it currently
+  thought was newest, which was nothing, so the tap did nothing at all and said nothing about
+  it. The flash now reports the dispatch it is *showing*, by id, and the removal timer belongs
+  to what is displayed rather than to what the caller last sent. Seven regression tests.
+- **The impact sound waited real milliseconds for a historical delay.** `SHOT_FLIGHT_MS` is
+  simulation time and `setTimeout` counts wall-clock time, so at 300× the chart drew the
+  strike about two milliseconds after the flash while the sound waited the full seven hundred
+  — most of a second after the splinters had come and gone. The delay is now divided by the
+  playback speed, and a strike is not landed into a chart that has since been paused.
+
+---
+
 ## [1.1.1] — 2026-07-28
 
 Application version 1.1.1. Historical data version 1.1.0, unchanged.

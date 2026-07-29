@@ -110,6 +110,16 @@ export function placeLabels(
     measure?: (text: string, fontSize: number) => number;
     /** Labels below this priority fade when the chart is crowded. */
     maxLabels?: number;
+    /**
+     * Screen regions a label may not be placed under.
+     *
+     * Names avoided one another and nothing else, so a vessel at the foot of
+     * the chart could have her name drawn underneath the control bar or the
+     * heads-up display and be unreadable while the algorithm considered the
+     * placement a success. The interface furniture is passed in as rectangles
+     * and treated exactly like an already-placed label.
+     */
+    exclusions?: readonly { x0: number; y0: number; x1: number; y1: number }[];
   },
 ): PlacedLabel[] {
   const { widthPx, heightPx, fontSize } = options;
@@ -121,7 +131,8 @@ export function placeLabels(
   // iteration order of whatever produced the list.
   const ordered = [...candidates].sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id));
 
-  const taken: Rect[] = [];
+  // The furniture is already on the chart, so it occupies its space first.
+  const taken: Rect[] = [...(options.exclusions ?? [])];
   const out: PlacedLabel[] = [];
 
   for (const c of ordered) {

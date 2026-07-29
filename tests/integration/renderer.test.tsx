@@ -80,6 +80,7 @@ const options: RenderOptions = {
   reducedMotion: true,
   lowPower: true,
   effectsDensity: 'low',
+  detailPreference: 'standard',
   diagnostics: false,
   selectedShipId: null,
   followedShipId: null,
@@ -127,8 +128,15 @@ async function settle(until: () => boolean = () => true, timeoutMs = 3000): Prom
  * true is a test that passes or fails on how busy the machine is. This waits
  * for the renderer count, the teardown count and the number of canvases in the
  * document to hold steady across several polls before anything is asserted.
+ *
+ * The budget is deliberately well under Vitest's default five-second timeout.
+ * At 5 000 ms it *equalled* it, so on a loaded machine a run that needed the
+ * whole window timed out the test before it could assert anything — and the
+ * failure then cascaded through the rest of the file. The tests that use it
+ * also declare their own longer timeout, so the wait can never be the thing
+ * that expires.
  */
-async function settleQuiet(timeoutMs = 5000): Promise<void> {
+async function settleQuiet(timeoutMs = 2500): Promise<void> {
   const deadline = Date.now() + timeoutMs;
   let signature = '';
   let stable = 0;
@@ -158,29 +166,33 @@ afterEach(() => {
 });
 
 describe('chart renderer lifecycle', () => {
-  it('gives every renderer instance its own canvas element', async () => {
-    renderMap(true);
-    await settle(() => created.length > 0);
-    await settleQuiet();
+  it(
+    'gives every renderer instance its own canvas element',
+    async () => {
+      renderMap(true);
+      await settle(() => created.length > 0);
+      await settleQuiet();
 
-    /*
-     * StrictMode mounts, unmounts and remounts. However many renderers that
-     * produces, no two may share a canvas, and the canvas left in the document
-     * must belong to a renderer that was never destroyed — the old code failed
-     * exactly here, leaving the live renderer holding a context another
-     * instance's teardown had already lost.
-     */
-    expect(created.length).toBeGreaterThanOrEqual(1);
-    const canvases = new Set(created.map((c) => c.canvas));
-    expect(canvases.size).toBe(created.length);
-    for (const canvas of destroyed) {
-      expect(canvas.isConnected).toBe(false);
-    }
-    const live = document.querySelectorAll('canvas');
-    expect(live).toHaveLength(1);
-    expect(destroyed).not.toContain(live[0]);
-    expect(screen.queryByRole('alert')).toBeNull();
-  });
+      /*
+       * StrictMode mounts, unmounts and remounts. However many renderers that
+       * produces, no two may share a canvas, and the canvas left in the
+       * document must belong to a renderer that was never destroyed — the old
+       * code failed exactly here, leaving the live renderer holding a context
+       * another instance's teardown had already lost.
+       */
+      expect(created.length).toBeGreaterThanOrEqual(1);
+      const canvases = new Set(created.map((c) => c.canvas));
+      expect(canvases.size).toBe(created.length);
+      for (const canvas of destroyed) {
+        expect(canvas.isConnected).toBe(false);
+      }
+      const live = document.querySelectorAll('canvas');
+      expect(live).toHaveLength(1);
+      expect(destroyed).not.toContain(live[0]);
+      expect(screen.queryByRole('alert')).toBeNull();
+    },
+    20_000,
+  );
 
   it('removes the canvas when the chart unmounts', async () => {
     const { unmount } = renderMap(false);

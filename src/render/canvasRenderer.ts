@@ -152,12 +152,12 @@ export class CanvasChartRenderer implements ChartRenderer {
       ctx.stroke();
     }
 
-    // The swell, when the chart is close enough in for it to mean anything.
-    if (scene.detail === 'squadron' || scene.detail === 'ship') {
+    // The swell, faded with the zoom exactly as the WebGL backend fades it.
+    if (scene.budget.swell > 0) {
       const phase = options.reducedMotion ? 0 : swellPhaseM(frame.timeMs);
       const half = (Math.max(camera.widthPx, camera.heightPx) / camera.scale) * 0.75;
       const count = Math.min(60, Math.ceil((half * 2) / SWELL_SPACING_M));
-      ctx.strokeStyle = withAlpha(palette.gridStrong, 0.1);
+      ctx.strokeStyle = withAlpha(palette.gridStrong, 0.1 * scene.budget.swell);
       ctx.lineWidth = Math.max(1.2 / camera.scale, 6);
       ctx.beginPath();
       for (let i = 0; i < count; i += 1) {
@@ -225,29 +225,35 @@ export class CanvasChartRenderer implements ChartRenderer {
       // The rolling broadside and the splinters, both in her own frame.
       if (!options.reducedMotion) {
         for (const { broadside: b, firerSide, targetSide } of scene.gunnery) {
-          if (b.shipId === v.ship.id) {
+          if (b.shipId === v.ship.id && scene.budget.gunports > 0) {
             for (const port of gunportFlashesFor(b, frame.timeMs, {
               lengthM: v.lengthM,
               beamM: v.beamM,
               decks: v.decks,
               side: firerSide,
-              density: options.lowPower ? 0.4 : 0.8,
+              density:
+                (options.lowPower ? 0.4 : 0.8) *
+                (0.35 + scene.budget.gunports * 0.65) *
+                (1 + scene.budget.closeQuarters),
             })) {
               ctx.beginPath();
               ctx.arc(port.offsetX, -port.offsetY, port.radiusM, 0, Math.PI * 2);
-              ctx.fillStyle = withAlpha(port.heat > 0.8 ? palette.flash : palette.fire, port.alpha);
+              ctx.fillStyle = withAlpha(
+                port.heat > 0.8 ? palette.flash : palette.fire,
+                port.alpha * scene.budget.gunports,
+              );
               ctx.fill();
               particles += 1;
             }
           }
-          if (b.targetId === v.ship.id) {
+          if (b.targetId === v.ship.id && scene.budget.splinters > 0) {
             for (const hit of impactsFor(b, frame.timeMs, {
               lengthM: v.lengthM,
               beamM: v.beamM,
               side: targetSide,
-              density: options.lowPower ? 0.4 : 0.8,
+              density: (options.lowPower ? 0.4 : 0.8) * (0.4 + scene.budget.splinters * 0.6),
             })) {
-              ctx.strokeStyle = withAlpha(palette.parchment, hit.alpha * 0.8);
+              ctx.strokeStyle = withAlpha(palette.parchment, hit.alpha * 0.8 * scene.budget.splinters);
               ctx.lineWidth = Math.max(0.2, v.beamM * 0.035);
               ctx.beginPath();
               for (const sp of hit.splinters) {
@@ -257,7 +263,7 @@ export class CanvasChartRenderer implements ChartRenderer {
               ctx.stroke();
               ctx.beginPath();
               ctx.arc(hit.offsetX, -hit.offsetY, hit.radiusM, 0, Math.PI * 2);
-              ctx.fillStyle = withAlpha(palette.smokeDark, hit.alpha * 0.8);
+              ctx.fillStyle = withAlpha(palette.smokeDark, hit.alpha * 0.8 * scene.budget.splinters);
               ctx.fill();
               particles += 1;
             }
@@ -498,6 +504,7 @@ export class CanvasChartRenderer implements ChartRenderer {
         heightPx: camera.heightPx,
         fontSize: 12,
         measure: (text) => ctx.measureText(text).width,
+        exclusions: frame.labelExclusions,
       },
     );
     for (const label of placed) {

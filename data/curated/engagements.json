@@ -1,116 +1,631 @@
 {
   "$comment": "Documented ship-to-ship engagements. `locked: true` marks pairs recorded as physically in contact — fallen aboard one another, lashed together, or foul in the rigging — which are the only pairs the position model is allowed to draw hull to hull. These drive (a) the reconstructed positions during the melee — an engaged pair is drawn close alongside — and (b) the broadside firing animation. Firing is generated ONLY from these structured engagements; it is never random, and it never changes any historical outcome. `intensity` scales the modelled rate of fire (a full broadside every 90–180 seconds at intensity 1.0, consistent with well-drilled crews of the period), not the outcome.",
   "confidence": "high-confidence-reconstruction",
-  "sources": ["nelson-dispatch", "adkin-2005", "goodwin-2005", "clayton-craig-2004", "wikipedia-oob"],
+  "sources": [
+    "nelson-dispatch",
+    "adkin-2005",
+    "goodwin-2005",
+    "clayton-craig-2004",
+    "wikipedia-oob"
+  ],
   "note": "Pairings and their broad sequence are well attested; the precise minute at which each pair opened and ceased fire is a reconstruction bounded by the documented events in events.json.",
   "engagements": [
-    { "a": "gb-royal-sovereign", "b": "fr-fougueux", "start": "11:50", "end": "12:20", "intensity": 0.8 },
-    { "a": "gb-royal-sovereign", "b": "es-santa-ana", "start": "12:10", "end": "15:00", "intensity": 1.0, "primary": true },
-    { "a": "gb-royal-sovereign", "b": "fr-indomptable", "start": "12:25", "end": "13:10", "intensity": 0.5 },
-    { "a": "gb-royal-sovereign", "b": "es-san-leandro", "start": "12:20", "end": "12:55", "intensity": 0.4 },
-    { "a": "gb-royal-sovereign", "b": "es-san-justo", "start": "12:20", "end": "12:50", "intensity": 0.4 },
-
-    { "a": "gb-belleisle", "b": "fr-fougueux", "start": "12:20", "end": "13:10", "intensity": 0.9, "primary": true },
-    { "a": "gb-belleisle", "b": "fr-achille", "start": "13:00", "end": "14:10", "intensity": 0.8 },
-    { "a": "gb-belleisle", "b": "es-argonauta", "start": "13:30", "end": "15:25", "intensity": 0.7 },
-    { "a": "gb-belleisle", "b": "fr-aigle", "start": "13:20", "end": "13:55", "intensity": 0.6 },
-    { "a": "gb-belleisle", "b": "es-san-justo", "start": "13:00", "end": "13:30", "intensity": 0.4 },
-
-    { "a": "gb-mars", "b": "fr-pluton", "start": "12:25", "end": "14:00", "intensity": 0.9, "primary": true },
-    { "a": "gb-mars", "b": "es-monarca", "start": "12:20", "end": "13:00", "intensity": 0.6 },
-    { "a": "gb-mars", "b": "fr-fougueux", "start": "12:35", "end": "13:05", "intensity": 0.5 },
-    { "a": "gb-mars", "b": "fr-algesiras", "start": "13:05", "end": "13:45", "intensity": 0.5 },
-
-    { "a": "gb-tonnant", "b": "fr-algesiras", "start": "12:40", "end": "14:30", "intensity": 1.0, "primary": true, "locked": true, "lockedNote": "Algésiras ran her bowsprit into Tonnant's mizzen rigging and the two lay locked together while her boarders were repelled." },
-    { "a": "gb-tonnant", "b": "es-monarca", "start": "12:45", "end": "13:20", "intensity": 0.5 },
-    { "a": "gb-tonnant", "b": "es-san-juan-nepomuceno", "start": "13:30", "end": "14:20", "intensity": 0.5 },
-
-    { "a": "gb-bellerophon", "b": "fr-aigle", "start": "12:35", "end": "13:40", "intensity": 1.0, "primary": true, "locked": true, "lockedNote": "Aigle fell aboard Bellerophon and the two ships fought muzzle to muzzle, grenades from Aigle's tops setting Bellerophon's deck alight." },
-    { "a": "gb-bellerophon", "b": "es-monarca", "start": "12:30", "end": "14:45", "intensity": 0.8 },
-    { "a": "gb-bellerophon", "b": "es-bahama", "start": "12:50", "end": "13:30", "intensity": 0.5 },
-    { "a": "gb-bellerophon", "b": "fr-swiftsure", "start": "13:00", "end": "13:35", "intensity": 0.5 },
-
-    { "a": "gb-colossus", "b": "fr-swiftsure", "start": "12:50", "end": "15:50", "intensity": 0.9, "primary": true },
-    { "a": "gb-colossus", "b": "fr-argonaute", "start": "12:55", "end": "13:40", "intensity": 0.8 },
-    { "a": "gb-colossus", "b": "es-bahama", "start": "13:20", "end": "14:35", "intensity": 0.9 },
-
-    { "a": "gb-achille", "b": "es-montanes", "start": "13:00", "end": "13:40", "intensity": 0.7 },
-    { "a": "gb-achille", "b": "es-argonauta", "start": "13:45", "end": "15:25", "intensity": 0.9, "primary": true },
-    { "a": "gb-achille", "b": "fr-berwick", "start": "15:40", "end": "17:10", "intensity": 0.8 },
-
-    { "a": "gb-revenge", "b": "fr-aigle", "start": "12:55", "end": "13:35", "intensity": 0.6 },
-    { "a": "gb-revenge", "b": "es-san-ildefonso", "start": "13:10", "end": "14:00", "intensity": 0.6 },
-    { "a": "gb-revenge", "b": "fr-achille", "start": "13:20", "end": "14:20", "intensity": 0.7 },
-    { "a": "gb-revenge", "b": "es-principe-de-asturias", "start": "13:30", "end": "14:40", "intensity": 0.8, "primary": true },
-
-    { "a": "gb-defiance", "b": "fr-aigle", "start": "14:10", "end": "15:30", "intensity": 1.0, "primary": true, "locked": true, "lockedNote": "Defiance lashed herself to Aigle to carry her by boarding." },
-    { "a": "gb-defiance", "b": "es-san-juan-nepomuceno", "start": "15:40", "end": "16:15", "intensity": 0.6 },
-    { "a": "gb-defiance", "b": "fr-berwick", "start": "15:00", "end": "15:35", "intensity": 0.5 },
-
-    { "a": "gb-dreadnought", "b": "es-san-juan-nepomuceno", "start": "15:10", "end": "16:15", "intensity": 0.9, "primary": true },
-    { "a": "gb-dreadnought", "b": "es-principe-de-asturias", "start": "16:20", "end": "17:10", "intensity": 0.7 },
-
-    { "a": "gb-swiftsure", "b": "fr-achille", "start": "14:30", "end": "16:00", "intensity": 0.8, "primary": true },
-    { "a": "gb-swiftsure", "b": "fr-berwick", "start": "16:10", "end": "17:10", "intensity": 0.7 },
-
-    { "a": "gb-polyphemus", "b": "fr-achille", "start": "14:40", "end": "15:40", "intensity": 0.7, "primary": true },
-    { "a": "gb-polyphemus", "b": "es-neptuno", "start": "16:20", "end": "17:00", "intensity": 0.5 },
-
-    { "a": "gb-thunderer", "b": "es-principe-de-asturias", "start": "14:20", "end": "15:20", "intensity": 0.7, "primary": true },
-    { "a": "gb-thunderer", "b": "es-san-ildefonso", "start": "15:20", "end": "15:35", "intensity": 0.5 },
-    { "a": "gb-thunderer", "b": "es-neptuno", "start": "16:15", "end": "17:00", "intensity": 0.6 },
-
-    { "a": "gb-defence", "b": "fr-berwick", "start": "14:00", "end": "15:00", "intensity": 0.7 },
-    { "a": "gb-defence", "b": "es-san-ildefonso", "start": "14:40", "end": "15:35", "intensity": 0.9, "primary": true },
-
-    { "a": "gb-prince", "b": "fr-achille", "start": "15:20", "end": "17:30", "intensity": 0.9, "primary": true },
-    { "a": "gb-prince", "b": "es-santisima-trinidad", "start": "14:20", "end": "15:10", "intensity": 0.7 },
-
-    { "a": "gb-victory", "b": "fr-bucentaure", "start": "12:45", "end": "13:05", "intensity": 1.0 },
-    { "a": "gb-victory", "b": "fr-redoutable", "start": "12:55", "end": "14:20", "intensity": 1.0, "primary": true, "locked": true, "lockedNote": "Redoutable fell aboard Victory and the two remained foul of one another for the rest of the action." },
-    { "a": "gb-victory", "b": "fr-neptune", "start": "12:40", "end": "13:15", "intensity": 0.6 },
-
-    { "a": "gb-temeraire", "b": "fr-redoutable", "start": "13:05", "end": "14:20", "intensity": 1.0, "primary": true, "locked": true, "lockedNote": "Téméraire ran aboard Redoutable on the side away from Victory, making three ships fast together." },
-    { "a": "gb-temeraire", "b": "fr-fougueux", "start": "13:20", "end": "14:00", "intensity": 0.9, "locked": true, "lockedNote": "Fougueux ran into Téméraire's starboard side and was lashed there and boarded, completing the four ships locked together." },
-
-    { "a": "gb-neptune", "b": "fr-bucentaure", "start": "13:00", "end": "14:15", "intensity": 0.9 },
-    { "a": "gb-neptune", "b": "es-santisima-trinidad", "start": "13:10", "end": "15:10", "intensity": 1.0, "primary": true },
-    { "a": "gb-neptune", "b": "fr-redoutable", "start": "13:00", "end": "13:25", "intensity": 0.4 },
-
-    { "a": "gb-conqueror", "b": "fr-bucentaure", "start": "13:25", "end": "14:15", "intensity": 1.0, "primary": true },
-    { "a": "gb-conqueror", "b": "es-santisima-trinidad", "start": "13:40", "end": "14:50", "intensity": 0.7 },
-    { "a": "gb-conqueror", "b": "es-san-agustin", "start": "14:30", "end": "15:00", "intensity": 0.5 },
-
-    { "a": "gb-leviathan", "b": "es-san-agustin", "start": "13:40", "end": "15:00", "intensity": 1.0, "primary": true },
-    { "a": "gb-leviathan", "b": "es-santisima-trinidad", "start": "13:20", "end": "13:40", "intensity": 0.6 },
-    { "a": "gb-leviathan", "b": "es-neptuno", "start": "15:20", "end": "16:00", "intensity": 0.5 },
-
-    { "a": "gb-britannia", "b": "es-santisima-trinidad", "start": "13:45", "end": "15:10", "intensity": 0.8, "primary": true },
-    { "a": "gb-britannia", "b": "fr-bucentaure", "start": "13:40", "end": "14:15", "intensity": 0.5 },
-    { "a": "gb-britannia", "b": "es-rayo", "start": "15:30", "end": "16:20", "intensity": 0.4 },
-
-    { "a": "gb-agamemnon", "b": "es-santisima-trinidad", "start": "14:00", "end": "15:10", "intensity": 0.7, "primary": true },
-    { "a": "gb-agamemnon", "b": "fr-intrepide", "start": "15:20", "end": "16:20", "intensity": 0.7 },
-
-    { "a": "gb-ajax", "b": "fr-intrepide", "start": "15:00", "end": "16:45", "intensity": 0.7, "primary": true },
-    { "a": "gb-ajax", "b": "es-argonauta", "start": "14:10", "end": "14:50", "intensity": 0.4 },
-
-    { "a": "gb-orion", "b": "fr-swiftsure", "start": "14:00", "end": "14:40", "intensity": 0.6 },
-    { "a": "gb-orion", "b": "fr-intrepide", "start": "15:30", "end": "16:45", "intensity": 1.0, "primary": true },
-    { "a": "gb-orion", "b": "es-bahama", "start": "13:50", "end": "14:35", "intensity": 0.5 },
-
-    { "a": "gb-minotaur", "b": "es-neptuno", "start": "15:40", "end": "17:00", "intensity": 1.0, "primary": true },
-    { "a": "gb-minotaur", "b": "fr-formidable", "start": "15:45", "end": "16:15", "intensity": 0.6 },
-
-    { "a": "gb-spartiate", "b": "es-neptuno", "start": "15:45", "end": "17:00", "intensity": 0.9, "primary": true },
-    { "a": "gb-spartiate", "b": "fr-formidable", "start": "15:45", "end": "16:15", "intensity": 0.6 },
-
-    { "a": "gb-africa", "b": "es-santisima-trinidad", "start": "12:30", "end": "13:20", "intensity": 0.6 },
-    { "a": "gb-africa", "b": "fr-intrepide", "start": "14:40", "end": "16:00", "intensity": 0.8, "primary": true },
-    { "a": "gb-africa", "b": "es-neptuno", "start": "12:10", "end": "12:40", "intensity": 0.4 },
-
-    { "a": "gb-victory", "b": "es-santisima-trinidad", "start": "12:35", "end": "12:50", "intensity": 0.4 },
-    { "a": "gb-mars", "b": "es-san-juan-nepomuceno", "start": "12:15", "end": "12:40", "intensity": 0.4 },
-    { "a": "gb-revenge", "b": "fr-argonaute", "start": "12:50", "end": "13:20", "intensity": 0.4 }
+    {
+      "a": "gb-royal-sovereign",
+      "b": "fr-fougueux",
+      "start": "11:50",
+      "end": "12:20",
+      "openingSalvo": {
+        "by": "fr-fougueux",
+        "at": "11:50",
+        "intensity": 0.35,
+        "sources": [
+          "rmg-timeline",
+          "victory-log",
+          "nelson-dispatch"
+        ],
+        "note": "Fougueux fired the first shots of the battle at Royal Sovereign at about ten to twelve, at long range as the lee column came down on the line. This is a documented event, not a product of the firing model, and it is drawn and sounded whatever the reconstructed geometry says: at 11:50 this reconstruction has the two ships about 1 560 m apart, which is beyond the range at which generated gunfire is drawn, and the generated sequence would otherwise open eleven minutes late and with the wrong ship. The low intensity is the long range."
+      },
+      "intensity": 0.8
+    },
+    {
+      "a": "gb-royal-sovereign",
+      "b": "es-santa-ana",
+      "start": "12:10",
+      "end": "15:00",
+      "intensity": 1.0,
+      "primary": true
+    },
+    {
+      "a": "gb-royal-sovereign",
+      "b": "fr-indomptable",
+      "start": "12:25",
+      "end": "13:10",
+      "intensity": 0.5
+    },
+    {
+      "a": "gb-royal-sovereign",
+      "b": "es-san-leandro",
+      "start": "12:20",
+      "end": "12:55",
+      "intensity": 0.4
+    },
+    {
+      "a": "gb-royal-sovereign",
+      "b": "es-san-justo",
+      "start": "12:20",
+      "end": "12:50",
+      "intensity": 0.4
+    },
+    {
+      "a": "gb-belleisle",
+      "b": "fr-fougueux",
+      "start": "12:20",
+      "end": "13:10",
+      "intensity": 0.9,
+      "primary": true
+    },
+    {
+      "a": "gb-belleisle",
+      "b": "fr-achille",
+      "start": "13:00",
+      "end": "14:10",
+      "intensity": 0.8
+    },
+    {
+      "a": "gb-belleisle",
+      "b": "es-argonauta",
+      "start": "13:30",
+      "end": "15:25",
+      "intensity": 0.7
+    },
+    {
+      "a": "gb-belleisle",
+      "b": "fr-aigle",
+      "start": "13:20",
+      "end": "13:55",
+      "intensity": 0.6
+    },
+    {
+      "a": "gb-belleisle",
+      "b": "es-san-justo",
+      "start": "13:00",
+      "end": "13:30",
+      "intensity": 0.4
+    },
+    {
+      "a": "gb-mars",
+      "b": "fr-pluton",
+      "start": "12:25",
+      "end": "14:00",
+      "intensity": 0.9,
+      "primary": true
+    },
+    {
+      "a": "gb-mars",
+      "b": "es-monarca",
+      "start": "12:20",
+      "end": "13:00",
+      "intensity": 0.6
+    },
+    {
+      "a": "gb-mars",
+      "b": "fr-fougueux",
+      "start": "12:35",
+      "end": "13:05",
+      "intensity": 0.5
+    },
+    {
+      "a": "gb-mars",
+      "b": "fr-algesiras",
+      "start": "13:05",
+      "end": "13:45",
+      "intensity": 0.5
+    },
+    {
+      "a": "gb-tonnant",
+      "b": "fr-algesiras",
+      "start": "12:40",
+      "end": "14:30",
+      "intensity": 1.0,
+      "primary": true,
+      "locked": true,
+      "lockedNote": "Algésiras ran her bowsprit into Tonnant's mizzen rigging and the two lay locked together while her boarders were repelled."
+    },
+    {
+      "a": "gb-tonnant",
+      "b": "es-monarca",
+      "start": "12:45",
+      "end": "13:20",
+      "intensity": 0.5
+    },
+    {
+      "a": "gb-tonnant",
+      "b": "es-san-juan-nepomuceno",
+      "start": "13:30",
+      "end": "14:20",
+      "intensity": 0.5
+    },
+    {
+      "a": "gb-bellerophon",
+      "b": "fr-aigle",
+      "start": "12:35",
+      "end": "13:40",
+      "intensity": 1.0,
+      "primary": true,
+      "locked": true,
+      "lockedNote": "Aigle fell aboard Bellerophon and the two ships fought muzzle to muzzle, grenades from Aigle's tops setting Bellerophon's deck alight."
+    },
+    {
+      "a": "gb-bellerophon",
+      "b": "es-monarca",
+      "start": "12:30",
+      "end": "14:45",
+      "intensity": 0.8
+    },
+    {
+      "a": "gb-bellerophon",
+      "b": "es-bahama",
+      "start": "12:50",
+      "end": "13:30",
+      "intensity": 0.5
+    },
+    {
+      "a": "gb-bellerophon",
+      "b": "fr-swiftsure",
+      "start": "13:00",
+      "end": "13:35",
+      "intensity": 0.5
+    },
+    {
+      "a": "gb-colossus",
+      "b": "fr-swiftsure",
+      "start": "12:50",
+      "end": "15:50",
+      "intensity": 0.9,
+      "primary": true
+    },
+    {
+      "a": "gb-colossus",
+      "b": "fr-argonaute",
+      "start": "12:55",
+      "end": "13:40",
+      "intensity": 0.8
+    },
+    {
+      "a": "gb-colossus",
+      "b": "es-bahama",
+      "start": "13:20",
+      "end": "14:35",
+      "intensity": 0.9
+    },
+    {
+      "a": "gb-achille",
+      "b": "es-montanes",
+      "start": "13:00",
+      "end": "13:40",
+      "intensity": 0.7
+    },
+    {
+      "a": "gb-achille",
+      "b": "es-argonauta",
+      "start": "13:45",
+      "end": "15:25",
+      "intensity": 0.9,
+      "primary": true
+    },
+    {
+      "a": "gb-achille",
+      "b": "fr-berwick",
+      "start": "15:40",
+      "end": "17:10",
+      "intensity": 0.8
+    },
+    {
+      "a": "gb-revenge",
+      "b": "fr-aigle",
+      "start": "12:55",
+      "end": "13:35",
+      "intensity": 0.6
+    },
+    {
+      "a": "gb-revenge",
+      "b": "es-san-ildefonso",
+      "start": "13:10",
+      "end": "14:00",
+      "intensity": 0.6
+    },
+    {
+      "a": "gb-revenge",
+      "b": "fr-achille",
+      "start": "13:20",
+      "end": "14:20",
+      "intensity": 0.7
+    },
+    {
+      "a": "gb-revenge",
+      "b": "es-principe-de-asturias",
+      "start": "13:30",
+      "end": "14:40",
+      "intensity": 0.8,
+      "primary": true
+    },
+    {
+      "a": "gb-defiance",
+      "b": "fr-aigle",
+      "start": "14:10",
+      "end": "15:30",
+      "intensity": 1.0,
+      "primary": true,
+      "locked": true,
+      "lockedNote": "Defiance lashed herself to Aigle to carry her by boarding."
+    },
+    {
+      "a": "gb-defiance",
+      "b": "es-san-juan-nepomuceno",
+      "start": "15:40",
+      "end": "16:15",
+      "intensity": 0.6
+    },
+    {
+      "a": "gb-defiance",
+      "b": "fr-berwick",
+      "start": "15:00",
+      "end": "15:35",
+      "intensity": 0.5
+    },
+    {
+      "a": "gb-dreadnought",
+      "b": "es-san-juan-nepomuceno",
+      "start": "15:10",
+      "end": "16:15",
+      "intensity": 0.9,
+      "primary": true
+    },
+    {
+      "a": "gb-dreadnought",
+      "b": "es-principe-de-asturias",
+      "start": "16:20",
+      "end": "17:10",
+      "intensity": 0.7
+    },
+    {
+      "a": "gb-swiftsure",
+      "b": "fr-achille",
+      "start": "14:30",
+      "end": "16:00",
+      "intensity": 0.8,
+      "primary": true
+    },
+    {
+      "a": "gb-swiftsure",
+      "b": "fr-berwick",
+      "start": "16:10",
+      "end": "17:10",
+      "intensity": 0.7
+    },
+    {
+      "a": "gb-polyphemus",
+      "b": "fr-achille",
+      "start": "14:40",
+      "end": "15:40",
+      "intensity": 0.7,
+      "primary": true
+    },
+    {
+      "a": "gb-polyphemus",
+      "b": "es-neptuno",
+      "start": "16:20",
+      "end": "17:00",
+      "intensity": 0.5
+    },
+    {
+      "a": "gb-thunderer",
+      "b": "es-principe-de-asturias",
+      "start": "14:20",
+      "end": "15:20",
+      "intensity": 0.7,
+      "primary": true
+    },
+    {
+      "a": "gb-thunderer",
+      "b": "es-san-ildefonso",
+      "start": "15:20",
+      "end": "15:35",
+      "intensity": 0.5
+    },
+    {
+      "a": "gb-thunderer",
+      "b": "es-neptuno",
+      "start": "16:15",
+      "end": "17:00",
+      "intensity": 0.6
+    },
+    {
+      "a": "gb-defence",
+      "b": "fr-berwick",
+      "start": "14:00",
+      "end": "15:00",
+      "intensity": 0.7
+    },
+    {
+      "a": "gb-defence",
+      "b": "es-san-ildefonso",
+      "start": "14:40",
+      "end": "15:35",
+      "intensity": 0.9,
+      "primary": true
+    },
+    {
+      "a": "gb-prince",
+      "b": "fr-achille",
+      "start": "15:20",
+      "end": "17:30",
+      "intensity": 0.9,
+      "primary": true
+    },
+    {
+      "a": "gb-prince",
+      "b": "es-santisima-trinidad",
+      "start": "14:20",
+      "end": "15:10",
+      "intensity": 0.7
+    },
+    {
+      "a": "gb-victory",
+      "b": "fr-bucentaure",
+      "start": "12:45",
+      "end": "13:05",
+      "intensity": 1.0
+    },
+    {
+      "a": "gb-victory",
+      "b": "fr-redoutable",
+      "start": "12:55",
+      "end": "14:20",
+      "intensity": 1.0,
+      "primary": true,
+      "locked": true,
+      "lockedNote": "Redoutable fell aboard Victory and the two remained foul of one another for the rest of the action."
+    },
+    {
+      "a": "gb-victory",
+      "b": "fr-neptune",
+      "start": "12:40",
+      "end": "13:15",
+      "intensity": 0.6
+    },
+    {
+      "a": "gb-temeraire",
+      "b": "fr-redoutable",
+      "start": "13:05",
+      "end": "14:20",
+      "intensity": 1.0,
+      "primary": true,
+      "locked": true,
+      "lockedNote": "Téméraire ran aboard Redoutable on the side away from Victory, making three ships fast together."
+    },
+    {
+      "a": "gb-temeraire",
+      "b": "fr-fougueux",
+      "start": "13:20",
+      "end": "14:00",
+      "intensity": 0.9,
+      "locked": true,
+      "lockedNote": "Fougueux ran into Téméraire's starboard side and was lashed there and boarded, completing the four ships locked together."
+    },
+    {
+      "a": "gb-neptune",
+      "b": "fr-bucentaure",
+      "start": "13:00",
+      "end": "14:15",
+      "intensity": 0.9
+    },
+    {
+      "a": "gb-neptune",
+      "b": "es-santisima-trinidad",
+      "start": "13:10",
+      "end": "15:10",
+      "intensity": 1.0,
+      "primary": true
+    },
+    {
+      "a": "gb-neptune",
+      "b": "fr-redoutable",
+      "start": "13:00",
+      "end": "13:25",
+      "intensity": 0.4
+    },
+    {
+      "a": "gb-conqueror",
+      "b": "fr-bucentaure",
+      "start": "13:25",
+      "end": "14:15",
+      "intensity": 1.0,
+      "primary": true
+    },
+    {
+      "a": "gb-conqueror",
+      "b": "es-santisima-trinidad",
+      "start": "13:40",
+      "end": "14:50",
+      "intensity": 0.7
+    },
+    {
+      "a": "gb-conqueror",
+      "b": "es-san-agustin",
+      "start": "14:30",
+      "end": "15:00",
+      "intensity": 0.5
+    },
+    {
+      "a": "gb-leviathan",
+      "b": "es-san-agustin",
+      "start": "13:40",
+      "end": "15:00",
+      "intensity": 1.0,
+      "primary": true
+    },
+    {
+      "a": "gb-leviathan",
+      "b": "es-santisima-trinidad",
+      "start": "13:20",
+      "end": "13:40",
+      "intensity": 0.6
+    },
+    {
+      "a": "gb-leviathan",
+      "b": "es-neptuno",
+      "start": "15:20",
+      "end": "16:00",
+      "intensity": 0.5
+    },
+    {
+      "a": "gb-britannia",
+      "b": "es-santisima-trinidad",
+      "start": "13:45",
+      "end": "15:10",
+      "intensity": 0.8,
+      "primary": true
+    },
+    {
+      "a": "gb-britannia",
+      "b": "fr-bucentaure",
+      "start": "13:40",
+      "end": "14:15",
+      "intensity": 0.5
+    },
+    {
+      "a": "gb-britannia",
+      "b": "es-rayo",
+      "start": "15:30",
+      "end": "16:20",
+      "intensity": 0.4
+    },
+    {
+      "a": "gb-agamemnon",
+      "b": "es-santisima-trinidad",
+      "start": "14:00",
+      "end": "15:10",
+      "intensity": 0.7,
+      "primary": true
+    },
+    {
+      "a": "gb-agamemnon",
+      "b": "fr-intrepide",
+      "start": "15:20",
+      "end": "16:20",
+      "intensity": 0.7
+    },
+    {
+      "a": "gb-ajax",
+      "b": "fr-intrepide",
+      "start": "15:00",
+      "end": "16:45",
+      "intensity": 0.7,
+      "primary": true
+    },
+    {
+      "a": "gb-ajax",
+      "b": "es-argonauta",
+      "start": "14:10",
+      "end": "14:50",
+      "intensity": 0.4
+    },
+    {
+      "a": "gb-orion",
+      "b": "fr-swiftsure",
+      "start": "14:00",
+      "end": "14:40",
+      "intensity": 0.6
+    },
+    {
+      "a": "gb-orion",
+      "b": "fr-intrepide",
+      "start": "15:30",
+      "end": "16:45",
+      "intensity": 1.0,
+      "primary": true
+    },
+    {
+      "a": "gb-orion",
+      "b": "es-bahama",
+      "start": "13:50",
+      "end": "14:35",
+      "intensity": 0.5
+    },
+    {
+      "a": "gb-minotaur",
+      "b": "es-neptuno",
+      "start": "15:40",
+      "end": "17:00",
+      "intensity": 1.0,
+      "primary": true
+    },
+    {
+      "a": "gb-minotaur",
+      "b": "fr-formidable",
+      "start": "15:45",
+      "end": "16:15",
+      "intensity": 0.6
+    },
+    {
+      "a": "gb-spartiate",
+      "b": "es-neptuno",
+      "start": "15:45",
+      "end": "17:00",
+      "intensity": 0.9,
+      "primary": true
+    },
+    {
+      "a": "gb-spartiate",
+      "b": "fr-formidable",
+      "start": "15:45",
+      "end": "16:15",
+      "intensity": 0.6
+    },
+    {
+      "a": "gb-africa",
+      "b": "es-santisima-trinidad",
+      "start": "12:30",
+      "end": "13:20",
+      "intensity": 0.6
+    },
+    {
+      "a": "gb-africa",
+      "b": "fr-intrepide",
+      "start": "14:40",
+      "end": "16:00",
+      "intensity": 0.8,
+      "primary": true
+    },
+    {
+      "a": "gb-africa",
+      "b": "es-neptuno",
+      "start": "12:10",
+      "end": "12:40",
+      "intensity": 0.4
+    },
+    {
+      "a": "gb-victory",
+      "b": "es-santisima-trinidad",
+      "start": "12:35",
+      "end": "12:50",
+      "intensity": 0.4
+    },
+    {
+      "a": "gb-mars",
+      "b": "es-san-juan-nepomuceno",
+      "start": "12:15",
+      "end": "12:40",
+      "intensity": 0.4
+    },
+    {
+      "a": "gb-revenge",
+      "b": "fr-argonaute",
+      "start": "12:50",
+      "end": "13:20",
+      "intensity": 0.4
+    }
   ]
 }

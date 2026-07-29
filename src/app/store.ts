@@ -22,6 +22,15 @@ export interface Settings {
   showProjectedTrack: boolean;
   showUserTrack: boolean;
   effectsDensity: 'low' | 'medium' | 'high';
+  /**
+   * How far out the fine detail on a vessel survives.
+   *
+   * Yards, canvas, heel, the gunport ripple and the splinters are computed for
+   * every hull whether or not they cover a pixel. This moves the zoom bands
+   * over which each fades out, so a fast machine can keep them at a wider view
+   * and a slow one can bring them in.
+   */
+  detailPreference: 'lean' | 'standard' | 'rich';
   lowPower: boolean;
   reducedMotion: boolean;
   colourBlindMode: boolean;
@@ -54,6 +63,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showProjectedTrack: false,
   showUserTrack: true,
   effectsDensity: 'medium',
+  detailPreference: 'standard',
   lowPower: false,
   reducedMotion: false,
   colourBlindMode: false,

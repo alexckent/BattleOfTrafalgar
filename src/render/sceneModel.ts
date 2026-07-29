@@ -13,6 +13,7 @@ import {
   type Broadside,
 } from './effects';
 import { detailLevel, type CameraState } from './camera';
+import { detailBudget, type DetailBudget } from './detail';
 import { hullDimensions, sailSet } from './shipArt';
 import type { RenderFrame } from './types';
 
@@ -80,12 +81,22 @@ export interface SceneModel {
   userAccuracyM: number | null;
   userTrackWorld: { x: number; y: number }[];
   detail: ReturnType<typeof detailLevel>;
+  /**
+   * How much per-vessel detail is worth drawing at this zoom, 0–1 per feature.
+   * Both backends read it rather than deciding for themselves, so the fallback
+   * thins out at exactly the same distances as the WebGL chart.
+   */
+  budget: DetailBudget;
   smokeBudget: number;
 }
 
 export function buildScene(dataset: Dataset, proj: Projection, frame: RenderFrame): SceneModel {
   const { timeMs, fleet, options, camera } = frame;
   const detail = detailLevel(camera);
+  const budget = detailBudget(camera, {
+    preference: options.detailPreference,
+    reducedMotion: options.reducedMotion,
+  });
   const vessels: VesselVisual[] = [];
   const vesselById = new Map<string, VesselVisual>();
 
@@ -125,11 +136,19 @@ export function buildScene(dataset: Dataset, proj: Projection, frame: RenderFram
       beamM: dims.beamM,
       decks: ship.decks ?? 2,
       standingMasts: Math.max(0, dims.masts - state.mastsLost),
-      sailSet: sailSet(state.status, state.damage, Math.max(0, dims.masts - state.mastsLost)),
-      // A wreck rolls more heavily than a ship under command.
+      /*
+       * Canvas and heel are both faded out with the zoom: at the width where
+       * a hull is a few pixels long neither can be made out, and computing
+       * them for seventy-three vessels is the work that costs frames in the
+       * melee. Zero here means the renderers skip the geometry entirely.
+       */
+      sailSet: budget.sails <= 0 ? 0 : sailSet(state.status, state.damage, Math.max(0, dims.masts - state.mastsLost)),
       roll:
-        shipRoll(ship.id, timeMs, options.reducedMotion) *
-        (destroyedAgeMs !== null || isDeadInTheWater(state) ? 1.8 : 1),
+        budget.roll <= 0
+          ? 0
+          : shipRoll(ship.id, timeMs, options.reducedMotion) *
+            budget.roll *
+            (destroyedAgeMs !== null || isDeadInTheWater(state) ? 1.8 : 1),
       destroyedAgeMs,
       destroyedBy: state.destroyedBy,
       selected: options.selectedShipId === ship.id,
@@ -188,6 +207,7 @@ export function buildScene(dataset: Dataset, proj: Projection, frame: RenderFram
     vessels,
     broadsides,
     gunnery,
+    budget,
     vesselById,
     selectedPast,
     selectedFuture,
