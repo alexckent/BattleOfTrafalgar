@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { audioEngine } from '@/audio/engine';
-import { gunsBetween, proximityFor } from '@/audio/battleAudio';
+import { gunsBetween, impactsBetween, proximityFor } from '@/audio/battleAudio';
 import { Controls } from '@/components/Controls';
 import { DispatchFeed } from '@/components/DispatchPanel';
 import { MainMenu } from '@/components/MainMenu';
@@ -32,7 +32,6 @@ import { HeadingSmoother, selectHeading, type HeadingSource } from '@/geo/headin
 import { createProjection } from '@/geo/projection';
 import { useGeolocation } from '@/gps/useGeolocation';
 import { serviceWorkerStatus, subscribeServiceWorker, type ServiceWorkerStatus } from '@/offline/register';
-import { SHOT_FLIGHT_MS } from '@/render/effects';
 import { getPalette, statusLabel } from '@/render/palette';
 import { worldToScreen } from '@/render/camera';
 import type { RenderOptions, RendererStats } from '@/render/types';
@@ -446,13 +445,24 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         locate,
       )) {
         audioEngine.cannon(gun.proximity);
-        /*
-         * The shot arriving is a quieter, drier sound a moment later — and the
-         * moment is the one the splashes and the splinters use, so what is
-         * heard striking is what is seen striking. It was 260 ms against a
-         * visual flight time of 700.
-         */
-        window.setTimeout(() => audioEngine.impact(gun.proximity * 0.6), SHOT_FLIGHT_MS);
+      }
+      /*
+       * And the shots arriving, which is a separate crossing of the historical
+       * clock rather than a timer. A ball takes `SHOT_FLIGHT_MS` of historical
+       * time to get there — the same delay the splashes and the splinters are
+       * drawn with — so what is heard striking is what is seen striking, at
+       * every playback speed, and there is nothing pending to outlive a pause,
+       * a seek, or the sound being turned off.
+       */
+      for (const gun of impactsBetween(
+        dataset.timeline.engagements,
+        reconstruct(now),
+        last,
+        now,
+        proximityOf,
+        locate,
+      )) {
+        audioEngine.impact(gun.proximity * 0.6);
       }
       last = now;
     }, 140);
@@ -474,6 +484,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
       showProjectedTrack: settings.showProjectedTrack,
       showUserTrack: settings.showUserTrack,
       effectsDensity: settings.effectsDensity,
+      detailPreference: settings.detailPreference,
       lowPower: settings.lowPower,
       reducedMotion: settings.reducedMotion,
       selectedShipId,
@@ -802,17 +813,6 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
       // No point naming her twice: many dispatches open with the ship's name.
       ship: name && !sentence.startsWith(name) ? name : null,
       text: sentence,
-      /*
-       * Enough to take the chart to what the line is describing when it is
-       * tapped. The flash used to answer a tap by opening the panel over the
-       * top of the battle, which is the opposite of what somebody reading
-       * "Victory passes under Bucentaure's stern" wants to happen next.
-       */
-      moment: {
-        timeMs: newest.timeMs,
-        ships: newest.shipIds,
-        primaryShipId: newest.primaryShipId,
-      },
     };
   }, [settings.showDispatchFlash, panelOpen, dataset, timeMs, projection, shipName]);
 
@@ -978,7 +978,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         />
         ) : null}
 
-        <div className="app__topleft">
+        <div className="app__topleft" data-chart-overlay>
           {settings.showCompass ? (
             <CompassRose
               rotationDeg={chartRotationForCompass}
@@ -996,19 +996,24 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
             */}
           {settings.showDispatchFlash && !panelOpen ? (
             <DispatchFlash
-              text={flashDispatch?.text ?? null}
-              ship={flashDispatch?.ship ?? null}
-              onOpen={() => {
+              flash={flashDispatch}
+              onOpen={(id) => {
                 /*
                  * Take the chart to it: back to the moment the dispatch
                  * describes, framed on the ships it names, with the principal
                  * one selected and followed. The panel is deliberately left
                  * shut — the whole point of the tap is to watch the action,
                  * and in portrait the panel would cover it.
+                 *
+                 * The dispatch is found by the id the flash was showing, not
+                 * by asking what is newest now: at 300× the newest has moved
+                 * on within a second of it being drawn, and a tap that
+                 * resolved against that could act on the wrong dispatch or,
+                 * worse, silently on none.
                  */
-                const moment = flashDispatch?.moment;
-                if (!moment) return;
-                focusOn(moment);
+                const d = dataset.dispatches.find((x) => x.id === id);
+                if (!d) return;
+                focusOn({ timeMs: d.timeMs, ships: d.shipIds, primaryShipId: d.primaryShipId });
                 /*
                  * And slow down enough to watch it. The flash carries
                  * dispatches up to four historical minutes old, which at 300×
@@ -1028,7 +1033,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
           ) : null}
         </div>
 
-        <div className="app__topright">
+        <div className="app__topright" data-chart-overlay>
           {gps.fix?.simulated ? <span className="pill pill--warn">SIMULATED GPS</span> : null}
           <button
             type="button"
@@ -1187,6 +1192,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
         <button
           type="button"
           className="app__panel-handle"
+          data-chart-overlay
           onClick={() => setAppState({ panelStage: nextPanelStage })}
           aria-expanded={panelOpen}
           aria-label={panelStageLabel}

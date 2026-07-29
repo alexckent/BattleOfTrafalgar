@@ -285,6 +285,26 @@ export interface Engagement {
   primary?: boolean;
   /** Recorded as physically in contact: fallen aboard, lashed, or foul. */
   locked?: boolean;
+  /**
+   * A documented opening salvo, where the record names one.
+   *
+   * The firing model generates broadsides from the engagement's start plus a
+   * hash-derived jitter, and the renderer drops any the reconstructed geometry
+   * cannot support. For the opening of the battle that produced gunfire eleven
+   * minutes late, from the wrong ship. Where the record says who fired first
+   * and when, it is stated here and neither the jitter, the pair ordering nor
+   * the effective-range filter may override it.
+   */
+  openingSalvo?: {
+    /** The ship the record names as firing. */
+    by: string;
+    at: string;
+    atMs: number;
+    /** Reduced for a long-range opening exchange. */
+    intensity: number;
+    sources: string[];
+    note: string;
+  } | null;
   /*
    * Evidence for this pairing in particular.
    *

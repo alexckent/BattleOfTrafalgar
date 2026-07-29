@@ -29,11 +29,17 @@ It is **not** complete, because:
 
 Those items are listed in full in the "Outstanding items" summary at the end of this file.
 
-Verified figures at the time of writing: **358 unit and integration tests pass**,
-**126 end-to-end tests pass** across the iPhone 12 Pro Max landscape and portrait profiles,
-**2 677 data-validation checks pass**, lint and strict type-checking are clean, the
+Verified figures at the time of writing: **396 unit and integration tests pass** — three
+consecutive full runs, after a flaky renderer test was given headroom below Vitest's own
+timeout — **126 end-to-end tests pass** across the iPhone 12 Pro Max landscape and portrait
+profiles, **2 677 data-validation checks pass**, lint and strict type-checking are clean, the
 production build succeeds, the offline verification passes 39 of 39 checks, and the package
 is **2.45 MB** against a 30 MB budget.
+
+> **These figures are from this working tree, not from the deployed site.** A reviewer found
+> the public deployment still serving 1.1.0 while the repository was at 1.1.1. Publishing is
+> a manual upload outside this repository, so nothing here can assert what is live: check the
+> version on the Diagnostics screen of the site itself.
 
 > **On these figures.** An external review found the numbers in this paragraph stale — this
 > file said 38 checks and 1.99 MB when the build passed 39 and measured 2.33 MB — and found
@@ -1039,3 +1045,21 @@ them real faults in work this file had just claimed as done.
 - **The educational trajectory overlay** remains achievable and unbuilt.
 - **The physical-iPhone, daylight, audio-output and aboard-ship checks** remain unverified, and
   are the reason the overall status at the head of this file is still NOT COMPLETE.
+
+---
+
+## Record of the third review
+
+A third pass found three P1 defects, two of them in fixes claimed complete by the second
+review. That is the pattern worth naming: each of these was reported fixed on the strength of
+the change being *made*, not on the strength of the failure being *reproduced and then gone*.
+
+| Finding | Status |
+| --- | --- |
+| The first-shot dispatch preceded any gunfire by eleven historical minutes: the generated sequence discarded its own first candidate to a negative jitter, made Royal Sovereign fire before Fougueux, and was then suppressed entirely by the 1 200 m range filter until 12:01 | **Fixed.** The documented opening salvo — Fougueux, 11:50 — is stated in `data/curated/engagements.json` with its sources, fires from the ship the record names, and is exempt from the range and firing-arc filters that the reconstruction's own geometry would otherwise apply to it. Nothing generated may precede it. Ten regression tests, including that the dispatch, the drawn broadside and the cannon audio cross the same timestamp |
+| The scroll-restoration fix still failed: `body.scrollTop` retained about 160 px, leaving a blank strip under the chart | **Fixed properly this time.** `window.scrollTo(0, 0)` does not clear an offset held on `document.body`. Both scrolling elements are now cleared, on load and on `pageshow` as well as at start-up, and the body is pinned to the viewport so there is nowhere for an offset to be applied. Four regression tests |
+| Impact audio still used a wall-clock timer for a historical delay | **Fixed properly this time.** The previous attempt divided the delay by the playback speed, which is arithmetic on top of the wrong mechanism. Impacts are now detected as a crossing of the historical clock, exactly as the guns are, so they land when the splinters are drawn at every speed — and there is nothing pending to survive a pause, a seek, or the sound being switched off |
+| The 18:00 "last guns fall silent" event contradicted the RMG chronology it cited, which puts the cessation of firing at 17:30 — where this dataset already has "Action ends" | **Fixed.** Relabelled as what it actually marks: Collingwood turning to the prizes and the weather. It no longer claims firing continued, and its confidence is `approximate` rather than `documented` |
+| The suite was still flaky: `settleQuiet`'s budget equalled Vitest's default five-second timeout, leaving no margin under load | **Fixed.** The wait is 2 500 ms and the test declares 20 000 ms, so the stabilisation can never be the thing that expires. Three consecutive full-suite runs pass |
+| Labels avoided each other but not the interface furniture | **Fixed.** Placement takes exclusion rectangles, measured from the DOM so they follow orientation, safe-area insets and whether the bar is showing. Pixi now measures text properly instead of estimating from character count |
+| The public deployment is still the older build | **Not actionable here.** Publishing to `files.alexkent.com` is a manual upload outside this repository. The build in this tree is current and verified; what is live is not something this repository can assert, and the header of this file now says so |

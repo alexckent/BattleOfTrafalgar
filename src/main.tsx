@@ -26,7 +26,24 @@ window.addEventListener('unhandledrejection', (e) => recordError(e.reason, 'unha
  * the belt to that pair of braces, for a reload that has already happened.
  */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-window.scrollTo(0, 0);
+/*
+ * `window.scrollTo(0, 0)` alone was not enough, and was reported still failing:
+ * the retained offset can sit on `document.body` rather than on the scrolling
+ * element the window API addresses, so the root element was left about 160 px
+ * above the viewport with a blank strip beneath it. Both are cleared
+ * explicitly, and again after load, because a browser may restore the offset
+ * after this module has run.
+ */
+function unscroll(): void {
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.documentElement.scrollLeft = 0;
+  document.body.scrollTop = 0;
+  document.body.scrollLeft = 0;
+}
+unscroll();
+window.addEventListener('load', unscroll);
+window.addEventListener('pageshow', unscroll);
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Root element missing from index.html');

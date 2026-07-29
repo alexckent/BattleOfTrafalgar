@@ -41,6 +41,7 @@ function frameAt(timeMs: number): RenderFrame {
       showProjectedTrack: false,
       showUserTrack: false,
       effectsDensity: 'medium',
+      detailPreference: 'standard',
       lowPower: false,
       reducedMotion: false,
       selectedShipId: null,

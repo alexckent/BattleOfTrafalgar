@@ -1,4 +1,4 @@
-import { placeGunnery, type Broadside, type VesselPlacement } from '@/render/effects';
+import { placeGunnery, SHOT_FLIGHT_MS, type Broadside, type VesselPlacement } from '@/render/effects';
 import type { FleetState } from '@/sim/state';
 import type { Engagement } from '@/types/data';
 
@@ -81,4 +81,36 @@ export function gunsBetween(
     .filter((gun) => gun.proximity > 0)
     .sort((a, b) => b.proximity - a.proximity)
     .slice(0, MAX_GUNS_PER_STEP);
+}
+
+/**
+ * The shots *arriving* in the interval the clock has just crossed.
+ *
+ * A ball took a moment to get there, and the splashes and the splinters are
+ * drawn `SHOT_FLIGHT_MS` of **historical** time after the flash. The sound used
+ * to be scheduled with `setTimeout`, which counts real time: at 120× the chart
+ * drew the strike about six milliseconds after the flash while the sound waited
+ * the full seven hundred, and a pending timer survived a pause, a seek, or the
+ * sound being turned off entirely.
+ *
+ * Detecting the crossing instead means the strike is heard exactly when it is
+ * seen at every playback speed, and that there is nothing pending to survive
+ * anything: the window is simply shifted back by the flight time.
+ */
+export function impactsBetween(
+  engagements: readonly Engagement[],
+  fleet: FleetState,
+  fromMs: number,
+  toMs: number,
+  proximityOf: (shipId: string) => number,
+  locate: (shipId: string) => VesselPlacement | null,
+): SoundedGun[] {
+  return gunsBetween(
+    engagements,
+    fleet,
+    fromMs - SHOT_FLIGHT_MS,
+    toMs - SHOT_FLIGHT_MS,
+    proximityOf,
+    locate,
+  );
 }
