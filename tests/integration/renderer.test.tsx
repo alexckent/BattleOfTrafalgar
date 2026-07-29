@@ -77,6 +77,7 @@ const options: RenderOptions = {
   showAllLabels: false,
   showProjectedTrack: false,
   showUserTrack: false,
+  showWakes: false,
   reducedMotion: true,
   lowPower: true,
   effectsDensity: 'low',

@@ -719,6 +719,11 @@ export function SettingsScreen({
           middle of the melee. Each one fades in over a range of zoom rather than appearing at a threshold, so there
           is no moment at which detail switches on. This moves those ranges.
         </p>
+        {toggle(
+          'showWakes',
+          'Wakes astern',
+          'A pale line of disturbed water behind each vessel under way. Off by default: in the very light airs of that morning a ship of the line left little to see.',
+        )}
         {toggle('lowPower', 'Low-power mode', 'Fewer particles and simpler drawing, for a long day on deck.')}
         {toggle('reducedMotion', 'Reduced motion', 'No smoke, wakes or easing. Follows your system setting by default.')}
         <p className="setting__note">

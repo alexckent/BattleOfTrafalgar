@@ -11,6 +11,8 @@ export interface RenderOptions {
   showAllLabels: boolean;
   showProjectedTrack: boolean;
   showUserTrack: boolean;
+  /** The pale line astern of a vessel under way. Off by default. */
+  showWakes: boolean;
   effectsDensity: 'low' | 'medium' | 'high';
   /**
    * How far out from the ships the fine detail survives.

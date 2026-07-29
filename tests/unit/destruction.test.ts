@@ -40,6 +40,7 @@ function frameAt(timeMs: number): RenderFrame {
       showAllLabels: false,
       showProjectedTrack: false,
       showUserTrack: false,
+      showWakes: false,
       effectsDensity: 'medium',
       detailPreference: 'standard',
       lowPower: false,

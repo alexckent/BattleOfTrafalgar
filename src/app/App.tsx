@@ -483,6 +483,7 @@ function BattleApp({ dataset }: { dataset: Dataset }): JSX.Element {
       showAllLabels: settings.showAllLabels,
       showProjectedTrack: settings.showProjectedTrack,
       showUserTrack: settings.showUserTrack,
+      showWakes: settings.showWakes,
       effectsDensity: settings.effectsDensity,
       detailPreference: settings.detailPreference,
       lowPower: settings.lowPower,

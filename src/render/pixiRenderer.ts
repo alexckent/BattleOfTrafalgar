@@ -667,7 +667,7 @@ export class PixiChartRenderer implements ChartRenderer {
       const wakeLen = Math.min(3, v.speedMs * 2.2) * v.lengthM * 0.6;
       const wg = node.wake;
       wg.clear();
-      if (wakeLen > 2 && !options.reducedMotion && !wreck && scene.budget.wake > 0) {
+      if (options.showWakes && wakeLen > 2 && !options.reducedMotion && !wreck && scene.budget.wake > 0) {
         wg.moveTo(0, v.lengthM * 0.5);
         wg.lineTo(0, v.lengthM * 0.5 + wakeLen);
         wg.stroke({

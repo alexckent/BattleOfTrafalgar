@@ -21,6 +21,15 @@ export interface Settings {
   showAllLabels: boolean;
   showProjectedTrack: boolean;
   showUserTrack: boolean;
+  /**
+   * The pale line astern of every vessel.
+   *
+   * Off by default. It was drawn for every hull on the chart and read as a
+   * grey thread tied to each stern rather than as disturbed water — and in the
+   * one-to-two-knot airs of that morning a ship of the line left very little
+   * wake to draw. Anyone who wants the sense of movement can have it back.
+   */
+  showWakes: boolean;
   effectsDensity: 'low' | 'medium' | 'high';
   /**
    * How far out the fine detail on a vessel survives.
@@ -62,6 +71,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showAllLabels: false,
   showProjectedTrack: false,
   showUserTrack: true,
+  showWakes: false,
   effectsDensity: 'medium',
   detailPreference: 'standard',
   lowPower: false,

@@ -10,6 +10,18 @@ Credits and Offline readiness screens.
 
 ---
 
+## [1.4.1] — 2026-07-29
+
+### Changed
+
+- **The wake astern is now a setting, and it is off by default.** A pale line was drawn behind
+  every vessel under way, which read as a grey thread tied to each stern rather than as
+  disturbed water — and in the one-to-two-knot airs of that morning a ship of the line left
+  very little wake to draw. Settings → Effects and performance → *Wakes astern* brings it
+  back. Only the WebGL backend ever drew one; the Canvas fallback never did.
+
+---
+
 ## [1.4.0] — 2026-07-29
 
 Application version 1.4.0. Historical data version 1.1.0; the position

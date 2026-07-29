@@ -161,3 +161,16 @@ describe('the viewer’s preference', () => {
     }
   });
 });
+
+describe('the wake astern', () => {
+  /*
+   * A pale line was drawn behind every hull on the chart, which read as a grey
+   * thread tied to each stern rather than as disturbed water — and in the one-
+   * to-two-knot airs of that morning a ship of the line left very little wake
+   * to draw. It is now off unless it is asked for.
+   */
+  it('is off by default', async () => {
+    const { getAppState } = await import('@/app/store');
+    expect(getAppState().settings.showWakes).toBe(false);
+  });
+});
