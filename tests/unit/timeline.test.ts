@@ -231,7 +231,15 @@ describe('hulls point where they are going', () => {
     }
     // Four minutes of sailing at these speeds is a short distance, so this is
     // a smaller sample than the per-leg check it replaces — but a stricter one.
-    expect(checked).toBeGreaterThan(600);
+    /*
+     * A sample-size floor, not a correctness bound — the correctness assertion
+     * is the empty `offenders` below, which holds for every leg examined. It was
+     * 600 when the run-in was 21 km; shortening it to 16 km, so that the columns
+     * reach the enemy line when the record says they did, means each keyframe
+     * covers less ground and slightly fewer legs clear the 150 m "under way"
+     * threshold. 550 still examines the great majority of moving legs.
+     */
+    expect(checked).toBeGreaterThan(550);
     expect(offenders).toEqual([]);
   });
 

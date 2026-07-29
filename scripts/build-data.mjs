@@ -420,7 +420,23 @@ const columnNormal = dirFromBearing(MODEL.approachBearingDeg - 90);
 
 /** Where a British column's leader starts at 05:30. */
 function columnStart(breakPointAtBreakTime, offsetAcross) {
-  const runM = 21000; // ~11.3 nautical miles of approach between 05:30 and contact
+  /*
+   * The length of the run-in.
+   *
+   * This was 21 km — about 11.3 nautical miles — and the speed governor could
+   * not get Royal Sovereign to the line by the documented time from that far
+   * out: at 12:10, the moment the dispatch announced her cutting the Combined
+   * Fleet's line and raking Santa Ana's stern, the reconstruction had her 1.1 km
+   * away, and she did not close to a cable until nearly a quarter to one. The
+   * dispatch and the chart were describing different afternoons.
+   *
+   * 16 km is about 8.6 nautical miles, an average of some 1.3 knots over the
+   * six hours and forty minutes from first light — well inside what the very
+   * light airs of that morning allow, and inside the range at which the fleets
+   * are recorded as sighting one another. It puts her 266 m from Santa Ana at
+   * 12:10 and 72 m at 12:20, which is what breaking the line looks like.
+   */
+  const runM = 16000;
   return {
     x: breakPointAtBreakTime.x - approachDir.x * runM + columnNormal.x * offsetAcross,
     y: breakPointAtBreakTime.y - approachDir.y * runM + columnNormal.y * offsetAcross,
@@ -653,6 +669,24 @@ const driftSpeed = MODEL.meleeDriftKn * KN_TO_MS;
 
 /* --- British ship position ------------------------------------------ */
 
+/**
+ * When a British ship of the line reaches the enemy line.
+ *
+ * Hoisted out of the approach so that the order-of-sailing constraint below can
+ * ask whether a vessel is still standing down in her column or has already
+ * begun her own action — a ship in the approach must hold her station, and one
+ * that has arrived is entitled to leave it.
+ */
+function arrivalOf(ship) {
+  const detached = ship.division === 'detached';
+  if (detached) return t('12:30');
+  const weather = ship.division === 'weather-column';
+  const leaderBreakMs = weather ? VICTORY_BREAK : RS_BREAK;
+  const order = ship.divisionOrder ?? 1;
+  // Each following ship reaches the enemy line progressively later.
+  return leaderBreakMs + (order - 1) * 5.5 * MIN + jitter(ship.id, 3) * 2.5 * MIN;
+}
+
 function britishApproach(ship, ms) {
   const detached = ship.division === 'detached';
   const weather = ship.division === 'weather-column';
@@ -662,12 +696,8 @@ function britishApproach(ship, ms) {
       ? weatherStart
       : leeStart;
   const breakIdx = weather || detached ? breakWeatherIdx : breakLeeIdx;
-  const leaderBreakMs = weather || detached ? VICTORY_BREAK : RS_BREAK;
   const order = ship.divisionOrder ?? 1;
-  // Each following ship reaches the enemy line progressively later.
-  const arriveMs = detached
-    ? t('12:30')
-    : leaderBreakMs + (order - 1) * 5.5 * MIN + jitter(ship.id, 3) * 2.5 * MIN;
+  const arriveMs = arrivalOf(ship);
   const target = breakthroughPoint(breakIdx, arriveMs);
   const across = jitter(ship.id, 4) * 150;
   /*
@@ -938,7 +968,22 @@ function meanHeading(a, b) {
   if (Math.abs(x) < 1e-9 && Math.abs(y) < 1e-9) return a;
   return ((Math.atan2(y, x) / rad) + 360) % 360;
 }
-const ENGAGEMENT_LEAD_MS = 40 * 60_000;
+/*
+ * How long before an engagement its two ships begin closing.
+ *
+ * This was forty minutes, which is most of the run-in — so a ship in the lee
+ * column started crabbing sideways towards her intended opponent while she was
+ * still a mile and a half from the line, and the column came apart before it
+ * ever reached the enemy. At 12:10 Belleisle had been pulled 411 m out of the
+ * column and 312 m *ahead* of Royal Sovereign, and Mars 568 m out; the weather
+ * column, whose engagements start later, was still within 145 m throughout.
+ * Twenty minutes is enough for a pair to be lying properly abeam by the time
+ * the record has them engaged — shorten it much further and they arrive still
+ * end-on to one another — and the column no longer comes apart, because the
+ * order of sailing is now held by a constraint of its own rather than by
+ * hoping the relaxation is gentle enough.
+ */
+const ENGAGEMENT_LEAD_MS = 20 * 60_000;
 const RELAXATION_PASSES = 3;
 const RELAXATION_RATE = 0.45;
 
@@ -1180,6 +1225,88 @@ for (const ship of ships) {
   }
 }
 
+/*
+ * The order of sailing is an order.
+ *
+ * The closing relaxation pulls a ship towards the opponent she is recorded as
+ * engaging, and nothing stopped that pull carrying her out of — or past — her
+ * own column. At 12:10 it had put Belleisle 312 m *ahead* of Royal Sovereign,
+ * whom she was following, and Mars 568 m off the column's axis: Collingwood's
+ * lee column had dissolved before it reached the enemy, and the ship
+ * celebrated for going in alone and a good way ahead of her division was being
+ * overtaken by her next astern.
+ *
+ * A ship standing down in column holds her station. This walks each British
+ * column from its leader astern and keeps every vessel behind her next-ahead
+ * along the column's course, and within a reasonable distance of its axis.
+ * Once a ship has reached the enemy line she is in her own action and the
+ * constraint lifts — the columns *did* dissolve, but on arrival, not a mile and
+ * a half short of it.
+ */
+const MIN_STATION_M = 300;
+const MAX_OFF_AXIS_M = 260;
+
+/** True once a documented engagement of this ship has actually opened. */
+function engagedAt(shipId, ms) {
+  return engagements.some((e) => (e.a === shipId || e.b === shipId) && ms >= e.startMs && ms <= e.endMs);
+}
+
+const columnsOfSailing = ['weather-column', 'lee-column'].map((division) =>
+  ships
+    .filter((s) => s.division === division && s.isShipOfTheLine)
+    .sort((a, b) => (a.divisionOrder ?? 0) - (b.divisionOrder ?? 0)),
+);
+
+function keepStationInColumn(positions, formation, ms) {
+  // The column's axis is the course the British steered on the run-in, and the
+  // anchor for each ship is her own formation station — so the clamp measures
+  // how far the closing relaxation has dragged her out of the line, not where
+  // the leader happens to be once the leader is fighting.
+  const ax = approachDir.x;
+  const ay = approachDir.y;
+  const alongOf = (p, o) => (p.x - o.x) * ax + (p.y - o.y) * ay;
+  const acrossOf = (p, o) => (p.x - o.x) * ay - (p.y - o.y) * ax;
+
+  for (const column of columnsOfSailing) {
+    const anchorShip = column[0];
+    const anchor = anchorShip ? formation.get(anchorShip.id) : null;
+    if (!anchor) continue;
+    let aheadAlong = null;
+
+    for (const ship of column) {
+      const p = positions.get(ship.id);
+      const f = formation.get(ship.id);
+      if (!p || !f) continue;
+      let along = alongOf(p, anchor);
+
+      /*
+       * A ship that has reached the enemy line — or whose own engagement has
+       * begun, whichever comes first — is in her own action and may go where it
+       * takes her. She still counts as the ship ahead for whoever is astern of
+       * her, though: the follower must not pass her.
+       */
+      const inAction = ms > arrivalOf(ship) || engagedAt(ship.id, ms);
+      if (!inAction) {
+        if (aheadAlong !== null && along > aheadAlong - MIN_STATION_M) {
+          along = aheadAlong - MIN_STATION_M;
+        }
+        // And she stays near her own station across the column's axis.
+        let across = acrossOf(p, anchor);
+        const stationAcross = acrossOf(f, anchor);
+        const drift = across - stationAcross;
+        if (Math.abs(drift) > MAX_OFF_AXIS_M) {
+          across = stationAcross + Math.sign(drift) * MAX_OFF_AXIS_M;
+        }
+        p.x = anchor.x + ax * along + ay * across;
+        p.y = anchor.y + ay * along - ax * across;
+      }
+      aheadAlong = along;
+    }
+  }
+}
+
+for (const { positions, formation, ms } of desiredByTime) keepStationInColumn(positions, formation, ms);
+
 // Last word on geometry: no two hulls in the same water.
 for (const { positions } of desiredByTime) separateHulls(positions);
 
@@ -1259,6 +1386,19 @@ for (let round = 0; round < 3; round += 1) {
      * rather than the wanted ones, so that two ships in action are actually
      * drawn broadside to broadside instead of merely near each other.
      */
+    /*
+     * Station-keeping applies here as well as to the desired positions, and for
+     * the same reason the pose does: the speed governor and the smoothing both
+     * move ships out of it. Clamping only what was *wanted* left the integrated
+     * track free to put Belleisle ahead of Royal Sovereign anyway — the leader
+     * is the ship the governor holds back hardest, because she has furthest to
+     * go, so her next astern catches her up in exactly the place it matters.
+     *
+     * It runs *before* the pose, so that a ship who has reached her opponent is
+     * laid alongside afterwards rather than being dragged back into a column
+     * she has already left.
+     */
+    keepStationInColumn(step, desiredByTime[i].formation, desiredByTime[i].ms);
     poseEngagements(step, desiredByTime[i].ms);
     separateHulls(step);
   }

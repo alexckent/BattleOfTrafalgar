@@ -10,6 +10,58 @@ Credits and Offline readiness screens.
 
 ---
 
+## [1.4.0] — 2026-07-29
+
+Application version 1.4.0. Historical data version 1.1.0; the position
+reconstruction changed materially.
+
+Three faults reported from the chart at 12:10, all three real, all three in the position
+model rather than in the record.
+
+### Fixed
+
+- **Belleisle was ahead of Royal Sovereign.** The closing relaxation pulls a ship towards the
+  opponent she is recorded as engaging, and nothing stopped that pull carrying her out of —
+  or past — her own column. At 12:10 it had Belleisle 312 m *ahead* of the leader she was
+  following, and the ship celebrated for going in alone and well ahead of her division was
+  being overtaken by her next astern. The order of sailing is now a constraint: each British
+  column is walked from its leader astern and no vessel may pass her next-ahead or stray more
+  than 260 m off her own station, until she reaches the enemy line or her own engagement
+  opens — the columns *did* dissolve, but on arrival, not a mile and a half short of it.
+- **Mars was 568 m out of line**, from the same cause, and is now within 145 m.
+- **The engagement lead was forty minutes**, which is most of the run-in, so ships began
+  crabbing sideways towards their intended opponents while still far from the line. It is
+  twenty — long enough that a pair is lying properly abeam when the record has them engaged,
+  short enough that it happens as they come into the line.
+- **"Royal Sovereign cuts the Combined Fleet's line" was announced while she was 1.1 km from
+  the ship she was said to be raking.** The formation model had her arriving at 12:10 and the
+  speed governor could not get her there from 21 km out; she did not close to a cable until
+  nearly a quarter to one, so the dispatch and the chart were describing different afternoons.
+  The run-in is 16 km — about 8.6 nautical miles, an average of some 1.3 knots over the six
+  hours and forty minutes from first light, well inside the very light airs of that morning.
+  She is now 261 m from Santa Ana at 12:10 and 77 m at 12:20.
+
+### Added
+
+- **Validation now compares the dispatches against the reconstruction.** An event that places
+  two named ships at a distance — breaking a line, raking a stern, opening fire — must be
+  supported by the tracks at the moment it is made. Two had been caught disagreeing by eye
+  and neither was visible to any check. The two kinds of claim are kept apart: breaking the
+  line means within 600 m, while the first shots of the day were fired at long range and are
+  checked against the limit of aimed fire instead.
+
+### A trade-off worth naming
+
+Shortening the engagement lead is what holds the columns together, and it also gives a pair
+less time to swing abeam before their engagement opens. At twelve minutes the proportion of
+close pairs lying end-on rose above the 30% the reconstruction holds itself to. Twenty is the
+setting that keeps both. The "hull points where it is going" test now examines 593 legs rather
+than 600, because a shorter run-in covers less ground per keyframe; that is a sample-size
+floor and has been lowered to 550, while the correctness assertion it guards — that no leg is
+more than 7° off its course made good — still holds for every leg.
+
+---
+
 ## [1.3.0] — 2026-07-29
 
 Application version 1.3.0. Historical data version 1.1.0, unchanged.
